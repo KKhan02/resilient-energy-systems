@@ -125,3 +125,8 @@ Figures 55–58 are active. Corrected 55/58 are layout-only revisions from the s
 ## Study B3.1 qualified and published, 28 November 2026
 
 [Stage 22](22_StudyB_Transformer_and_Conductor_Sensitivity/) closes the diagnostic physical sensitivity with 23,712 logical points, 14,554 passing, 376 nonconvergent and 3,450 matched STAR-only versus zero MST-only passes. At 10 kVA voltage dominates residual failures; a broad 15 kVA sweep is deferred. 63 active verified figures through Stage 22; [figure manifest](STUDY_B_B31_FIGURES_59_63_VERIFIED_MANIFEST.json). Next matched PV/BESS hardware on exact cohorts, without load-only rejection or any annual claim.
+
+
+## B4 entry, 28 November 2026
+
+[Stage 23](23_StudyB_Exact_Cohort_PVBESS/) adds the exact-cohort matched hardware pilot, following qualified B3.1 and publication of figures 59–63. Initial N=5/10/15 median cable-saving diagnostic sites; 18 annual fixed-equipment LP attempts and matched sampled AC, no annual AC or new investment sweep. [Pipeline 3127281806](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3127281806) submitted, not yet numerically qualified. See the [method](../studies/SEEDExchange_StudyB_Integration_v1/B4_EXACT_COHORT_PILOT_METHOD.md).
