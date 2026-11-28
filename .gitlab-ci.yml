@@ -37,32 +37,19 @@ stages:
       if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '96f2df6e1c73215f8701fd9822e0f4e65761de98026c4dd1a89cd80ae3bffa2c') { throw 'Archived B3 source hash mismatch' }
       $b31 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b31_2026-11-28/B31_NUMERICAL_TABLES.zip"
       if ((Get-FileHash -LiteralPath $b31 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e6e3eee673e0436c46916df1cfbe0384ffbb72444ed4088530c79c96f681f606') { throw 'Archived B31 hash mismatch' }
-      if ($env:CI_JOB_NAME -eq 'study_b_b4_preflight') {
-        & $conda run --no-capture-output -n research python -m py_compile "$study/run_b4_exact_cohort_pilot.py"
-        if ($LASTEXITCODE -ne 0) { throw 'B4 syntax failed' }
-        & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/study-b-b1
-        if ($LASTEXITCODE -ne 0) { throw 'B4 frozen geometry failed' }
-        & $conda run --no-capture-output -n research python "$study/run_b4_exact_cohort_pilot.py" --repo-root . --b1 remote-research/study-b-b1 --out remote-research/study-b-b4-preflight --preflight-only
-        if ($LASTEXITCODE -ne 0) { throw 'B4 source/plan preflight failed; do not bypass' }
-      } elseif ($env:CI_JOB_NAME -eq 'study_b_b4_pilot') {
-        if (!(Test-Path -LiteralPath remote-research/study-b-b4-preflight/plan.csv -PathType Leaf)) { throw 'Preflight plan missing' }
-        & $conda run --no-capture-output -n research python "$study/run_b4_exact_cohort_pilot.py" --repo-root . --b1 remote-research/study-b-b1 --plan remote-research/study-b-b4-preflight/plan.csv --out remote-research/study-b-b4
-        if ($LASTEXITCODE -ne 0) { throw 'B4 pilot failed; inspect retained results' }
-      } else { throw 'Unexpected scientific job' }
+      $b4 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b4_2026-11-28/B4_COMPACT.zip"
+      if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
+      & $conda run --no-capture-output -n research python -m py_compile "$study/qualify_and_plot_b4.py"
+      if ($LASTEXITCODE -ne 0) { throw 'B4 qualification syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/qualify_and_plot_b4.py" --out remote-research/study-b-b4-qualified --emit
+      if ($LASTEXITCODE -ne 0) { throw 'B4 qualification failed; do not bypass' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b4_preflight:
-  extends: .remote_research
-  stage: preflight
-  timeout: 30m
-
-study_b_b4_pilot:
+study_b_b4_qualification:
   extends: .remote_research
   stage: research
-  needs:
-    - job: study_b_b4_preflight
-      artifacts: true
+  timeout: 20m
