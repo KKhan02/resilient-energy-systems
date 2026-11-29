@@ -1,0 +1,121 @@
+{
+  "status": "QUALIFIED_B4_COMPACT_ONLY",
+  "annual_trajectory_files_independently_read": 0,
+  "logical_runs": 18,
+  "sampled_ac": 5432,
+  "passed": 4223,
+  "failure_counts": {
+    "PASS": 4223,
+    "VOLTAGE_ONLY": 1194,
+    "BOTH": 15
+  },
+  "matched_gross_points": 4284,
+  "matched_outcomes": {
+    "BOTH_PASS": 2421,
+    "NEITHER": 1083,
+    "RESCUED": 780
+  },
+  "matched_by_topology": [
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "points": 1224,
+      "outcomes": {
+        "BOTH_PASS": 627,
+        "NEITHER": 376,
+        "RESCUED": 221
+      }
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "points": 1224,
+      "outcomes": {
+        "NEITHER": 676,
+        "BOTH_PASS": 420,
+        "RESCUED": 128
+      }
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "points": 918,
+      "outcomes": {
+        "BOTH_PASS": 711,
+        "RESCUED": 207
+      }
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "points": 918,
+      "outcomes": {
+        "BOTH_PASS": 663,
+        "RESCUED": 224,
+        "NEITHER": 31
+      }
+    }
+  ],
+  "rating_common_points": 2674,
+  "rating_exact_p_points": 2604,
+  "max_balance_residual_kw": 0.000026601622315491902,
+  "all_sampled_pass_configs": 170,
+  "sampled_configs": 252,
+  "new_AC_solves": 0,
+  "new_LP_solves": 0,
+  "source_archive_sha256": "6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2",
+  "output_hashes": {
+    "annual_summary.csv": "4300fb9f0321f5bb95dbb2dfe74d26e15e1bbc4ffc76219bab92037dc2271e48",
+    "matched_gross_der.csv": "7dd4a3fde51d3212a47bcb92f43be7cb58ea75fca6899355ad417c780842181c",
+    "matched_summary.csv": "989122bb5cf9b18950cd36f0e2c7897a09f1cdccc73aee67b2047db89997d5e8",
+    "rating_common_hours.csv": "e692acd05bf354d1136923d388d7d70493f90a5f507d8149c9959698456480b1",
+    "sampled_summary.csv": "b97e0a4cf19691ed326714239d9837c03df07ae4dbdd75114cd459da45387957"
+  },
+  "files": [
+    {
+      "name": "64_initial_energy_cost_tradeoff.png",
+      "size": 80834,
+      "sha256": "9b6b987d8ec6dbb5d9880051937d84b1039518d69b50268f1845ce1ce2e89c19"
+    },
+    {
+      "name": "64_initial_energy_cost_tradeoff.svg",
+      "size": 73047,
+      "sha256": "f4254f77dd9f25fceb978b0a27a3fc8c618824a597aeb96e76ef432ac391fa9d"
+    },
+    {
+      "name": "65_battery_use_and_curtailment.png",
+      "size": 57523,
+      "sha256": "41754936f0c6dbb9e0d4c948512954b326f3fbecd30f4a2f3c17d2b21a213e51"
+    },
+    {
+      "name": "65_battery_use_and_curtailment.svg",
+      "size": 48708,
+      "sha256": "b22c897ad15648fa36bacef6bc808560bcb59e4dd80804a3ecc77e3e6b7257eb"
+    },
+    {
+      "name": "66_sampled_der_feasibility.png",
+      "size": 80216,
+      "sha256": "394ae70f763be6cd3bf4af5c222005cafa8da6c78a01847dc52915748348be4f"
+    },
+    {
+      "name": "66_sampled_der_feasibility.svg",
+      "size": 74560,
+      "sha256": "b01a18109b274a80e1c35c2109768e83841aba4f9a68dc640201b2a69aaf5538"
+    },
+    {
+      "name": "67_matched_gross_der_outcomes.png",
+      "size": 45351,
+      "sha256": "20df3b9f14ca9c6a4c1d53eccab7f677b1bc729d988ec5e1143ddabed5e9ed4a"
+    },
+    {
+      "name": "67_matched_gross_der_outcomes.svg",
+      "size": 41200,
+      "sha256": "477f571fa96d9b59d2ef810bafeabbe38c093948486ce326560630b39fd7f62e"
+    }
+  ],
+  "qualification_pipeline": 3127348484,
+  "qualification_job": 18455959070,
+  "execution_commit": "7f21f27d7cffebe48e0517d6348834a7afd9ac8b",
+  "figure_storage_commit": "e7c385e083620ab56ffaa5c90c937741f6af4d6c",
+  "verification": "All eight PNG/SVG files independently reconstructed from runner trace; SHA256 and size match, all eight GitLab readback exact; four PNGs visually inspected. Compact-only evidence; raw annual trajectories not independently recovered."
+}
