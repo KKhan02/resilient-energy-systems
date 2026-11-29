@@ -1,11 +1,11 @@
-# Consolidation freeze: bounded Study A archived controller equivalence only.
+# Consolidation freeze: bounded common energy-interface software fixtures only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-ac_study_a_archived_controller:
+energy_interface_equivalence:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ ac_study_a_archived_controller:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'eb4e56a3fdc8a889519b89600abfe2d9df685a94'
+      $source = 'acc666e335b89ffd7578adf7137c53de4e7ef8b7'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -35,12 +35,12 @@ ac_study_a_archived_controller:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $audit = 'case1/repository_audits/code_architecture_v1/ac_candidate'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/ac_point.py" "$audit/a_adapter.py" "$audit/verify_archived_a.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Study A adapter syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/verify_archived_a.py" --out remote-research/ac-study-a-archived
-      if ($LASTEXITCODE -ne 0) { throw 'Study A archived equivalence gate failed' }
+      $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/energy_interface.py" "$audit/test_energy_interface.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Energy interface syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_energy_interface.py" --out remote-research/energy-interface-equivalence
+      if ($LASTEXITCODE -ne 0) { throw 'Energy interface equivalence gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/ac-study-a-archived/]
+    paths: [remote-research/energy-interface-equivalence/]
     expire_in: 90 days
