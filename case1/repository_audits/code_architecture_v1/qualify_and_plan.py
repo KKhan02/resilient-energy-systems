@@ -4,6 +4,7 @@ import argparse, base64, csv, hashlib, io, json, re, zipfile
 from collections import defaultdict, Counter
 from pathlib import Path
 import subprocess
+import tempfile
 
 SOURCE='bdf020489d8205c35f5351feea60d91ecc8d1c8a'
 ARCHIVE_COMMIT='b7f055feb45782522a44e513f9f0cbaedd5e2ec6'
@@ -16,7 +17,7 @@ def check(ok,message):
     if not ok: raise ValueError(message)
 
 def git(repo,*args):
-    return subprocess.check_output(['git','-C',str(repo),*args])
+    return subprocess.check_output(['git','-C',str(repo),*args],timeout=45)
 
 def read_csv(raw):
     return list(csv.DictReader(io.StringIO(raw.decode('utf-8'))))
@@ -76,38 +77,67 @@ def main():
     p.add_argument('--outdir',type=Path,required=True)
     a=p.parse_args()
     check(not a.outdir.exists(),'Output exists')
+    print('REVIEW_STAGE authenticate',flush=True)
     tables,report,tree,manifest=authenticate(a.repo_root)
+    print('REVIEW_STAGE authenticated tree='+str(len(tree))+' members='+str(len(manifest)),flush=True)
     a.outdir.mkdir(parents=True)
     rows=tables['tracked_tree.csv']
     roots=defaultdict(list)
     for r in rows:roots[r['path'].split('/')[0]].append(r)
     subjects=[r for r in roots if r!='case1']
-    # Conservative substring candidates, case-insensitive; do not infer runtime resolution.
-    pattern=re.compile('|'.join(re.escape(x) for x in sorted(subjects,key=len,reverse=True)),re.IGNORECASE)
-    name_map={x.casefold():x for x in subjects}
-    check(len(name_map)==len(subjects),'Casefold root collisions')
-    refs=[];scanned=[];skipped=[]
-    # Scan tracked text in one Git cat-file session, bounded by per-file size.
-    proc=subprocess.Popen(['git','-C',str(a.repo_root),'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
-    try:
-        for r in rows:
-            path=r['path']; size=int(r['bytes'])
-            if r['extension'] not in TEXT_EXT and path not in {'.gitignore','.gitlab-ci.yml'}:continue
-            if size>CAP:
-                skipped.append(dict(path=path,reason='SIZE_CAP',bytes=size));continue
-            proc.stdin.write((r['oid']+'\n').encode());proc.stdin.flush()
-            hdr=proc.stdout.readline().decode().strip().split()
-            check(len(hdr)==3 and hdr[0]==r['oid'] and hdr[1]=='blob' and int(hdr[2])==size,'cat-file header')
-            raw=proc.stdout.read(size);check(len(raw)==size and proc.stdout.read(1)==b'\n','cat-file framing')
-            try:s=raw.decode('utf-8-sig')
-            except UnicodeDecodeError:
-                skipped.append(dict(path=path,reason='NOT_UTF8',bytes=size));continue
-            scanned.append(path)
-            hits=Counter(name_map[m.group().casefold()] for m in pattern.finditer(s))
-            for root,n in sorted(hits.items()):
+    # Git's native fixed-string grep prefilters eligible text paths in bounded batches.
+    # Per-file verification uses a separate bounded subprocess: no persistent pipes.
+    refs=[];scanned=[];skipped=[];eligible=[]
+    names={x.casefold():x for x in subjects}
+    check(len(names)==len(subjects),'Casefold root collisions')
+    for r in rows:
+        path=r['path']; size=int(r['bytes'])
+        if r['extension'] not in TEXT_EXT and path not in {'.gitignore','.gitlab-ci.yml'}:continue
+        if size>CAP:
+            skipped.append(dict(path=path,reason='SIZE_CAP',bytes=size));continue
+        eligible.append(r)
+    print('REVIEW_STAGE eligible='+str(len(eligible))+' size_skips='+str(len(skipped)),flush=True)
+    by_path={r['path']:r for r in eligible}
+    matches=set()
+    # Windows command-line limits: use batches of at most 40 paths and 12000 chars.
+    with tempfile.TemporaryDirectory() as td:
+        pf=Path(td)/'patterns.txt'
+        pf.write_text('\n'.join(subjects)+'\n',encoding='utf-8')
+        batches=[];batch=[];chars=0
+        for r in eligible:
+            spec=':(literal)'+r['path']
+            if batch and (len(batch)>=40 or chars+len(spec)>12000):
+                batches.append(batch);batch=[];chars=0
+            batch.append(spec);chars+=len(spec)+3
+        if batch:batches.append(batch)
+        for bi,batch in enumerate(batches):
+            result=subprocess.run(['git','-C',str(a.repo_root),'grep','--threads=2','-F','-i','-l','-z','-a','-f',str(pf),SOURCE,'--',*batch],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
+            check(result.returncode in (0,1),'git grep failed '+result.stderr.decode(errors='replace')[:400])
+            for item in result.stdout.split(b'\0'):
+                if not item:continue
+                prefix,path=item.decode('utf-8').split(':',1)
+                check(prefix==SOURCE and path in by_path,'Unexpected grep path')
+                matches.add(path)
+            if bi%10==0 or bi+1==len(batches):
+                print(f'REVIEW_GREP {bi+1}/{len(batches)} matched={len(matches)}',flush=True)
+    # Verify matches with Unicode casefold. Non-matching eligible files are only
+    # native grep screened; their UTF8 decoding is not independently checked.
+    for i,path in enumerate(sorted(matches)):
+        r=by_path[path];size=int(r['bytes'])
+        raw=git(a.repo_root,'cat-file','blob',r['oid'])
+        check(len(raw)==size,'Blob size '+path)
+        try:s=raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            skipped.append(dict(path=path,reason='MATCHED_NOT_UTF8',bytes=size));continue
+        scanned.append(path)
+        folded=s.casefold()
+        for key,root in names.items():
+            n=folded.count(key)
+            if n:
                 refs.append(dict(root=root,referrer=path,count=n,internal=path==root or path.startswith(root+'/'),kind='SOURCE_OR_CONFIG' if r['extension'] in {'.py','.yml','.yaml','.cmd','.bat','.ps1','.sh','.toml','.ini','.cfg','.ipynb'} else 'TEXT_OR_EVIDENCE'))
-    finally:
-        proc.stdin.close();proc.stdout.close();check(proc.wait()==0,'git cat-file exit')
+        if i%50==0 or i+1==len(matches):
+            print(f'REVIEW_VERIFY {i+1}/{len(matches)} refs={len(refs)}',flush=True)
+    print('REVIEW_STAGE reference candidates complete',flush=True)
     by=defaultdict(list)
     for r in refs:
         if not r['internal']:by[r['root']].append(r)
@@ -128,7 +158,7 @@ def main():
     for key,rs in sorted(duplicate_groups.items()):
         d.append(dict(group=key,functions=len(rs),paths=len({r['path'] for r in rs}),categories=';'.join(sorted({r['category'] for r in rs})),names=';'.join(sorted({r['function'] for r in rs})),locations=';'.join(r['path']+':'+r['line'] for r in rs),decision='REVIEW_NOT_EQUIVALENCE'))
     write_csv(a.outdir/'function_duplicate_review.csv',d,['group','functions','paths','categories','names','locations','decision'])
-    summary=dict(source=SOURCE,archive_sha256=SHA,member_hashes=len(manifest),tree_entries=len(tree),python_files=len(tables['files.csv']),scanned_text_files=len(scanned),skipped_text_files=len(skipped),root_items=len(plan),root_categories=dict(Counter(r['category'] for r in plan)),root_candidates_with_external_source_refs=sum(r['external_source_config_referrers']>0 for r in plan if r['decision']!='KEEP'),root_candidates_with_external_text_refs=sum(r['external_text_referrers']>0 for r in plan if r['decision']!='KEEP'),destination_collisions=sum(r['target_collision'] for r in plan),duplicate_groups=len(d),duplicate_names=[{k:r[k] for k in ('names','functions','categories')} for r in d],limitations=['Static substring matches may be false positives or miss dynamic paths, overlapping names, binary content or non-UTF8/large text.','Proposed destinations are not permission to move. All review candidates held; no scientific source or outputs changed.'])
+    summary=dict(source=SOURCE,archive_sha256=SHA,member_hashes=len(manifest),tree_entries=len(tree),python_files=len(tables['files.csv']),grep_screened_text_files=len(eligible),grep_matched_files=len(matches),scanned_text_files=len(scanned),skipped_text_files=len(skipped),root_items=len(plan),root_categories=dict(Counter(r['category'] for r in plan)),root_candidates_with_external_source_refs=sum(r['external_source_config_referrers']>0 for r in plan if r['decision']!='KEEP'),root_candidates_with_external_text_refs=sum(r['external_text_referrers']>0 for r in plan if r['decision']!='KEEP'),destination_collisions=sum(r['target_collision'] for r in plan),duplicate_groups=len(d),duplicate_names=[{k:r[k] for k in ('names','functions','categories')} for r in d],limitations=['Native fixed-string grep followed by casefold substring review is conservative; false positives, dynamic paths, locale/encoding differences, binary and large text remain limitations. Nonmatching files are not individually decoded.','Proposed destinations are not permission to move. All review candidates held; no scientific source or outputs changed.'])
     (a.outdir/'review_summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
     manifest={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(a.outdir.iterdir())}
     (a.outdir/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
