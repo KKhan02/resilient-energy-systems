@@ -26,6 +26,12 @@ class AuditTests(unittest.TestCase):
         _,_,imports,_,_,dups=analyze(self.repo,self.sha)
         self.assertEqual({d['function'] for d in dups},{'f','g'})
         self.assertTrue(any(i['module']=='model' and i['resolution']=='AMBIGUOUS' for i in imports))
+    def test_all_scope(self):
+        p=self.repo/'root_tool.py'; p.write_text('x=1\n')
+        subprocess.check_call(['git','-C',str(self.repo),'add','root_tool.py'])
+        subprocess.check_call(['git','-C',str(self.repo),'commit','-m','root tool'],stdout=subprocess.DEVNULL)
+        self.assertEqual(len(analyze(self.repo,'HEAD')[1]),4)
+        self.assertEqual(len(analyze(self.repo,'HEAD','all')[1]),5)
     def test_non_overwrite(self):
         out=self.repo/'audit'
         args=['--repo-root',str(self.repo),'--ref',self.sha,'--outdir',str(out)]

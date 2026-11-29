@@ -40,9 +40,14 @@ def body_hash(node):
     return hashlib.sha256(ast.dump(ast.Module(body=body, type_ignores=[]), include_attributes=False).encode()).hexdigest()
 
 
-def analyze(repo, ref):
+def analyze(repo, ref, scope='case1'):
     sha = git(repo, 'rev-parse', '--verify', ref + '^{commit}').decode().strip()
-    paths = sorted(p.decode() for p in git(repo, 'ls-tree', '-r', '-z', '--name-only', sha, '--', 'case1').split(b'\0') if p.endswith(b'.py'))
+    tree_args = ['ls-tree', '-r', '-z', '--name-only', sha]
+    if scope == 'case1':
+        tree_args += ['--', 'case1']
+    elif scope != 'all':
+        raise ValueError('Unknown audit scope')
+    paths = sorted(p.decode() for p in git(repo, *tree_args).split(b'\0') if p.endswith(b'.py'))
     if not paths:
         raise ValueError('No tracked case1 Python files at selected commit')
     by_stem = defaultdict(list)
@@ -93,10 +98,11 @@ def main(argv=None):
     p.add_argument('--repo-root', type=Path, required=True)
     p.add_argument('--ref', required=True)
     p.add_argument('--outdir', type=Path, required=True)
+    p.add_argument('--scope', choices=['case1','all'], default='case1')
     a = p.parse_args(argv)
     if a.outdir.exists():
         raise FileExistsError(a.outdir)
-    sha, files, imports, funcs, calls, duplicates = analyze(a.repo_root, a.ref)
+    sha, files, imports, funcs, calls, duplicates = analyze(a.repo_root, a.ref, a.scope)
     a.outdir.mkdir(parents=True, exist_ok=False)
     for filename, rows, fields in [
         ('files.csv', files, ['path','category','bytes','sha256','status','error']),
@@ -105,7 +111,7 @@ def main(argv=None):
         ('model_calls.csv', calls, ['path','line','call']),
         ('duplicate_bodies.csv', duplicates, ['group','path','category','line','end_line','function','body_sha256','statements'])]:
         write_csv(a.outdir/filename, rows, fields)
-    report = dict(commit=sha, tracked_python=len(files), parsed=sum(r['status']=='OK' for r in files), parse_errors=sum(r['status']!='OK' for r in files), function_count=len(funcs), candidate_duplicate_groups=len({r['group'] for r in duplicates}), model_call_count=len(calls), categories={k:sum(r['category']==k for r in files) for k in sorted({r['category'] for r in files})}, limitations=['Static AST only; no model imports or solver execution', 'Import candidates by filename are not runtime resolution', 'Exact AST-body matches are not semantic equivalence; near duplicates require manual review', 'Archived Python inside ZIPs and notebooks excluded'])
+    report = dict(commit=sha, scope=a.scope, tracked_python=len(files), parsed=sum(r['status']=='OK' for r in files), parse_errors=sum(r['status']!='OK' for r in files), function_count=len(funcs), candidate_duplicate_groups=len({r['group'] for r in duplicates}), model_call_count=len(calls), categories={k:sum(r['category']==k for r in files) for k in sorted({r['category'] for r in files})}, limitations=['Static AST only; no model imports or solver execution', 'Import candidates by filename are not runtime resolution', 'Exact AST-body matches are not semantic equivalence; near duplicates require manual review', 'Archived Python inside ZIPs and notebooks excluded'])
     (a.outdir/'summary.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
 
