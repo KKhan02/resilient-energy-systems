@@ -1,17 +1,17 @@
-# Consolidation freeze: static qualification and relocation review only.
+# Consolidation freeze: qualify isolated relocation only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-repository_relocation_review:
+relocation_batch01:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 30m
+  timeout: 20m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -26,20 +26,17 @@ repository_relocation_review:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
-      $archive = 'b7f055feb45782522a44e513f9f0cbaedd5e2ec6'
-      git fetch --no-tags --depth=1 origin $source $archive
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen source fetch failed' }
-      foreach ($ref in @($source,$archive)) {
-        $resolved = git rev-parse "$ref^{commit}"
-        if ($LASTEXITCODE -ne 0 -or $resolved -ne $ref) { throw 'Frozen commit mismatch' }
-      }
-      $audit = 'case1/repository_audits/code_architecture_v1/qualify_and_plan.py'
+      $base = '45c2fd7c9c6357182357b205d014ed3f20e69b3c'
+      $candidate = 'e934e82958980a6a6f535182b3f9a358878406cb'
+      $frozen = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
+      git fetch --no-tags --depth=2 origin $base $candidate $frozen
+      if ($LASTEXITCODE -ne 0) { throw 'Candidate fetch failed' }
+      $audit = 'case1/repository_audits/code_architecture_v1/verify_relocation_batch01.py'
       & $conda run --no-capture-output -n research python -m py_compile $audit
       if ($LASTEXITCODE -ne 0) { throw 'Qualification syntax failed' }
-      & $conda run --no-capture-output -n research python $audit --repo-root . --outdir remote-research/relocation-review/reports
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification failed' }
+      & $conda run --no-capture-output -n research python $audit --repo-root . --out remote-research/relocation-batch01/receipt.json
+      if ($LASTEXITCODE -ne 0) { throw 'Batch 01 qualification failed' }
   artifacts:
     when: always
-    paths: [remote-research/relocation-review/]
+    paths: [remote-research/relocation-batch01/]
     expire_in: 90 days
