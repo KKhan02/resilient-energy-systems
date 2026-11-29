@@ -1,17 +1,17 @@
-# Consolidation freeze: bounded synthetic AC equivalence tests only.
+# Consolidation freeze: bounded archived AC and controller equivalence only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-ac_common_candidate_fixtures:
+ac_archived_candidate_regression:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 25m
+  timeout: 45m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -26,19 +26,24 @@ ac_common_candidate_fixtures:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '9cfcf731789a880e455c8d5eecbe518dfd6791c9'
+      $source = 'fe28ce6ec5e33fc24dce44e3e41d3004e5c502a7'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
+      $env:MPLBACKEND = 'Agg'
+      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $audit = 'case1/repository_audits/code_architecture_v1/ac_candidate'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/ac_point.py" "$audit/test_ac_point.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Candidate syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/test_ac_point.py" --out remote-research/ac-common-fixtures/receipt.json
-      if ($LASTEXITCODE -ne 0) { throw 'AC equivalence fixtures failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/ac_point.py" "$audit/verify_archived_b42.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Archived gate syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/ac-archived-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python "$audit/verify_archived_b42.py" --b1 remote-research/ac-archived-b1 --out remote-research/ac-archived-regression
+      if ($LASTEXITCODE -ne 0) { throw 'Archived equivalence gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/ac-common-fixtures/]
+    paths: [remote-research/ac-archived-regression/]
     expire_in: 90 days
