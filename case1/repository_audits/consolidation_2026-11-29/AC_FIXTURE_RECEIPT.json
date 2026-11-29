@@ -1,0 +1,33 @@
+{
+  "pipeline": 3129537127,
+  "job": 18468858878,
+  "execution": "3b5019fcacce1e0aa7888d3e4217a292eb961a55",
+  "source": "9cfcf731789a880e455c8d5eecbe518dfd6791c9",
+  "report": {
+    "status": "PASS",
+    "tests": 5,
+    "paired_operating_points": {
+      "B3": 18,
+      "B4": 36,
+      "B42": 30,
+      "A_Q0": 18
+    },
+    "max_absolute_deltas": {
+      "B3": 0,
+      "B4": 0,
+      "B42": 0,
+      "A_Q0": 0
+    },
+    "source_sha256": {
+      "case1\\repository_audits\\code_architecture_v1\\ac_candidate\\ac_point.py": "5c176869bc3fcfaf5f4beca985479022062968a5a7dc989e857536be90c4dc76",
+      "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\run_b3_load_only_pilot.py": "8b9dab4d52fecfcf34371dc26103ae7957cfcef8a5f0117561d6171c18c91491",
+      "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\run_b4_exact_cohort_pilot.py": "68bff19dd1e9e6eefa3bea4637ef14190f57ffd2b12d362b6cd6a57b5022b51f",
+      "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\run_b42_control.py": "2b3299fb8221f2e053ade348d9230c2a6585c19ed6c16dcf1fbd947974d1772e",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\seed_study_a_v6.py": "dd52ba805c67526a36ce88d55d62860f836ac22ccb0284d3343009296c0f6a8b"
+    },
+    "limitations": [
+      "Synthetic fixtures only, not archived-case qualification. A Q-control selection not migrated or tested. Input guards deliberately reject invalid rows; no production call sites changed.",
+      "Nonconvergence tested by injected exception, not physical nonconvergence."
+    ]
+  }
+}
