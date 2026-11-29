@@ -1,40 +1,44 @@
-# SEEDExchange: approved research scope and annual AC evidence export
+# SEEDExchange | Community energy research in San Rafael
 
-**Date:** 7 November 2026.
+Shared solar PV, battery storage and low-voltage network feasibility for El Arenal, San Rafael, Antioquia, Colombia.
 
-This package contains the approved WP1 scope, one proposed resilience/adaptability roadmap, one export script and its regression tests. Extract the package **into the root of your existing `resilient-energy-systems` checkout**, preserving the internal `case1/...` paths. No Git push is performed by this package.
+**Active consolidation freeze (29 November 2026).** Scientific campaigns are paused until the owner explicitly releases the freeze. See [freeze rules](REPOSITORY_CONSOLIDATION_FREEZE.md) and [current handover](PROJECT_HANDOVER_LIVE.md). Existing source code, data and results remain at their original paths during qualification.
 
-## Contents
+## Start here
 
-- `case1/RESILIENCE_ADAPTABILITY_RESEARCH_ROADMAP_DRAFT_2026-11-07.md`: New proposed grid-forming/grid-following blackout, resilience-constrained cost and adaptability studies. **Not approved WP2/WP3/WP4 definitions.**
+| Purpose | Read or open |
+|---|---|
+| Understand the research question and boundaries | [Approved research scope](case1/RESEARCH_SCOPE_APPROVED_2026-11-07.md) |
+| Understand PyPSA, pandapower and their integration | [Model and source navigation](case1/MODEL_ENTRY_POINTS.md) |
+| Explain the research results to the group | [Professor walkthrough](case1/professor_walkthrough/README.md), [figure index](case1/professor_walkthrough/FIGURE_INDEX.csv) |
+| Continue current research | [Canonical rolling handover](PROJECT_HANDOVER_LIVE.md) |
+| Review the consolidation work | [Organization plan](case1/repository_audits/consolidation_2026-11-29/ORGANIZATION_PLAN.md), [authenticated inventory](case1/repository_audits/consolidation_2026-11-29/REPOSITORY_AUDIT.zip) |
 
-- `case1/RESEARCH_SCOPE_APPROVED_2026-11-07.md`: Approved research objective, Stage A/B/C boundaries, physical assumptions, methodological sequence, open decisions and no-drift rules. No simulator inputs are changed.
-- `case1/studies/ac_aware_redispatch_v1/export_selected_annual_results.py`: Read-only source/provenance check and zipped export of the two user-run 12-house, PF0.98 annual AC candidates. Uses the Python standard library only. No new calculations or Git changes.
-- `case1/studies/ac_aware_redispatch_v1/tests/test_export_selected_annual_results.py`: Four unit regression tests.
+The active research branch is `sync/seedexchange-local-2026-11-17`. The protected execution branch is for approved runner jobs; do not merge its execution configuration into the research branch. The current freeze permits only consolidation-specific work and tests. Do not start historical investment sweeps or annual scientific campaigns from this README.
 
-## Run from repository root in Windows CMD or Anaconda Prompt
+## Scientific framework
 
-Test the export utility:
+- **Study A:** Existing EPM GIS distribution networks and alternative provisional household assignments. Annual energy schedules, AC validation, uncertainty, control and battery investigations.
+- **Study B:** Proposed community LV systems for 5–15 homes. STAR versus branched MST, transformer/conductor scenarios, matched hardware, inverter siting and P/Q feasibility. The latest annual N5 campaign was canceled under the freeze; its authenticated input archive is retained.
+- **Study C:** Site A central installation and connection alternatives. Subsequent research, not a completed annual study.
+- **Across all studies:** Energy economics, battery utilization, curtailment, technically feasible operation and later architecture comparisons.
 
-```bat
-python -m unittest discover -s case1\studies\ac_aware_redispatch_v1\tests -p test_export_selected_annual_results.py -v
-```
+The PyPSA model optimizes energy-system sizing and hourly dispatch. The pandapower model independently checks voltages, thermal loading and losses on a balanced-equivalent AC network. Neither model certifies actual service wiring, phase imbalance or regulatory approval.
 
-After your two annual runs have finished, create a **new project-local** export folder:
+## Repository navigation (current, not proposed)
 
-```bat
-python case1\studies\ac_aware_redispatch_v1\export_selected_annual_results.py --repo-root . --output-dir "case1\studies\ac_aware_redispatch_v1\outputs\annual_exports\two_candidates_01"
-```
+| Area | Role |
+|---|---|
+| [case1/data](case1/data/) | Original and historical model inputs |
+| [case1/studies](case1/studies/) | Scientific source, experiments, evidence and tests |
+| [case1/professor_walkthrough](case1/professor_walkthrough/) | Research narrative and curated figures |
+| [case1/repository_audits](case1/repository_audits/) | Repository and provenance qualification |
+| [case1/research_archive](case1/research_archive/) | Preserved historical packages and figures |
+| [case1/legacy](case1/legacy/) | Original historical code and notebooks |
+| [case1/README.md](case1/README.md) | Historical v3 model documentation |
 
-This produces, inside that fresh folder:
-- `comparison.csv`: one line per requested candidate, including source-verification status, annual feasibility, voltage, loading, losses, and selected manufacturer SOC/economics fields.
-- `export_manifest.json`: source SHA-256 hashes, references, missing/incomplete-file flags.
-- `SEEDExchange_two_12house_annual_AC.zip`: the shareable ZIP containing the comparison, manifest and *all found selected source hourly CSVs and associated provenance*, with their original project-relative paths.
+The root-level Study A packages and ZIPs remain under dependency review. Do not infer that they are obsolete or safe to move simply from their names. The consolidation target structure is a proposal, not a description of currently existing core or workflow packages.
 
-Upload the generated `SEEDExchange_two_12house_annual_AC.zip` into the conversation. If either job did not finish, it is included as `AC_NOT_FOUND` or `INCOMPLETE_OR_PROVENANCE_UNVERIFIED`; the tool will never invent a pass. **The folder must not already exist**, to avoid overwriting old results.
+## Historical root README
 
-Candidate IDs are fixed to `EC-ae0eed011a95698df0af` (54 PV, 9 batteries, 20 kVA) and `EC-70d86432647ba0b77603` (56 PV, 10 batteries, 20 kVA). These are equipment validations in existing network A, **not a 5–15-household physical sweep and not an inverter-location comparison**.
-
-## Scope and GitLab
-
-The matching `case1/PROJECT_HANDOVER_LIVE.md` on GitLab main is the only remotely updated file under the standing agreement. Place the approved scope file into your local `case1/` root. Do not commit or push this local source package until you explicitly decide to synchronize validated local changes to `main`.
+The original 7 November transfer-package README has been preserved byte-for-byte at [README_2026-11-07.md](case1/research_archive/root_upload_notes/README_2026-11-07.md). Its commands and permissions describe that historical snapshot, not the current workflow.
