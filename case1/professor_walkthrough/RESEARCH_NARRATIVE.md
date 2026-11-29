@@ -135,3 +135,8 @@ Figures 55–58 are active. Corrected 55/58 are layout-only revisions from the s
 ## B4 initial DER integration qualified, 29 November 2026
 
 [Stage 23](23_StudyB_Exact_Cohort_PVBESS/) now includes figures 64–67 and independent compact qualification: 780 recovered matched points, no lost passes; 1,194 voltage-only and 15 combined failures. 67 active figures. [Verified manifest](STUDY_B_B4_FIGURES_64_67_VERIFIED_MANIFEST.json). Original annual trajectories remain in job 18455507142 artifacts and must be independently recovered before annual AC/chronological reuse. Next: same-instantaneous-P placement/control sensitivity on signed samples, retaining physical site limitations; no general transformer uprating.
+
+
+## Stage 24 | Inverter placement sensitivity
+
+[Stage 24](24_StudyB_Inverter_Placement/) compares HEAD, MIDDLE and END at fixed signed sampled inverter power; [pipeline 3129092070](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129092070) submitted, results pending. No new dispatch or annual AC.

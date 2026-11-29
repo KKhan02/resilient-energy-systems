@@ -1,0 +1,13 @@
+# B4.1 | Matched inverter placement sensitivity
+
+29 November 2026. B4 compact results independently qualified. Annual trajectories are not independently recovered; do not use aggregate reports as chronological input. This diagnostic uses only original signed B4 sampled active power, exact frozen house profiles, original matched geometry and conditions, fixed hardware and Q=0. No new LP, no annual AC, no new load-only campaign.
+
+## Controlled comparison
+
+For each of 5,432 signed HEAD baseline points (252 configurations, 18 dispatch alternatives), compare MIDDLE and END using exactly the same instantaneous P and household P/Q. MIDDLE is halfway along the topology-specific longest weighted supply-to-house path; END is the farthest house node. Coordinates come from frozen B1 geometry; midpoint coordinates interpolate an unverified straight route. These are topology-relative hypothetical connection locations, not common fixed coordinates across STAR/MST and not proof of available land or electrical connection. A branch split preserves the original branch identifier, conductor calibre, length and impedance per source branch. Check no fallback conductor, same house attachment set, tree topology. Keep head comparison at same site/hour/rating/PF/route/layout. Record all household voltages, inverter voltage and LV extrema, thermal limits, reverse export and AC balance. Preserve original household-based pass criterion for matched comparison; additional all-LV criterion separately checks midpoint/source buses.
+
+Preflight four head regressions and eight placement solves, one per topology/condition stratum. Full job repeats one head maximum-P regression per configuration (252), then 10,864 new placement AC solves. Head regression requires metric parity within 1e-7 absolute units. No rerun of 5,432 head points. Report rescued/lost passes, nonconvergence, voltage and thermal changes; retain adverse results. Q control remains separate to isolate placement; distributed generation, common-coordinate siting, loss-aware chronology and cost are subsequent. Full annual trajectory retrieval still required before annual AC/redispatch.
+
+Protected execution commit 5a85da2cedba497f5b009578d8138074273202a1, pipeline 3129092070, jobs [{"id":18466018970,"name":"study_b_b41_placement","status":"created"},{"id":18466018969,"name":"study_b_b41_preflight","status":"pending"}] at observation. B1 geometry and B3/B4 archives authenticated, same-pipeline preflight artifact gate, no expansion of runner permissions. Archive trace export subject to size limit; no automatic solver repeat if unavailable.
+
+Figures 68 onward reserved pending signed numerical qualification.
