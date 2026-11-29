@@ -1,0 +1,91 @@
+{
+  "pipeline": 3129529344,
+  "job": 18468806899,
+  "execution": "aa12b4868f71cba80ab6ac8dadfa52ad346d4d8e",
+  "runner_receipt": {
+    "status": "PASS",
+    "baseline": "45c2fd7c9c6357182357b205d014ed3f20e69b3c",
+    "candidate": "e934e82958980a6a6f535182b3f9a358878406cb",
+    "frozen": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "review_sha256": "69dfe9ed5c55d1821074aff0b2ee7758d488a572002058f6ce689f21e242be8c",
+    "review_member_hashes": 5,
+    "moved_files": [
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v1.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+        "oid": "da10bf75f590dff521ab50a69a964800cdc34a32",
+        "sha256": "27ecb57b98df0ae146e4f0e6230fd314c0088ab02c2964065ad9982a6a560b21",
+        "bytes": 191077
+      },
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v2.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+        "oid": "3088b442532d91481997d018d65550eb452bc1a7",
+        "sha256": "fb61a9dbec9058adfe3a12e6f1913e73f73b36c88553cfe0e5b7a2bd37688b49",
+        "bytes": 301082
+      },
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v3.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+        "oid": "f752a9c2de1b7252447c0a3241c4c7e620a4e227",
+        "sha256": "881f3b032f351916fb47ae3e1f6fd85945202dd9330560acae52d7272c99b594",
+        "bytes": 306034
+      },
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v4.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+        "oid": "ce6f09040260ea84355bbe7f9cbe432229a2f8ac",
+        "sha256": "8855c1c12ec76f9582e95b9fcbfb63a00fe426891199358728a8cd2fbaeb9f3c",
+        "bytes": 311984
+      },
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v5.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "oid": "7be5448a934c42b6cadf638b0ae5e7022ade1262",
+        "sha256": "37c6aa61f6df20634576e246f4ab8b9a13a29b2206d16e2902fb431090a5e524",
+        "bytes": 362485
+      },
+      {
+        "old": "PROJECT_HANDOVER_LIVE_v6.md",
+        "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+        "oid": "7164e562f39d01cdb974b0470cea337b674193c0",
+        "sha256": "80403e595d980b4c9e857370dff6a51fd1f836592b76af94eee29a57b115806a",
+        "bytes": 380117
+      }
+    ],
+    "added_documents": [
+      "case1/research_archive/handover_snapshots/README.md",
+      "case1/research_archive/handover_snapshots/MIGRATION_MANIFEST.json"
+    ],
+    "unchanged_other_paths": 5347,
+    "baseline_paths": 5353,
+    "candidate_paths": 5355,
+    "external_reference_hits": [],
+    "limitations": [
+      "Exact filename screen in recognized tracked text only, not binary/archive internals or dynamically constructed names. Original relative-link context preserved at pinned historical commit."
+    ]
+  },
+  "promotion": {
+    "before": "9984e4ff1c3a55fe35d437e415011dde08ae48b2",
+    "after": "5592433b0a7a105e49d88ce8a8ffedaf434d057c",
+    "tree_paths_before": 5357,
+    "tree_paths_after": 5359,
+    "exact_rename_identity": true,
+    "changed_paths": [
+      "PROJECT_HANDOVER_LIVE_v1.md",
+      "PROJECT_HANDOVER_LIVE_v2.md",
+      "PROJECT_HANDOVER_LIVE_v3.md",
+      "PROJECT_HANDOVER_LIVE_v4.md",
+      "PROJECT_HANDOVER_LIVE_v5.md",
+      "PROJECT_HANDOVER_LIVE_v6.md",
+      "case1/research_archive/handover_snapshots/MIGRATION_MANIFEST.json",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+      "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+      "case1/research_archive/handover_snapshots/README.md"
+    ]
+  }
+}
