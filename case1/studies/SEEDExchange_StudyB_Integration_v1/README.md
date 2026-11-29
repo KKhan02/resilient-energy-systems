@@ -70,3 +70,7 @@ Figures 72–75 verified. [Annual entry plan](B43_ANNUAL_VALIDATION_ENTRY_PLAN.m
 ## B4.3 executable entry
 
 [Annual head-Q0 replay runner](run_b43_head_q0_annual.py) and [tests](test_b43_head_q0_annual.py) committed. Plan-only [pipeline 3129362622](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129362622) submitted; no AC or LP. Actual replay requires original recovered archive and B1 geometry; --houses 5, 10 or 15, one eight-case batch per run. Original annual ZIP remains blocked. Tests not yet confirmed.
+
+## Original annual artifact recovered
+
+User-provided original ZIP authenticated in chat: all 18 trajectories and 22 signed CSV hashes, local physical checks and frozen source fingerprint/port checks passed. [Recovery receipt](B4_ORIGINAL_ARTIFACT_RECOVERY_RECEIPT_2026-11-29.json). [B4.3 plan receipt](B43_PLAN_3129362622_RECEIPT.json): 4/4 tests passed, 24 case-years. Recovered binary must be transferred to `outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip` before actual runner qualification/AC; no reoptimization necessary. No new AC/LP.

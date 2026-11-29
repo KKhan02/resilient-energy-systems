@@ -1,0 +1,45 @@
+{
+  "status": "ORIGINAL_B4_TRAJECTORIES_RECOVERED_IN_CHAT_LOCAL_PHYSICS_AND_SOURCE_FINGERPRINT_CHECKS_PASS",
+  "source_pipeline": 3127281806,
+  "source_job": 18455507142,
+  "uploaded_original_artifact_size": 9095816,
+  "uploaded_original_artifact_sha256": "cf3f4658a408c93dd52e81be27a76c789f59d5ce5495fbb1b05fbc161e33a024",
+  "signed_compact_sha256": "6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2",
+  "recovered_archive_name": "B4_VERIFIED_ANNUAL_TRAJECTORIES.zip",
+  "recovered_archive_size": 6832444,
+  "recovered_archive_sha256": "2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef",
+  "trajectories": 18,
+  "unique_trajectory_hashes": 14,
+  "rows": 157680,
+  "signed_csv_hash_checks": 22,
+  "geometry_table_hash_checks": 7,
+  "matched_sample_points": 5432,
+  "original_manifest_parity": true,
+  "max_dc_residual_kw": 1.4736878384269403e-10,
+  "max_ac_energy_residual_kw": 1.0000045236324695e-10,
+  "max_cyclic_soc_residual_kwh": 1.4629630840090613e-10,
+  "min_physical_soc": 0.19999999999999996,
+  "max_physical_soc": 1,
+  "source_fingerprint_method": {
+    "source_hashes": {
+      "household_profiles": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c",
+      "house_to_profile_map": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9",
+      "pv": "9e6d552c56cdefcc35c0f158558e1c93b09115ec3098d6d488408bcb89bff741"
+    },
+    "scale": 100000,
+    "offsets": [
+      0.123,
+      0.456,
+      0.789
+    ],
+    "canonicalization": "SHA256 of LF-delimited integers floor(value*100000+offset), trailing LF. Three independently calculated source fingerprints for each cohort sum and normalized PV matched all 18 recovered schedules, 54/54 comparisons per quantity. Establishes per-value differences below quantization width 1e-5, not exact float equality.",
+    "clock_sha256": "20a76696614f890a0c5779fc66025fbf423f6467f9b405fdffb9af84d967002c",
+    "clock_checks": 18,
+    "original_inverter_port_checks": 18
+  },
+  "new_AC_solves": 0,
+  "new_LP_solves": 0,
+  "archive_gitlab_status": "NOT_UPLOADED: connector accepts text/base64 strings but no direct local binary file upload; user transfer to sync branch required.",
+  "runner_physical_qualification": "pending exact replay qualification after transfer",
+  "target_file": "case1/studies/SEEDExchange_StudyB_Integration_v1/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
+}
