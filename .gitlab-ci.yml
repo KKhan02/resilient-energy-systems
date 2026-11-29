@@ -1,11 +1,11 @@
-# Consolidation freeze: only static repository audit, no scientific jobs.
+# Consolidation freeze: static qualification and relocation review only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-repository_consolidation_audit:
+repository_relocation_review:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -27,16 +27,19 @@ repository_consolidation_audit:
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
       $source = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
-      git fetch --no-tags --depth=1 origin $source
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen audit source fetch failed' }
-      $resolved = git rev-parse "$source^{commit}"
-      if ($LASTEXITCODE -ne 0 -or $resolved -ne $source) { throw 'Frozen source mismatch' }
-      $audit = 'case1/repository_audits/code_architecture_v1'
-      & $conda run --no-capture-output -n research python -m unittest discover -s $audit -p test_audit_code.py -v
-      if ($LASTEXITCODE -ne 0) { throw 'Static fixture tests failed' }
-      & $conda run --no-capture-output -n research python "$audit/audit_repository.py" --repo-root . --ref $source --outdir remote-research/consolidation-audit/reports
-      if ($LASTEXITCODE -ne 0) { throw 'Repository static audit failed' }
+      $archive = 'b7f055feb45782522a44e513f9f0cbaedd5e2ec6'
+      git fetch --no-tags --depth=1 origin $source $archive
+      if ($LASTEXITCODE -ne 0) { throw 'Frozen source fetch failed' }
+      foreach ($ref in @($source,$archive)) {
+        $resolved = git rev-parse "$ref^{commit}"
+        if ($LASTEXITCODE -ne 0 -or $resolved -ne $ref) { throw 'Frozen commit mismatch' }
+      }
+      $audit = 'case1/repository_audits/code_architecture_v1/qualify_and_plan.py'
+      & $conda run --no-capture-output -n research python -m py_compile $audit
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification syntax failed' }
+      & $conda run --no-capture-output -n research python $audit --repo-root . --outdir remote-research/relocation-review/reports
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification failed' }
   artifacts:
     when: always
-    paths: [remote-research/consolidation-audit/]
+    paths: [remote-research/relocation-review/]
     expire_in: 90 days
