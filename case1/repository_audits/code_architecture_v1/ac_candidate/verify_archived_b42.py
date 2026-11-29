@@ -74,8 +74,13 @@ def run(root,b1,out):
     annual=STUDY/"outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
     check(sha(annual)==SHA_ANNUAL,"Annual archive identity")
     print("ARCHIVED_GATE annual source qualification",flush=True)
-    qual=qualify(root,annual,out/"annual_source_qualification")
-    check(qual["trajectories"]==18 and qual["hours"]==157680 and qual["new_AC_solves"]==0 and qual["new_LP_solves"]==0,"Annual source qualification")
+    qual_dir=out/"annual_source_qualification"
+    qualify(root,annual,qual_dir)
+    qual=json.loads((qual_dir/"manifest.json").read_text(encoding="utf-8"))
+    check(qual["status"]=="QUALIFIED_B4_ANNUAL_INPUTS_NOT_AC_VALIDATED" and qual["archive_sha256"]==SHA_ANNUAL,"Annual source status/identity")
+    check(sha(qual_dir/"qualified_annual_inputs.csv")==qual["output_sha256"],"Annual qualification table hash")
+    check(qual["trajectories"]==18 and qual["hours"]==157680 and qual["sample_points"]==5432 and qual["new_AC_solves"]==0 and qual["new_LP_solves"]==0,"Annual source qualification")
+    print("ARCHIVED_GATE annual manifest authenticated",flush=True)
     g,full,hw,profiles,clock,pvy,r4,r41=b.inputs(root,b1)
     rec=json.loads((STUDY/"B42_RUN_3129293138_RECEIPT.json").read_text(encoding="utf-8"))
     archive=STUDY/"outputs/b42_2026-11-29/B42_COMPACT.zip"
