@@ -39,32 +39,19 @@ stages:
       if ((Get-FileHash -LiteralPath $b31 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e6e3eee673e0436c46916df1cfbe0384ffbb72444ed4088530c79c96f681f606') { throw 'Archived B31 hash mismatch' }
       $b4 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b4_2026-11-28/B4_COMPACT.zip"
       if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
-      if ($env:CI_JOB_NAME -eq 'study_b_b41_preflight') {
-        & $conda run --no-capture-output -n research python -m py_compile "$study/run_b41_placement.py"
-        if ($LASTEXITCODE -ne 0) { throw 'B41 syntax failed' }
-        & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/study-b-b1
-        if ($LASTEXITCODE -ne 0) { throw 'B41 geometry failed' }
-        & $conda run --no-capture-output -n research python "$study/run_b41_placement.py" --repo-root . --b1 remote-research/study-b-b1 --out remote-research/study-b-b41-preflight --preflight-only
-        if ($LASTEXITCODE -ne 0) { throw 'B41 preflight failed; do not bypass' }
-      } elseif ($env:CI_JOB_NAME -eq 'study_b_b41_placement') {
-        if (!(Test-Path -LiteralPath remote-research/study-b-b41-preflight/head_regression.csv -PathType Leaf)) { throw 'Expected same-pipeline preflight evidence missing' }
-        & $conda run --no-capture-output -n research python "$study/run_b41_placement.py" --repo-root . --b1 remote-research/study-b-b1 --out remote-research/study-b-b41
-        if ($LASTEXITCODE -ne 0) { throw 'B41 placement failed; preserve results' }
-      } else { throw 'Unexpected scientific job' }
+      $b41 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b41_2026-11-29/B41_COMPACT.zip"
+      if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
+      & $conda run --no-capture-output -n research python -m py_compile "$study/qualify_and_plot_b41.py"
+      if ($LASTEXITCODE -ne 0) { throw 'B41 qualification syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/qualify_and_plot_b41.py" --out remote-research/study-b-b41-qualified --emit
+      if ($LASTEXITCODE -ne 0) { throw 'B41 qualification failed; do not bypass' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b41_preflight:
-  extends: .remote_research
-  stage: preflight
-  timeout: 30m
-
-study_b_b41_placement:
+study_b_b41_qualification:
   extends: .remote_research
   stage: research
-  needs:
-    - job: study_b_b41_preflight
-      artifacts: true
+  timeout: 20m
