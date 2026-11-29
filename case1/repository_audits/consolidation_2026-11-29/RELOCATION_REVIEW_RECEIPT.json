@@ -1,0 +1,230 @@
+{
+  "pipeline": 3129515882,
+  "job": 18468708420,
+  "execution": "a8d480f9f3e12c9da0ba1ddad6151c5d54469627",
+  "archive_sha256": "69dfe9ed5c55d1821074aff0b2ee7758d488a572002058f6ce689f21e242be8c",
+  "archive_bytes": 19974,
+  "trace_chunks": 7,
+  "report": {
+    "source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "archive_sha256": "75a59693aae0036b923b5b64713fb4d1272fb0c41e3f7f52a09cedb98527a556",
+    "member_hashes": 10,
+    "tree_entries": 5343,
+    "python_files": 329,
+    "grep_screened_text_files": 3764,
+    "grep_matched_files": 408,
+    "scanned_text_files": 408,
+    "skipped_text_files": 135,
+    "root_items": 120,
+    "root_categories": {
+      "REVIEW_OTHER_ROOT_FILE": 12,
+      "KEEP_INTERFACE_OR_SOURCE": 5,
+      "REVIEW_OTHER_DIRECTORY": 4,
+      "REVIEW_HISTORICAL_HANDOVER": 6,
+      "REVIEW_TRANSFER_ARCHIVE": 25,
+      "REVIEW_STUDY_EVIDENCE": 63,
+      "REVIEW_SCRIPT_DEPENDENCIES": 4,
+      "KEEP_ACTIVE": 1
+    },
+    "root_candidates_with_external_source_refs": 65,
+    "root_candidates_with_external_text_refs": 105,
+    "destination_collisions": 0,
+    "duplicate_groups": 38,
+    "duplicate_names": [
+      {
+        "names": "new",
+        "functions": 3,
+        "categories": "historical;other;study"
+      },
+      {
+        "names": "digest;sha",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "solve_inverter_q",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "shift_one",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "save",
+        "functions": 2,
+        "categories": "historical;study"
+      },
+      {
+        "names": "load_module",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "plot_topology",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "emit",
+        "functions": 3,
+        "categories": "historical;other;study"
+      },
+      {
+        "names": "load",
+        "functions": 2,
+        "categories": "historical;study"
+      },
+      {
+        "names": "load_windows",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "inspect_pair",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "q_cap_kvar",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "load_weights",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "emit",
+        "functions": 2,
+        "categories": "other"
+      },
+      {
+        "names": "read",
+        "functions": 2,
+        "categories": "other"
+      },
+      {
+        "names": "sha",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "winlong",
+        "functions": 2,
+        "categories": "other;study"
+      },
+      {
+        "names": "case_parts",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "q_target_kvar",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "write_geojson",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "load_profile",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "summarize",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "style",
+        "functions": 2,
+        "categories": "other"
+      },
+      {
+        "names": "xp",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "windows_extended_path",
+        "functions": 3,
+        "categories": "study"
+      },
+      {
+        "names": "sha",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "main",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "detail",
+        "functions": 2,
+        "categories": "historical;study"
+      },
+      {
+        "names": "stress_hours",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "digest",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "create_net",
+        "functions": 3,
+        "categories": "historical;study"
+      },
+      {
+        "names": "main",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "sha",
+        "functions": 3,
+        "categories": "study"
+      },
+      {
+        "names": "xp",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "one_hour",
+        "functions": 2,
+        "categories": "historical"
+      },
+      {
+        "names": "energy_checks",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "main",
+        "functions": 2,
+        "categories": "study"
+      },
+      {
+        "names": "read_dispatch",
+        "functions": 3,
+        "categories": "historical;study"
+      }
+    ],
+    "limitations": [
+      "Native fixed-string grep followed by casefold substring review is conservative; false positives, dynamic paths, locale/encoding differences, binary and large text remain limitations. Nonmatching files are not individually decoded.",
+      "Proposed destinations are not permission to move. All review candidates held; no scientific source or outputs changed."
+    ]
+  }
+}
