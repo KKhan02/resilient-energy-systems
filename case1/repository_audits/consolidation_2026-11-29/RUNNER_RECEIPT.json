@@ -1,0 +1,229 @@
+{
+  "pipeline": 3129448437,
+  "job": 18468264856,
+  "source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "execution": "ea9698ff08c66270937e9afb6765daa02d090404",
+  "archive_sha256": "75a59693aae0036b923b5b64713fb4d1272fb0c41e3f7f52a09cedb98527a556",
+  "archive_bytes": 391057,
+  "trace_chunks": 131,
+  "report": {
+    "commit": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "scope": "all",
+    "tracked_python": 329,
+    "parsed": 329,
+    "parse_errors": 0,
+    "function_count": 2303,
+    "candidate_duplicate_groups": 38,
+    "model_call_count": 291,
+    "categories": {
+      "historical": 36,
+      "other": 25,
+      "study": 157,
+      "test": 111
+    },
+    "limitations": [
+      "Static AST only; no model imports or solver execution",
+      "Import candidates by filename are not runtime resolution",
+      "Exact AST-body matches are not semantic equivalence; near duplicates require manual review",
+      "Archived Python inside ZIPs and notebooks excluded",
+      "Identical Git blobs are candidate duplicate storage, not permission to delete or actual repository disk savings",
+      "Git LFS pointer sizes are pointer bytes; archive internals excluded"
+    ],
+    "tracked_blobs": 5343,
+    "other_tree_entries": 0,
+    "total_logical_bytes": 2392553863,
+    "unique_blob_count": 4982,
+    "identical_blob_groups": 233,
+    "duplicate_logical_bytes": 48445318,
+    "root_groups": 69,
+    "root_top_15": [
+      {
+        "root": "case1",
+        "files": 4538,
+        "bytes": 1937119980
+      },
+      {
+        "root": "Energy Community - San Rafael",
+        "files": 176,
+        "bytes": 73713513
+      },
+      {
+        "root": "StudyA_A0_94022_Annual_Bundle_Results_v1",
+        "files": 72,
+        "bytes": 62987973
+      },
+      {
+        "root": "StudyA_A1_106039_NewHardware_Reserve_AnnualAC_Full_v1",
+        "files": 56,
+        "bytes": 2637961
+      },
+      {
+        "root": "(root files)",
+        "files": 52,
+        "bytes": 40273388
+      },
+      {
+        "root": "StudyA_A1_106039_Frontier_AC_v1",
+        "files": 40,
+        "bytes": 33029353
+      },
+      {
+        "root": "StudyA_A0_A1_MatchedHardware_Full_v1",
+        "files": 32,
+        "bytes": 21790425
+      },
+      {
+        "root": "StudyA_A1_106039_Utilization_v1",
+        "files": 26,
+        "bytes": 18134077
+      },
+      {
+        "root": "StudyA_A1_106039_PV_TieBreak_AC_Delta_Full_v1",
+        "files": 19,
+        "bytes": 565090
+      },
+      {
+        "root": "StudyA_Battery_Sizing_Pilot_v1",
+        "files": 16,
+        "bytes": 12650275
+      },
+      {
+        "root": "StudyA_A1_Mapped_Redispatch_Trial_v1",
+        "files": 13,
+        "bytes": 13190909
+      },
+      {
+        "root": "StudyA_94022_Sizing_Reserve_v1",
+        "files": 12,
+        "bytes": 5560603
+      },
+      {
+        "root": "StudyA_94022_FullNight_Reserve_v1",
+        "files": 11,
+        "bytes": 19014306
+      },
+      {
+        "root": "StudyA_A1_106039_PV_TieBreak_GridReserve_Full_v3",
+        "files": 11,
+        "bytes": 1831743
+      },
+      {
+        "root": "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16",
+        "files": 10,
+        "bytes": 237525
+      }
+    ],
+    "extensions": [
+      [
+        ".csv",
+        1927
+      ],
+      [
+        ".json",
+        1294
+      ],
+      [
+        ".png",
+        783
+      ],
+      [
+        ".svg",
+        559
+      ],
+      [
+        ".py",
+        329
+      ],
+      [
+        ".md",
+        309
+      ],
+      [
+        ".zip",
+        63
+      ],
+      [
+        ".txt",
+        15
+      ],
+      [
+        ".xlsx",
+        10
+      ],
+      [
+        ".pdf",
+        8
+      ],
+      [
+        ".geojson",
+        8
+      ],
+      [
+        ".cmd",
+        8
+      ],
+      [
+        ".html",
+        7
+      ],
+      [
+        "",
+        5
+      ],
+      [
+        ".xml",
+        4
+      ]
+    ],
+    "largest_files": [
+      {
+        "path": "case1/studies/pandapower_dispatch_validation_v1/outputs/full_5_to_15_reference/tap_voltage_profiles.csv",
+        "bytes": 44128700
+      },
+      {
+        "path": "case1/studies/pandapower_dispatch_validation_v1/outputs/full_5_to_15_reference/powerflow_hourly_or_critical.csv",
+        "bytes": 30444046
+      },
+      {
+        "path": "StudyA_A0_94022_Annual_five_allnine_Results_v1.zip",
+        "bytes": 20454955
+      },
+      {
+        "path": "case1/research_archive/transfer_zips/representative_ac/pandapower_5_to_15_review.zip",
+        "bytes": 19461625
+      },
+      {
+        "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/sensitivity_gross_v1.7z",
+        "bytes": 16750805
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/twelve_assumed5kva/pv_bess/nodal_hourly_handoff.csv",
+        "bytes": 13280229
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/twelve_assumed5kva/no_der/nodal_hourly_handoff.csv",
+        "bytes": 13052469
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/nine/pv_bess/nodal_hourly_handoff.csv",
+        "bytes": 10196709
+      },
+      {
+        "path": "case1/studies/pypsa_joint_optimization_v1/outputs/full_study/checkpoint.jsonl",
+        "bytes": 10163227
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/nine/no_der/nodal_hourly_handoff.csv",
+        "bytes": 10021509
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/eight_H01/pv_bess/nodal_hourly_handoff.csv",
+        "bytes": 9206829
+      },
+      {
+        "path": "case1/studies/integrated_dispatch_v1/outputs/territories/eight_H02/pv_bess/nodal_hourly_handoff.csv",
+        "bytes": 9206829
+      }
+    ]
+  }
+}
