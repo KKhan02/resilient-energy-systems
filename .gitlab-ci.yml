@@ -41,19 +41,40 @@ stages:
       if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
       $b41 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b41_2026-11-29/B41_COMPACT.zip"
       if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
-      & $conda run --no-capture-output -n research python -m py_compile "$study/revise_b41_layout.py" "$study/recover_b4_annual_trajectories.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax gate failed' }
-      & $conda run --no-capture-output -n research python "$study/test_recover_b4_annual_trajectories.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Recovery fixture tests failed' }
-      & $conda run --no-capture-output -n research python "$study/revise_b41_layout.py" --out remote-research/study-b-b41-layout-revision --emit
-      if ($LASTEXITCODE -ne 0) { throw 'B41 layout repair failed' }
+      if ($env:CI_JOB_NAME -eq 'study_b_b42_preflight') {
+        & $conda run --no-capture-output -n research python -m py_compile "$study/run_b42_control.py"
+        if ($LASTEXITCODE -ne 0) { throw 'B42 syntax failed' }
+        & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/study-b-b1
+        if ($LASTEXITCODE -ne 0) { throw 'B42 frozen geometry failed' }
+        & $conda run --no-capture-output -n research python "$study/run_b42_control.py" --repo-root . --b1 remote-research/study-b-b1 --out remote-research/study-b-b42-preflight --preflight-only
+        if ($LASTEXITCODE -ne 0) { throw 'B42 matched Q0/controller preflight failed; do not bypass' }
+      } elseif ($env:CI_JOB_NAME -eq 'study_b_b42_control') {
+        if (!(Test-Path -LiteralPath remote-research/study-b-b42-preflight/plan.csv -PathType Leaf)) { throw 'Preflight plan missing' }
+        & $conda run --no-capture-output -n research python "$study/run_b42_control.py" --repo-root . --b1 remote-research/study-b-b1 --plan remote-research/study-b-b42-preflight/plan.csv --out remote-research/study-b-b42
+        if ($LASTEXITCODE -ne 0) { throw 'B42 full sampled control failed; inspect retained evidence' }
+      } elseif ($env:CI_JOB_NAME -eq 'study_b_b4_artifact_recovery') {
+        & $conda run --no-capture-output -n research python "$study/recover_b4_artifact_ci.py" --out remote-research/study-b-b4-artifact-recovery
+        if ($LASTEXITCODE -ne 0) { throw 'Original B4 artifact recovery failed; no optimization fallback' }
+      } else { throw 'Unexpected scientific job' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b41_layout_revision:
+study_b_b42_preflight:
+  extends: .remote_research
+  stage: preflight
+  timeout: 40m
+
+study_b_b4_artifact_recovery:
+  extends: .remote_research
+  stage: preflight
+  timeout: 20m
+
+study_b_b42_control:
   extends: .remote_research
   stage: research
-  timeout: 20m
+  needs:
+    - job: study_b_b42_preflight
+      artifacts: true
