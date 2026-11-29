@@ -160,11 +160,10 @@ def control(net,meta,values,pf,p,s,pv,ratio,baseline):
         if "Volt-Var solver failed to settle" not in str(e):
             raise
         local_status="LOCAL_NOT_SETTLED"
-    if local is None:local=dict(converged=False,all_lv_pass=False,q_kvar=float(req))
+    if local is None:local=dict(converged=False,all_lv_pass=False,q_kvar=None)
     local_ok=local_status=="LOCAL_SETTLED"
     if not local_ok:
-        # Keep actual metrics if available, but a failed controller cannot be called feasible.
-        local=dict(local);local["all_lv_pass"]=False
+        # Preserve physical classification separately from controller settlement.
         req=0.
     req=float(req)
     def adapter(q):
@@ -231,11 +230,11 @@ def main():
                     check(base["all_lv_pass"]==bool(orig.all_lv_pass),"remote all-LV parity")
                 baseline_count+=1
                 info={c:getattr(r,c) for c in pl.columns}|dict(placement=place)
-                rows.append(info|dict(policy="Q0",q_ratio=0.,q_capability_kvar=0.,controller_status="Q0_REPLAY",local_iterations=0,q_request_kvar=0.,unique_search_probes=0,controller_complete=True,baseline_all_lv_pass=base["all_lv_pass"],**base))
+                rows.append(info|dict(policy="Q0",q_ratio=0.,q_capability_kvar=0.,controller_status="Q0_REPLAY",local_iterations=0,q_request_kvar=0.,unique_search_probes=0,controller_complete=True,baseline_all_lv_pass=base["all_lv_pass"],policy_pass=base["all_lv_pass"],**base))
                 for ratio in RATIOS:
                     rr,ppoints,cap=control(net,meta,vals,float(r.pf),p,s,float(r.pv_dc_available_kw),ratio,base)
                     for pol,v,status,iters,req,n,complete in rr:
-                        rows.append(info|dict(policy=pol,q_ratio=ratio,q_capability_kvar=cap,controller_status=status,local_iterations=iters,q_request_kvar=req,unique_search_probes=int(n),controller_complete=complete,baseline_all_lv_pass=base["all_lv_pass"],**v))
+                        rows.append(info|dict(policy=pol,q_ratio=ratio,q_capability_kvar=cap,controller_status=status,local_iterations=iters,q_request_kvar=req,unique_search_probes=int(n),controller_complete=complete,baseline_all_lv_pass=base["all_lv_pass"],policy_pass=bool(v["all_lv_pass"] and (pol!="LOCAL_VOLT_VAR" or complete)),**v))
                     for v in ppoints:probes.append(info|dict(q_ratio=ratio,**v))
         if x.preflight_only and len(seen)==4:break
         print("B42_CONFIG_PROGRESS "+json.dumps(dict(run=run,case=cid,condition=cond,baseline_count=baseline_count)),flush=True)
@@ -244,16 +243,18 @@ def main():
     check(baseline_count==expected and len(df)==expected*5,"result coverage")
     check(not df.duplicated(KEY+["placement","policy","q_ratio"]).any(),"logical keys")
     check(df.loc[df.pv_dc_available_kw.le(1e-6),"q_kvar"].abs().le(1e-9).all(),"night Q off")
-    check(((df.inverter_p_kw**2+df.q_kvar**2)<=df.inverter_kva**2+1e-6).all(),"S circle")
-    check((df.q_kvar.abs()<=df.q_capability_kvar+1e-7).all(),"ratio cap")
-    df["outcome"]=np.select([df.baseline_all_lv_pass&df.all_lv_pass,~df.baseline_all_lv_pass&df.all_lv_pass,df.baseline_all_lv_pass&~df.all_lv_pass],["BOTH_PASS","RESCUED","LOST"],default="NEITHER")
-    summary=df.groupby(["topology","condition","placement","policy","q_ratio"]).agg(points=("all_lv_pass","size"),passes=("all_lv_pass","sum"),converged=("converged","sum"),controller_complete=("controller_complete","sum")).reset_index()
+    measured=df[df.q_kvar.notna()]
+    check(((measured.inverter_p_kw**2+measured.q_kvar**2)<=measured.inverter_kva**2+1e-6).all(),"S circle")
+    check((measured.q_kvar.abs()<=measured.q_capability_kvar+1e-7).all(),"ratio cap")
+    check((~df.policy_pass|df.all_lv_pass).all(),"policy physical feasibility")
+    df["outcome"]=np.select([df.baseline_all_lv_pass&df.policy_pass,~df.baseline_all_lv_pass&df.policy_pass,df.baseline_all_lv_pass&~df.policy_pass],["BOTH_PASS","RESCUED","LOST"],default="NEITHER")
+    summary=df.groupby(["topology","condition","placement","policy","q_ratio"]).agg(points=("all_lv_pass","size"),passes=("policy_pass","sum"),electrical_passes=("all_lv_pass","sum"),converged=("converged","sum"),controller_complete=("controller_complete","sum")).reset_index()
     outcomes=df.groupby(["topology","condition","placement","policy","q_ratio","outcome"]).size().rename("points").reset_index()
     for name,obj in [("control_points",df),("control_summary",summary),("paired_outcomes",outcomes),("q_probes",probe)]:
         obj.to_csv(x.out/(name+".csv"),index=False)
     report=dict(status="B42_PREFLIGHT_PASS" if x.preflight_only else "COMPLETE_B42_SAMPLED_CONTROL",
         source_b4=r4["archive"]["sha256"],source_b41=r41["archive"]["sha256"],planned_matched_hours=len(pl),
-        baseline_replays=baseline_count,logical_policy_points=len(df),distinct_recorded_nonzero_probe_attempts=len(probe),
+        baseline_replays=baseline_count,logical_policy_points=len(df),recorded_nonzero_probe_attempts=len(probe),
         new_LP_solves=0,new_annual_AC_solves=0,ratios=list(RATIOS),grid_points=11,refine=1,
         summary=summary.to_dict("records"),outcomes=outcomes.to_dict("records"),
         output_hashes={f.name:sha(f.read_bytes()) for f in x.out.glob("*.csv")})
