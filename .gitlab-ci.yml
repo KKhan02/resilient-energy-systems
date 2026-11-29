@@ -1,24 +1,20 @@
-# Isolated scientific execution branch. Never merge into main or sync.
+# Consolidation freeze: only static repository audit, no scientific jobs.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages:
-  - preflight
-  - research
-.remote_research:
-  stage: research
-  tags:
-    - research-laptop
+stages: [audit]
+repository_consolidation_audit:
+  stage: audit
+  tags: [research-laptop]
   resource_group: research-laptop-science
-  allow_failure: false
   interruptible: false
-  timeout: 5h 45m
+  allow_failure: false
+  timeout: 30m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
-    MPLBACKEND: Agg
     PYTHONUNBUFFERED: "1"
   script:
     - |
@@ -30,45 +26,17 @@ stages:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $env:RUNNER_VERIFIED_SESSION_ID = "$session"
-      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      $archive = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b3_qualified_2026-11-27/B3_SIGNED_NUMERICAL_TABLES.zip"
-      if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '96f2df6e1c73215f8701fd9822e0f4e65761de98026c4dd1a89cd80ae3bffa2c') { throw 'Archived B3 source hash mismatch' }
-      $b31 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b31_2026-11-28/B31_NUMERICAL_TABLES.zip"
-      if ((Get-FileHash -LiteralPath $b31 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e6e3eee673e0436c46916df1cfbe0384ffbb72444ed4088530c79c96f681f606') { throw 'Archived B31 hash mismatch' }
-      $b4 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b4_2026-11-28/B4_COMPACT.zip"
-      if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
-      $b41 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b41_2026-11-29/B41_COMPACT.zip"
-      if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
-      $b42 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b42_2026-11-29/B42_COMPACT.zip"
-      if ((Get-FileHash -LiteralPath $b42 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'de756a943b9371c12c77edb2468a52c8b1be75dfa7fc955cf4c61e163b074973') { throw 'B42 compact archive hash mismatch' }
-      & $conda run --no-capture-output -n research python -m py_compile "$study/run_b43_head_q0_annual.py" "$study/test_b43_head_q0_annual.py" "$study/qualify_b4_annual_inputs.py"
-      if ($LASTEXITCODE -ne 0) { throw 'B43 syntax gate failed' }
-      & $conda run --no-capture-output -n research python "$study/test_b43_head_q0_annual.py"
-      if ($LASTEXITCODE -ne 0) { throw 'B43 matrix/accounting tests failed' }
-      & $conda run --no-capture-output -n research python "$study/run_b43_head_q0_annual.py" --plan-only --out remote-research/study-b-b43-plan
-      if ($LASTEXITCODE -ne 0) { throw 'B43 signed plan gate failed' }
-      $annual = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
-      if ((Get-FileHash -LiteralPath $annual -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef') { throw 'Recovered annual archive hash mismatch' }
-      if ((Get-FileHash -LiteralPath 'remote-research/study-b-b43-plan/plan.csv' -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'a3fca1b30b50caf650603d06767d85ef29472ab079d25b514af5c3cd564ea4d6') { throw 'B43 plan hash mismatch' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/study-b-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen B1 geometry generation failed' }
-      & $conda run --no-capture-output -n research python "$study/run_b43_head_q0_annual.py" --repo-root . --b1 remote-research/study-b-b1 --archive "$annual" --houses 5 --preflight-only --out remote-research/study-b-b43-n5-preflight
-      if ($LASTEXITCODE -ne 0) { throw 'B43 full-source qualification or signed sample gate failed' }
-      & $conda run --no-capture-output -n research python "$study/run_b43_head_q0_annual.py" --repo-root . --b1 remote-research/study-b-b1 --archive "$annual" --houses 5 --out remote-research/study-b-b43-n5-annual
-      if ($LASTEXITCODE -ne 0) { throw 'B43 N5 annual batch failed' }
-      $m = Get-Content -Raw 'remote-research/study-b-b43-n5-annual/manifest.json' | ConvertFrom-Json
-      if ($m.status -ne 'B43_Q0_ANNUAL_BATCH_COMPLETE' -or $m.house_count -ne 5 -or $m.case_years -ne 8 -or $m.new_AC_solves -ne 70080 -or $m.new_LP_solves -ne 0 -or $m.archive_sha256 -ne '2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef') { throw 'B43 annual receipt mismatch' }
-      Write-Output "B43_N5_EXECUTION_GATE_PASS"
-
+      $source = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
+      git fetch --no-tags --depth=1 origin $source
+      if ($LASTEXITCODE -ne 0) { throw 'Frozen audit source fetch failed' }
+      $resolved = git rev-parse "$source^{commit}"
+      if ($LASTEXITCODE -ne 0 -or $resolved -ne $source) { throw 'Frozen source mismatch' }
+      $audit = 'case1/repository_audits/code_architecture_v1'
+      & $conda run --no-capture-output -n research python -m unittest discover -s $audit -p test_audit_code.py -v
+      if ($LASTEXITCODE -ne 0) { throw 'Static fixture tests failed' }
+      & $conda run --no-capture-output -n research python "$audit/audit_repository.py" --repo-root . --ref $source --outdir remote-research/consolidation-audit/reports
+      if ($LASTEXITCODE -ne 0) { throw 'Repository static audit failed' }
   artifacts:
     when: always
-    paths:
-      - remote-research/
+    paths: [remote-research/consolidation-audit/]
     expire_in: 90 days
-
-study_b_b43_n5:
-  extends: .remote_research
-  stage: research
-  timeout: 5h 45m
