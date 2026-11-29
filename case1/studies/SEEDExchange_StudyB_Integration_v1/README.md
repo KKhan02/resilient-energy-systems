@@ -55,3 +55,5 @@ Pipeline 3129092070 and qualification pipeline 3129235856 (job 18466868319) pass
 ## B4.2 entry, 29 November 2026
 
 [Bounded control method](B42_CONTROL_METHOD.md), [runner pipeline 3129286495](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129286495). Fixed signed P, 72 uniform AAC1/0 configs, head/middle/end, Q0, local Volt-Var and coordinated Q at .25/.48; no new annual AC or LP. Source/preflight gate and original artifact access attempt submitted. No results claimed. B4.1 revised active figures 69/70 and 2/2 synthetic recovery tests verified.
+
+B4.2 initial preflight stopped before AC on exact floating-point equality. Corrected [pipeline 3129293138](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129293138) restores signed B4.1 input tolerance and adds three tests; original artifact recovery stays in pipeline 3129286495. [Annual input qualification](B43_ANNUAL_INPUT_QUALIFICATION.md) prepared, not executed. No new numerical findings.
