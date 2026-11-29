@@ -41,34 +41,19 @@ stages:
       if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
       $b41 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b41_2026-11-29/B41_COMPACT.zip"
       if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
-      if ($env:CI_JOB_NAME -eq 'study_b_b42_preflight') {
-        & $conda run --no-capture-output -n research python -m py_compile "$study/run_b42_control.py"
-        if ($LASTEXITCODE -ne 0) { throw 'B42 syntax failed' }
-        & $conda run --no-capture-output -n research python "$study/test_b42_input_parity.py"
-        if ($LASTEXITCODE -ne 0) { throw 'B42 input parity tests failed' }
-        & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/study-b-b1
-        if ($LASTEXITCODE -ne 0) { throw 'B42 frozen geometry failed' }
-        & $conda run --no-capture-output -n research python "$study/run_b42_control.py" --repo-root . --b1 remote-research/study-b-b1 --out remote-research/study-b-b42-preflight --preflight-only
-        if ($LASTEXITCODE -ne 0) { throw 'B42 matched Q0/controller preflight failed; do not bypass' }
-      } elseif ($env:CI_JOB_NAME -eq 'study_b_b42_control') {
-        if (!(Test-Path -LiteralPath remote-research/study-b-b42-preflight/plan.csv -PathType Leaf)) { throw 'Preflight plan missing' }
-        & $conda run --no-capture-output -n research python "$study/run_b42_control.py" --repo-root . --b1 remote-research/study-b-b1 --plan remote-research/study-b-b42-preflight/plan.csv --out remote-research/study-b-b42
-        if ($LASTEXITCODE -ne 0) { throw 'B42 full sampled control failed; inspect retained evidence' }
-      } else { throw 'Unexpected scientific job' }
+      $b42 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b42_2026-11-29/B42_COMPACT.zip"
+      if ((Get-FileHash -LiteralPath $b42 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'de756a943b9371c12c77edb2468a52c8b1be75dfa7fc955cf4c61e163b074973') { throw 'B42 compact archive hash mismatch' }
+      & $conda run --no-capture-output -n research python -m py_compile "$study/qualify_and_plot_b42.py" "$study/qualify_b4_annual_inputs.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification syntax gate failed' }
+      & $conda run --no-capture-output -n research python "$study/qualify_and_plot_b42.py" --out remote-research/study-b-b42-qualified --emit
+      if ($LASTEXITCODE -ne 0) { throw 'B42 compact numerical qualification failed; do not bypass' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b42_preflight:
-  extends: .remote_research
-  stage: preflight
-  timeout: 40m
-
-study_b_b42_control:
+study_b_b42_qualification:
   extends: .remote_research
   stage: research
-  needs:
-    - job: study_b_b42_preflight
-      artifacts: true
+  timeout: 20m
