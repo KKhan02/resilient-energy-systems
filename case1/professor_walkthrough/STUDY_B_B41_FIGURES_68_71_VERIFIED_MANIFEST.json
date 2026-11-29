@@ -1,0 +1,235 @@
+{
+  "status": "QUALIFIED_B41",
+  "source_sha256": "74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e",
+  "new_AC_solves": 0,
+  "new_LP_solves": 0,
+  "points": 10864,
+  "head_regressions": 252,
+  "max_balance_residual_kw": 0.000026601622315602924,
+  "outcomes": [
+    {
+      "placement": "end",
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "BOTH_PASS": 652,
+      "LOST": 484,
+      "NEITHER": 416,
+      "RESCUED": 0
+    },
+    {
+      "placement": "end",
+      "topology": "MST",
+      "condition": "SEVERE",
+      "BOTH_PASS": 461,
+      "LOST": 332,
+      "NEITHER": 757,
+      "RESCUED": 2
+    },
+    {
+      "placement": "end",
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "BOTH_PASS": 565,
+      "LOST": 599,
+      "NEITHER": 0,
+      "RESCUED": 0
+    },
+    {
+      "placement": "end",
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "BOTH_PASS": 449,
+      "LOST": 681,
+      "NEITHER": 34,
+      "RESCUED": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "BOTH_PASS": 1077,
+      "LOST": 59,
+      "NEITHER": 358,
+      "RESCUED": 58
+    },
+    {
+      "placement": "middle",
+      "topology": "MST",
+      "condition": "SEVERE",
+      "BOTH_PASS": 764,
+      "LOST": 29,
+      "NEITHER": 744,
+      "RESCUED": 15
+    },
+    {
+      "placement": "middle",
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "BOTH_PASS": 909,
+      "LOST": 255,
+      "NEITHER": 0,
+      "RESCUED": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "BOTH_PASS": 723,
+      "LOST": 407,
+      "NEITHER": 34,
+      "RESCUED": 0
+    }
+  ],
+  "constraint_flags": [
+    {
+      "placement": "end",
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "under_voltage": 381,
+      "over_voltage": 859,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "end",
+      "topology": "MST",
+      "condition": "SEVERE",
+      "under_voltage": 759,
+      "over_voltage": 1009,
+      "trafo_overload": 14,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "end",
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "under_voltage": 0,
+      "over_voltage": 599,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "end",
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "under_voltage": 18,
+      "over_voltage": 711,
+      "trafo_overload": 1,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "under_voltage": 359,
+      "over_voltage": 380,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "MST",
+      "condition": "SEVERE",
+      "under_voltage": 746,
+      "over_voltage": 663,
+      "trafo_overload": 14,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "under_voltage": 0,
+      "over_voltage": 272,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0
+    },
+    {
+      "placement": "middle",
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "under_voltage": 18,
+      "over_voltage": 498,
+      "trafo_overload": 1,
+      "line_overload": 0,
+      "reverse_export": 0
+    }
+  ],
+  "placement_totals": [
+    {
+      "placement": "end",
+      "screen_pass": 2129,
+      "all_lv_pass": 2129
+    },
+    {
+      "placement": "middle",
+      "screen_pass": 3546,
+      "all_lv_pass": 3445
+    }
+  ],
+  "output_hashes": {
+    "constraint_flags.csv": "17c843b1899080de03516a8d23c58362ff164da5cfbab519a04b385ac36eeead",
+    "qualified_outcomes.csv": "f79b1dd918c449715542c41998a763b1aa74bcbd37103f363b7838943130f2da",
+    "qualified_placement.csv": "3ea1be52240d77673d3133138a4e9029a0a7d7f3e0c0f0466469b2112c0a67fd",
+    "qualified_summary.csv": "f6f6ef42139f6b472445fe1b6cb3622523862e360896497668f43ce09ef3aa06"
+  },
+  "files": [
+    {
+      "name": "68_placement_feasibility.png",
+      "size": 43074,
+      "sha256": "b74312f20b4909c0dae1d47bb65fb8c423d107155fe7159b07b73fe32d4b2711"
+    },
+    {
+      "name": "68_placement_feasibility.svg",
+      "size": 39042,
+      "sha256": "3e2000e2f66ae164392b5c02795537995c224506288762993e35952a894f0478"
+    },
+    {
+      "name": "69_placement_paired_outcomes.png",
+      "size": 50908,
+      "sha256": "b4f75712876f4803a649b59a5f83a52a1b9bfdbb70426d3c9e217a6229f96f54"
+    },
+    {
+      "name": "69_placement_paired_outcomes.svg",
+      "size": 53688,
+      "sha256": "2f15781dac6d77de7ec9e0fbc28faf36435dc56f6c8cf71b1ac07b346117173d"
+    },
+    {
+      "name": "70_placement_constraint_flags.png",
+      "size": 63758,
+      "sha256": "9ecd64a86d8aba005619ac1cf93bee4b6de196c6d14833f6fd094adccb1594e7"
+    },
+    {
+      "name": "70_placement_constraint_flags.svg",
+      "size": 64126,
+      "sha256": "ac0a9e8c360dc9cf7ed8f34f749952de260fc76054dc9761d8501e0fe7f15078"
+    },
+    {
+      "name": "71_inverter_terminal_voltage.png",
+      "size": 232738,
+      "sha256": "354e65485dd8bda8879b3c4e4a2ddd6300d300f84909b179b35749af3fe0db52"
+    },
+    {
+      "name": "71_inverter_terminal_voltage.svg",
+      "size": 1680270,
+      "sha256": "5ae46f41b4f04642f22571cc7bb5b9db29a035c3ebf5ae1432d0dbd9b0ad06a1"
+    }
+  ],
+  "qualification_pipeline": 3129235856,
+  "qualification_job": 18466868319,
+  "execution_commit": "8baefb2f4f1d08445a4d1569c0412f7732f6b942",
+  "figure_storage_commits": [
+    "f3f99d1622490927542570d053eb43fdd7ab9b21",
+    "6fc81e8318c91212982326650ef15ff8ddecf8ad"
+  ],
+  "verification": "All eight PNG/SVG files independently reconstructed from 747 runner trace chunks, size and SHA256 matched; all eight GitLab content SHA256/size readbacks exact. All four PNGs visually inspected.",
+  "visual_review": "68/71 readable; 69/70 have literal backslash-n axis labels, and 70 panels use different y-axis scales. Preserve originals; layout-only correction pending. Figure 71 panels also have different y scales; read axes individually.",
+  "annual_trajectory_files_independently_read": 0
+}

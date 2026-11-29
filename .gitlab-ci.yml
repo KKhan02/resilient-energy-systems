@@ -41,17 +41,19 @@ stages:
       if ((Get-FileHash -LiteralPath $b4 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6fd748509e9d3ede4507512f1a7692cee1fbf5881956bf5c76634e13bfd079e2') { throw 'Archived B4 hash mismatch' }
       $b41 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b41_2026-11-29/B41_COMPACT.zip"
       if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
-      & $conda run --no-capture-output -n research python -m py_compile "$study/qualify_and_plot_b41.py"
-      if ($LASTEXITCODE -ne 0) { throw 'B41 qualification syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/qualify_and_plot_b41.py" --out remote-research/study-b-b41-qualified --emit
-      if ($LASTEXITCODE -ne 0) { throw 'B41 qualification failed; do not bypass' }
+      & $conda run --no-capture-output -n research python -m py_compile "$study/revise_b41_layout.py" "$study/recover_b4_annual_trajectories.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax gate failed' }
+      & $conda run --no-capture-output -n research python "$study/test_recover_b4_annual_trajectories.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Recovery fixture tests failed' }
+      & $conda run --no-capture-output -n research python "$study/revise_b41_layout.py" --out remote-research/study-b-b41-layout-revision --emit
+      if ($LASTEXITCODE -ne 0) { throw 'B41 layout repair failed' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b41_qualification:
+study_b_b41_layout_revision:
   extends: .remote_research
   stage: research
   timeout: 20m
