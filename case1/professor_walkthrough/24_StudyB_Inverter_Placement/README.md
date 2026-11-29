@@ -10,4 +10,16 @@ Preflight four head regressions and eight placement solves, one per topology/con
 
 Protected execution commit 5a85da2cedba497f5b009578d8138074273202a1, pipeline 3129092070, jobs [{"id":18466018970,"name":"study_b_b41_placement","status":"created"},{"id":18466018969,"name":"study_b_b41_preflight","status":"pending"}] at observation. B1 geometry and B3/B4 archives authenticated, same-pipeline preflight artifact gate, no expansion of runner permissions. Archive trace export subject to size limit; no automatic solver repeat if unavailable.
 
-Figures 68 onward reserved pending signed numerical qualification.
+
+
+
+## Independently qualified B4.1, 29 November 2026
+
+Pipeline 3129092070 and qualification pipeline 3129235856 (job 18466868319) passed. 10,864 new placement AC solves all converged; 252 head regressions passed within 1e-7 absolute units. Qualification used no new AC or LP. Maximum active power balance residual 0.0000266016223156 kW. Original head 4,223/5,432 (77.74%); middle 3,546/5,432 (65.28%, correcting earlier 64.58%); end 2,129/5,432 (39.19%). All-LV voltage check middle 3,445/5,432 (63.42%), end 2,129/5,432. Household-only criterion misses 101 middle points. Middle rescued 73 and lost 750; end rescued 2 and lost 2,096. All-LV overvoltage flags middle 1,813, end 3,178; undervoltage 1,123 and 1,158; transformer overload 15 each, no line overload or reverse export. Flags overlap. These are fixed-P, Q=0, matched diagnostic points at three exact cohorts, not annual rates, site approval, independent population samples or grounds to reject hardware. Middle and end remain candidates for controlled Q/P and annual analysis. Prioritize actual B4 hourly archive recovery and loss-aware chronological operation; no repeat of the 18 LPs merely to recover artifacts.
+
+- Figure 68: [PNG](python_figures/68_placement_feasibility.png) · [SVG](python_figures/68_placement_feasibility.svg). Matched head, middle and end sampled household-voltage feasibility; no annual interpretation.
+- Figure 69: [PNG](python_figures/69_placement_paired_outcomes.png) · [SVG](python_figures/69_placement_paired_outcomes.svg). Matched lost/rescued passes relative to head; original has literal newline markers, layout revision pending.
+- Figure 70: [PNG](python_figures/70_placement_constraint_flags.png) · [SVG](python_figures/70_placement_constraint_flags.svg). Overlapping all-LV constraint flags; original panels have differing y scales and literal newline markers, layout revision pending.
+- Figure 71: [PNG](python_figures/71_inverter_terminal_voltage.png) · [SVG](python_figures/71_inverter_terminal_voltage.svg). Inverter terminal voltage versus fixed instantaneous P; panel y scales differ.
+
+[Original verified manifest](../STUDY_B_B41_FIGURES_68_71_VERIFIED_MANIFEST.json). [Compact numerical archive](../../studies/SEEDExchange_StudyB_Integration_v1/outputs/b41_2026-11-29/B41_COMPACT.zip). Original files retained; 69/70 need layout-only refinement. No new AC/LP for figure corrections.

@@ -139,4 +139,9 @@ Figures 55–58 are active. Corrected 55/58 are layout-only revisions from the s
 
 ## Stage 24 | Inverter placement sensitivity
 
-[Stage 24](24_StudyB_Inverter_Placement/) compares HEAD, MIDDLE and END at fixed signed sampled inverter power; [pipeline 3129092070](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129092070) submitted, results pending. No new dispatch or annual AC.
+[Stage 24](24_StudyB_Inverter_Placement/) compares HEAD, MIDDLE and END at fixed signed sampled inverter power; [pipeline 3129092070](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129092070) completed and independently qualified. No new dispatch or annual AC.
+
+
+## Independently qualified B4.1, 29 November 2026
+
+Pipeline 3129092070 and qualification pipeline 3129235856 (job 18466868319) passed. 10,864 new placement AC solves all converged; 252 head regressions passed within 1e-7 absolute units. Qualification used no new AC or LP. Maximum active power balance residual 0.0000266016223156 kW. Original head 4,223/5,432 (77.74%); middle 3,546/5,432 (65.28%, correcting earlier 64.58%); end 2,129/5,432 (39.19%). All-LV voltage check middle 3,445/5,432 (63.42%), end 2,129/5,432. Household-only criterion misses 101 middle points. Middle rescued 73 and lost 750; end rescued 2 and lost 2,096. All-LV overvoltage flags middle 1,813, end 3,178; undervoltage 1,123 and 1,158; transformer overload 15 each, no line overload or reverse export. Flags overlap. These are fixed-P, Q=0, matched diagnostic points at three exact cohorts, not annual rates, site approval, independent population samples or grounds to reject hardware. Middle and end remain candidates for controlled Q/P and annual analysis. Prioritize actual B4 hourly archive recovery and loss-aware chronological operation; no repeat of the 18 LPs merely to recover artifacts.

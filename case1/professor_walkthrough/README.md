@@ -163,4 +163,6 @@ Figures 55–58 are active. Corrected 55/58 are layout-only revisions from the s
 
 ## Stage 24 | Inverter placement sensitivity
 
-[Stage 24](24_StudyB_Inverter_Placement/) compares HEAD, MIDDLE and END at fixed signed sampled inverter power; [pipeline 3129092070](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129092070) submitted, results pending. No new dispatch or annual AC.
+[Stage 24](24_StudyB_Inverter_Placement/) compares HEAD, MIDDLE and END at fixed signed sampled inverter power; [pipeline 3129092070](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3129092070) completed and independently qualified. No new dispatch or annual AC.
+
+[Figures 68–71](24_StudyB_Inverter_Placement/python_figures/) original Python files authenticated and visually inspected. 71 indexed figures; 69/70 layout corrections pending. Head 77.74%, middle 65.28%, end 39.19% sampled household-screen pass. [Verified manifest](STUDY_B_B41_FIGURES_68_71_VERIFIED_MANIFEST.json).
