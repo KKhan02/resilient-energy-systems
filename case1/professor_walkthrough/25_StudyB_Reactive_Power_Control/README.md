@@ -1,0 +1,12 @@
+# Stage 25 | Fixed-P reactive-power control
+
+B4.2 compact-only qualification passed: 171 selected configuration-hours, 513 Q0 regressions, 2565 matched policy points; max balance residual 0.000010125155226609062 kW and max settled local residual 0.0012294391330334165 kVAr. Q0/local .25/local .48/coordinated .25/coordinated .48 passes 420/430/427/432/432 of 513; all preserve original sampled passes. Coordinated ratio overlap both430, only .25=2, only .48=2, neither79. Positive solar: Q0 267/297 and both coordinated 279/297. Zero solar: all policies153/216; 63 of 81 residual failed points (77.78%) for either coordinated policy. Zero-solar Q0 flags 33 under and 54 overvoltage, overlapping, no thermal or reverse export flags. These sampled failures require bidirectional P constraints (lower and upper) and chronological SOC-aware operation, not indiscriminate additional discharge. Local .25 settles296/297 positive-solar, .48 settles285/297; 216 zero-solar Q-off points are not controller settlement tests. Coordinated .48 two incomplete searches; selected feasible results remain finite-probe diagnostics, not continuous feasibility proof. Raw 9944 probe rows are reported but not independently accessed. No new AC/LP.
+
+## Python figures
+
+- Figure 72: [PNG](python_figures/72_control_feasibility.png) · [SVG](python_figures/72_control_feasibility.svg). Matched fixed-P policy pass rates by placement; 171 selected points per placement.
+- Figure 73: [PNG](python_figures/73_control_paired_outcomes.png) · [SVG](python_figures/73_control_paired_outcomes.svg). Paired outcomes relative to Q0; sampled only, no annual inference.
+- Figure 74: [PNG](python_figures/74_control_solar_state_failures.png) · [SVG](python_figures/74_control_solar_state_failures.svg). Remaining policy failures by positive or zero solar availability; Q disabled at zero solar.
+- Figure 75: [PNG](python_figures/75_control_q_effort.png) · [SVG](python_figures/75_control_q_effort.svg). Selected coordinated Q versus P, positive solar availability; includes failed diagnostic points.
+
+[Verified manifest](../STUDY_B_B42_FIGURES_72_75_VERIFIED_MANIFEST.json), [signed compact archive](../../studies/SEEDExchange_StudyB_Integration_v1/outputs/b42_2026-11-29/B42_COMPACT.zip), [method](../../studies/SEEDExchange_StudyB_Integration_v1/B42_CONTROL_METHOD.md). All conclusions are conditional on the provisional balanced network and AC active-rating proxy; not vendor capability, legal compliance, annual failure rates or optimized sizing.

@@ -1,0 +1,1699 @@
+{
+  "status": "QUALIFIED_B42_COMPACT_ONLY",
+  "source_sha256": "de756a943b9371c12c77edb2468a52c8b1be75dfa7fc955cf4c61e163b074973",
+  "points": 2565,
+  "baseline_replays": 513,
+  "new_AC_solves": 0,
+  "new_LP_solves": 0,
+  "raw_probe_rows_independently_read": 0,
+  "raw_probe_rows_reported": 9944,
+  "max_balance_residual_kw": 0.000010125155226609062,
+  "max_local_residual_kvar": 0.0012294391330334165,
+  "totals": [
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "points": 513,
+      "passes": 432,
+      "converged": 513,
+      "controller_complete": 513
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "points": 513,
+      "passes": 432,
+      "converged": 513,
+      "controller_complete": 511
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "points": 513,
+      "passes": 430,
+      "converged": 512,
+      "controller_complete": 512
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "points": 513,
+      "passes": 427,
+      "converged": 501,
+      "controller_complete": 501
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "points": 513,
+      "passes": 420,
+      "converged": 513,
+      "controller_complete": 513
+    }
+  ],
+  "solar_state": [
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "points": 297,
+      "passes": 279
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "points": 216,
+      "passes": 153
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "points": 297,
+      "passes": 279
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "points": 216,
+      "passes": 153
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "points": 297,
+      "passes": 277
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "points": 216,
+      "passes": 153
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "points": 297,
+      "passes": 274
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "points": 216,
+      "passes": 153
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Positive solar",
+      "points": 297,
+      "passes": 267
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Zero solar",
+      "points": 216,
+      "passes": 153
+    }
+  ],
+  "ratio_overlap": {
+    "both": 430,
+    "only_025": 2,
+    "only_048": 2,
+    "neither": 79
+  },
+  "status_counts": [
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "controller_status": "NO_SAMPLED_Q_FEASIBLE",
+      "points": 18
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "controller_status": "SAMPLED_Q_FEASIBLE",
+      "points": 279
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "controller_status": "ZERO_SOLAR_Q_OFF",
+      "points": 216
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "controller_status": "NO_SAMPLED_Q_FEASIBLE",
+      "points": 16
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "controller_status": "NO_SAMPLED_Q_FEASIBLE_GRID_FALLBACK",
+      "points": 2
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "controller_status": "SAMPLED_Q_FEASIBLE",
+      "points": 279
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "controller_status": "ZERO_SOLAR_Q_OFF",
+      "points": 216
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "controller_status": "LOCAL_NOT_SETTLED",
+      "points": 1
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "controller_status": "LOCAL_SETTLED",
+      "points": 296
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "controller_status": "ZERO_SOLAR_Q_OFF",
+      "points": 216
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "controller_status": "LOCAL_NOT_SETTLED",
+      "points": 12
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "controller_status": "LOCAL_SETTLED",
+      "points": 285
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "controller_status": "ZERO_SOLAR_Q_OFF",
+      "points": 216
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "controller_status": "Q0_REPLAY",
+      "points": 513
+    }
+  ],
+  "outcomes": [
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 30
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 9
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 30
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 9
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 30
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 9
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 30
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 10
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 2
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 30
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 39
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 39
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 39
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 39
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 39
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 3
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 20
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 20
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 20
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 20
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 20
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 32
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 32
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 32
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 32
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 32
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 26
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 10
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 2
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 26
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 26
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 26
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 26
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 9
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 3
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 36
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 12
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 48
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 25
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 17
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 1
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 25
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 15
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 3
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 25
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 17
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "RESCUED",
+      "points": 1
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 25
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 16
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "RESCUED",
+      "points": 2
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 25
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "end",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 18
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 43
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 43
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 43
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 43
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "head",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 43
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 37
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 37
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "BOTH_PASS",
+      "points": 37
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "BOTH_PASS",
+      "points": 37
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "outcome": "NEITHER",
+      "points": 6
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "BOTH_PASS",
+      "points": 37
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "placement": "middle",
+      "policy": "Q0",
+      "q_ratio": 0,
+      "outcome": "NEITHER",
+      "points": 6
+    }
+  ],
+  "constraint_flags": [
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "end",
+      "under_voltage": 9,
+      "over_voltage": 10,
+      "trafo_overload": 2,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "head",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "middle",
+      "under_voltage": 4,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "end",
+      "under_voltage": 12,
+      "over_voltage": 36,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "head",
+      "under_voltage": 9,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "middle",
+      "under_voltage": 12,
+      "over_voltage": 18,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "end",
+      "under_voltage": 7,
+      "over_voltage": 10,
+      "trafo_overload": 1,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "head",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "middle",
+      "under_voltage": 2,
+      "over_voltage": 4,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "end",
+      "under_voltage": 12,
+      "over_voltage": 36,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "head",
+      "under_voltage": 9,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "COORDINATED_Q",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "middle",
+      "under_voltage": 12,
+      "over_voltage": 18,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "end",
+      "under_voltage": 8,
+      "over_voltage": 4,
+      "trafo_overload": 8,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 1
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "head",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Positive solar",
+      "placement": "middle",
+      "under_voltage": 6,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "end",
+      "under_voltage": 12,
+      "over_voltage": 36,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "head",
+      "under_voltage": 9,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.25,
+      "solar_state": "Zero solar",
+      "placement": "middle",
+      "under_voltage": 12,
+      "over_voltage": 18,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "end",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 5,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 12
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "head",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Positive solar",
+      "placement": "middle",
+      "under_voltage": 6,
+      "over_voltage": 0,
+      "trafo_overload": 3,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "end",
+      "under_voltage": 12,
+      "over_voltage": 36,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "head",
+      "under_voltage": 9,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "LOCAL_VOLT_VAR",
+      "q_ratio": 0.48,
+      "solar_state": "Zero solar",
+      "placement": "middle",
+      "under_voltage": 12,
+      "over_voltage": 18,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Positive solar",
+      "placement": "end",
+      "under_voltage": 3,
+      "over_voltage": 24,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Positive solar",
+      "placement": "head",
+      "under_voltage": 0,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Positive solar",
+      "placement": "middle",
+      "under_voltage": 0,
+      "over_voltage": 6,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Zero solar",
+      "placement": "end",
+      "under_voltage": 12,
+      "over_voltage": 36,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Zero solar",
+      "placement": "head",
+      "under_voltage": 9,
+      "over_voltage": 0,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    },
+    {
+      "policy": "Q0",
+      "q_ratio": 0,
+      "solar_state": "Zero solar",
+      "placement": "middle",
+      "under_voltage": 12,
+      "over_voltage": 18,
+      "trafo_overload": 0,
+      "line_overload": 0,
+      "reverse_export": 0,
+      "ac_or_controller_failure": 0
+    }
+  ],
+  "output_hashes": {
+    "constraint_flags.csv": "77527ff3d0c190f8dc27ef05d1575c277030f977cce4152400037b94ab4a2ff0",
+    "controller_status.csv": "510b56288bd0d21674fee25ffa902d01d123b0f663ee6496d8716c69e8c17295",
+    "qualified_outcomes.csv": "708ffef8d239875c7e3c1671a389d6b854325f72785dee4c80d59f4f99cd0ace",
+    "qualified_summary.csv": "5cb28bc147708385441385475a3d0ad230c1ebc91d5b983347152ef27093625b",
+    "solar_state_summary.csv": "1c07ccae63f9821e80e12c0e316ac0e6192dd7dcd11e581581b574f0c47e1325"
+  },
+  "files": [
+    {
+      "name": "72_control_feasibility.png",
+      "size": 42215,
+      "sha256": "6cc50e2cf7348294eb95d650e802c5cc4489851ea7d680d6e01d94bd24c1d906"
+    },
+    {
+      "name": "72_control_feasibility.svg",
+      "size": 40758,
+      "sha256": "e648ad0d4046a1178853de908e60ee390f7ce7d1af34564d755277a23056ed24"
+    },
+    {
+      "name": "73_control_paired_outcomes.png",
+      "size": 43241,
+      "sha256": "46bdcf1bfb878f9c854939d0851d014674658bca31dcc7ad00533c61c53c7ea5"
+    },
+    {
+      "name": "73_control_paired_outcomes.svg",
+      "size": 40125,
+      "sha256": "e5e1a13b2976e694dcb196ba37696b3357f12fdf679df09154a2b5bd8205961f"
+    },
+    {
+      "name": "74_control_solar_state_failures.png",
+      "size": 49616,
+      "sha256": "bb883f7195a9184171f87709c96af0c1e7090b1187701ecf0f5cca68b5e94b66"
+    },
+    {
+      "name": "74_control_solar_state_failures.svg",
+      "size": 48330,
+      "sha256": "db7cf694169a7e8e0c9aea2cb7b39be2c526a084df56c8c3070e6b59f2c48051"
+    },
+    {
+      "name": "75_control_q_effort.png",
+      "size": 92530,
+      "sha256": "3920a5159c5f6620d34cccb297b9027a853c462cc1757d37a518fe46faba672c"
+    },
+    {
+      "name": "75_control_q_effort.svg",
+      "size": 142094,
+      "sha256": "fcf4158b22daf009e72d70f15b036542af689c569f594a8175fd5c287e2f4847"
+    }
+  ],
+  "qualification_pipeline": 3129320279,
+  "qualification_job": 18467380195,
+  "execution_commit": "c74461fd891f468240fce3e3d4c4a4b94a19e3b7",
+  "figure_storage_commit": "b0c8955bf119d3bb9288f08a4e9cd7ab615fad30",
+  "verification": "171 trace chunks reconstructed (15+14+15+14+17+17+31+48); all 8 PNG/SVG size and SHA256 matches, all 8 GitLab content readbacks exact. All 4 PNGs visually inspected.",
+  "visual_review": "Readable axes, legends and labels; solar-state failures use common y-axis, Q effort plots share y-axis; no change to numerical data. Figure 75 includes both feasible and infeasible selected diagnostic Q points; coincident points may overlap."
+}
