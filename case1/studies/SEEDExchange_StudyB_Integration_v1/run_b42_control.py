@@ -54,15 +54,39 @@ def inputs(root,b1):
     plan=z["plan.csv"].set_index("run_id")
     return g,full,plan,profiles,clock,pvy,r4,r41
 
+def canonicalize_inputs(t):
+    numeric=["inverter_p_kw","gross_kw","pf","route_factor"]
+    labels=["timestamp","topology","site_id"]
+    head=t[t.placement.eq("head")].set_index("hour_index")
+    check(head.index.is_unique and len(head)*3==len(t),"canonical head coverage")
+    check(set(t.hour_index)==set(head.index),"canonical hour coverage")
+    check(not t.duplicated(["hour_index","placement"]).any(),"canonical placement keys")
+    t=t.copy()
+    delta={}
+    for c in numeric:
+        ref=t.hour_index.map(head[c]).to_numpy(float)
+        val=t[c].to_numpy(float)
+        check(np.isfinite(ref).all() and np.isfinite(val).all(),"source finite "+c)
+        d=float(np.max(np.abs(val-ref)))
+        check(d<=1e-10,"source parity "+c+" max delta "+str(d))
+        delta[c]=d
+        t[c]=ref
+    for c in labels:
+        ref=t.hour_index.map(head[c])
+        check(t[c].equals(ref),"source parity "+c)
+    return t,delta
+
 def select(full,plan,pvy):
-    records=[]
+    records=[];max_delta={}
     group=full[full.layout.eq(LAYOUT)].groupby(DIMS,sort=True)
     check(len(group)==72,"72 matched configurations")
     for k,t in group:
         pr=plan.loc[k[0]]
         check(t.groupby("hour_index").placement.nunique().eq(3).all(),"paired source hours")
-        for c in ["inverter_p_kw","gross_kw","pf","route_factor","timestamp","topology"]:
-            check(t.groupby("hour_index")[c].nunique().eq(1).all(),"source parity "+c)
+        # Match against the signed B4 HEAD row, retaining the already-qualified
+        # B4.1 absolute floating-point parity tolerance (no relative tolerance).
+        t,delta=canonicalize_inputs(t)
+        for c,d in delta.items():max_delta[c]=max(max_delta.get(c,0.),d)
         u=t.groupby("hour_index").agg(p=("inverter_p_kw","first"),gross=("gross_kw","first"),
                low=("min_lv_voltage_pu","min"),high=("max_lv_voltage_pu","max"),all_pass=("all_lv_pass","all")).reset_index()
         u["pv_avail"]=pvy[u.hour_index.to_numpy(int)]*float(pr.panels)*.435
@@ -87,6 +111,7 @@ def select(full,plan,pvy):
                   pv_dc_available_kw=float(pvy[i]*float(pr.panels)*.435),reasons=";".join(sorted(rs))))
     q=pd.DataFrame(records)
     check(not q.duplicated(KEY).any() and len(q)<=288,"bounded plan")
+    print("B42_INPUT_PARITY_JSON "+json.dumps(max_delta,sort_keys=True),flush=True)
     return q
 
 def strict(vlo,vhi,tr,li,pcc):
