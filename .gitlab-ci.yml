@@ -43,17 +43,19 @@ stages:
       if ((Get-FileHash -LiteralPath $b41 -Algorithm SHA256).Hash.ToLowerInvariant() -ne '74a7b1aab37273896c081a9b914b5b0e49f5080e756a9bcb8c1cb451642aab6e') { throw 'Archived B41 hash mismatch' }
       $b42 = Join-Path $env:CI_PROJECT_DIR "$study/outputs/b42_2026-11-29/B42_COMPACT.zip"
       if ((Get-FileHash -LiteralPath $b42 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'de756a943b9371c12c77edb2468a52c8b1be75dfa7fc955cf4c61e163b074973') { throw 'B42 compact archive hash mismatch' }
-      & $conda run --no-capture-output -n research python -m py_compile "$study/qualify_and_plot_b42.py" "$study/qualify_b4_annual_inputs.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification syntax gate failed' }
-      & $conda run --no-capture-output -n research python "$study/qualify_and_plot_b42.py" --out remote-research/study-b-b42-qualified --emit
-      if ($LASTEXITCODE -ne 0) { throw 'B42 compact numerical qualification failed; do not bypass' }
+      & $conda run --no-capture-output -n research python -m py_compile "$study/run_b43_head_q0_annual.py" "$study/test_b43_head_q0_annual.py" "$study/qualify_b4_annual_inputs.py"
+      if ($LASTEXITCODE -ne 0) { throw 'B43 syntax gate failed' }
+      & $conda run --no-capture-output -n research python "$study/test_b43_head_q0_annual.py"
+      if ($LASTEXITCODE -ne 0) { throw 'B43 matrix/accounting tests failed' }
+      & $conda run --no-capture-output -n research python "$study/run_b43_head_q0_annual.py" --plan-only --out remote-research/study-b-b43-plan
+      if ($LASTEXITCODE -ne 0) { throw 'B43 signed plan gate failed' }
   artifacts:
     when: always
     paths:
       - remote-research/
     expire_in: 90 days
 
-study_b_b42_qualification:
+study_b_b43_plan:
   extends: .remote_research
   stage: research
   timeout: 20m
