@@ -1,11 +1,11 @@
-# Consolidation freeze: bounded archived AC and controller equivalence only.
+# Consolidation freeze: bounded Study A archived controller equivalence only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-ac_archived_candidate_regression:
+ac_study_a_archived_controller:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ ac_archived_candidate_regression:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '91884072dfbb6d22b7f17b47b4a9c2ffe9d700eb'
+      $source = 'eb4e56a3fdc8a889519b89600abfe2d9df685a94'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,14 +36,11 @@ ac_archived_candidate_regression:
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $audit = 'case1/repository_audits/code_architecture_v1/ac_candidate'
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/ac_point.py" "$audit/verify_archived_b42.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Archived gate syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/ac-archived-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python "$audit/verify_archived_b42.py" --b1 remote-research/ac-archived-b1 --out remote-research/ac-archived-regression
-      if ($LASTEXITCODE -ne 0) { throw 'Archived equivalence gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/ac_point.py" "$audit/a_adapter.py" "$audit/verify_archived_a.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Study A adapter syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/verify_archived_a.py" --out remote-research/ac-study-a-archived
+      if ($LASTEXITCODE -ne 0) { throw 'Study A archived equivalence gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/ac-archived-regression/]
+    paths: [remote-research/ac-study-a-archived/]
     expire_in: 90 days
