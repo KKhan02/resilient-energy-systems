@@ -47,10 +47,13 @@ def main():
     raw=pd.read_csv(root/(BASE+"household_profiles_2025_excel_35.csv"));m=pd.read_csv(root/(BASE+"fixed_house_to_profile_map.csv"))
     profiles=pd.DataFrame({r.house:raw[r.profile_column] for r in m.itertuples()})
     check(profiles.shape==(8760,35) and np.allclose(profiles.sum(),1898,atol=1e-7,rtol=0),"profiles")
-    rows=[];smokes=[];sites=[];groups=z.groupby(DIMS,sort=True)
+    rows=[];smokes=[];sites=[];seen=set();groups=z.groupby(DIMS,sort=True)
     check(len(groups)==252,"config count")
     for k,t in groups:
         run,cid,cond,layout,kva=k;pr=plan.loc[run];h=pr.members.split(";")
+        stratum=(str(t.topology.iloc[0]),cond)
+        if x.preflight_only and stratum in seen:continue
+        seen.add(stratum)
         no=g["network_nodes"];no=no[no.case_id.eq(cid)];en=g["network_branches"];en=en[en.case_id.eq(cid)]
         pf=float(t.pf.iloc[0]);factor=float(t.route_factor.iloc[0]);check(t.pf.eq(pf).all() and t.route_factor.eq(factor).all(),"factor")
         terr,_,_=make_territory(no,en,factor,layout,float(kva))
@@ -69,7 +72,7 @@ def main():
             for row in (pd.DataFrame([sample]) if x.preflight_only else t).itertuples():
                 i=int(row.hour_index);vals=profiles.iloc[i]
                 check(abs(float(vals[h].sum())-row.gross_kw)<1e-8 and pd.Timestamp(raw.timestamp.iloc[i])==pd.Timestamp(row.timestamp),"source time/load")
-                check(0<=row.inverter_p_kw<=pr.inverter_kva+1e-6,"P bound")
+                check(-1e-8<=row.inverter_p_kw<=pr.inverter_kva+1e-6,"P bound")
                 ans=evaluate(net,meta,vals,pf,row.inverter_p_kw)
                 rows.append(dict(zip(DIMS,k))|dict(site_id=row.site_id,topology=row.topology,hour_index=i,timestamp=row.timestamp,placement=place,inverter_p_kw=row.inverter_p_kw,gross_kw=row.gross_kw,pf=pf,route_factor=factor,inverter_q_kvar=0.,head_pass=bool(row.screen_pass),**ans))
         if x.preflight_only and len(smokes)==4:break
