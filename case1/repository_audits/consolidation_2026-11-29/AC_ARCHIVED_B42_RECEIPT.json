@@ -1,0 +1,43 @@
+{
+  "pipeline": 3129568485,
+  "job": 18469056000,
+  "source": "91884072dfbb6d22b7f17b47b4a9c2ffe9d700eb",
+  "execution": "037fc93c8a1952a60740162b3230952c687f5652",
+  "report": {
+    "status": "PASS",
+    "archive_sha256": "de756a943b9371c12c77edb2468a52c8b1be75dfa7fc955cf4c61e163b074973",
+    "annual_sha256": "2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef",
+    "annual_trajectory_qualification": 18,
+    "selected_hours": 24,
+    "control_hours": 8,
+    "day_night_counts": {
+      "True": 12,
+      "False": 12
+    },
+    "statistics": {
+      "fixed_pairs": 359,
+      "controller_calls": 48,
+      "controller_policy_pairs": 96,
+      "fresh_probe_pairs": 411,
+      "signed_fixed_comparisons": 359,
+      "signed_control_comparisons": 96,
+      "max_pair_delta": 8.881784197001252e-16,
+      "max_signed_delta": 3.552713678800501e-15
+    },
+    "source_sha256": {
+      "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\run_b42_control.py": "2b3299fb8221f2e053ade348d9230c2a6585c19ed6c16dcf1fbd947974d1772e",
+      "case1\\repository_audits\\code_architecture_v1\\ac_candidate\\ac_point.py": "5c176869bc3fcfaf5f4beca985479022062968a5a7dc989e857536be90c4dc76"
+    },
+    "outputs": {
+      "fixed_point_coverage.csv": "c1f7bf64d5f8fe02f8b85f9051ed7ef8a4aaf282bc7d622ccd93fd3db7c14a5b",
+      "selected_signed_hours.csv": "023f43a13b5ba54af0a9d41751fd5de946b20a4c704f55329361af24ecb7646e"
+    },
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "limitations": [
+      "Only selected archived B42 points, not full archived matrix or Study A controller parity.",
+      "Fresh legacy-vs-candidate probes compared; original raw historical probes were not retained in compact ZIP.",
+      "Production files unchanged; candidate measurement substituted in memory only."
+    ]
+  }
+}
