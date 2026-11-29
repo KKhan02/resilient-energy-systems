@@ -1,0 +1,44 @@
+{
+  "batch": "01",
+  "baseline": "45c2fd7c9c6357182357b205d014ed3f20e69b3c",
+  "frozen_source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "review_commit": "45c2fd7c9c6357182357b205d014ed3f20e69b3c",
+  "files": [
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v1.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+      "oid": "da10bf75f590dff521ab50a69a964800cdc34a32",
+      "mode": "100644"
+    },
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v2.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+      "oid": "3088b442532d91481997d018d65550eb452bc1a7",
+      "mode": "100644"
+    },
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v3.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+      "oid": "f752a9c2de1b7252447c0a3241c4c7e620a4e227",
+      "mode": "100644"
+    },
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v4.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+      "oid": "ce6f09040260ea84355bbe7f9cbe432229a2f8ac",
+      "mode": "100644"
+    },
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v5.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+      "oid": "7be5448a934c42b6cadf638b0ae5e7022ade1262",
+      "mode": "100644"
+    },
+    {
+      "old": "PROJECT_HANDOVER_LIVE_v6.md",
+      "new": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+      "oid": "7164e562f39d01cdb974b0470cea337b674193c0",
+      "mode": "100644"
+    }
+  ]
+}
