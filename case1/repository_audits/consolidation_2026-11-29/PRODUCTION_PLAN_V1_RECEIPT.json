@@ -1,0 +1,66 @@
+{
+  "pipeline": 3132151648,
+  "job": 18485372077,
+  "source": "9cefc9ca715cd692c5d46c44704ae53a830be5b5",
+  "execution": "c33c759ca9a87fecefcd11a2aca631b9a6bc3535",
+  "failed_attempt": {
+    "pipeline": 3131980161,
+    "job": 18484116615,
+    "reason": "63-character truncated B receipt SHA-256 pin; original evidence unchanged"
+  },
+  "comparison_base": "b0115a5e69f0624d06c13907d2ed23ef03bc2685",
+  "prepromotion_sync": "7eacd0568fc25147c7ea5d278dbf4d2d76466208",
+  "unrelated_sync_changes_since_base": [
+    "PROJECT_HANDOVER_LIVE.md"
+  ],
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_production_plan_v1.py",
+      "sha256": "7dcc481b754d1970fe6a006dc97481095f37a6572dd4348a50aeb9f572776aff",
+      "blob_id": "5dafeb7e8ae99d458dfa49a22593e4a51321cddf",
+      "size": 5290
+    },
+    {
+      "path": "case1/workflows/PRODUCTION_PLAN_V1.md",
+      "sha256": "532ad459ea5f8c10cc99f0fd3b9ec80b3933d17311904cf994b25f6a5fe84119",
+      "blob_id": "bba637973639e8381dffe03456fda3ddba9bb9fb",
+      "size": 1013
+    },
+    {
+      "path": "case1/workflows/production_entrypoints_v1.json",
+      "sha256": "8e047bc63617f8c1a4939c98a5d6921b5885cc5a95177c767695fca6a84c8567",
+      "blob_id": "c5b801b85ecd8d7ff32bb56bde865bd69a4e7183",
+      "size": 5504
+    },
+    {
+      "path": "case1/workflows/production_plan_v1.py",
+      "sha256": "2f451a938cf327c531681f91c026cc93566618952f0c149f3d7d23b6c1d0929c",
+      "blob_id": "0f7e250c7ad108f8c7e4b9cd77566e051a698e82",
+      "size": 11385
+    }
+  ],
+  "report": {
+    "status": "PASS",
+    "curated_sources": 9,
+    "core_sources": 5,
+    "receipt_pins_verified": 5,
+    "malformed_pin_rejections": 3,
+    "study_python_files": 264,
+    "main_guard_scripts": 221,
+    "unreviewed_sources": 255,
+    "accepted_plans": 3,
+    "rejected_requests": 16,
+    "scientific_execution_authorized": false,
+    "new_LP_solves": 0,
+    "new_AC_solves": 0,
+    "limitations": [
+      "AST main guard is a candidate indicator, not an active-callsite proof.",
+      "Plan-only, no full production execution or migration."
+    ]
+  },
+  "artifacts": {
+    "upload_confirmed": true,
+    "individual_artifact_bytes_independently_retrieved": false
+  },
+  "promotion_scope": "Plan-only qualification. No production execution, annual validation, scientific changes or migration of existing callsites."
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "source_commit": "b0115a5e69f0624d06c13907d2ed23ef03bc2685",
+  "entries": [
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py",
+      "sha256": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+      "functions": [
+        "command_prepare",
+        "command_energy",
+        "command_causal",
+        "command_ac",
+        "solve_ac_hour"
+      ],
+      "study": "A",
+      "role": "REFERENCE_AND_INPUT_CONSTRUCTION",
+      "shared_route": "EnergyModel.fixed/causal; A_V6 replay",
+      "boundary": "Mapped GIS A0/A1; original input manifest; household screen and final Q restoration"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_PVBESS_v1/study_a_pvbess.py",
+      "sha256": "6960385774df7979a3dd11aca9323308071e20af4a688bf1def2bd07e5158689",
+      "functions": [
+        "four_house_optimize",
+        "causal_new_four",
+        "replay_ac",
+        "validated_energy_directory"
+      ],
+      "study": "A",
+      "role": "REFERENCE_PORTFOLIO",
+      "shared_route": "EnergyModel.investment/causal; A_V6 replay",
+      "boundary": "Mapped/STAR/MST; fixed-hardware archived gate excludes four-house investment and causal"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyB_Integration_v1/run_b4_exact_cohort_pilot.py",
+      "sha256": "0d0a46797a2d213ee71dbbf661a5846b2ab23e0cd62fd2f028cae689fbb0d379",
+      "functions": [
+        "inputs",
+        "ac",
+        "main"
+      ],
+      "study": "B",
+      "role": "COMPLETED_REFERENCE",
+      "shared_route": "EnergyModel.fixed; common B4 classification",
+      "boundary": "Exact cohort; 18 original annual trajectories; household voltage and reverse export"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyB_Integration_v1/run_b42_control.py",
+      "sha256": "0db4d93617fb3cfc1dae68654b26b0598c483575c85410e649e2ef5b3a540cef",
+      "functions": [
+        "inputs",
+        "select",
+        "measure",
+        "control"
+      ],
+      "study": "B",
+      "role": "COMPLETED_REFERENCE",
+      "shared_route": "B42_CONTROL bounded replay",
+      "boundary": "Signed plan; local/coordinated ratios .25/.48; all-LV strict"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyB_Integration_v1/run_b43_head_q0_annual.py",
+      "sha256": "324ff3013ea0d7ce0101d64bb20b72c1bd19364c4f735ff003c563102e0168fc",
+      "functions": [
+        "sources",
+        "plan_cases",
+        "replay",
+        "summary"
+      ],
+      "study": "B",
+      "role": "PAUSED_NEXT_SCIENTIFIC_STAGE",
+      "shared_route": "B42_Q0 bounded replay; annual orchestration pending",
+      "boundary": "Original archive mandatory; N5 canceled; future 24 case-years"
+    },
+    {
+      "path": "case1/studies/ac_aware_redispatch_v1/run_annual_feedback.py",
+      "sha256": "334081961a22d3705c0b7dc3647938901809d8288dc27cf01a0c2cf5e0a3f5fa",
+      "functions": [
+        "extract_bad_hours",
+        "validate_annual_evidence",
+        "main"
+      ],
+      "study": "cross-cutting",
+      "role": "REFERENCE_FEEDBACK",
+      "shared_route": "EnergyModel.fixed with corridors; feedback pending",
+      "boundary": "Chronological SOC and physical floor; sampled P corridor must be AC revalidated"
+    },
+    {
+      "path": "case1/studies/ac_aware_redispatch_v1/validate_annual_ac.py",
+      "sha256": "03909ae1b9357d1db192cf895a12d4cf8116c4e22437dafee150eb2ed377a7f4",
+      "functions": [
+        "validate_trajectory",
+        "summarize_ac",
+        "main"
+      ],
+      "study": "cross-cutting",
+      "role": "REFERENCE_VALIDATOR",
+      "shared_route": "EnergyModel.validate_annual; annual AC pending",
+      "boundary": "Original manufacturer baseline/redispatch; annual evidence not bounded replay"
+    },
+    {
+      "path": "case1/studies/ac_aware_redispatch_v1/batch_archived_campaign.py",
+      "sha256": "1a6ad606040ba78ab6efb98fccf860a8e23d43c0aa083390fe1d8a46d28e1f54",
+      "functions": [
+        "enumerate_candidates",
+        "job_command",
+        "main"
+      ],
+      "study": "cross-cutting",
+      "role": "HISTORICAL_CAMPAIGN_REUSE",
+      "shared_route": "No new automatic campaign",
+      "boundary": "Registry and exact hardware; dry run default; no repeat of 6840 jobs"
+    },
+    {
+      "path": "case1/studies/pypsa_joint_optimization_v1/full_study.py",
+      "sha256": "5a299bfcd13dac4c815d7f7f8e9fbc98c585311351c85e42a58410be30a9f0dc",
+      "functions": [
+        "design_tasks",
+        "execute_task",
+        "main"
+      ],
+      "study": "cross-cutting",
+      "role": "HISTORICAL_INVESTMENT_REPRODUCTION",
+      "shared_route": "EnergyModel.investment; no campaign equivalent",
+      "boundary": "Frozen 6840 tasks; historical economics; no rerun"
+    }
+  ],
+  "core_sources": {
+    "case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "case1/core/b_adapter.py": "be6dc7dd95bf53f8ab0b7abeb0cc0074886ecacccbe6e2ea11e72271992dfb53"
+  },
+  "coverage": "Curated nine principal migration entry points. Other scripts are inventoried but not automatically classified as active or safe.",
+  "study_c": "Future integration, no approved production route."
+}
