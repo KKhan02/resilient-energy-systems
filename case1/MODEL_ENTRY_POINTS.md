@@ -71,3 +71,7 @@ Research scope: [approved A/B/C methodology](RESEARCH_SCOPE_APPROVED_2026-11-07.
 ## Production migration gate
 
 Both archived integration subsets passed. See [production migration acceptance plan](repository_audits/consolidation_2026-11-29/PRODUCTION_MIGRATION_PLAN.md). Existing scientific callsites remain unchanged under the freeze.
+
+## Qualified production orchestration and dependency navigation
+
+The [plan-only production interface](workflows/PRODUCTION_PLAN_V1.md) and [bounded execution candidate now promoted](workflows/PRODUCTION_EXECUTION_V1.md) passed their defined regression gates. See [repository navigation](REPOSITORY_NAVIGATION.md) for current evidence and retention decisions. Full annual production, investment, causal dispatch, feedback and Study C migration are not qualified.

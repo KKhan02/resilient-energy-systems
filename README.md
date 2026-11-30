@@ -43,3 +43,7 @@ The root-level Study A packages and ZIPs remain under dependency review. Do not 
 ## Historical root README
 
 The original 7 November transfer-package README has been preserved byte-for-byte at [README_2026-11-07.md](case1/research_archive/root_upload_notes/README_2026-11-07.md). Its commands and permissions describe that historical snapshot, not the current workflow.
+
+## Current consolidation navigation (30 November 2026)
+
+See the [repository navigation and retention decisions](case1/REPOSITORY_NAVIGATION.md) for the promoted production planner, bounded execution adapter, current dependency ledger and explicit dynamic-path holds. The earlier organization proposal remains historical context; these current paths are authoritative. No new science is authorized.
