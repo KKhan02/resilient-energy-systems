@@ -1,0 +1,14 @@
+{
+  "baseline": "c4c0feecac06f6d132139eb2980f600713e2f060",
+  "frozen_source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "files": [
+    {
+      "old": "SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md",
+      "new": "case1/research_archive/root_upload_notes/SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md",
+      "mode": "100644",
+      "oid": "32c8682e83524dc7d435dbab16f6579027f1a57f"
+    }
+  ],
+  "original_context": "https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/c4c0feecac06f6d132139eb2980f600713e2f060/SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md",
+  "reason": "Historical November 4 audit, unchanged bytes; original relative-link context retained in pinned commit."
+}
