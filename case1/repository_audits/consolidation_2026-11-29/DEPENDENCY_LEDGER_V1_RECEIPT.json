@@ -1,0 +1,79 @@
+{
+  "pipeline": 3132719195,
+  "job": 18489734677,
+  "source": "ba39fba3bdce0e89dc27c840a4eb1bfdc4bf92aa",
+  "execution": "c748725053d8eddc01cc190319003f725ac03211",
+  "comparison_base": "caa5b952b20f76c72b7cf12d14de2c29b8c9c698",
+  "prepromotion_sync": "c625ee6864e9bb8a17356b5f5fce6884b8d2df65",
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/dependency_ledger_v1.py",
+      "sha256": "f5ce716fa174ea357bb29646818bc237122f57ade419e757c8843582e23fa429",
+      "blob_id": "129f3bdbbb45eb80d61f9ce438ee8f4af4b0207a",
+      "size": 10203
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/DEPENDENCY_LEDGER_V1.md",
+      "sha256": "6dbc153cfa45a48bf2bc9810ae0a7e191f8ce083a4f673bee7b41b78448412fd",
+      "blob_id": "7c2aded921c7e0d96c51b2991b6d30dbc7879cbd",
+      "size": 745
+    }
+  ],
+  "report": {
+    "status": "PASS_STATIC_TRIAGE_ONLY",
+    "source": "ba39fba3bdce0e89dc27c840a4eb1bfdc4bf92aa",
+    "tracked_tree_entries": 5414,
+    "all_python_files": 359,
+    "study_python_files": 264,
+    "curated": 9,
+    "unreviewed_individually": 255,
+    "role_candidates": {
+      "VALIDATION_CANDIDATE": 18,
+      "TEST_CANDIDATE": 107,
+      "NUMERICAL_OR_NETWORK_CANDIDATE": 52,
+      "INPUT_OR_SCENARIO_CANDIDATE": 5,
+      "EXPERIMENT_ENTRY_CANDIDATE": 42,
+      "REPORTING_CANDIDATE": 14,
+      "RECOVERY_CANDIDATE": 5,
+      "CURATED_REFERENCE_PORTFOLIO": 1,
+      "CURATED_REFERENCE_AND_INPUT_CONSTRUCTION": 1,
+      "CURATED_COMPLETED_REFERENCE": 2,
+      "CURATED_PAUSED_NEXT_SCIENTIFIC_STAGE": 1,
+      "CURATED_HISTORICAL_CAMPAIGN_REUSE": 1,
+      "SUPPORT_MODULE_CANDIDATE": 12,
+      "CURATED_REFERENCE_FEEDBACK": 1,
+      "CURATED_REFERENCE_VALIDATOR": 1,
+      "CURATED_HISTORICAL_INVESTMENT_REPRODUCTION": 1
+    },
+    "study_dynamic_markers": 132,
+    "study_ambiguous_imports": 9,
+    "root_items": 105,
+    "root_directories": 68,
+    "root_zip_files": 16,
+    "root_held": 98,
+    "held_with_source_refs": 66,
+    "held_with_any_refs": 96,
+    "destination_collisions": 0,
+    "screened_text": 3833,
+    "matched_text": 430,
+    "skipped_text": 135,
+    "new_LP_solves": 0,
+    "new_AC_solves": 0,
+    "relocations": 0,
+    "limitations": [
+      "Heuristic roles are triage, not individual active/historical classification or deletion approval.",
+      "Import basename candidates do not prove runtime imports. Dynamic paths, nested archives, binary/large files and relative links require further review.",
+      "No model imports; no scientific outputs changed."
+    ]
+  },
+  "archive": {
+    "path": "case1/repository_audits/consolidation_2026-11-29/DEPENDENCY_LEDGER.zip",
+    "sha256": "63b90d9f822f5a192533ba5c120385c8f51920418005ee35896b99170e3ca41d",
+    "size": 58610,
+    "trace_chunks": 20,
+    "crc_checked_members": 8,
+    "upload_confirmed": true,
+    "transport": "reassembled ordered trace chunks; each member inflated and CRC/size checked; Git SHA readback required"
+  },
+  "promotion_scope": "Static triage only; no relocation approval."
+}
