@@ -1,11 +1,11 @@
-# Consolidation freeze: bounded common energy-interface software fixtures only.
+# Consolidation freeze: bounded shared-core integration fixtures only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-energy_interface_equivalence:
+shared_core_integration:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ energy_interface_equivalence:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'acc666e335b89ffd7578adf7137c53de4e7ef8b7'
+      $source = 'e31c4e9c8aaa42de5bfa7708893bc8a02e95d7b8'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,11 +36,11 @@ energy_interface_equivalence:
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/energy_interface.py" "$audit/test_energy_interface.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Energy interface syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/test_energy_interface.py" --out remote-research/energy-interface-equivalence
-      if ($LASTEXITCODE -ne 0) { throw 'Energy interface equivalence gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/core/ac_point.py case1/core/energy_interface.py case1/core/a_adapter.py case1/workflows/integrated_replay.py "$audit/test_integrated_replay.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Shared core integration syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_integrated_replay.py" --out remote-research/shared-core-integration
+      if ($LASTEXITCODE -ne 0) { throw 'Shared core integration gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/energy-interface-equivalence/]
+    paths: [remote-research/shared-core-integration/]
     expire_in: 90 days
