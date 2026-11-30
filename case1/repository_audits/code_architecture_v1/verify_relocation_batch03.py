@@ -1,0 +1,77 @@
+"""Read-only qualification of six historical transfer ZIP moves."""
+import argparse,hashlib,io,json,subprocess,tempfile,zipfile
+from pathlib import Path
+BASE="1c1e8609e0472ef75903bbbfb50451e2167f1ad9"
+CANDIDATE="1a520ff2abfbaee355ec60c3770100eb2bebe886"
+FROZEN="bdf020489d8205c35f5351feea60d91ecc8d1c8a"
+DIR="case1/research_archive/root_transfer_packages/"
+AUDIT="case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json"
+SCREEN="case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py"
+TEXT=["*.py","*.md","*.json","*.yaml","*.yml","*.cmd","*.bat","*.ps1","*.sh","*.toml","*.ini","*.cfg","*.txt","*.ipynb","*.html","*.xml","*.csv",".gitignore",".gitlab-ci.yml"]
+def check(ok,msg):
+    if not ok:raise ValueError(msg)
+def git(repo,*args):
+    return subprocess.check_output(["git","-C",str(repo),*args],timeout=120)
+def tree(repo,ref):
+    d={}
+    for item in git(repo,"ls-tree","-r","-z",ref).split(b"\0"):
+        if not item:continue
+        meta,path=item.split(b"\t",1);d[path.decode("utf-8")]=tuple(meta.decode().split())
+    return d
+def sha(x):return hashlib.sha256(x).hexdigest()
+def blob(repo,ref,path):return git(repo,"show",ref+":"+path)
+def run(repo,out):
+    check(not out.exists(),"Output exists")
+    check(git(repo,"rev-parse",CANDIDATE+"^").decode().strip()==BASE,"Candidate parent")
+    before,after,frozen=[tree(repo,r) for r in (BASE,CANDIDATE,FROZEN)]
+    rec=json.loads(blob(repo,BASE,AUDIT))
+    check(rec["report"]["status"]=="PASS" and rec["promotion"]["pass"],"Previous gate")
+    prior={r["old"]:r for r in rec["report"]["transfer_preflight"]}
+    m=json.loads(blob(repo,CANDIDATE,DIR+"BATCH03_MANIFEST.json"))
+    check(m["baseline"]==BASE and m["frozen_source"]==FROZEN and len(m["files"])==6,"Manifest")
+    check(len({f["old"] for f in m["files"]})==6,"Unique files")
+    expected=before.copy();moved=[]
+    allowed={}
+    for f in m["files"]:
+        old,new=f["old"],f["new"];r=prior[old]
+        check(new==DIR+old and r["proposed_target"]==new and new not in before,"Destination")
+        check(r["source_config_refs"]==0 and f["reference_review"]==r["references"],"Prior refs")
+        check(all(x["path"].startswith("case1/research_archive/handover_snapshots/") or x["path"]=="case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json" for x in r["references"]),"Nonhistorical refs")
+        check(before[old]==frozen[old]==after[new] and before[old][2]==f["oid"]==r["oid"] and old not in after,"Blob identity")
+        raw=blob(repo,BASE,old)
+        check(raw==blob(repo,CANDIDATE,new) and sha(raw)==f["sha256"]==r["sha256"] and len(raw)==f["bytes"],"Byte identity")
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            check(z.testzip() is None and len(z.infolist())==f["zip_entries"]==r["zip_entries"],"ZIP integrity")
+        allowed[old]={x["path"] for x in r["references"]}|{AUDIT,SCREEN}
+        moved.append(dict(old=old,new=new,oid=f["oid"],sha256=sha(raw),bytes=len(raw),zip_entries=f["zip_entries"]))
+        expected[new]=expected.pop(old)
+    added=[DIR+"README.md",DIR+"BATCH03_MANIFEST.json"]
+    for k in added:
+        check(k not in before and k in after,"New index")
+        expected[k]=after[k]
+    check(expected==after,"Unexpected tree changes")
+    print("BATCH03_STAGE exact tracked text reference screen",flush=True)
+    with tempfile.TemporaryDirectory() as td:
+        pf=Path(td)/"patterns.txt";pf.write_text("\n".join(sorted(allowed))+"\n",encoding="utf-8")
+        r=subprocess.run(["git","-C",str(repo),"grep","--threads=2","-F","-i","-l","-z","-a","-f",str(pf),BASE,"--",*TEXT],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
+        check(r.returncode in (0,1),"Git grep error "+r.stderr.decode(errors="replace")[:400])
+    refs={n:[] for n in allowed}
+    for item in r.stdout.split(b"\0"):
+        if not item:continue
+        prefix,path=item.decode("utf-8").split(":",1);check(prefix==BASE and path in before,"Grep identity")
+        txt=blob(repo,BASE,path).decode("utf-8",errors="replace").casefold()
+        for name in allowed:
+            if name.casefold() in txt:
+                check(path in allowed[name],"New nonhistorical reference "+name+" "+path)
+                refs[name].append(path)
+    for name in refs:
+        check(set(refs[name])==allowed[name],"Reference coverage "+name)
+    report=dict(status="PASS",baseline=BASE,candidate=CANDIDATE,frozen=FROZEN,moved_files=moved,added_documents=added,unchanged_other_paths=len(before)-6,baseline_paths=len(before),candidate_paths=len(after),reference_hits=refs,
+        limitations=["Exact recognized tracked text only, not constructed paths or embedded binary/ZIP content.",
+                     "Historical references remain unchanged; current index maps old names and pinned original commit.",
+                     "The only source-code references permitted are the static consolidation batch02 verifier; no scientific callsites changed."])
+    out.mkdir(parents=True)
+    (out/"receipt.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    print("BATCH03_RECEIPT "+json.dumps(report,separators=(",",":")),flush=True)
+if __name__=="__main__":
+    a=argparse.ArgumentParser();a.add_argument("--repo-root",type=Path,required=True);a.add_argument("--out",type=Path,required=True);x=a.parse_args();run(x.repo_root.resolve(),x.out.resolve())
