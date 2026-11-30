@@ -1,0 +1,144 @@
+{
+  "pipeline": 3131828753,
+  "job": 18482948485,
+  "execution": "2353af3a4718f106b0985274f592e330cc4a130c",
+  "report": {
+    "status": "PASS",
+    "baseline": "1c1e8609e0472ef75903bbbfb50451e2167f1ad9",
+    "candidate": "1a520ff2abfbaee355ec60c3770100eb2bebe886",
+    "frozen": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "moved_files": [
+      {
+        "old": "SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+        "oid": "def2815d6dd1dceeb3634b526b343d839cd499d7",
+        "sha256": "fbdf61a1831f252113df3dd389c67939c387e1f3d1b5ca8797c17d77755e250a",
+        "bytes": 12069,
+        "zip_entries": 6
+      },
+      {
+        "old": "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+        "oid": "80ab24f745330ed8f37bb6cfc985c60d744332aa",
+        "sha256": "02b464a59f2798c14940e70d4815c7aba76f2c059e73f41fe3f6debdff8ea098",
+        "bytes": 34375,
+        "zip_entries": 10
+      },
+      {
+        "old": "SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+        "oid": "54e88c0131d3f7a8ce4580dc24079debc0b93c30",
+        "sha256": "4f6fa10bd5f96a59393e87a153ce93a83292db40eb3edd2b9c8b08b1b4ab783d",
+        "bytes": 9857,
+        "zip_entries": 4
+      },
+      {
+        "old": "SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+        "oid": "2c05af9046ef68a6731342fe145a636737c1c0c5",
+        "sha256": "cc248d30ff63af231f865d2be8c90e028f122f20bcbc9098f5270546800bf58b",
+        "bytes": 76741,
+        "zip_entries": 13
+      },
+      {
+        "old": "SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+        "oid": "acb04b7605dc2f8f9f512dfe39c90d7b2ff4f2c1",
+        "sha256": "8cd429db053954cd19134ad125942a1f0b7f9b866824cdcfa1729225f8359e09",
+        "bytes": 15231,
+        "zip_entries": 9
+      },
+      {
+        "old": "SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+        "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+        "oid": "12359e03184bf7cbbf637957ebec3b47d7945d56",
+        "sha256": "57df39a49612201f93a90d8d19b4181de35da980c10dbce8e9c9df22704809fa",
+        "bytes": 1190122,
+        "zip_entries": 26
+      }
+    ],
+    "added_documents": [
+      "case1/research_archive/root_transfer_packages/README.md",
+      "case1/research_archive/root_transfer_packages/BATCH03_MANIFEST.json"
+    ],
+    "unchanged_other_paths": 5387,
+    "baseline_paths": 5393,
+    "candidate_paths": 5395,
+    "reference_hits": {
+      "SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ],
+      "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ],
+      "SEEDExchange_StudyA_AnnualFinalAudit_v2.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json"
+      ],
+      "SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ],
+      "SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ],
+      "SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ]
+    },
+    "limitations": [
+      "Exact recognized tracked text only, not constructed paths or embedded binary/ZIP content.",
+      "Historical references remain unchanged; current index maps old names and pinned original commit.",
+      "The only source-code references permitted are the static consolidation batch02 verifier; no scientific callsites changed."
+    ]
+  },
+  "promotion": {
+    "before": "ceaa779f9eaf98643845d463f94a6a8f9f25095e",
+    "after": "b6ec183b31bd991425087baf00ce4cd00fe64438",
+    "changed_paths": [
+      "SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+      "case1/research_archive/root_transfer_packages/BATCH03_MANIFEST.json",
+      "case1/research_archive/root_transfer_packages/README.md",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip"
+    ],
+    "pass": true
+  }
+}
