@@ -1,11 +1,11 @@
-# Consolidation freeze: read-only final consolidation acceptance gate only.
+# Owner release recorded 3fe5bc44: B43 shared annual entry qualification only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-final_acceptance_v1_verification:
+b43_shared_annual_entry_qualification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,23 +26,26 @@ final_acceptance_v1_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'cdc06d110a9863ffd8b4736597afd635d3eb213c'
+      $source = '89a5543ea49b0fdfb4eaf0233b0bf0d504fe2871'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
-      $frozen = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
-      $base = '699da4a3a8a745ef9edb6069f2825cb4989e1adc'
-      git fetch --no-tags --depth=1 origin $frozen $base
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen and baseline source fetch failed' }
-      $audit = 'case1/repository_audits/code_architecture_v1'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/final_acceptance_v1.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Acceptance syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/final_acceptance_v1.py" --repo-root . --out remote-research/final-acceptance-v1
-      if ($LASTEXITCODE -ne 0) { throw 'Final bounded consolidation gate failed' }
+      $env:MPLBACKEND = 'Agg'
+      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b43_annual_q0_qualification_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B43 shared syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/test_b43_head_q0_annual.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Original B43 plan/accounting tests failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python case1/workflows/b43_annual_q0_qualification_v1.py --repo-root . --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-shared-qualification-v1
+      if ($LASTEXITCODE -ne 0) { throw 'B43 shared sample and checkpoint qualification failed' }
   artifacts:
     when: always
-    paths: [remote-research/final-acceptance-v1/, remote-research/FINAL_ACCEPTANCE_V1.zip]
+    paths: [remote-research/b43-shared-qualification-v1/, remote-research/B43_SHARED_QUALIFICATION.zip]
     expire_in: 90 days
