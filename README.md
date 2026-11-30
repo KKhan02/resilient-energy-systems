@@ -2,7 +2,7 @@
 
 Shared solar PV, battery storage and low-voltage network feasibility for El Arenal, San Rafael, Antioquia, Colombia.
 
-**Active consolidation freeze (29 November 2026).** Scientific campaigns are paused until the owner explicitly releases the freeze. See [freeze rules](REPOSITORY_CONSOLIDATION_FREEZE.md) and [current handover](PROJECT_HANDOVER_LIVE.md). Existing source code, data and results remain at their original paths during qualification.
+**Scientific freeze released by the owner on 30 November 2026.** The bounded consolidation passed 13/13 technical gates. See [release and historical freeze policy](REPOSITORY_CONSOLIDATION_FREEZE.md) and [current handover](PROJECT_HANDOVER_LIVE.md). Existing scientific evidence remains preserved; annual production routes require qualification.
 
 ## Start here
 
@@ -15,7 +15,7 @@ Shared solar PV, battery storage and low-voltage network feasibility for El Aren
 | Continue current research | [Canonical rolling handover](PROJECT_HANDOVER_LIVE.md) |
 | Review the consolidation work | [Organization plan](case1/repository_audits/consolidation_2026-11-29/ORGANIZATION_PLAN.md), [authenticated inventory](case1/repository_audits/consolidation_2026-11-29/REPOSITORY_AUDIT.zip) |
 
-The active research branch is `sync/seedexchange-local-2026-11-17`. The protected execution branch is for approved runner jobs; do not merge its execution configuration into the research branch. The current freeze permits only consolidation-specific work and tests. Do not start historical investment sweeps or annual scientific campaigns from this README.
+The active research branch is `sync/seedexchange-local-2026-11-17`. The protected execution branch is for approved runner jobs; do not merge its execution configuration into the research branch. Scientific work has resumed within the approved scope and execution gates. Do not rerun historical investment sweeps.
 
 ## Scientific framework
 

@@ -1,6 +1,6 @@
 # Repository navigation and dependency review checkpoint
 
-30 November 2026. Active consolidation freeze. This is a current navigation and retention decision, not a new scientific result.
+30 November 2026. Scientific freeze released by explicit owner authorization. This is a navigation and retention decision, not a new scientific result.
 
 ## Use the consolidated interface
 
@@ -47,3 +47,7 @@ A clean navigable repository does not require relocating every root folder. Ever
 ## Final bounded consolidation checkpoint (30 November 2026)
 
 [Release review](repository_audits/consolidation_2026-11-29/CONSOLIDATION_RELEASE_REVIEW_2026-11-30.md), [final acceptance receipt](repository_audits/consolidation_2026-11-29/FINAL_ACCEPTANCE_V1_RECEIPT.json), [root retention ledger](repository_audits/consolidation_2026-11-29/FINAL_ACCEPTANCE_V1.zip), [complete prior B production receipt](repository_audits/consolidation_2026-11-29/PRODUCTION_B_FULL_SUBSET_V1_RECEIPT.json). All 13 technical gates passed within their defined boundaries. All 105 root items have an intentional retention disposition for this release; the earlier HOLD_FOR_REVIEW statuses remain relevant to any future migration. Owner acceptance and explicit freeze release are pending. Full-year production routes remain unqualified.
+
+## Owner release
+
+The owner accepted the bounded consolidation and authorized lifting the scientific freeze on 30 November 2026. See [current policy](../REPOSITORY_CONSOLIDATION_FREEZE.md). Earlier pending-release wording above is historical. Annual production qualification remains mandatory.

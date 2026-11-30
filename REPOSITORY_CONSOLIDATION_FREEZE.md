@@ -1,3 +1,15 @@
+# Repository-wide consolidation freeze: RELEASED
+
+**Owner explicitly accepted bounded consolidation and authorized lifting the scientific freeze on 30 November 2026.**
+
+Owner's exact authorization: "I accept the consolidation and authorize lifting the scientific freeze."
+
+The 13 technical gates passed at pipeline 3133353745. Final authenticated evidence: [receipt](case1/repository_audits/consolidation_2026-11-29/FINAL_ACCEPTANCE_V1_RECEIPT.json), [release review](case1/repository_audits/consolidation_2026-11-29/CONSOLIDATION_RELEASE_REVIEW_2026-11-30.md). The historical report records the pre-approval state; this policy supersedes that pending decision.
+
+Scientific work may resume within the [approved research scope](case1/RESEARCH_SCOPE_APPROVED_2026-11-07.md). Continue Study A closure and Study B4.3 annual workflow qualification first. Preserve original 6840 investment jobs, signed sources, numerical evidence, and separate study-specific acceptance definitions. No automatic replay of historical campaigns or changes to protected main. The protected research runner and pinned source, nonoverwrite, provenance, sample parity and failure retention gates remain mandatory. Annual production is not automatically qualified by bounded consolidation. Stage annual execution after the appropriate qualification passes. No blanket permission to alter research scope, physical assumptions or relocate evidence. C1 to 94022 before C2 alternative; exclude northern transformer.
+
+## Historical freeze text (superseded, retained verbatim)
+
 # Repository-wide consolidation freeze
 
 **ACTIVE from 29 November 2026. User instruction.** Applies to this GitLab project and all SEEDExchange workstreams and chats, on all branches. Read this file and the root handover before any new work.
