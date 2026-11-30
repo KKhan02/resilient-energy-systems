@@ -39,3 +39,7 @@
 ## Closure criterion
 
 A clean navigable repository does not require relocating every root folder. Every retained package should have a documented owner/purpose and disposition, and any actual move must preserve blob identity, manifests, references and output version semantics. The next acceptance review should distinguish intentional retention from unresolved review. Existing numerical files, historical code and manifests remain unchanged.
+
+## Qualified reporting and preservation checkpoint
+
+[Common reporting interface](workflows/COMMON_REPORTING_V1.md), [authenticated reporting tables](repository_audits/consolidation_2026-11-29/COMMON_REPORTING_V1.zip), [reporting receipt](repository_audits/consolidation_2026-11-29/COMMON_REPORTING_V1_RECEIPT.json). The three tables preserve energy, A annual AC and B sampled control as distinct evidence populations. [Frozen-tree preservation receipt](repository_audits/consolidation_2026-11-29/FROZEN_TREE_PRESERVATION_V1_RECEIPT.json) records the exact 16 relocations and eight reviewed updates; all 5,343 original tracked files are accounted for. This is not a final acceptance decision.

@@ -1,0 +1,561 @@
+{
+  "status": "PASS_FROZEN_TREE_PRESERVATION_ONLY",
+  "frozen": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "reviewed": "7fc12aecdce99c233dee730dc6010a040f75e5db",
+  "frozen_blobs": 5343,
+  "reviewed_blobs": 5422,
+  "unchanged": 5319,
+  "relocated": [
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v1.md",
+      "blob": "da10bf75f590dff521ab50a69a964800cdc34a32",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md"
+      ]
+    },
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v2.md",
+      "blob": "3088b442532d91481997d018d65550eb452bc1a7",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md"
+      ]
+    },
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v3.md",
+      "blob": "f752a9c2de1b7252447c0a3241c4c7e620a4e227",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md"
+      ]
+    },
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v4.md",
+      "blob": "ce6f09040260ea84355bbe7f9cbe432229a2f8ac",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md"
+      ]
+    },
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v5.md",
+      "blob": "7be5448a934c42b6cadf638b0ae5e7022ade1262",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md"
+      ]
+    },
+    {
+      "path": "PROJECT_HANDOVER_LIVE_v6.md",
+      "blob": "7164e562f39d01cdb974b0470cea337b674193c0",
+      "identical_paths": [
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "blob": "def2815d6dd1dceeb3634b526b343d839cd499d7",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "blob": "80ab24f745330ed8f37bb6cfc985c60d744332aa",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "blob": "54e88c0131d3f7a8ce4580dc24079debc0b93c30",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_AnnualFinalAudit_v2.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "blob": "2c05af9046ef68a6731342fe145a636737c1c0c5",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "blob": "acb04b7605dc2f8f9f512dfe39c90d7b2ff4f2c1",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+      "blob": "12359e03184bf7cbbf637957ebec3b47d7945d56",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip"
+      ]
+    },
+    {
+      "path": "SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md",
+      "blob": "32c8682e83524dc7d435dbab16f6579027f1a57f",
+      "identical_paths": [
+        "case1/research_archive/root_upload_notes/SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md"
+      ]
+    },
+    {
+      "path": "StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "blob": "22cbd291360e0d9c2488efb36be2cc302ab78ac1",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip",
+        "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/SOURCE_StudyA_A0_106039_Sequenced_Trial_v1.zip"
+      ]
+    },
+    {
+      "path": "StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "blob": "9c31d665b11aac7ab5600a147dc844a3e47d8278",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip"
+      ]
+    },
+    {
+      "path": "nine_house_results.zip",
+      "blob": "f2c7b8e077497d4bc3b755d3022d47efad907e9d",
+      "identical_paths": [
+        "case1/research_archive/root_transfer_packages/nine_house_results.zip"
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "path": "PROJECT_HANDOVER_LIVE.md",
+      "old_blob": "5b7cb9752dbe509d60e8d7beb0999c50254d3d27",
+      "new_blob": "bedb2b8adf3cb3cf7eadaced1c7d96c6a3b31ecb"
+    },
+    {
+      "path": "README.md",
+      "old_blob": "a88bc6cec5fb995acf43f54148141c7eca6b9c39",
+      "new_blob": "b2b2e7e55fbce7d2ff7e612dee3747b78f3aca23"
+    },
+    {
+      "path": "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+      "old_blob": "d03f4ebf666daaebd0b81f30df9d6bdf336d9ab9",
+      "new_blob": "0f4f0f86586b455e8e6083d063d9e203d2002dd6"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/audit_code.py",
+      "old_blob": "2c0bc2a4529b4204e90efe070fc0cc53c118dfb9",
+      "new_blob": "ae328e682dc36ab25fb6d3f3d918473d668ffa8e"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/test_audit_code.py",
+      "old_blob": "12058c8eafe578d9e2053fe723eb4bab0d9b3da9",
+      "new_blob": "af99a45a1d55ef583b4f38cd54969e754c948926"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+      "old_blob": "f9d48840bc1019891c243a57704bf7d3dc953398",
+      "new_blob": "6c4449eb21c5d989152a21f75b643223fc658f74"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+      "old_blob": "669e95488d2cbcd118266445ca0d3a8c0517b1c9",
+      "new_blob": "47d8378e4aec352bafad1719299697a906dd2ee6"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md",
+      "old_blob": "35fa014cf3c9115491a54e6919c04b30deb54b63",
+      "new_blob": "a44205b4e98930c69c3cb7049b825990132decdb"
+    }
+  ],
+  "added": [
+    {
+      "path": "REPOSITORY_CONSOLIDATION_FREEZE.md",
+      "blob": "7370f758e3ef37f2bf8245d4fe1444bbe1488b3a"
+    },
+    {
+      "path": "case1/MODEL_ENTRY_POINTS.md",
+      "blob": "1b10da2561104967999a38a33e39df4a2789955c"
+    },
+    {
+      "path": "case1/REPOSITORY_NAVIGATION.md",
+      "blob": "12de35fc25b1f76178a6dcfb5df68bc1b8798cda"
+    },
+    {
+      "path": "case1/core/README.md",
+      "blob": "6797f8b2dff9eed3520bdf54bf7ffa09ab5937e9"
+    },
+    {
+      "path": "case1/core/__init__.py",
+      "blob": "7df4bf53c0d999975d8f05aa1b2fa089c1184549"
+    },
+    {
+      "path": "case1/core/a_adapter.py",
+      "blob": "4da70d59eb04aadcd7904d22ec032098e099a8d0"
+    },
+    {
+      "path": "case1/core/ac_point.py",
+      "blob": "71c4fdd3f1dc077da1a164bc97acca01e7fce3c3"
+    },
+    {
+      "path": "case1/core/b_adapter.py",
+      "blob": "9d20cae6d0e553317b258de03cfb4f96702dcb3d"
+    },
+    {
+      "path": "case1/core/energy_interface.py",
+      "blob": "166ae36c8f4e3812ec5e9915935901c4402c555d"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/README.md",
+      "blob": "9d8d4dbfeb7fd70ef499bdbd0b07e82e99b3a48e"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/a_adapter.py",
+      "blob": "250dd45570c7f9eadcb2852a238c8b74f9c50462"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/ac_point.py",
+      "blob": "71c4fdd3f1dc077da1a164bc97acca01e7fce3c3"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/test_ac_point.py",
+      "blob": "8ea168a7504196ecc0431f0060c964da1290454b"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/verify_archived_a.py",
+      "blob": "0cc669780877315dbbe588d5f6b2fd195141f876"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/ac_candidate/verify_archived_b42.py",
+      "blob": "4bafe0ba06c8a5be8f3a9d4bc19867838abfb82f"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/audit_repository.py",
+      "blob": "2a94af7949747bafc17bf4b0ac6ede0a3bfad2ed"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/dependency_ledger_v1.py",
+      "blob": "129f3bdbbb45eb80d61f9ce438ee8f4af4b0207a"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/README.md",
+      "blob": "e78296a68bd52ffb6d4748e41eac971c94824d1c"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/energy_interface.py",
+      "blob": "166ae36c8f4e3812ec5e9915935901c4402c555d"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_archived_a_integration.py",
+      "blob": "787a4c23734852277f99894f9527256fc6f9d742"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_archived_integration.py",
+      "blob": "81c326346f64a4b7cbd4d87bd4c3b91b1ae287e1"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_common_reporting_v1.py",
+      "blob": "4ed4d7123925b8c1610421ca7fc6a63a6397ad81"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_energy_interface.py",
+      "blob": "8e0d1d4a7a505660856def183f313b6e41a856b6"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_integrated_replay.py",
+      "blob": "ed4a2edea4b6011566f1048e49abc13c926054b6"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_production_execution_v1.py",
+      "blob": "02cf477132410722659e7cabe19a7d6811e2d768"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_production_plan_v1.py",
+      "blob": "5dafeb7e8ae99d458dfa49a22593e4a51321cddf"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_teaching_notebooks.py",
+      "blob": "a1c899a721279dffc06a649cd68721d8fcc7c410"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/qualify_and_plan.py",
+      "blob": "9ce79a0f5d7b3de659941e82d84d9c4cb67b3712"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/verify_relocation_batch01.py",
+      "blob": "1155c4ca706aec670a67f40596ba7710f1f977f1"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+      "blob": "c1fdcde1aadb9090b9c31dfa900c43405d5b6d65"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/verify_relocation_batch03.py",
+      "blob": "c2f3db91fd04c6ab34e54daa407344423e069356"
+    },
+    {
+      "path": "case1/repository_audits/code_architecture_v1/verify_relocation_batch04.py",
+      "blob": "5cda8d033308a527e0fbdc2dcc10dc5d7bec51fa"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/AC_ARCHIVED_ATTEMPT01_SOURCE_RECEIPT.json",
+      "blob": "e15aebf27aaefec24c7bdb7afa7bb67a216dd49d"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/AC_ARCHIVED_A_RECEIPT.json",
+      "blob": "281a7b645043a5bbaa2b366a90c6f3bc5f4dfc32"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/AC_ARCHIVED_B42_RECEIPT.json",
+      "blob": "22f5b92edcb481bfd0590d141a5b5e3808d0e20c"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/AC_FIXTURE_RECEIPT.json",
+      "blob": "5239441ef299e189dd591ee10fd401ef31b2d87b"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/BATCH01_PROMOTION_RECEIPT.json",
+      "blob": "52b7c0fde9c45931265334a9b15f2693a6387f62"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+      "blob": "6ddebc98efb3ac249e89ccd61b705574fdb04ce7"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/BATCH03_PROMOTION_RECEIPT.json",
+      "blob": "da2b7936e14b40c180d758d2f53d1d3d011c88c7"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/BATCH04_PROMOTION_RECEIPT.json",
+      "blob": "e003df3af58d7ae4707a7996d937453d84fa4d3c"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/COMMON_REPORTING_V1.zip",
+      "blob": "87581e626ae12a21fef839cf3cab6dfc0e7f8d23"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/COMMON_REPORTING_V1_RECEIPT.json",
+      "blob": "4a36d61a7b1fcd7e6e890cb0e3a85835a3d74bb5"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/DEPENDENCY_LEDGER.zip",
+      "blob": "d1acc908cdc7506e4617149513431dd3e196e398"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/DEPENDENCY_LEDGER_V1.md",
+      "blob": "7c2aded921c7e0d96c51b2991b6d30dbc7879cbd"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/DEPENDENCY_LEDGER_V1_RECEIPT.json",
+      "blob": "6c500c8000bc5bcdc0de97e0799b1dd3d19e3f74"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/ENERGY_INTERFACE_RECEIPT.json",
+      "blob": "175f32ce07e10f9d5cf94f9603c54de15f4f2b6e"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/INTEGRATED_ARCHIVED_RECEIPT.json",
+      "blob": "ee481d263f9e3b47b0e4bda7fd44f5529839e575"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/INTEGRATED_A_RECEIPT.json",
+      "blob": "66d6b7b0adbd7cbc07a024a5d0fec5d6af53a544"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/INTEGRATION_RECEIPT.json",
+      "blob": "844e4de522cd94e45c1cd3a96f51559e0a3fff29"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/ORGANIZATION_PLAN.md",
+      "blob": "534dedbee73349e24e12074e450dcfc1753cc6cf"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/PRODUCTION_EXECUTION_V1_RECEIPT.json",
+      "blob": "8c3d80497f9d52a44487cb049fcd668aebce26af"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/PRODUCTION_MIGRATION_PLAN.md",
+      "blob": "15cde783730a3f4b96f5e5fb2e7c038bf0218ffd"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/PRODUCTION_PLAN_V1_RECEIPT.json",
+      "blob": "59f55a7e0a612acc8435e470dbabb17278b087a7"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/RELOCATION_REVIEW.zip",
+      "blob": "6560402e976a8f4fcb4cdec9b5e5161bb30890a1"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/RELOCATION_REVIEW_RECEIPT.json",
+      "blob": "36945a96e1fffe5c583a383b27fdd00bb6f2021d"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/REPOSITORY_AUDIT.zip",
+      "blob": "b1e56e257d157d8b32454827e94499179e4b5159"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/RUNNER_RECEIPT.json",
+      "blob": "508bd223f854b8e73729cb0402f71bb1e5ace9e3"
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/TEACHING_RECEIPT.json",
+      "blob": "3793f9a4ba30deedd7a1b03d0bb694d0e8421c1c"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/MIGRATION_MANIFEST.json",
+      "blob": "ca087a0e25675be01ce57ff7f72727f1b7bc556d"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+      "blob": "da10bf75f590dff521ab50a69a964800cdc34a32"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+      "blob": "3088b442532d91481997d018d65550eb452bc1a7"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+      "blob": "f752a9c2de1b7252447c0a3241c4c7e620a4e227"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+      "blob": "ce6f09040260ea84355bbe7f9cbe432229a2f8ac"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+      "blob": "7be5448a934c42b6cadf638b0ae5e7022ade1262"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+      "blob": "7164e562f39d01cdb974b0470cea337b674193c0"
+    },
+    {
+      "path": "case1/research_archive/handover_snapshots/README.md",
+      "blob": "1018ffb80753770c3a304cf8b296a859c2546a1b"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/BATCH03_MANIFEST.json",
+      "blob": "877b39b53725ce28b15f3d6c89be2d760498c13f"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/BATCH04_MANIFEST.json",
+      "blob": "5ae6071e9bdbb78e4c154d6593aa5739c52c5a95"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/README.md",
+      "blob": "2ec759a3f5e8b468288f0cb2087141cef5eede9d"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "blob": "def2815d6dd1dceeb3634b526b343d839cd499d7"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "blob": "80ab24f745330ed8f37bb6cfc985c60d744332aa"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "blob": "54e88c0131d3f7a8ce4580dc24079debc0b93c30"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "blob": "2c05af9046ef68a6731342fe145a636737c1c0c5"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "blob": "acb04b7605dc2f8f9f512dfe39c90d7b2ff4f2c1"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+      "blob": "12359e03184bf7cbbf637957ebec3b47d7945d56"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "blob": "22cbd291360e0d9c2488efb36be2cc302ab78ac1"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "blob": "9c31d665b11aac7ab5600a147dc844a3e47d8278"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/nine_house_results.zip",
+      "blob": "f2c7b8e077497d4bc3b755d3022d47efad907e9d"
+    },
+    {
+      "path": "case1/research_archive/root_upload_notes/BATCH02_MANIFEST.json",
+      "blob": "64bef3af049380747b3496a228438dadae8b29f7"
+    },
+    {
+      "path": "case1/research_archive/root_upload_notes/README_2026-11-07.md",
+      "blob": "a88bc6cec5fb995acf43f54148141c7eca6b9c39"
+    },
+    {
+      "path": "case1/research_archive/root_upload_notes/SEEDExchange_WP1_94022_AC_feedback_result_audit_2026-11-04.md",
+      "blob": "32c8682e83524dc7d435dbab16f6579027f1a57f"
+    },
+    {
+      "path": "case1/teaching/01_PyPSA_Model.ipynb",
+      "blob": "0a759435a0ff6b94add91b5a9fd3d0af26bed0b0"
+    },
+    {
+      "path": "case1/teaching/02_Pandapower_Model.ipynb",
+      "blob": "e8a84e9420240d655a1609e7339495a484189407"
+    },
+    {
+      "path": "case1/teaching/03_Integrated_Model.ipynb",
+      "blob": "d830202658b697b8314e7a7ac63b7a1d357625fe"
+    },
+    {
+      "path": "case1/teaching/README.md",
+      "blob": "08cb95fdadb9e3089119d31ec98ed2fbbc17f68f"
+    },
+    {
+      "path": "case1/workflows/COMMON_REPORTING_V1.md",
+      "blob": "7bddf5a0a00dd4ca7c0f0ef92859f5fe0a0641ad"
+    },
+    {
+      "path": "case1/workflows/PRODUCTION_EXECUTION_V1.md",
+      "blob": "eb8355338a1f1661a4bd976a77010e2b54d9123c"
+    },
+    {
+      "path": "case1/workflows/PRODUCTION_PLAN_V1.md",
+      "blob": "bba637973639e8381dffe03456fda3ddba9bb9fb"
+    },
+    {
+      "path": "case1/workflows/__init__.py",
+      "blob": "9877879228f4e343cc5f7bc980756caaf84d3f90"
+    },
+    {
+      "path": "case1/workflows/common_reporting_v1.py",
+      "blob": "c925d147b2aba86afff7495e015e7e4f8f35b39e"
+    },
+    {
+      "path": "case1/workflows/integrated_replay.py",
+      "blob": "59e080095e16de9eb9e0ea72b8aac5e0784aa9fe"
+    },
+    {
+      "path": "case1/workflows/production_entrypoints_v1.json",
+      "blob": "c5b801b85ecd8d7ff32bb56bde865bd69a4e7183"
+    },
+    {
+      "path": "case1/workflows/production_execution_v1.py",
+      "blob": "dd5e036cf484d738cbedd9b70306a1db17663f3b"
+    },
+    {
+      "path": "case1/workflows/production_plan_v1.py",
+      "blob": "0f7e250c7ad108f8c7e4b9cd77566e051a698e82"
+    },
+    {
+      "path": "case1/workflows/teaching_fixture.py",
+      "blob": "7de2cee98c26858f043a5896a1c3941dee8d470b"
+    }
+  ],
+  "original_readme_archived_exact": "case1/research_archive/root_upload_notes/README_2026-11-07.md",
+  "documentation_append_only": [
+    "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+    "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+    "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+    "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md"
+  ],
+  "rolling_handover_prepend_only": true,
+  "audit_code_review": "Scope argument added for whole-repository AST audit; corresponding test added. No scientific model source changed.",
+  "limitations": [
+    "Git blob comparison of tracked files only, not untracked local files or external LFS payloads.",
+    "Preservation check is not numerical or final repository acceptance.",
+    "16 missing original paths match identical archived blobs; other modifications limited to reviewed documentation and audit tooling."
+  ]
+}
