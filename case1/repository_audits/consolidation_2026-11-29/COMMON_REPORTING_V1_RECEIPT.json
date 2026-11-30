@@ -1,0 +1,61 @@
+{
+  "pipeline": 3133167912,
+  "job": 18493325996,
+  "source": "86f6fb4f9a3b61f03b78034871c079951653be32",
+  "execution": "8871137235579207768b28ca6146fc1394dbcac4",
+  "comparison_base": "eaa1ad0699fc8bc1f16bd40f52b14a278fb5b4d9",
+  "prepromotion_sync": "24d5da75885424914c8db84e4ed8e541972120e8",
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_common_reporting_v1.py",
+      "sha256": "290df1455bfd24fc17cc1a072f860acff5e726face8c22bd1eccb3738c6f7886",
+      "blob_id": "4ed4d7123925b8c1610421ca7fc6a63a6397ad81",
+      "size": 2777
+    },
+    {
+      "path": "case1/workflows/COMMON_REPORTING_V1.md",
+      "sha256": "8c44affa6c179b73762a08bf4a70949e6d433db52ce9665b91bd90fdecb68cad",
+      "blob_id": "7bddf5a0a00dd4ca7c0f0ef92859f5fe0a0641ad",
+      "size": 868
+    },
+    {
+      "path": "case1/workflows/common_reporting_v1.py",
+      "sha256": "e9021fe9633896e4270b8d4640972339140d186ffcabac042c234b3a646cf456",
+      "blob_id": "c925d147b2aba86afff7495e015e7e4f8f35b39e",
+      "size": 10100
+    }
+  ],
+  "report": {
+    "status": "PASS_ARCHIVED_REPORTING_ONLY",
+    "counts": {
+      "annual_energy_evidence.csv": 21,
+      "annual_ac_evidence.csv": 3,
+      "sampled_control_evidence.csv": 60
+    },
+    "output_sha256": {
+      "annual_energy_evidence.csv": "6c3b55016f0f312ca9aaee4f25141e27571035321b380edaf65536c59e1e9876",
+      "annual_ac_evidence.csv": "73d95a27b3d2eab5782b92ba22c0eda0f6b999140241a765b939693dbd9a1f63",
+      "sampled_control_evidence.csv": "874b108a9c745e0198986347b35c3358fb8c37e12cc01b54fbb1ebec41945468"
+    },
+    "annual_ac_study_B": false,
+    "new_LP_solves": 0,
+    "new_AC_solves": 0,
+    "scientific_execution_authorized": false,
+    "limitations": [
+      "Source metrics copied without recomputation or annualization of sampled points.",
+      "A and B EFC definitions differ and occupy separate fields; blank means unavailable in the selected source summary, not zero.",
+      "B4 energy and B42 aggregated control samples are separate scopes, not a joined annual case-level AC conclusion.",
+      "No new plots or scientific comparisons; coverage restricted to signed source subsets."
+    ]
+  },
+  "archive": {
+    "path": "case1/repository_audits/consolidation_2026-11-29/COMMON_REPORTING_V1.zip",
+    "sha256": "19f6ff48acff85ac4904bd5a42c3bc8d1b6ece49f2c1acb53e4f7aa52780c7d3",
+    "size": 6072,
+    "trace_chunks": 3,
+    "crc_checked_members": 4,
+    "upload_confirmed": true,
+    "transport": "Ordered trace recovery; all four members CRC and sizes verified; CSV record counts matched receipt; Git SHA readback required"
+  },
+  "promotion_scope": "Archived reporting only; not annual AC qualification."
+}
