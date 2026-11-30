@@ -6,6 +6,7 @@ existing evidence and prepares a blocked future execution plan.
 """
 import argparse,ast,csv,hashlib,io,json,re,zipfile
 from pathlib import Path,PurePosixPath
+from datetime import datetime
 
 AUDIT="case1/repository_audits/consolidation_2026-11-29/"
 STUDY_B="case1/studies/SEEDExchange_StudyB_Integration_v1/"
@@ -28,6 +29,11 @@ A_CASES={
  "A0_106039_min_cost_ref_mapped_optimized_pf098_length10_annual8760",
  "A1_94022_ss90_ref_mapped_optimized_pf095_length16_annual8760",
  "A1_85398_ss90_ref_mapped_optimized_pf100_length13_annual8760",
+}
+A_SUMMARY_HASHES={
+  "A0_106039_min_cost_ref_mapped_optimized_pf098_length10_annual8760": "ae55518100e5e4b3f0a811c138b11be722fbdc1f0ea173c805968db1a177a674",
+  "A1_94022_ss90_ref_mapped_optimized_pf095_length16_annual8760": "61bc2f581d54d7a59365bd7cfafb9c5347857eb4b1be5c5ba0e5ebdab9e89dcb",
+  "A1_85398_ss90_ref_mapped_optimized_pf100_length13_annual8760": "f51d99273023a41bda975fc3f07beb1829d62ad129c03baa01180f59a25e19ad"
 }
 ANNUAL_B=STUDY_B+"outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
 CONTROL_B=STUDY_B+"outputs/b42_2026-11-29/B42_COMPACT.zip"
@@ -77,7 +83,7 @@ def read_a(root,scenario,hours):
     ep=PV_A+"energy_"+case.split("_mapped_")[0]+"/"
     ap=PV_A+"annual_ac_replays_v1/"+case+"/"
     # Summaries are also pinned by the original integration source commit.
-    sm=read_json(root,ap+"ac_summary.json")
+    sm=read_json(root,ap+"ac_summary.json",A_SUMMARY_HASHES[case])
     em=read_json(root,ep+"energy_manifest.json",sm["energy_manifest_sha256"])
     require(sm["hours"]==8760 and sm["dispatch"]=="optimized" and sm["topology"]=="mapped","A scope")
     require(em["status"]=="FULL_8760H_PYPSA_FIXED_HARDWARE_NOT_AC_VALIDATED" and em["assumptions"]["soc_min_physical"]==.20 and em["assumptions"]["export_policy"]=="zero","A energy scope")
@@ -117,7 +123,7 @@ def read_b(root,scenario,hours,policy):
     for i in hours:
         r=selected[i]
         require(abs(float(e[i]["inverter_ac_kw"])-float(r["inverter_p_kw"]))<=1e-8,"B dispatch linkage")
-        require(e[i]["timestamp_lst"].replace("T"," ")==r["timestamp"].replace("T"," "),"B timestamp linkage")
+        require(datetime.fromisoformat(e[i]["timestamp_lst"])==datetime.fromisoformat(r["timestamp"]),"B timestamp linkage")
     first=selected[hours[0]]
     return dict(case_id=scenario["case_id"],run_id=h["run_id"],members=h["members"].split(";"),
         hardware={k:h[k] for k in ("panels","battery_modules","battery_power_dc_kw","inverter_kva","transformer_kva","loading_pu")},
