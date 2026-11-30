@@ -1,0 +1,29 @@
+{
+  "pipeline": 3131356449,
+  "job": 18479472248,
+  "source": "e31c4e9c8aaa42de5bfa7708893bc8a02e95d7b8",
+  "execution": "c905d17ad7dd1e8c2de2090bd8a45ebbb4eaa3e7",
+  "report": {
+    "status": "PASS",
+    "canonical_identity_checks": 3,
+    "paired_hours": {
+      "A_V6": 24,
+      "B42_Q0": 24
+    },
+    "max_numeric_deltas": {
+      "A_V6": 0,
+      "B42_Q0": 0
+    },
+    "synthetic_lp_solves": 3,
+    "new_annual_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "files": {
+      "study_a_fixture.csv": "45a758877382abe3dd0e63579c070b42a92184e70a9bf7d4d68c8f2b47e4163c",
+      "study_b_fixture.csv": "863267b6419d9524bdf9e95d053e92b91fbf217d5cd8767f8b2b1bccdb9ce4b5"
+    },
+    "limitations": [
+      "Synthetic integration only. Archived A and B measurement/control parity previously qualified on bounded subsets.",
+      "B workflow Q0 only. B42 controller remains legacy. No production callsite modifications."
+    ]
+  }
+}
