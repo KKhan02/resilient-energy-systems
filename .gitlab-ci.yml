@@ -1,11 +1,11 @@
-# Consolidation freeze: bounded teaching notebook code-cell verification only.
+# Consolidation freeze: historical root evidence relocation and transfer archive preflight only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-teaching_notebook_verification:
+root_evidence_batch02_verification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ teaching_notebook_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'c4c0feecac06f6d132139eb2980f600713e2f060'
+      $source = '28fd49a309c1d0194fef6eb7158a56a1a561ebb6'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -35,12 +35,17 @@ teaching_notebook_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/teaching_fixture.py "$audit/test_teaching_notebooks.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Teaching fixture syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/test_teaching_notebooks.py" --out remote-research/teaching-notebook-verification
-      if ($LASTEXITCODE -ne 0) { throw 'Teaching notebook code-cell gate failed' }
+      $base = 'c4c0feecac06f6d132139eb2980f600713e2f060'
+      $candidate = '455d6211460bd3483df8ff958e99e98890630c97'
+      $frozen = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
+      git fetch --no-tags --depth=2 origin $base $candidate $frozen
+      if ($LASTEXITCODE -ne 0) { throw 'Relocation source fetch failed' }
+      $audit = 'case1/repository_audits/code_architecture_v1'
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/verify_relocation_batch02.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Relocation verification syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/verify_relocation_batch02.py" --repo-root . --out remote-research/root-evidence-batch02
+      if ($LASTEXITCODE -ne 0) { throw 'Root evidence relocation gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/teaching-notebook-verification/]
+    paths: [remote-research/root-evidence-batch02/]
     expire_in: 90 days
