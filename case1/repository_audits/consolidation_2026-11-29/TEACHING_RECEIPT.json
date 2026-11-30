@@ -1,0 +1,29 @@
+{
+  "pipeline": 3131474423,
+  "job": 18480278066,
+  "source": "c4c0feecac06f6d132139eb2980f600713e2f060",
+  "execution": "7a4099e3156f990e42cf4179b25a89b82a95ff4c",
+  "report": {
+    "status": "PASS",
+    "notebooks": [
+      {
+        "file": "01_PyPSA_Model.ipynb",
+        "code_cells": 5,
+        "sha256": "f2b9f5f7c66393c57d47b97148c60a8efe6758253bd24ba58bf5d36a5d59927f"
+      },
+      {
+        "file": "02_Pandapower_Model.ipynb",
+        "code_cells": 3,
+        "sha256": "e251b05802822638101dc1f36e250cc0a55e83347602cc3d3e8f04c131c86b7f"
+      },
+      {
+        "file": "03_Integrated_Model.ipynb",
+        "code_cells": 3,
+        "sha256": "7e2f452eb06ba8b76d02fa775f73254df7f5110f941f8dec27678032fa187da7"
+      }
+    ],
+    "execution": "Code cells executed as Python in independent namespaces, noninteractive Agg; not a Jupyter rendering test",
+    "new_annual_LP_solves": 0,
+    "new_annual_AC_solves": 0
+  }
+}
