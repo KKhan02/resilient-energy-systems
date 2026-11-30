@@ -2,6 +2,11 @@
 
 **Source reference:** frozen research snapshot bdf020489d8205c35f5351feea60d91ecc8d1c8a, with current paths retained during consolidation. This is a reading guide, not a new model or an execution instruction.
 
+
+## Current shared-core entry points (30 November 2026)
+
+The original physical and optimization equations remain at their signed paths below. The consolidated interface lives in [core](core/README.md), with [energy_interface.py](core/energy_interface.py), [ac_point.py](core/ac_point.py), [Study A compatibility](core/a_adapter.py) and [Study B controller compatibility](core/b_adapter.py). [integrated_replay.py](workflows/integrated_replay.py) joins the energy and AC stages for bounded replay. The synthetic integrated qualification passed 48/48 comparisons; archived B42 integrated qualification is running. Existing production campaign callsites remain unchanged. The freeze prohibits new science. Read [teaching notebooks](teaching/README.md) in order for a short executable demonstration; their code-cell gate is pending.
+
 ## 1. Physical system and research question
 
 Household electricity demand varies hourly. Solar PV produces energy on the DC side; a DC-coupled battery stores surplus energy. The inverter supplies the AC network. The grid supplies the deficit. We study which shared hardware and schedule are economically promising, and whether the physical network can carry those injections without voltage or thermal violations.

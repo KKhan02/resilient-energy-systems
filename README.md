@@ -9,7 +9,8 @@ Shared solar PV, battery storage and low-voltage network feasibility for El Aren
 | Purpose | Read or open |
 |---|---|
 | Understand the research question and boundaries | [Approved research scope](case1/RESEARCH_SCOPE_APPROVED_2026-11-07.md) |
-| Understand PyPSA, pandapower and their integration | [Model and source navigation](case1/MODEL_ENTRY_POINTS.md) |
+| Understand PyPSA, pandapower and their integration | [Model and source navigation](case1/MODEL_ENTRY_POINTS.md), [three teaching notebooks](case1/teaching/README.md) |
+| Locate the consolidated model | [Shared numerical core](case1/core/README.md), [bounded integrated replay](case1/workflows/integrated_replay.py) |
 | Explain the research results to the group | [Professor walkthrough](case1/professor_walkthrough/README.md), [figure index](case1/professor_walkthrough/FIGURE_INDEX.csv) |
 | Continue current research | [Canonical rolling handover](PROJECT_HANDOVER_LIVE.md) |
 | Review the consolidation work | [Organization plan](case1/repository_audits/consolidation_2026-11-29/ORGANIZATION_PLAN.md), [authenticated inventory](case1/repository_audits/consolidation_2026-11-29/REPOSITORY_AUDIT.zip) |
