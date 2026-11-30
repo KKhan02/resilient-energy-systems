@@ -1,0 +1,5 @@
+# N5 complete annual matched comparison | 30 November 2026
+
+All eight case archives independently recovered, verified and committed. 70,080 converged and passing hours; 112 signed sample comparisons; identical trajectory SHA 63ea31041ed0879bbe78c1245bbf55ff17986c91bc7636731219ca4bd558136a. No new LP. See individual B43_Q0_01 through 08 receipts. Historical failed jobs 04/05 recovered by retry; arbitrary interrupted-job recovery remains unqualified.
+
+STAR consistently improves minimum voltage and reduces loss; MST reduces modeled conductor length 16.396%. Both pass every hour. Under identical installed unit cable cost and equal other infrastructure costs, break-even annualized cost per saved meter is listed in the paired contrasts. 5 kVA passes all cases and has lower modeled DER+electricity costs than 10 kVA; original assumed no-load loss 30 vs60 W explains much of the difference, not vendor evidence. Neither topology nor rating is a field-certified final design. Costs exclude infrastructure and loss-integrated redispatch. Reference/severe jointly vary PF and route factor. Stage26 figures pending runner generation and visual verification.
