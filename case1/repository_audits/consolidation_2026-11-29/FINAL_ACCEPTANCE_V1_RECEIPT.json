@@ -1,0 +1,95 @@
+{
+  "pipeline": 3133353745,
+  "job": 18494818573,
+  "source": "cdc06d110a9863ffd8b4736597afd635d3eb213c",
+  "execution": "705cbdc4bc9b7ddddbaa3511f5b7510df6101a43",
+  "comparison_base": "699da4a3a8a745ef9edb6069f2825cb4989e1adc",
+  "prepromotion_sync": "c4efed8619fabf4fcf1cd01bd318814edf818cdd",
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/final_acceptance_v1.py",
+      "sha256": "e2faf1cbe70bf20820223860f19f029a3cd0c7ca6ef40be0a2c0c4d15869b7ae",
+      "blob_id": "d4e7bd771b08aad76ce9e7127be4655ea665f3da",
+      "size": 17935
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/FINAL_ACCEPTANCE_V1.md",
+      "sha256": "6131cdbd727c7e9736431f348f64530f3cb4b281f62aad325c56ee73de639749",
+      "blob_id": "2f5adb22f11fc8c6ef8b4489599a1f2cbdc38982",
+      "size": 3103
+    }
+  ],
+  "report": {
+    "status": "PASS_BOUNDED_CONSOLIDATION_REVIEW_ONLY",
+    "frozen": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "source": "cdc06d110a9863ffd8b4736597afd635d3eb213c",
+    "base": "699da4a3a8a745ef9edb6069f2825cb4989e1adc",
+    "frozen_blobs": 5343,
+    "reviewed_blobs": 5429,
+    "unchanged_original": 5319,
+    "relocated_exact": 16,
+    "modified_reviewed": 8,
+    "unpreserved_original": 0,
+    "root_items": 105,
+    "root_retained": 105,
+    "root_roles": {
+      "UNRESOLVED_PLACEHOLDER": 1,
+      "REPOSITORY_CONTROL": 2,
+      "SOURCE_INPUT": 1,
+      "ACTIVE_SOURCE": 1,
+      "LIVE_DOCUMENTATION": 2,
+      "HISTORICAL_DOCUMENTATION": 6,
+      "LIVE_POLICY": 1,
+      "HISTORICAL_AUDIT_TOOL": 1,
+      "STUDY_A_MIXED_PACKAGE": 1,
+      "HISTORICAL_RECOVERY_TOOL": 1,
+      "HISTORICAL_INPUT_AUDIT": 1,
+      "STUDY_A_EVIDENCE_PACKAGE": 59,
+      "HISTORICAL_EXTRACTION_TOOL": 1,
+      "TRANSFER_ARCHIVE": 16,
+      "DYNAMIC_VERSION_NAMESPACE": 2,
+      "UNIQUE_NUMERICAL_EVIDENCE": 1,
+      "RECOVERY_EVIDENCE": 4,
+      "HISTORICAL_PACKAGE": 1,
+      "ACTIVE_RESEARCH": 1,
+      "HISTORICAL_COLLECTION_TOOL": 1,
+      "HISTORICAL_POSTPROCESS": 1
+    },
+    "move_authorized": 0,
+    "receipts_checked": 17,
+    "archive_members": {
+      "REPOSITORY_AUDIT.zip": 11,
+      "RELOCATION_REVIEW.zip": 6,
+      "DEPENDENCY_LEDGER.zip": 8,
+      "COMMON_REPORTING_V1.zip": 4,
+      "FULL_B_PRODUCTION.zip": 4
+    },
+    "registry_sources": 9,
+    "core_sources": 5,
+    "pinned_receipts": 5,
+    "notebooks": 3,
+    "navigation_links_checked": 95,
+    "root_retention_sha256": "73a931295c84d7d359205ee0c7fa8c374d1ad62c6ad284a73df074bb336b5a77",
+    "new_LP_solves": 0,
+    "new_AC_solves": 0,
+    "scientific_execution_authorized": false,
+    "freeze_release_authorized": false,
+    "limitations": [
+      "Root disposition is intentional retention, not complete dynamic dependency resolution or permission to move. 135 skipped text files and 255 individually unreviewed scripts from dependency scan remain outside active migration scope.",
+      "No full-year production AC, annual causal or investment orchestration, feedback migration, four-house investment or Study C qualification.",
+      "Only tracked Git objects verified, not untracked local files or external LFS payloads.",
+      "Earlier small A production job raw artifacts not independently retrieved; receipt and signed sources preserved.",
+      "Notebook code cells passed earlier; visual Jupyter rendering not checked."
+    ]
+  },
+  "archive": {
+    "path": "case1/repository_audits/consolidation_2026-11-29/FINAL_ACCEPTANCE_V1.zip",
+    "sha256": "85bfa9a1d80c398a39cc33c84f15594ef9857dd2ae13c39e2f095255c52b8aee",
+    "size": 6258,
+    "trace_chunks": 3,
+    "crc_checked_members": 2,
+    "upload_confirmed": true,
+    "transport": "Ordered trace recovery; two members CRC and sizes verified; 105 retention records matched receipt; Git SHA readback required"
+  },
+  "promotion_scope": "Bounded consolidation technical acceptance only; owner review and freeze release still pending."
+}
