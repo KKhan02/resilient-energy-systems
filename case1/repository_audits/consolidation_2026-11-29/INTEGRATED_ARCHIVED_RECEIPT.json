@@ -1,0 +1,23 @@
+{
+  "pipeline": 3131460926,
+  "job": 18480176804,
+  "source": "14d2192c72c5e1f0ba4e23f62e7c3da1eea31a7d",
+  "execution": "90bb3954f4a878bd0731f6b4f9059178677759f8",
+  "report": {
+    "status": "PASS",
+    "archived_config_hours": 24,
+    "network_placement_hours": 72,
+    "policy_points": 360,
+    "max_signed_delta": 1.0696794561226852e-9,
+    "annual_input_trajectories": 18,
+    "annual_input_hours": 157680,
+    "table_sha256": "b15a0f439fcf805ac30b59db3f4cb6569b792d26de10a3cbed70ae61f611d080",
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "limitations": [
+      "Selected Study B archived subset only; complete B42 matrix not replayed.",
+      "B42 original scoring and controller reused through explicit common measurement adapter; no new policy.",
+      "No annual AC, optimization, or production workflow changes."
+    ]
+  }
+}
