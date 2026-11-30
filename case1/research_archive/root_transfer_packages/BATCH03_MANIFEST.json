@@ -1,0 +1,188 @@
+{
+  "baseline": "1c1e8609e0472ef75903bbbfb50451e2167f1ad9",
+  "frozen_source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "review_receipt": "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+  "files": [
+    {
+      "old": "SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_106039_SOC_Shift_Trial_v1.zip",
+      "oid": "def2815d6dd1dceeb3634b526b343d839cd499d7",
+      "sha256": "fbdf61a1831f252113df3dd389c67939c387e1f3d1b5ca8797c17d77755e250a",
+      "bytes": 12069,
+      "zip_entries": 6,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "old": "SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_ACAware_106039_Validated_2026-11-16.zip",
+      "oid": "80ab24f745330ed8f37bb6cfc985c60d744332aa",
+      "sha256": "02b464a59f2798c14940e70d4815c7aba76f2c059e73f41fe3f6debdff8ea098",
+      "bytes": 34375,
+      "zip_entries": 10,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "old": "SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_AnnualFinalAudit_v2.zip",
+      "oid": "54e88c0131d3f7a8ce4580dc24079debc0b93c30",
+      "sha256": "4f6fa10bd5f96a59393e87a153ce93a83292db40eb3edd2b9c8b08b1b4ab783d",
+      "bytes": 9857,
+      "zip_entries": 4,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "old": "SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_FinalIndependentReview_2026-11-16.zip",
+      "oid": "2c05af9046ef68a6731342fe145a636737c1c0c5",
+      "sha256": "cc248d30ff63af231f865d2be8c90e028f122f20bcbc9098f5270546800bf58b",
+      "bytes": 76741,
+      "zip_entries": 13,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "old": "SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_PVBESS_AnnualPortfolio_v1.zip",
+      "oid": "acb04b7605dc2f8f9f512dfe39c90d7b2ff4f2c1",
+      "sha256": "8cd429db053954cd19134ad125942a1f0b7f9b866824cdcfa1729225f8359e09",
+      "bytes": 15231,
+      "zip_entries": 9,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "old": "SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+      "new": "case1/research_archive/root_transfer_packages/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip",
+      "oid": "12359e03184bf7cbbf637957ebec3b47d7945d56",
+      "sha256": "57df39a49612201f93a90d8d19b4181de35da980c10dbce8e9c9df22704809fa",
+      "bytes": 1190122,
+      "zip_entries": 26,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 2
+        }
+      ]
+    }
+  ],
+  "limitations": "Original archived audit and handover records remain unmodified. Historical paths resolve at pinned source commit; current index maps old names to relocated packages."
+}
