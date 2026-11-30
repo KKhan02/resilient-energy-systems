@@ -1,0 +1,45 @@
+{
+  "pipeline": 3131828753,
+  "job": 18482948486,
+  "source": "f81feb2cfee66221619b894a7e37424ecf807608",
+  "execution": "2353af3a4718f106b0985274f592e330cc4a130c",
+  "report": {
+    "status": "PASS",
+    "cases": 3,
+    "annual_input_hours": 26280,
+    "paired_hours": 14,
+    "day": 3,
+    "night": 11,
+    "max_pair_delta": 0,
+    "max_signed_delta": 4.9658055445434e-11,
+    "max_final_state_delta": 0,
+    "source_sha256": {
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\seed_study_a_v6.py": "dd52ba805c67526a36ce88d55d62860f836ac22ccb0284d3343009296c0f6a8b",
+      "case1\\studies\\SEEDExchange_StudyA_LocalPreflight_v4\\outputs\\run_02\\fixed_house_to_profile_map.csv": "6a158461213a834247eaf9fc351a41708cd883e981536a71f997c3707d1363ac",
+      "case1\\studies\\SEEDExchange_StudyA_LocalPreflight_v4\\outputs\\run_02\\household_profiles_2025_excel_35.csv": "0c55b8dbe534c083d1ffeb39d41c52dd95a2c1f8013d72eb284e5ffa91ccbfd3",
+      "case1\\studies\\epm_gis_pandapower_v1\\data\\epm_network_relevant_sanitized.geojson": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab",
+      "case1\\studies\\epm_gis_pandapower_v1\\data\\houses_candidate_associations.csv": "30d8676300fa9e1d406d600b6d44d9ac8f6285654bb533dc0d08291a98f82367",
+      "case1\\studies\\ac_aware_redispatch_v1\\fixed_hardware.py": "ac993067aa016b9f19bf4afc728d52f28abda2c43adabbd6efb068a0785495a7",
+      "case1\\studies\\pypsa_joint_optimization_v1\\model.py": "0dc4a4029edc99ac310b813aff0b0079fd5b363754cd813e205e2c07a3d6f3e3",
+      "case1\\studies\\epm_gis_pandapower_v1\\run_epm_validation.py": "c4427a5e31d50d2efe0ffda37050813196c0831bdec31d2d2f7c2640fcc55668",
+      "case1\\studies\\epm_gis_pandapower_v1\\epm_topology.py": "70fb37029a68a22c2baccb5408496b20b08d95e1cbd3e05ab88ceb2d096996b7",
+      "case1\\studies\\epm_gis_pandapower_v1\\hil_voltvar.py": "a8cc6274ecf696faac84bfb0a015514e8b3b4c1928dcd79bbc09d1bc54f5a533",
+      "case1\\studies\\epm_gis_pandapower_v1\\coordinated_q_control.py": "c3e45ebdc8f294ed497cb9d35dfb28c2c933e4dda834042e7076f97862ba1ca6",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\energy_A0_106039_min_cost_ref\\energy_hourly_2025.csv": "53012c200ee5b34cf0a2a4962dc52e92b492853ae95d702e78897b02796c6b54",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\annual_ac_replays_v1\\A0_106039_min_cost_ref_mapped_optimized_pf098_length10_annual8760\\ac_hourly.csv": "fdf97f67c988c640840e75b74e88de975b2840804b2d8ac31d1a9f1a6a6bdbd5",
+      "Energy Community - San Rafael\\pandapower_results_nasa\\nasa_hourly_pv_and_load_inputs.csv": "b03e9274d40fcc486eddc54a2cada013c1493bd5562216f27e984f4d5d5d1e08",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\energy_A1_94022_ss90_ref\\energy_hourly_2025.csv": "90367bab85b649462d3b7178f5e65d1d954d7650b59241b8052bab66e6183f4e",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\annual_ac_replays_v1\\A1_94022_ss90_ref_mapped_optimized_pf095_length16_annual8760\\ac_hourly.csv": "275aaad7dc103acb6d5896ad60b30f00a516f642017fe6887e5a6704805bf6a0",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\energy_A1_85398_ss90_ref\\energy_hourly_2025.csv": "d2aa2d7fb51f26b7ea65afdb68aef5a3cdd316fcea7f3337224fc24d581e7087",
+      "case1\\studies\\SEEDExchange_StudyA_v6_LocalRunner\\outputs\\run_01\\pvbess_phase_01\\annual_ac_replays_v1\\A1_85398_ss90_ref_mapped_optimized_pf100_length13_annual8760\\ac_hourly.csv": "c3525b0a88910977cf3c1fd5837501c2ded5d228f3c2b0c868ab3a46b54133bb"
+    },
+    "table_sha256": "efc57df9a61a6485f659c528b483cbcb3b2a2b5d830c85f765429fc0ca0e4bd9",
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "limitations": [
+      "Three fixed-hardware mapped optimized cases; selected points only, not annual AC certification.",
+      "Four-house investment MILP and causal trajectories excluded from fixed-hardware annual input validation; prior A adapter parity retained.",
+      "No new production callsites, dispatch or physical assumptions."
+    ]
+  }
+}

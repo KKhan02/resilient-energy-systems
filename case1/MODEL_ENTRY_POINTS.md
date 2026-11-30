@@ -67,3 +67,7 @@ The eventual teaching notebooks should call these existing engines, not independ
 ## 5. Boundaries
 
 Research scope: [approved A/B/C methodology](RESEARCH_SCOPE_APPROVED_2026-11-07.md). Current state: [root handover](../PROJECT_HANDOVER_LIVE.md). The principal research voltage band is 0.95–1.05 pu; the historical 0.97–1.03 band is a sensitivity. PF assumptions, transformer ratings, service routes, conductor limits and costs remain study inputs, not verified utility specifications. Night Q is disabled absent manufacturer evidence; grid-connected perfect-foresight results are not a real-time control or islanding demonstration.
+
+## Production migration gate
+
+Both archived integration subsets passed. See [production migration acceptance plan](repository_audits/consolidation_2026-11-29/PRODUCTION_MIGRATION_PLAN.md). Existing scientific callsites remain unchanged under the freeze.
