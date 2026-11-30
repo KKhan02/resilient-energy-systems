@@ -1,0 +1,55 @@
+{
+  "pipeline": 3133258297,
+  "job": 18494036868,
+  "source": "7e15aec5ad49946cc14b30498177780a4a90fdb6",
+  "execution": "8e131257e8d1f5ed89dcbfdfa373732113274757",
+  "comparison_base": "7fc12aecdce99c233dee730dc6010a040f75e5db",
+  "prepromotion_sync": "9561aa86a8000bb5b49f8c48e7b5a048422b4d9e",
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_production_b_full_subset_v1.py",
+      "sha256": "daac4a04a33275d00a91f00da4bf264b4bb832531b944ae4e4ec1e3281285327",
+      "blob_id": "a7089d3c71e11e2085bb1ace62a1d24b5569ef84",
+      "size": 5495
+    },
+    {
+      "path": "case1/repository_audits/consolidation_2026-11-29/PRODUCTION_B_FULL_SUBSET_V1.md",
+      "sha256": "581f8d59dbf6d3078d1e976837ee4b9ff59fb56c7224af91b843603242211fb0",
+      "blob_id": "29a451d8e967de8c6a1e5c9ebf209d6d6606ba16",
+      "size": 753
+    }
+  ],
+  "report": {
+    "status": "PASS",
+    "archived_config_hours": 24,
+    "network_placement_hours": 72,
+    "control_policy_rows": 360,
+    "standalone_q0_rows": 72,
+    "requests": 144,
+    "max_signed_or_q0_delta": 1.0696794561226852e-9,
+    "absolute_tolerance": 1e-7,
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "annual_ac_qualified": false,
+    "scientific_execution_authorized": false,
+    "output_sha256": {
+      "control_points.csv": "955a5f50a510d96608c4526ea9996491c0be7f00deca2ec29c9e648146d16ea9",
+      "standalone_q0.csv": "92f6d1985365a2baccbafe9c88a4eaa4274537c22f9d0dffd7649ec158bc8926",
+      "requests.json": "1746840e136e0d445d1b8f25702f4039430fc20f9471894dc86048ba00ccd8ba"
+    },
+    "limitations": [
+      "Previously qualified 24 configuration-hours only; not all 171 B42 selections or annual operation.",
+      "Historical controller failure classifications retained; PASS refers to equivalence, not feasibility."
+    ]
+  },
+  "archive": {
+    "path": "case1/repository_audits/consolidation_2026-11-29/FULL_B_PRODUCTION.zip",
+    "sha256": "3e9697dd6577fa7b07e3ea5d398c38f49bafef936737276e63d06b3a2b83b2d1",
+    "size": 32427,
+    "trace_chunks": 11,
+    "crc_checked_members": 4,
+    "upload_confirmed": true,
+    "transport": "Ordered trace recovery; all four members CRC and sizes verified; CSV rows and request counts matched receipt; Git SHA readback required"
+  },
+  "promotion_scope": "Previously qualified subset only; unchanged production adapter."
+}
