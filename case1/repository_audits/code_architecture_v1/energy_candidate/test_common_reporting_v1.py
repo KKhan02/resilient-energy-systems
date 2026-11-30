@@ -1,5 +1,5 @@
 """Qualification of normalized evidence transport; no scientific calculations."""
-import argparse,csv,json,sys,tempfile
+import argparse,base64,csv,hashlib,json,sys,zipfile
 from pathlib import Path
 REPO=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(REPO))
@@ -25,5 +25,16 @@ def run(out):
         else:raise AssertionError("Unsafe output accepted")
     require(not any(k in sys.modules for k in ("pypsa","pandapower","linopy")),"Model import")
     print("REPORTING_TEST_PASS 21 energy / 3 annual A AC / 60 sampled B groups / 2 rejected output paths",flush=True)
+    zpath=out.parent/"COMMON_REPORTING_V1.zip"
+    require(not zpath.exists(),"Archive exists")
+    with zipfile.ZipFile(zpath,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for f in sorted(out.iterdir()):z.write(f,f.name)
+    with zipfile.ZipFile(zpath) as z:require(z.testzip() is None,"Archive CRC")
+    raw=zpath.read_bytes();encoded=base64.b64encode(raw).decode("ascii")
+    require(len(encoded)<=200000,"Trace transport cap")
+    print("REPORTING_ARCHIVE_SHA "+hashlib.sha256(raw).hexdigest()+" "+str(len(raw)),flush=True)
+    chunks=[encoded[i:i+4000] for i in range(0,len(encoded),4000)]
+    for i,c in enumerate(chunks):print(f"REPORTING_CHUNK {i+1}/{len(chunks)} {c}")
+    print("REPORTING_COMPLETE",flush=True)
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("--out",type=Path,required=True);run(a.parse_args().out.resolve())
