@@ -1,0 +1,5 @@
+# Production planning interface v1 (isolated candidate)
+
+This path does not run models. It is an authenticated standard-library planning interface for existing archived fixed-hardware A and B schedules. It explicitly rejects Study C, investment, causal and annual AC modes during consolidation. The requested science output is never written. The eventual execution path must reconstruct and validate the source network and use the qualified shared core. A planned hour is not evidence that the full annual case passed.
+
+The registry maps nine principal research entry points to shared interfaces and describes uncovered workflows. Other study scripts are inventoried and remain unreviewed rather than automatically designated obsolete. Source hashes permit text checkout line-ending variants, not binary archive changes. Historical files and manifests remain unchanged. The runner gate verifies three plan variants, rejection tests, static AST inventory and the absence of solver imports. No new LP or AC solves.
