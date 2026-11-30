@@ -1,11 +1,11 @@
-# Consolidation freeze: read-only archived reporting verification only.
+# Consolidation freeze: complete previously qualified Study B production regression only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-common_reporting_v1_verification:
+production_b_full_subset_v1_verification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,19 +26,24 @@ common_reporting_v1_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '86f6fb4f9a3b61f03b78034871c079951653be32'
+      $source = '7e15aec5ad49946cc14b30498177780a4a90fdb6'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
+      $env:MPLBACKEND = 'Agg'
+      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/common_reporting_v1.py "$audit/test_common_reporting_v1.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Reporting syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/test_common_reporting_v1.py" --out remote-research/common-reporting-v1
-      if ($LASTEXITCODE -ne 0) { throw 'Common reporting qualification failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/production_execution_v1.py "$audit/test_production_b_full_subset_v1.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Archived integration syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_production_b_full_subset_v1.py" --b1 remote-research/integration-b1 --out remote-research/production-b-full-subset-v1
+      if ($LASTEXITCODE -ne 0) { throw 'Archived integration gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/common-reporting-v1/, remote-research/COMMON_REPORTING_V1.zip]
+    paths: [remote-research/production-b-full-subset-v1/, remote-research/FULL_B_PRODUCTION.zip]
     expire_in: 90 days
