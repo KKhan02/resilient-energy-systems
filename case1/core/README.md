@@ -5,6 +5,7 @@ These are the canonical destinations for the qualified common AC and energy inte
 - `energy_interface.py`: source-checked original PyPSA model, fixed hardware and causal/validation entry points.
 - `ac_point.py`: common balanced-equivalent AC operating point and legacy policies.
 - `a_adapter.py`: original Study A controller with common measurements.
-- `../workflows/integrated_replay.py`: bounded fixed-dispatch replay, Study A controller or Study B Q0. B42 coordinated selection remains in its historical wrapper pending explicit integration. The caller must authenticate source data and construct the explicit network. The workflow does not claim full-year electrical feasibility or optimize AC losses.
+- `b_adapter.py`: historical B42 local and coordinated Q search, using common measurements. Archived integrated qualification pending.
+- `../workflows/integrated_replay.py`: bounded fixed-dispatch replay, Study A controller, Study B Q0, or B42_CONTROL (pending archived integration gate). The caller must authenticate source data and construct the explicit network. The workflow does not claim full-year electrical feasibility or optimize AC losses.
 
-The initial integration gate checks source identity and a deterministic short-horizon energy-to-AC replay. Archived-case qualification is carried forward from the signed audit receipts and remains limited to the tested points. No production substitutions until the next acceptance gate.
+The initial integration gate passed all 48 synthetic hourly comparisons and three source identity checks. See [receipt](../repository_audits/consolidation_2026-11-29/INTEGRATION_RECEIPT.json). The archived Study B controller integration gate is submitted. See [teaching notebooks](../teaching/README.md) for the beginner-facing workflow. Archived-case qualification is carried forward from the signed audit receipts and remains limited to the tested points. No production substitutions until the next acceptance gate.
