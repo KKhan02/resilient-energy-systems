@@ -1,0 +1,46 @@
+{
+  "pipeline": 3132605292,
+  "job": 18488833705,
+  "source": "ace7b387c0dd503e68b074675b5ff1eb0241716a",
+  "execution": "52b46e93af9b00c325f109f76758b210906acf01",
+  "comparison_base": "75a107c4fbdff7a3e2dbc028adb10fc63a564dc5",
+  "prepromotion_sync": "88e382078c44694050a219ab337c7177a571939a",
+  "candidate_paths": [
+    {
+      "path": "case1/repository_audits/code_architecture_v1/energy_candidate/test_production_execution_v1.py",
+      "sha256": "43994edfc4d7accdcaa99fa6c5b13636d8a0438bebd984f33bce0ee197c3bb19",
+      "blob_id": "02cf477132410722659e7cabe19a7d6811e2d768",
+      "size": 3871
+    },
+    {
+      "path": "case1/workflows/PRODUCTION_EXECUTION_V1.md",
+      "sha256": "8f71a0882601e2565c9da5d23630abcbb41bd179299a93ffa4121c45cd56a0fb",
+      "blob_id": "eb8355338a1f1661a4bd976a77010e2b54d9123c",
+      "size": 892
+    },
+    {
+      "path": "case1/workflows/production_execution_v1.py",
+      "sha256": "c5410af03ff582e6dad61a35912901215030ebb70b9c9e4f7f931650f9203a20",
+      "blob_id": "dd5e036cf484d738cbedd9b70306a1db17663f3b",
+      "size": 9168
+    }
+  ],
+  "report": {
+    "status": "PASS",
+    "requests": 7,
+    "a_points": 14,
+    "b_policy_rows": 12,
+    "max_signed_delta": 6.674838459730381e-11,
+    "absolute_tolerance": 1e-7,
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "scientific_execution_authorized": false,
+    "annual_ac_qualified": false
+  },
+  "artifact_upload_confirmed": true,
+  "individual_artifact_bytes_independently_retrieved": false,
+  "limitations": [
+    "Only three archived A cases and two B configuration-hours/placements; no full annual production, investment, causal, redispatch or Study C qualification.",
+    "Receipt summary from job trace; individual artifacts not accessible through current connector."
+  ]
+}
