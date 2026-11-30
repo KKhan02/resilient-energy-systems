@@ -1,11 +1,11 @@
-# Consolidation freeze: bounded archived shared-core controller integration only.
+# Consolidation freeze: bounded teaching notebook code-cell verification only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-shared_core_archived_integration:
+teaching_notebook_verification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ shared_core_archived_integration:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '14d2192c72c5e1f0ba4e23f62e7c3da1eea31a7d'
+      $source = 'c4c0feecac06f6d132139eb2980f600713e2f060'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,14 +36,11 @@ shared_core_archived_integration:
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/core/b_adapter.py case1/workflows/integrated_replay.py "$audit/test_archived_integration.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Archived integration syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python "$audit/test_archived_integration.py" --b1 remote-research/integration-b1 --out remote-research/shared-core-archived
-      if ($LASTEXITCODE -ne 0) { throw 'Archived integration gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/teaching_fixture.py "$audit/test_teaching_notebooks.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Teaching fixture syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_teaching_notebooks.py" --out remote-research/teaching-notebook-verification
+      if ($LASTEXITCODE -ne 0) { throw 'Teaching notebook code-cell gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/shared-core-archived/]
+    paths: [remote-research/teaching-notebook-verification/]
     expire_in: 90 days
