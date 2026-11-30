@@ -1,0 +1,150 @@
+{
+  "baseline": "d56383412afa3c414bdfb153707cfe21a89555f1",
+  "frozen_source": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+  "review_receipt": "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+  "files": [
+    {
+      "old": "StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "new": "case1/research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "oid": "22cbd291360e0d9c2488efb36be2cc302ab78ac1",
+      "sha256": "e72012848c9152e3a3ec004831b4654472b52b6ab02d6554ae25306aac89ca30",
+      "bytes": 1405573,
+      "zip_entries": 9,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 4
+        },
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+          "source_or_config": false,
+          "occurrences": 2
+        },
+        {
+          "path": "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+          "source_or_config": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "old": "StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "new": "case1/research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "oid": "9c31d665b11aac7ab5600a147dc844a3e47d8278",
+      "sha256": "d687c5a44f9e00282b5e5430fdad2cb63fa194361aee1bc5048ba4b35ffe8ea3",
+      "bytes": 923194,
+      "zip_entries": 6,
+      "reference_review": [
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md",
+          "source_or_config": false,
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "old": "nine_house_results.zip",
+      "new": "case1/research_archive/root_transfer_packages/nine_house_results.zip",
+      "oid": "f2c7b8e077497d4bc3b755d3022d47efad907e9d",
+      "sha256": "6dc1fe4d2eecb332280d8a4f9d62aaf512b488477066d451bc679f3986b9b5b3",
+      "bytes": 3535464,
+      "zip_entries": 27,
+      "reference_review": [
+        {
+          "path": "PROJECT_HANDOVER_LIVE.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+          "source_or_config": false,
+          "occurrences": 1
+        },
+        {
+          "path": "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+          "source_or_config": false,
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "documentation_additions": [
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+      "old_blob": "f9d48840bc1019891c243a57704bf7d3dc953398",
+      "append": "\n\n## Historical archive location (consolidation)\n\n[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip). The SOURCE_ prefix archive used by the independent audit remains at its original study-local path.\n"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+      "old_blob": "669e95488d2cbcd118266445ca0d3a8c0517b1c9",
+      "append": "\n\n## Historical archive location (consolidation)\n\n[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip). The historical command below is retained verbatim for provenance; it is not permission to rerun during the freeze.\n"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md",
+      "old_blob": "35fa014cf3c9115491a54e6919c04b30deb54b63",
+      "append": "\n\n## Historical archive location (consolidation)\n\n[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip). The historical output command and upload instruction are retained verbatim for provenance; do not rerun during the freeze.\n"
+    },
+    {
+      "path": "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+      "old_blob": "d03f4ebf666daaebd0b81f30df9d6bdf336d9ab9",
+      "append": "\n\n## Historical archive location (consolidation)\n\n[Current archived transfer package](case1/research_archive/root_transfer_packages/nine_house_results.zip). The original evidence description is retained verbatim.\n"
+    },
+    {
+      "path": "case1/research_archive/root_transfer_packages/README.md",
+      "old_blob": "642d841cd9d744e187a15fa55af66c919c273615",
+      "append": "\n## Batch 04: packages with historical study-document references\n\n| Original root name | Current location | Original context |\n|---|---|---|\n| StudyA_A0_106039_Sequenced_Trial_v1.zip | [Archive](StudyA_A0_106039_Sequenced_Trial_v1.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/StudyA_A0_106039_Sequenced_Trial_v1.zip) |\n| StudyA_A1_106039_Frontier_AC_stress_v1.zip | [Archive](StudyA_A1_106039_Frontier_AC_stress_v1.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/StudyA_A1_106039_Frontier_AC_stress_v1.zip) |\n| nine_house_results.zip | [Archive](nine_house_results.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/nine_house_results.zip) |\n\nHistorical upload instructions remain as evidence; current locations are linked from the relevant study documents. See [migration manifest](BATCH04_MANIFEST.json).\n"
+    }
+  ],
+  "limitations": "Only append location links; preserve historical instructions and all numerical evidence. Source_ study-local duplicate retained. Pinned old commit preserves original paths."
+}

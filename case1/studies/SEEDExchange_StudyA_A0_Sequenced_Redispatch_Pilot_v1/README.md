@@ -45,3 +45,8 @@ python "case1\studies\SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1\a0_se
 - `A0_109_DAY_GROUP_EVIDENCE.csv`: read-only 109-block summary. Earlier observed DC discharge is **not** assumed to be AC-safe donor capacity.
 - `a0_sequenced_trial.py`: A0-specific adaptation of the previously regression-tested A1 runner, preserves all source verification and AC safeguards. The A0 solver path has **not been run in this environment** without the original local signed model and pandapower source files.
 - `tests/test_a0_sequenced.py`: five standalone checks of source-window provenance, event grouping, 2025 energy balance and safe-shift invariants.
+
+
+## Historical archive location (consolidation)
+
+[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip). The historical command below is retained verbatim for provenance; it is not permission to rerun during the freeze.

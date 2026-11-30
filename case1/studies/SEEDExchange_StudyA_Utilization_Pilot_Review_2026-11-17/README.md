@@ -36,3 +36,8 @@ Upload `StudyA_A1_106039_Frontier_AC_stress_v1.zip` **even if some cases fail**.
 - 5 kVA at 106039 is a model input, not a certified utility nameplate.
 - Economic objective excludes actual LV cables, BOS, utility tariffs, operating losses, protections and a sourced battery-power CAPEX.
 - Full-year hourly AC replay is a balanced steady-state research model, not physical or dynamic verification.
+
+
+## Historical archive location (consolidation)
+
+[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip). The historical output command and upload instruction are retained verbatim for provenance; do not rerun during the freeze.

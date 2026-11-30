@@ -66,3 +66,8 @@ The strict research-band reclassification was a check of *fixed* annual P/Q oper
 5. Keep the approved zero-grid-export, PV-only battery-charging baseline unchanged.
 
 Source reviewed locally; the uploaded ZIP was not modified and no new simulation was run.
+
+
+## Historical archive location (consolidation)
+
+[Current archived transfer package](case1/research_archive/root_transfer_packages/nine_house_results.zip). The original evidence description is retained verbatim.
