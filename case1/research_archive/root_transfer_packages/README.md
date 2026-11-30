@@ -12,3 +12,13 @@ These are historical, byte-preserved transfer archives. No contents were execute
 | SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip | [Archive](SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/1c1e8609e0472ef75903bbbfb50451e2167f1ad9/SEEDExchange_StudyA_Stage12_13_Figure_Package_v1.zip) |
 
 See [migration manifest](BATCH03_MANIFEST.json) for exact identities and prior reference review. Do not execute historical instructions during the freeze.
+
+## Batch 04: packages with historical study-document references
+
+| Original root name | Current location | Original context |
+|---|---|---|
+| StudyA_A0_106039_Sequenced_Trial_v1.zip | [Archive](StudyA_A0_106039_Sequenced_Trial_v1.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/StudyA_A0_106039_Sequenced_Trial_v1.zip) |
+| StudyA_A1_106039_Frontier_AC_stress_v1.zip | [Archive](StudyA_A1_106039_Frontier_AC_stress_v1.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/StudyA_A1_106039_Frontier_AC_stress_v1.zip) |
+| nine_house_results.zip | [Archive](nine_house_results.zip) | [Original](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/d56383412afa3c414bdfb153707cfe21a89555f1/nine_house_results.zip) |
+
+Historical upload instructions remain as evidence; current locations are linked from the relevant study documents. See [migration manifest](BATCH04_MANIFEST.json).

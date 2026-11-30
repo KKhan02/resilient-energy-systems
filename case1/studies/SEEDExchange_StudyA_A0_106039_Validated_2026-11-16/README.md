@@ -49,3 +49,8 @@ python independent_a0_106039_audit.py "SOURCE_StudyA_A0_106039_Sequenced_Trial_v
 ```
 
 This package is separate from the signed study model and does not modify the local results tree.
+
+
+## Historical archive location (consolidation)
+
+[Current archived transfer package](../../research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip). The SOURCE_ prefix archive used by the independent audit remains at its original study-local path.
