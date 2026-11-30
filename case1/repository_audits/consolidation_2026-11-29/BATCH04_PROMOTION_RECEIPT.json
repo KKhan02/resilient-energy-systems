@@ -1,0 +1,130 @@
+{
+  "pipeline": 3131866936,
+  "job": 18483230205,
+  "execution": "572329e065923fcf85e9b70d82d5753b95f2a3b9",
+  "report": {
+    "status": "PASS",
+    "baseline": "d56383412afa3c414bdfb153707cfe21a89555f1",
+    "candidate": "9f4925eda4b35e4f961f9120667ff758303b409c",
+    "frozen": "bdf020489d8205c35f5351feea60d91ecc8d1c8a",
+    "moved_files": [
+      {
+        "old": "StudyA_A0_106039_Sequenced_Trial_v1.zip",
+        "new": "case1/research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip",
+        "oid": "22cbd291360e0d9c2488efb36be2cc302ab78ac1",
+        "sha256": "e72012848c9152e3a3ec004831b4654472b52b6ab02d6554ae25306aac89ca30",
+        "bytes": 1405573,
+        "zip_entries": 9
+      },
+      {
+        "old": "StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+        "new": "case1/research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+        "oid": "9c31d665b11aac7ab5600a147dc844a3e47d8278",
+        "sha256": "d687c5a44f9e00282b5e5430fdad2cb63fa194361aee1bc5048ba4b35ffe8ea3",
+        "bytes": 923194,
+        "zip_entries": 6
+      },
+      {
+        "old": "nine_house_results.zip",
+        "new": "case1/research_archive/root_transfer_packages/nine_house_results.zip",
+        "oid": "f2c7b8e077497d4bc3b755d3022d47efad907e9d",
+        "sha256": "6dc1fe4d2eecb332280d8a4f9d62aaf512b488477066d451bc679f3986b9b5b3",
+        "bytes": 3535464,
+        "zip_entries": 27
+      }
+    ],
+    "updated_documents": [
+      {
+        "path": "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+        "original_sha256": "432be9ae72d17a70959b8ab73144d965ee32512022fe77012f4124a9bb6be8e2",
+        "updated_sha256": "879917532d4be927812ca952ba55d7ba6845610b8698b1be8e07ec77181da9d4",
+        "appended_bytes": 273
+      },
+      {
+        "path": "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+        "original_sha256": "e1d12dc22138716a785ff4f7e8bd4ecb01b6918d300fa8cda344837cd801d0e1",
+        "updated_sha256": "6898713daca4879c3483fe202735149e7a9f6f122b82cbbf34c1647f6baca647",
+        "appended_bytes": 289
+      },
+      {
+        "path": "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md",
+        "original_sha256": "e4fc1d46b1b15f122e57afc556d49387fd8ce925bd5857f1bba7172c31a0685e",
+        "updated_sha256": "6106565ec2f17c739512360e50b7caa86d914d603c92cec7a7567fb46ca5ac19",
+        "appended_bytes": 300
+      },
+      {
+        "path": "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+        "original_sha256": "12129adc5196652dad86c40c6d3ef936d61ee320aadd7673f827dbdf0c20fcb5",
+        "updated_sha256": "b4be421576eb47dc9ed12508bb4fb028e2cd4a1b204f3dc3dfb31a2b1f4dc5e7",
+        "appended_bytes": 213
+      },
+      {
+        "path": "case1/research_archive/root_transfer_packages/README.md",
+        "original_sha256": "384f63793064f0c451bbf0825153698372bfd053058e6ca3223f1f23ec1f5c38",
+        "updated_sha256": "7306c978005da20fb3178946c260e4c76c129a6343b1f57fd2484caf9f66581d",
+        "appended_bytes": 1017
+      }
+    ],
+    "added_documents": [
+      "case1/research_archive/root_transfer_packages/BATCH04_MANIFEST.json"
+    ],
+    "unchanged_other_paths": 5390,
+    "baseline_paths": 5398,
+    "candidate_paths": 5399,
+    "reference_hits": {
+      "StudyA_A0_106039_Sequenced_Trial_v1.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.md",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md",
+        "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+        "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md"
+      ],
+      "StudyA_A1_106039_Frontier_AC_stress_v1.zip": [
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md"
+      ],
+      "nine_house_results.zip": [
+        "PROJECT_HANDOVER_LIVE.md",
+        "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+        "case1/repository_audits/archive_audit_2026-11-17/ARCHIVE_AUDIT.json",
+        "case1/repository_audits/code_architecture_v1/verify_relocation_batch02.py",
+        "case1/repository_audits/consolidation_2026-11-29/BATCH02_PROMOTION_RECEIPT.json",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v1.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v2.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v3.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v4.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v5.md",
+        "case1/research_archive/handover_snapshots/PROJECT_HANDOVER_LIVE_v6.md"
+      ]
+    },
+    "limitations": [
+      "Exact recognized tracked text only, not constructed paths or binary/ZIP content.",
+      "Historical commands and evidence references preserved; append-only current links verified.",
+      "Original root paths available at pinned baseline; no scientific callsites changed."
+    ]
+  },
+  "promotion": {
+    "before": "4e46f841bc8824d8367ee5d56a7a2e66adc009fe",
+    "after": "73937fd543fb85ced776369b30eed655322521cb",
+    "changed_paths": [
+      "SEEDExchange_StudyA_9house_AnnualAC_Review.md",
+      "StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "case1/research_archive/root_transfer_packages/README.md",
+      "case1/studies/SEEDExchange_StudyA_A0_106039_Validated_2026-11-16/README.md",
+      "case1/studies/SEEDExchange_StudyA_A0_Sequenced_Redispatch_Pilot_v1/README.md",
+      "case1/studies/SEEDExchange_StudyA_Utilization_Pilot_Review_2026-11-17/README.md",
+      "nine_house_results.zip",
+      "case1/research_archive/root_transfer_packages/BATCH04_MANIFEST.json",
+      "case1/research_archive/root_transfer_packages/StudyA_A0_106039_Sequenced_Trial_v1.zip",
+      "case1/research_archive/root_transfer_packages/StudyA_A1_106039_Frontier_AC_stress_v1.zip",
+      "case1/research_archive/root_transfer_packages/nine_house_results.zip"
+    ],
+    "pass": true
+  }
+}
