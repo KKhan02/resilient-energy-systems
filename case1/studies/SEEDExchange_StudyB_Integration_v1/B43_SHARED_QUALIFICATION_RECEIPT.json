@@ -1,0 +1,58 @@
+{
+  "pipeline": 3133412414,
+  "job": 18495298716,
+  "source": "89a5543ea49b0fdfb4eaf0233b0bf0d504fe2871",
+  "execution": "70bc6bf18f5d35062c028328f17673ded7fd2510",
+  "comparison_base": "3fe5bc44de84b4e61ecca1d3f3e4c40c11e0a546",
+  "prepromotion_sync": "7bfc26d24fefb80ba4f1c7a5b9c4f62e6b40ecb7",
+  "candidate_paths": [
+    {
+      "path": "case1/studies/SEEDExchange_StudyB_Integration_v1/B43_SHARED_ANNUAL_WORKFLOW_QUALIFICATION_V1.md",
+      "sha256": "56b90949d123fe086e0c6e2369b553a880d3598d182b66d6cd6fa3c1e5d14b43",
+      "blob_id": "f306397224a3178e63121892c378c613cb2bb7e3",
+      "size": 1335
+    },
+    {
+      "path": "case1/workflows/b43_annual_q0_qualification_v1.py",
+      "sha256": "a05275d7a47fcbaab3cba219486be4302c6e0be35f560531ab521c7722a4a312",
+      "blob_id": "21fe2ec0e938d5cae64b30e22b34b355ad1f5e36",
+      "size": 12522
+    }
+  ],
+  "report": {
+    "status": "PASS_B43_SHARED_SAMPLE_AND_CHECKPOINT_QUALIFICATION_ONLY",
+    "source_archive_sha256": "2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef",
+    "annual_input_trajectories": 18,
+    "annual_input_hours": 157680,
+    "planned_case_years": 24,
+    "planned_annual_AC_hours": 210240,
+    "signed_sample_regressions": 512,
+    "checkpoint_rows_reused_without_solve": 512,
+    "max_signed_delta": 7.601919094213372e-10,
+    "absolute_tolerance": 1e-7,
+    "checkpoint_fixture_pass": true,
+    "new_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "annual_execution_qualified": false,
+    "output_sha256": {
+      "plan.csv": "a3fca1b30b50caf650603d06767d85ef29472ab079d25b514af5c3cd564ea4d6",
+      "signed_sample_replay.csv": "ea26efdaaac7868aadbf95b2fa712dd4b17426f35c51ce73e4fa5e599152cb0d",
+      "sample_case_receipts.csv": "010c04758114a19671a84b8e292d05f831226d08469b568579cd31427f369771"
+    },
+    "limitations": [
+      "Sample-only qualification, not annual execution or feasibility. Legacy B4 household screen compared to signed source; stricter all-LV preserved separately.",
+      "Per-case checkpoint format qualified with readback, failure retention and invalid-state rejection; cross-job persistence and complete annual orchestration remain to be implemented/qualified.",
+      "No new hardware, dispatch, topology or optimization."
+    ]
+  },
+  "archive": {
+    "path": "case1/studies/SEEDExchange_StudyB_Integration_v1/outputs/b43_shared_qualification_2026-11-30/B43_SHARED_QUALIFICATION.zip",
+    "sha256": "939b4b405aa8b55b6ba0ab290be437393dfee41a394e767d879dfcdeeb993ce1",
+    "size": 136270,
+    "trace_chunks": 46,
+    "crc_checked_members": 54,
+    "upload_confirmed": true,
+    "transport": "Ordered trace recovery; all members inflated, CRC and size checked; 24 plan and receipt rows, 512 sample rows, 18 annual input rows and 24 checkpoint pairs verified; Git hash readback required"
+  },
+  "promotion_scope": "Sample and local checkpoint qualification only."
+}
