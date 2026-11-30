@@ -1,11 +1,11 @@
-# Consolidation freeze: historical root evidence relocation and transfer archive preflight only.
+# Consolidation freeze: bounded historical transfer relocation and archived Study A integration only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-root_evidence_batch02_verification:
+root_transfer_batch03_verification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,7 +26,7 @@ root_evidence_batch02_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '28fd49a309c1d0194fef6eb7158a56a1a561ebb6'
+      $source = 'f81feb2cfee66221619b894a7e37424ecf807608'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -35,17 +35,57 @@ root_evidence_batch02_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $base = 'c4c0feecac06f6d132139eb2980f600713e2f060'
-      $candidate = '455d6211460bd3483df8ff958e99e98890630c97'
+      $base = '1c1e8609e0472ef75903bbbfb50451e2167f1ad9'
+      $candidate = '1a520ff2abfbaee355ec60c3770100eb2bebe886'
       $frozen = 'bdf020489d8205c35f5351feea60d91ecc8d1c8a'
       git fetch --no-tags --depth=2 origin $base $candidate $frozen
       if ($LASTEXITCODE -ne 0) { throw 'Relocation source fetch failed' }
       $audit = 'case1/repository_audits/code_architecture_v1'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/verify_relocation_batch02.py"
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/verify_relocation_batch03.py"
       if ($LASTEXITCODE -ne 0) { throw 'Relocation verification syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/verify_relocation_batch02.py" --repo-root . --out remote-research/root-evidence-batch02
+      & $conda run --no-capture-output -n research python "$audit/verify_relocation_batch03.py" --repo-root . --out remote-research/root-transfer-batch03
       if ($LASTEXITCODE -ne 0) { throw 'Root evidence relocation gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/root-evidence-batch02/]
+    paths: [remote-research/root-transfer-batch03/]
+    expire_in: 90 days
+
+study_a_archived_integration:
+  stage: audit
+  tags: [research-laptop]
+  resource_group: research-laptop-science
+  interruptible: false
+  allow_failure: false
+  timeout: 45m
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "1"
+    PYTHONUNBUFFERED: "1"
+  script:
+    - |
+      $ErrorActionPreference = 'Stop'
+      $session = (Get-Process -Id $PID).SessionId
+      if (((whoami) -split '\\')[-1] -ne 'researchrunner' -or $session -ne 0) { throw 'Expected restricted service account and Session 0' }
+      if ($env:CI_RUNNER_ID -ne '60033802' -or $env:CI_PROJECT_ID -ne '88036556' -or $env:CI_COMMIT_REF_PROTECTED -ne 'true') { throw 'Runner/project/protection mismatch' }
+      $actual = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
+      $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
+      if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
+      $source = 'f81feb2cfee66221619b894a7e37424ecf807608'
+      git fetch --no-tags --depth=1 origin $source
+      if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
+      git -c core.longpaths=true checkout --detach $source
+      if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
+      $actual = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
+      $env:MPLBACKEND = 'Agg'
+      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
+      $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
+      & $conda run --no-capture-output -n research python -m py_compile "$audit/test_archived_a_integration.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Study A integration syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_archived_a_integration.py" --out remote-research/study-a-archived-integration
+      if ($LASTEXITCODE -ne 0) { throw 'Study A archived integration gate failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/study-a-archived-integration/]
     expire_in: 90 days
