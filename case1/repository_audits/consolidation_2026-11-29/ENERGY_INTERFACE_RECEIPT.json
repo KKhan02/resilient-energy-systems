@@ -1,0 +1,36 @@
+{
+  "pipeline": 3129596794,
+  "job": 18469260028,
+  "source": "acc666e335b89ffd7578adf7137c53de4e7ef8b7",
+  "execution": "6dfd6f0ce67faa291be9f55f70aef179e514b773",
+  "report": {
+    "status": "PASS",
+    "tests": 5,
+    "synthetic_lp_solves": 2,
+    "synthetic_milp_solves": 2,
+    "max_numeric_deltas": {
+      "causal": 0,
+      "fixed": 0,
+      "investment": 0
+    },
+    "archived_readonly": {
+      "trajectories": 18,
+      "hours": 157680,
+      "archive_sha256": "2459b870835694ced0b0cb504cb2542a4e8e0c0195b26525975ea83d50af6fef",
+      "max_saved_metric_delta": 4.103640094399452e-9
+    },
+    "source_sha256": {
+      "case1/studies/pypsa_joint_optimization_v1/model.py": "0dc4a4029edc99ac310b813aff0b0079fd5b363754cd813e205e2c07a3d6f3e3",
+      "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py": "ac993067aa016b9f19bf4afc728d52f28abda2c43adabbd6efb068a0785495a7",
+      "case1/studies/ac_aware_redispatch_v1/validate_annual_ac.py": "8317fa9cea8d2f71f17c2569b0863d512576f7ebd390950859b62ce851e176c8",
+      "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py": "dd52ba805c67526a36ce88d55d62860f836ac22ccb0284d3343009296c0f6a8b"
+    },
+    "new_annual_LP_solves": 0,
+    "new_annual_AC_solves": 0,
+    "limitations": [
+      "Delegation equivalence, not independent PyPSA equation verification.",
+      "24-hour artificial fixtures have no annual economic interpretation.",
+      "No new production callsites; no Study C or full chronological optimization rerun."
+    ]
+  }
+}
