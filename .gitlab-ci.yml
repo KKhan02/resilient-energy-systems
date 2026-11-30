@@ -1,11 +1,11 @@
-# Consolidation freeze: static dependency ledger only.
+# Consolidation freeze: read-only archived reporting verification only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-dependency_ledger_v1_verification:
+common_reporting_v1_verification:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,19 +26,19 @@ dependency_ledger_v1_verification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'ba39fba3bdce0e89dc27c840a4eb1bfdc4bf92aa'
+      $source = '86f6fb4f9a3b61f03b78034871c079951653be32'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
-      $audit = 'case1/repository_audits/code_architecture_v1'
-      & $conda run --no-capture-output -n research python -m py_compile "$audit/dependency_ledger_v1.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Dependency syntax failed' }
-      & $conda run --no-capture-output -n research python "$audit/dependency_ledger_v1.py" --repo-root . --ref $source --out remote-research/dependency-ledger-v1
-      if ($LASTEXITCODE -ne 0) { throw 'Static dependency ledger failed' }
+      $audit = 'case1/repository_audits/code_architecture_v1/energy_candidate'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/common_reporting_v1.py "$audit/test_common_reporting_v1.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Reporting syntax failed' }
+      & $conda run --no-capture-output -n research python "$audit/test_common_reporting_v1.py" --out remote-research/common-reporting-v1
+      if ($LASTEXITCODE -ne 0) { throw 'Common reporting qualification failed' }
   artifacts:
     when: always
-    paths: [remote-research/dependency-ledger-v1/, remote-research/DEPENDENCY_LEDGER.zip]
+    paths: [remote-research/common-reporting-v1/, remote-research/COMMON_REPORTING_V1.zip]
     expire_in: 90 days
