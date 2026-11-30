@@ -75,3 +75,7 @@ Both archived integration subsets passed. See [production migration acceptance p
 ## Qualified production orchestration and dependency navigation
 
 The [plan-only production interface](workflows/PRODUCTION_PLAN_V1.md) and [bounded execution candidate now promoted](workflows/PRODUCTION_EXECUTION_V1.md) passed their defined regression gates. See [repository navigation](REPOSITORY_NAVIGATION.md) for current evidence and retention decisions. Full annual production, investment, causal dispatch, feedback and Study C migration are not qualified.
+
+## Owner release, 30 November 2026
+
+The owner accepted the bounded consolidation and explicitly lifted the scientific freeze. See [current release policy](../REPOSITORY_CONSOLIDATION_FREEZE.md). Earlier freeze wording above describes the historical qualification phase. New science may proceed within the approved research scope; the bounded shared adapter does not by itself qualify annual execution.

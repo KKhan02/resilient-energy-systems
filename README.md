@@ -46,4 +46,4 @@ The original 7 November transfer-package README has been preserved byte-for-byte
 
 ## Current consolidation navigation (30 November 2026)
 
-See the [repository navigation and retention decisions](case1/REPOSITORY_NAVIGATION.md) for the promoted production planner, bounded execution adapter, current dependency ledger and explicit dynamic-path holds. The earlier organization proposal remains historical context; these current paths are authoritative. No new science is authorized.
+See the [repository navigation and retention decisions](case1/REPOSITORY_NAVIGATION.md) for the promoted production planner, bounded execution adapter, current dependency ledger and explicit dynamic-path holds. The earlier organization proposal remains historical context; these current paths are authoritative. The owner release policy now permits scientific research within scope and after relevant execution gates.
