@@ -94,6 +94,7 @@ def validate_block(frame,ids,t,signed,original):
 
 def run(b1,archive,out,case_id,mode,seed=None):
     out=safe_output(out);check(not out.exists(),"Fresh output required")
+    if mode=="full":check(case_id in {"B43_Q0_01","B43_Q0_02","B43_Q0_03","B43_Q0_04","B43_Q0_05","B43_Q0_07","B43_Q0_08"},"N5 remaining cases only; do not repeat case06")
     if mode=="finish":check(seed is not None and safe_output(seed).is_dir() and seed.resolve()!=out,"Seed required")
     else:check(seed is None,"Seed unexpected")
     out.mkdir(parents=True)
@@ -134,8 +135,10 @@ def run(b1,archive,out,case_id,mode,seed=None):
         print(f"B43_ANNUAL_PROGRESS {case_id} {ids[-1]+1}/8760 hours; solved {solves}; reused {reused_rows}",flush=True)
     frame=pd.concat(frames,ignore_index=True);check(frame.hour_index.tolist()==list(range(len(frame))),"Chronology")
     report=dict(status="B43_SEED_BLOCK_COMPLETE" if mode=="seed" else "B43_SINGLE_CASE_ANNUAL_COMPLETE",config=config,config_sha256=q.identity(config),mode=mode,case_year_id=case_id,annual_hours=0 if mode=="seed" else len(frame),processed_hours=len(frame),new_AC_solves=solves,reused_AC_rows=reused_rows,new_LP_solves=0,signed_sample_regressions=regressions,max_signed_delta=max_delta,absolute_tolerance=1e-7,blocks=ledger)
-    if mode=="finish":
-        check(len(frame)==8760 and len(ledger)==53 and solves==8592 and reused_rows==168 and regressions==len(signed),"Annual coverage")
+    if mode in ("finish","full"):
+        expected_solves=8592 if mode=="finish" else 8760
+        expected_reuse=168 if mode=="finish" else 0
+        check(len(frame)==8760 and len(ledger)==53 and solves==expected_solves and reused_rows==expected_reuse and regressions==len(signed),"Annual coverage")
         summary=q.summary(frame,t,equip,tariff)
         # Separate signed energy schedule accounting from AC network results.
         summary.update(case_year_id=case_id,run_id=r.run_id,topology=r.topology,condition=r.condition,transformer_kva=float(r.transformer_kva),pf=float(r.pf),route_factor=float(r.route_factor),demand_kwh=float(t.demand_kw.sum()),available_pv_dc_kwh=float(t.pv_dc_available_kw.sum()),battery_charge_dc_kwh=float(t.battery_charge_dc_kw.sum()),self_sufficiency_pct=float(100*(t.demand_kw.sum()-t.grid_import_kw.sum())/t.demand_kw.sum()))
@@ -147,7 +150,7 @@ def run(b1,archive,out,case_id,mode,seed=None):
     json_new(out/"receipt.json",report)
     compact={k:v for k,v in report.items() if k!="blocks"}
     print("B43_ANNUAL_RECEIPT "+json.dumps(compact,separators=(",",":"),allow_nan=False),flush=True)
-    if mode=="finish":
+    if mode in ("finish","full"):
         zpath=out.parent/("B43_"+case_id+"_ANNUAL.zip");check(not zpath.exists(),"Archive exists")
         with zipfile.ZipFile(zpath,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
             for n in ["annual_hourly.csv","annual_summary.json","configuration.json","receipt.json"]:z.write(out/n,n)
@@ -160,4 +163,4 @@ def run(b1,archive,out,case_id,mode,seed=None):
         for i,c in enumerate(chunks):print(f"B43_ANNUAL_CHUNK {i+1}/{len(chunks)} {c}")
         print("B43_ANNUAL_COMPLETE",flush=True)
 if __name__=="__main__":
-    a=argparse.ArgumentParser(description=__doc__);a.add_argument("--b1",type=Path,required=True);a.add_argument("--archive",type=Path,required=True);a.add_argument("--out",type=Path,required=True);a.add_argument("--case",required=True);a.add_argument("--mode",choices=["seed","finish"],required=True);a.add_argument("--seed",type=Path);x=a.parse_args();run(x.b1.resolve(),x.archive.resolve(),x.out.resolve(),x.case,x.mode,x.seed.resolve() if x.seed else None)
+    a=argparse.ArgumentParser(description=__doc__);a.add_argument("--b1",type=Path,required=True);a.add_argument("--archive",type=Path,required=True);a.add_argument("--out",type=Path,required=True);a.add_argument("--case",required=True);a.add_argument("--mode",choices=["seed","finish","full"],required=True);a.add_argument("--seed",type=Path);x=a.parse_args();run(x.b1.resolve(),x.archive.resolve(),x.out.resolve(),x.case,x.mode,x.seed.resolve() if x.seed else None)
