@@ -20,7 +20,7 @@ B42=STUDY_B+"B42_RUN_3129293138_RECEIPT.json"
 B1=STUDY_B+"B1_RUN_3124217129_RECEIPT.json"
 PINNED={
  A_RECEIPT:"6b6811d126f3cd6df0c0676d762510f57679a609f23a6d0e3978fde5956b1e96",
- B_RECEIPT:"aa4114c6087b146978d6de0e9648d5fdab1de52a62e6f4a87e738d7b9a363db",
+ B_RECEIPT:"aa4114c6087b146978d6de0e9648d5fdab1de52a562e6f4a87e738d7b9a363db",
  B4:"28a61925f925c4504964d241f599c58c8e18137f8becccd392a6fbf4674a01ce",
  B42:"b4c477a290f7f2f6149783f4ace644bed4a06d4e549d374e95bd209a02516384",
  B1:"c872edb9e661e6184cf736e32521a027f7dc5bac55f7933103919bfd224ccd12",
@@ -50,6 +50,7 @@ def safe_path(root,rel):
 def digest_file(root,path,expected=None):
     raw=safe_path(root,path).read_bytes()
     if expected is not None:
+        require(isinstance(expected,str) and re.fullmatch(r"[0-9a-f]{64}",expected) is not None,"Malformed SHA-256 pin "+path)
         # Windows checkout can normalize text; never normalize ZIP bytes.
         variants={sha(raw)}
         if not path.endswith(".zip"):

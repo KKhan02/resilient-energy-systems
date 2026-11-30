@@ -3,7 +3,7 @@ import argparse,ast,copy,csv,json,sys,tempfile
 from pathlib import Path
 REPO=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(REPO))
-from case1.workflows.production_plan_v1 import plan,verify_registry
+from case1.workflows.production_plan_v1 import plan,verify_registry,digest_file,PINNED,A_SUMMARY_HASHES
 A=dict(schema_version=1,study="A",energy_mode="ARCHIVED_FIXED_HARDWARE",ac_policy="A_V6",
        scenario={"case_id":"A0_106039_min_cost_ref_mapped_optimized_pf098_length10_annual8760"},
        hour_indices=[0],output_directory="remote-research/production-plans/A0_106039_example")
@@ -15,6 +15,12 @@ def check(ok,msg):
 def run(out):
     check(not out.exists(),"Output exists")
     reg=verify_registry(REPO)
+    for path,expected in PINNED.items():digest_file(REPO,path,expected)
+    check(all(len(x)==64 for x in A_SUMMARY_HASHES.values()),"Summary pin length")
+    for malformed in ("a"*63,"g"*64,"a"*65):
+        try:digest_file(REPO,next(iter(PINNED)),malformed)
+        except ValueError as exc:check("Malformed SHA-256 pin" in str(exc),"Malformed pin classification")
+        else:raise AssertionError("Malformed pin accepted")
     a=plan(REPO,A);b=plan(REPO,B);q=plan(REPO,dict(B,ac_policy="B42_Q0"))
     for x,n in [(a,1),(b,5),(q,1)]:
         check(x["status"]=="PLAN_ONLY_FROZEN" and not x["execution_authorized"] and x["expected_policy_rows"]==n and x["new_LP_solves"]==x["new_AC_solves"]==0 and not x["annual_ac_qualified"],"Plan semantics")
@@ -52,7 +58,7 @@ def run(out):
         (out/name).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     with (out/"study_entrypoints.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=["path","main_guard","review_status"]);w.writeheader();w.writerows(rows)
-    report=dict(status="PASS",curated_sources=9,core_sources=5,study_python_files=len(rows),main_guard_scripts=sum(r["main_guard"] for r in rows),
+    report=dict(status="PASS",curated_sources=9,core_sources=5,receipt_pins_verified=len(PINNED),malformed_pin_rejections=3,study_python_files=len(rows),main_guard_scripts=sum(r["main_guard"] for r in rows),
                 unreviewed_sources=len(rows)-9,accepted_plans=3,rejected_requests=len(bad)+1,scientific_execution_authorized=False,
                 new_LP_solves=0,new_AC_solves=0,limitations=["AST main guard is a candidate indicator, not an active-callsite proof.","Plan-only, no full production execution or migration."])
     (out/"receipt.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
