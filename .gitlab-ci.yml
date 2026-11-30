@@ -1,12 +1,11 @@
-# Owner release recorded 3fe5bc44: B43 shared annual entry qualification only.
+# Owner release: first signed N5 annual B43 case, two-job checkpoint gate.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [audit]
-b43_shared_annual_entry_qualification:
-  stage: audit
+stages: [seed, annual]
+.b43_annual_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
   interruptible: false
@@ -16,7 +15,7 @@ b43_shared_annual_entry_qualification:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
     PYTHONUNBUFFERED: "1"
-  script:
+  before_script:
     - |
       $ErrorActionPreference = 'Stop'
       $session = (Get-Process -Id $PID).SessionId
@@ -26,7 +25,7 @@ b43_shared_annual_entry_qualification:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '89a5543ea49b0fdfb4eaf0233b0bf0d504fe2871'
+      $source = '8614a4ad8b3850e579a9e10e30b03e2bafa32329'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,15 +36,33 @@ b43_shared_annual_entry_qualification:
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
       $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b43_annual_q0_qualification_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B43 shared syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/test_b43_head_q0_annual.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Original B43 plan/accounting tests failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b43_annual_q0_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Annual syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Frozen geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python case1/workflows/b43_annual_q0_qualification_v1.py --repo-root . --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-shared-qualification-v1
-      if ($LASTEXITCODE -ne 0) { throw 'B43 shared sample and checkpoint qualification failed' }
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+b43_annual_seed:
+  extends: .b43_annual_common
+  stage: seed
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-06-seed --case B43_Q0_06 --mode seed
+      if ($LASTEXITCODE -ne 0) { throw 'Annual seed failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-shared-qualification-v1/, remote-research/B43_SHARED_QUALIFICATION.zip]
+    paths: [remote-research/b43-q0-06-seed/]
+    expire_in: 90 days
+b43_annual_finish:
+  extends: .b43_annual_common
+  stage: annual
+  needs:
+    - job: b43_annual_seed
+      artifacts: true
+  script:
+    - |
+      if (!(Test-Path -LiteralPath 'remote-research/b43-q0-06-seed/receipt.json' -PathType Leaf)) { throw 'Seed artifact missing' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-06-annual --case B43_Q0_06 --mode finish --seed remote-research/b43-q0-06-seed
+      if ($LASTEXITCODE -ne 0) { throw 'Annual finish failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b43-q0-06-annual/, remote-research/B43_B43_Q0_06_ANNUAL.zip]
     expire_in: 90 days
