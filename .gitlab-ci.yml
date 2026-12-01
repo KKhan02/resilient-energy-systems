@@ -1,10 +1,10 @@
-# Walkthrough figures 76-84 only; no energy or AC calculations.
+# B47 matched sampled sensitivity and figure 76 layout correction.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [figures]
+stages: [figures, screening]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [figures]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'd0d4a588e93a511c65d4069b4eade540d89a35ed'
+      $source = 'c3b6f02509c021745879969cefdf9bb0be749e3d'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,51 +37,69 @@ stages: [figures]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-walkthrough_76_79:
+walkthrough_76_revision:
   extends: .figure_common
   stage: figures
   script:
     - |
-      & $conda run --no-capture-output -n research python "$walk/generate_n5_annual_figures.py" --repo-root . --out remote-research/figures_76_79
-      if ($LASTEXITCODE -ne 0) { throw 'Figures 76-79 failed' }
+      & $conda run --no-capture-output -n research python "$walk/generate_n5_annual_figures.py" --repo-root . --out remote-research/figures_76_revision
+      if ($LASTEXITCODE -ne 0) { throw 'Figure correction failed' }
   artifacts:
     when: always
-    paths: [remote-research/figures_76_79/, remote-research/B43_N5_STAGE26_FIGURES.zip]
+    paths: [remote-research/figures_76_revision/, remote-research/B43_N5_STAGE26_FIGURES.zip]
     expire_in: 90 days
 
-walkthrough_80_84:
+b47_n5:
   extends: .figure_common
-  stage: figures
+  stage: screening
   script:
     - |
-      & $conda run --no-capture-output -n research python "$walk/generate_complete_annual_corrective_figures.py" --repo-root . --out remote-research/figures_80_84
-      if ($LASTEXITCODE -ne 0) { throw 'Figures 80-84 failed' }
-      @'
-      import base64, hashlib, json, zipfile
-      from pathlib import Path
-      out=Path("remote-research/figures_80_84")
-      manifest=json.loads((out/"manifest.json").read_text(encoding="utf-8"))
-      files=sorted(out.glob("*.png"))+sorted(out.glob("*.svg"))
-      assert len(files)==10 and len(manifest["output_sha256"])==10
-      for f in files:
-          assert hashlib.sha256(f.read_bytes()).hexdigest()==manifest["output_sha256"][f.name]
-      for label,selected in (("80_82",[f for f in files if int(f.name[:2])<=82]),("83_84",[f for f in files if int(f.name[:2])>=83])):
-          target=out.parent/("B43_WALKTHROUGH_"+label+".zip")
-          assert not target.exists()
-          with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-              for f in selected+[out/"manifest.json"]:z.write(f,f.name)
-          with zipfile.ZipFile(target) as z:assert z.testzip() is None
-          raw=target.read_bytes()
-          s=base64.b64encode(raw).decode("ascii")
-          assert len(s)<=2200000
-          chunks=[s[i:i+4000] for i in range(0,len(s),4000)]
-          print("WALKTHROUGH_ARCHIVE",label,hashlib.sha256(raw).hexdigest(),len(raw),flush=True)
-          for i,c in enumerate(chunks):print("WALKTHROUGH_CHUNK",label,f"{i+1}/{len(chunks)}",c,flush=True)
-      print("WALKTHROUGH_80_84_COMPLETE",flush=True)
-      '@ | Set-Content -LiteralPath remote-research/transport_walkthrough.py -Encoding utf8
-      & $conda run --no-capture-output -n research python remote-research/transport_walkthrough.py
-      if ($LASTEXITCODE -ne 0) { throw 'Figure archive transport failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b47_independent_sensitivity_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B47 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b47_independent_sensitivity_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b47-n5 --houses 5
+      if ($LASTEXITCODE -ne 0) { throw 'B47 screening failed' }
   artifacts:
     when: always
-    paths: [remote-research/figures_80_84/, remote-research/B43_WALKTHROUGH_80_82.zip, remote-research/B43_WALKTHROUGH_83_84.zip]
+    paths: [remote-research/b47-n5/, remote-research/B47_N5.zip]
     expire_in: 90 days
+
+b47_n10:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b47_independent_sensitivity_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B47 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b47_independent_sensitivity_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b47-n10 --houses 10
+      if ($LASTEXITCODE -ne 0) { throw 'B47 screening failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b47-n10/, remote-research/B47_N10.zip]
+    expire_in: 90 days
+
+b47_n15:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b47_independent_sensitivity_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B47 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b47_independent_sensitivity_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b47-n15 --houses 15
+      if ($LASTEXITCODE -ne 0) { throw 'B47 screening failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b47-n15/, remote-research/B47_N15.zip]
+    expire_in: 90 days
+
