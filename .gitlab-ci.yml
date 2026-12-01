@@ -25,7 +25,7 @@ stages: [annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '4ef6da0a4865726cfcfcc263dec0aa3376253800'
+      $source = '3d78097c3af2aa9d92982d4357b25b60f955e9c4'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,79 +36,31 @@ stages: [annual]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
       $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b45_annual_impedance_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b46_reinforced_reserve_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Annual syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
 
-b45_annual_17_shared2:
+b46_reserve_22_all3:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-17_SHARED2 --option 17_SHARED2
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 17_SHARED2 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b46_reinforced_reserve_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b46-22_ALL3 --case 22_ALL3
+      if ($LASTEXITCODE -ne 0) { throw 'B46 reserve failed' }
   artifacts:
     when: always
-    paths: [remote-research/b45-17_SHARED2/, remote-research/17_SHARED2_B45_ANNUAL.zip]
+    paths: [remote-research/b46-22_ALL3/, remote-research/22_ALL3_ENERGY.zip, remote-research/22_ALL3_AC.zip]
     expire_in: 90 days
 
-b45_annual_21_shared2:
+b46_reserve_22_shared4:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-21_SHARED2 --option 21_SHARED2
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 21_SHARED2 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b46_reinforced_reserve_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b46-22_SHARED4 --case 22_SHARED4
+      if ($LASTEXITCODE -ne 0) { throw 'B46 reserve failed' }
   artifacts:
     when: always
-    paths: [remote-research/b45-21_SHARED2/, remote-research/21_SHARED2_B45_ANNUAL.zip]
-    expire_in: 90 days
-
-b45_annual_18_all2:
-  extends: .b43_annual_common
-  stage: annual
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-18_ALL2 --option 18_ALL2
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 18_ALL2 failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b45-18_ALL2/, remote-research/18_ALL2_B45_ANNUAL.zip]
-    expire_in: 90 days
-
-b45_annual_18_shared3:
-  extends: .b43_annual_common
-  stage: annual
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-18_SHARED3 --option 18_SHARED3
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 18_SHARED3 failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b45-18_SHARED3/, remote-research/18_SHARED3_B45_ANNUAL.zip]
-    expire_in: 90 days
-
-b45_annual_22_all3:
-  extends: .b43_annual_common
-  stage: annual
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-22_ALL3 --option 22_ALL3
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 22_ALL3 failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b45-22_ALL3/, remote-research/22_ALL3_B45_ANNUAL.zip]
-    expire_in: 90 days
-
-b45_annual_22_shared4:
-  extends: .b43_annual_common
-  stage: annual
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b45_annual_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-22_SHARED4 --option 22_SHARED4
-      if ($LASTEXITCODE -ne 0) { throw 'B45 annual 22_SHARED4 failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b45-22_SHARED4/, remote-research/22_SHARED4_B45_ANNUAL.zip]
+    paths: [remote-research/b46-22_SHARED4/, remote-research/22_SHARED4_ENERGY.zip, remote-research/22_SHARED4_AC.zip]
     expire_in: 90 days
