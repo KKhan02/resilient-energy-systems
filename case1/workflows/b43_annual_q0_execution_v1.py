@@ -41,7 +41,7 @@ def prepare(b1,archive,out,case_id):
     check(len(plan)==24 and int(plan.hours.sum())==210240,"Plan")
     rows=plan[plan.case_year_id.eq(case_id)];check(len(rows)==1,"Case identity")
     r=next(rows.itertuples(index=False))
-    check(r.house_count in (5,10) and r.placement=="head" and r.policy=="Q0","N5/N10 signed gate")
+    check(r.house_count in (5,15) and r.placement=="head" and r.policy=="Q0","Historical N5 seed or signed N15 gate")
     q.qualify(ROOT,archive,out/"source_qualification")
     qr=json.loads((out/"source_qualification/manifest.json").read_text(encoding="utf-8"))
     check(qr["status"]=="QUALIFIED_B4_ANNUAL_INPUTS_NOT_AC_VALIDATED" and qr["archive_sha256"]==q.ARCHIVE_SHA and qr["trajectories"]==18 and qr["hours"]==157680,"Annual input qualification")
@@ -65,6 +65,7 @@ def prepare(b1,archive,out,case_id):
     net,meta=q.net_for(terr,no,"head");check(set(meta["loads"])==set(members),"Network cohort")
     signed=signed[signed.case_year_id.eq(case_id)].set_index("hour_index")
     check(len(signed)>0 and signed.index.is_unique and signed.converged.all(),"Qualified points")
+    if r.house_count==15:check(len(signed)==29,"N15 signed sample coverage")
     original=d["sampled_ac.csv"]
     for k in q.KEY:original=original[original[k].eq(getattr(r,k))]
     check(set(original.hour_index)==set(signed.index),"Exact sample population")
@@ -94,7 +95,7 @@ def validate_block(frame,ids,t,signed,original):
 
 def run(b1,archive,out,case_id,mode,seed=None):
     out=safe_output(out);check(not out.exists(),"Fresh output required")
-    if mode=="full":check(case_id in {f"B43_Q0_{i:02d}" for i in range(9,17)},"N10 only; do not repeat completed N5")
+    if mode=="full":check(case_id in {f"B43_Q0_{i:02d}" for i in range(17,25)},"N15 only; do not repeat completed N5/N10")
     else:check(case_id=="B43_Q0_06","Historical seed/finish scope only")
     if mode=="finish":check(seed is not None and safe_output(seed).is_dir() and seed.resolve()!=out,"Seed required")
     else:check(seed is None,"Seed unexpected")
