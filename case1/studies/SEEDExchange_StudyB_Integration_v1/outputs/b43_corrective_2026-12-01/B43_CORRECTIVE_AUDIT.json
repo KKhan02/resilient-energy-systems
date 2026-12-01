@@ -1,0 +1,520 @@
+{
+  "pipeline": 3136476446,
+  "job": 18518522615,
+  "archive_sha256": "50c8b8f8042db3f7adeda590cbfa9b9dd2d7e8057670bedb1a95ad445f564a7b",
+  "archive_bytes": 18232,
+  "chunks": 7,
+  "member_crc_verified": 4,
+  "member_hash_verified": 3,
+  "receipt_parity": true,
+  "probe_ranges": [
+    {
+      "id": "B43_Q0_14",
+      "n": 22,
+      "pass": 17,
+      "minimum": 0.88864012606,
+      "maximum": 4.4432006303,
+      "original": 0.0345749531,
+      "first": {
+        "case_year_id": "B43_Q0_14",
+        "hour_index": "6860",
+        "timestamp": "2025-10-13 20:00:00",
+        "original_p_kw": "0.0345749531",
+        "test_p_kw": "0.88864012606",
+        "gross_kw": "4.4432006303",
+        "pv_dc_available_kw": "0.0",
+        "battery_soc_usable_kwh": "1.374",
+        "converged": "True",
+        "screen_pass": "True",
+        "min_voltage_pu": "0.9508664762314201",
+        "max_voltage_pu": "0.9756176281198653",
+        "trafo_loading_pct": "81.54317226445765",
+        "line_loading_pct": "5.846980821412934",
+        "pcc_p_kw": "3.7207762321422124",
+        "pcc_q_kvar": "1.6670472661874751",
+        "loss_kw": "0.16622628951257176",
+        "balance_residual_kw": "-1.056156554876675e-05",
+        "q_kvar": "0.0",
+        "all_lv_pass": "True",
+        "min_lv_voltage_pu": "0.9508664762314201",
+        "max_lv_voltage_pu": "0.9790176593439466",
+        "inverter_voltage_pu": "0.9790176593439466"
+      },
+      "last": {
+        "case_year_id": "B43_Q0_14",
+        "hour_index": "6860",
+        "timestamp": "2025-10-13 20:00:00",
+        "original_p_kw": "0.0345749531",
+        "test_p_kw": "4.4432006303",
+        "gross_kw": "4.4432006303",
+        "pv_dc_available_kw": "0.0",
+        "battery_soc_usable_kwh": "1.374",
+        "converged": "True",
+        "screen_pass": "True",
+        "min_voltage_pu": "0.9645022691223522",
+        "max_voltage_pu": "0.9889041409896525",
+        "trafo_loading_pct": "32.111512427660855",
+        "line_loading_pct": "5.765744350396678",
+        "pcc_p_kw": "0.11429980691137394",
+        "pcc_q_kvar": "1.6015019919187006",
+        "loss_kw": "0.11430165255523084",
+        "balance_residual_kw": "-1.8455990463683847e-06",
+        "q_kvar": "0.0",
+        "all_lv_pass": "True",
+        "min_lv_voltage_pu": "0.9645022691223522",
+        "max_lv_voltage_pu": "0.9922584891667443",
+        "inverter_voltage_pu": "0.9922584891667443"
+      },
+      "rows": [
+        [
+          0,
+          0.9473454334891329,
+          98.81859690556378,
+          "False"
+        ],
+        [
+          0.0345749531,
+          0.9474833043472264,
+          98.13577435757803,
+          "False"
+        ],
+        [
+          0.222160031515,
+          0.9482300740343367,
+          94.44467864189295,
+          "False"
+        ],
+        [
+          0.44432006303,
+          0.9491117816649889,
+          90.10483907274751,
+          "False"
+        ],
+        [
+          0.666480094545,
+          0.9499905759486553,
+          85.80283218162744,
+          "False"
+        ],
+        [
+          0.88864012606,
+          0.9508664762314201,
+          81.54317226445765,
+          "True"
+        ],
+        [
+          1.110800157575,
+          0.9517395016408734,
+          77.33132151080557,
+          "True"
+        ],
+        [
+          1.33296018909,
+          0.9526096710890497,
+          73.17393160974756,
+          "True"
+        ],
+        [
+          1.5551202206049999,
+          0.9534770032753224,
+          69.07915626544327,
+          "True"
+        ],
+        [
+          1.77728025212,
+          0.954341516689251,
+          65.05705649845028,
+          "True"
+        ],
+        [
+          1.999440283635,
+          0.9552032296133853,
+          61.12012630650566,
+          "True"
+        ],
+        [
+          2.22160031515,
+          0.9560621601260252,
+          57.28397167234627,
+          "True"
+        ],
+        [
+          2.443760346665,
+          0.9569183261039369,
+          53.568178376629426,
+          "True"
+        ],
+        [
+          2.66592037818,
+          0.9577717452250286,
+          49.99739748714232,
+          "True"
+        ],
+        [
+          2.888080409695,
+          0.9586224349709829,
+          46.60264907845221,
+          "True"
+        ],
+        [
+          3.1102404412099998,
+          0.9594704126298493,
+          43.42277106106527,
+          "True"
+        ],
+        [
+          3.332400472725,
+          0.9603156952985977,
+          40.505783265073475,
+          "True"
+        ],
+        [
+          3.55456050424,
+          0.9611582998856306,
+          37.90965386336354,
+          "True"
+        ],
+        [
+          3.776720535755,
+          0.9619982431132587,
+          35.70154313049648,
+          "True"
+        ],
+        [
+          3.99888056727,
+          0.9628355415201374,
+          33.95421566868844,
+          "True"
+        ],
+        [
+          4.221040598785,
+          0.963670211463666,
+          32.738435710741356,
+          "True"
+        ],
+        [
+          4.4432006303,
+          0.9645022691223522,
+          32.111512427660855,
+          "True"
+        ]
+      ]
+    },
+    {
+      "id": "B43_Q0_24",
+      "n": 22,
+      "pass": 14,
+      "minimum": 2.19615517772,
+      "maximum": 6.2747290792,
+      "original": 1.9588778137,
+      "first": {
+        "case_year_id": "B43_Q0_24",
+        "hour_index": "7940",
+        "timestamp": "2025-11-27 20:00:00",
+        "original_p_kw": "1.9588778137",
+        "test_p_kw": "2.19615517772",
+        "gross_kw": "6.2747290792",
+        "pv_dc_available_kw": "0.0",
+        "battery_soc_usable_kwh": "3.2143533991",
+        "converged": "True",
+        "screen_pass": "True",
+        "min_voltage_pu": "0.9595782052501726",
+        "max_voltage_pu": "0.9726918817927834",
+        "trafo_loading_pct": "96.35799561519104",
+        "line_loading_pct": "1.4263664486756464",
+        "pcc_p_kw": "4.235779262381352",
+        "pcc_q_kvar": "2.2957204398234197",
+        "loss_kw": "0.1572125287476316",
+        "balance_residual_kw": "-7.167885707454191e-06",
+        "q_kvar": "0.0",
+        "all_lv_pass": "True",
+        "min_lv_voltage_pu": "0.9595782052501726",
+        "max_lv_voltage_pu": "0.9741481206485211",
+        "inverter_voltage_pu": "0.9741481206485211"
+      },
+      "last": {
+        "case_year_id": "B43_Q0_24",
+        "hour_index": "7940",
+        "timestamp": "2025-11-27 20:00:00",
+        "original_p_kw": "1.9588778137",
+        "test_p_kw": "6.2747290792",
+        "gross_kw": "6.2747290792",
+        "pv_dc_available_kw": "0.0",
+        "battery_soc_usable_kwh": "3.2143533991",
+        "converged": "True",
+        "screen_pass": "True",
+        "min_voltage_pu": "0.9750984467353186",
+        "max_voltage_pu": "0.9880026806560138",
+        "trafo_loading_pct": "44.238696525554616",
+        "line_loading_pct": "1.403690486217646",
+        "pcc_p_kw": "0.0907471699910974",
+        "pcc_q_kvar": "2.2100725388183307",
+        "loss_kw": "0.09074743864638578",
+        "balance_residual_kw": "-2.686947166846698e-07",
+        "q_kvar": "0.0",
+        "all_lv_pass": "True",
+        "min_lv_voltage_pu": "0.9750984467353186",
+        "max_lv_voltage_pu": "0.9894363530133367",
+        "inverter_voltage_pu": "0.9894363530133367"
+      },
+      "rows": [
+        [
+          0,
+          0.9508263032918066,
+          139.11304389542272,
+          "False"
+        ],
+        [
+          0.31373645396,
+          0.9520947416123351,
+          132.81015623364715,
+          "False"
+        ],
+        [
+          0.62747290792,
+          0.95335683938975,
+          126.56188041366532,
+          "False"
+        ],
+        [
+          0.9412093618799999,
+          0.9546129189118533,
+          120.37276492980935,
+          "False"
+        ],
+        [
+          1.25494581584,
+          0.9558630384241529,
+          114.24916219394544,
+          "False"
+        ],
+        [
+          1.5686822698,
+          0.9571072552243639,
+          108.19880931279084,
+          "False"
+        ],
+        [
+          1.8824187237599999,
+          0.9583456256807708,
+          102.2311884334087,
+          "False"
+        ],
+        [
+          1.9588778137,
+          0.9586465428460066,
+          100.79065869285418,
+          "False"
+        ],
+        [
+          2.19615517772,
+          0.9595782052501726,
+          96.35799561519104,
+          "True"
+        ],
+        [
+          2.50989163168,
+          0.9608050484954248,
+          90.59375278549439,
+          "True"
+        ],
+        [
+          2.82362808564,
+          0.9620262091025871,
+          84.95660679997853,
+          "True"
+        ],
+        [
+          3.1373645396,
+          0.9632417398976851,
+          79.46936890174045,
+          "True"
+        ],
+        [
+          3.45110099356,
+          0.9644516928631014,
+          74.16085266588325,
+          "True"
+        ],
+        [
+          3.7648374475199997,
+          0.9656561191535994,
+          69.06755865249323,
+          "True"
+        ],
+        [
+          4.0785739014799995,
+          0.9668550691119929,
+          64.23570786434625,
+          "True"
+        ],
+        [
+          4.39231035544,
+          0.9680485922844704,
+          59.72350265395128,
+          "True"
+        ],
+        [
+          4.7060468094,
+          0.96923673743558,
+          55.60322664707197,
+          "True"
+        ],
+        [
+          5.01978326336,
+          0.9704195525628899,
+          51.96230928556413,
+          "True"
+        ],
+        [
+          5.33351971732,
+          0.9715970849113221,
+          48.90178026471542,
+          "True"
+        ],
+        [
+          5.64725617128,
+          0.9727693809871804,
+          46.529936085949885,
+          "True"
+        ],
+        [
+          5.96099262524,
+          0.9739364865718696,
+          44.949438203953804,
+          "True"
+        ],
+        [
+          6.2747290792,
+          0.9750984467353186,
+          44.238696525554616,
+          "True"
+        ]
+      ]
+    }
+  ],
+  "receipt": {
+    "status": "B43_DIAGNOSTIC_ONLY",
+    "counterfactual_points": 104,
+    "baseline_replays": 106,
+    "new_AC_solves": 254,
+    "new_LP_solves": 0,
+    "overlays": [
+      {
+        "case_year_id": "B43_Q0_13",
+        "donor": "B43_Q0_09",
+        "changed_hours": 2,
+        "original_failed_hours": 0,
+        "overlay_failed_hours": 0,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9614867280757796,
+        "overlay_min_voltage_pu": 0.9613510585909324,
+        "original_peak_trafo_pct": 93.99773431477246,
+        "overlay_peak_trafo_pct": 94.69979328901184,
+        "overlay_loss_kwh": 392.79667000330096
+      },
+      {
+        "case_year_id": "B43_Q0_14",
+        "donor": "B43_Q0_10",
+        "changed_hours": 2,
+        "original_failed_hours": 1,
+        "overlay_failed_hours": 1,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9474833043472264,
+        "overlay_min_voltage_pu": 0.9473454334891329,
+        "original_peak_trafo_pct": 98.13577435757804,
+        "overlay_peak_trafo_pct": 98.81859690556378,
+        "overlay_loss_kwh": 471.56893097509686
+      },
+      {
+        "case_year_id": "B43_Q0_15",
+        "donor": "B43_Q0_11",
+        "changed_hours": 2,
+        "original_failed_hours": 0,
+        "overlay_failed_hours": 0,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.972491262501533,
+        "overlay_min_voltage_pu": 0.9723572408706056,
+        "original_peak_trafo_pct": 93.31425473290535,
+        "overlay_peak_trafo_pct": 94.01580204409021,
+        "overlay_loss_kwh": 326.6594322149741
+      },
+      {
+        "case_year_id": "B43_Q0_16",
+        "donor": "B43_Q0_12",
+        "changed_hours": 2,
+        "original_failed_hours": 0,
+        "overlay_failed_hours": 0,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9656729752747324,
+        "overlay_min_voltage_pu": 0.9655379304876005,
+        "original_peak_trafo_pct": 96.95706064128356,
+        "overlay_peak_trafo_pct": 97.63857992767961,
+        "overlay_loss_kwh": 357.33554481284955
+      },
+      {
+        "case_year_id": "B43_Q0_21",
+        "donor": "B43_Q0_17",
+        "changed_hours": 24,
+        "original_failed_hours": 28,
+        "overlay_failed_hours": 26,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9359151672137586,
+        "overlay_min_voltage_pu": 0.9278792975694373,
+        "original_peak_trafo_pct": 96.95591615154557,
+        "overlay_peak_trafo_pct": 136.91099920511712,
+        "overlay_loss_kwh": 716.6022937788144
+      },
+      {
+        "case_year_id": "B43_Q0_22",
+        "donor": "B43_Q0_18",
+        "changed_hours": 24,
+        "original_failed_hours": 1795,
+        "overlay_failed_hours": 1793,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9040362169052036,
+        "overlay_min_voltage_pu": 0.8956634802430933,
+        "original_peak_trafo_pct": 106.1067441724155,
+        "overlay_peak_trafo_pct": 144.81246996903207,
+        "overlay_loss_kwh": 1051.940707507531
+      },
+      {
+        "case_year_id": "B43_Q0_23",
+        "donor": "B43_Q0_19",
+        "changed_hours": 24,
+        "original_failed_hours": 0,
+        "overlay_failed_hours": 11,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9683627970032584,
+        "overlay_min_voltage_pu": 0.9606306088296418,
+        "original_peak_trafo_pct": 93.92256970098002,
+        "overlay_peak_trafo_pct": 133.7318646852936,
+        "overlay_loss_kwh": 366.2648673549672
+      },
+      {
+        "case_year_id": "B43_Q0_24",
+        "donor": "B43_Q0_20",
+        "changed_hours": 24,
+        "original_failed_hours": 1,
+        "overlay_failed_hours": 12,
+        "overlay_nonconvergent_hours": 0,
+        "original_min_voltage_pu": 0.9586465428460066,
+        "overlay_min_voltage_pu": 0.9508263032918066,
+        "original_peak_trafo_pct": 100.79065869285418,
+        "overlay_peak_trafo_pct": 139.11304389542272,
+        "overlay_loss_kwh": 435.031769307408
+      }
+    ],
+    "probe_points": 44,
+    "probe_pass_counts": {
+      "B43_Q0_14": 17,
+      "B43_Q0_24": 14
+    },
+    "output_sha256": {
+      "changed_points.csv": "760298b7aef3bf3a4f9b0b1b2bad5d45be50097e890813b318a057ddb4ed4181",
+      "common_dispatch_overlay.csv": "825da62ce1018d104f7085792c696ea8fb6ceacebb15c8ed67d69801f6c72a8a",
+      "p_probes.csv": "bd4a37373571f680f9af47f5bd7f5d2f841000fcd413f72be92c54897c803fcd"
+    },
+    "interpretation": "Counterfactual AC overlays and sampled instantaneous P feasibility only; no chronological dispatch or SOC feasibility claim."
+  }
+}
