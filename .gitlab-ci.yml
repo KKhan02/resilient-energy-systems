@@ -1,10 +1,10 @@
-# N5 Stage26 figure generation and N10 matched annual replay.
+# B43 N15 matched annual replay only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [figures, annual]
+stages: [annual]
 .b43_annual_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [figures, annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'de76abbe25d86a2f950d7567f9fc3ed759343212'
+      $source = '61fce1d944d1e4e25513d6b369febe6673f617b6'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -40,110 +40,99 @@ stages: [figures, annual]
       if ($LASTEXITCODE -ne 0) { throw 'Annual syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-b43_n5_stage26_figures:
-  extends: .b43_annual_common
-  stage: figures
-  script:
-    - |
-      & $conda run --no-capture-output -n research python case1/professor_walkthrough/26_StudyB_Annual_Validation/generate_n5_annual_figures.py --repo-root . --out remote-research/b43-n5-stage26
-      if ($LASTEXITCODE -ne 0) { throw 'Stage26 figure generation failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b43-n5-stage26/, remote-research/B43_N5_STAGE26_FIGURES.zip]
-    expire_in: 90 days
 
-b43_n10_case_09:
+b43_n15_case_17:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-09-annual --case B43_Q0_09 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 09 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-17-annual --case B43_Q0_17 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 17 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-09-annual/, remote-research/B43_B43_Q0_09_ANNUAL.zip]
+    paths: [remote-research/b43-q0-17-annual/, remote-research/B43_B43_Q0_17_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_10:
+b43_n15_case_18:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-10-annual --case B43_Q0_10 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 10 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-18-annual --case B43_Q0_18 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 18 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-10-annual/, remote-research/B43_B43_Q0_10_ANNUAL.zip]
+    paths: [remote-research/b43-q0-18-annual/, remote-research/B43_B43_Q0_18_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_11:
+b43_n15_case_19:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-11-annual --case B43_Q0_11 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 11 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-19-annual --case B43_Q0_19 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 19 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-11-annual/, remote-research/B43_B43_Q0_11_ANNUAL.zip]
+    paths: [remote-research/b43-q0-19-annual/, remote-research/B43_B43_Q0_19_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_12:
+b43_n15_case_20:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-12-annual --case B43_Q0_12 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 12 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-20-annual --case B43_Q0_20 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 20 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-12-annual/, remote-research/B43_B43_Q0_12_ANNUAL.zip]
+    paths: [remote-research/b43-q0-20-annual/, remote-research/B43_B43_Q0_20_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_13:
+b43_n15_case_21:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-13-annual --case B43_Q0_13 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 13 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-21-annual --case B43_Q0_21 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 21 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-13-annual/, remote-research/B43_B43_Q0_13_ANNUAL.zip]
+    paths: [remote-research/b43-q0-21-annual/, remote-research/B43_B43_Q0_21_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_14:
+b43_n15_case_22:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-14-annual --case B43_Q0_14 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 14 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-22-annual --case B43_Q0_22 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 22 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-14-annual/, remote-research/B43_B43_Q0_14_ANNUAL.zip]
+    paths: [remote-research/b43-q0-22-annual/, remote-research/B43_B43_Q0_22_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_15:
+b43_n15_case_23:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-15-annual --case B43_Q0_15 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 15 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-23-annual --case B43_Q0_23 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 23 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-15-annual/, remote-research/B43_B43_Q0_15_ANNUAL.zip]
+    paths: [remote-research/b43-q0-23-annual/, remote-research/B43_B43_Q0_23_ANNUAL.zip]
     expire_in: 90 days
 
-b43_n10_case_16:
+b43_n15_case_24:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-16-annual --case B43_Q0_16 --mode full
-      if ($LASTEXITCODE -ne 0) { throw 'Annual case 16 failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b43_annual_q0_execution_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b43-q0-24-annual --case B43_Q0_24 --mode full
+      if ($LASTEXITCODE -ne 0) { throw 'Annual case 24 failed' }
   artifacts:
     when: always
-    paths: [remote-research/b43-q0-16-annual/, remote-research/B43_B43_Q0_16_ANNUAL.zip]
+    paths: [remote-research/b43-q0-24-annual/, remote-research/B43_B43_Q0_24_ANNUAL.zip]
     expire_in: 90 days
