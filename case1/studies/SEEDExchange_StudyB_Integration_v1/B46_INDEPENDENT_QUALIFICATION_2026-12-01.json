@@ -1,0 +1,85 @@
+{
+  "status": "B46_INDEPENDENT_ARCHIVE_AND_HOURLY_QUALIFICATION",
+  "pipeline": 3137062122,
+  "source": "3d78097c3af2aa9d92982d4357b25b60f955e9c4",
+  "execution": "46d47134e0ab293b7da6bcaeb71704820654306a",
+  "audit_source_commit": "34a1341290f48766bbc0f46b682bdd0384b429d9",
+  "archive_readback_verified": 4,
+  "zip_members_verified_new": 16,
+  "zip_members_verified_original": 8,
+  "output_hashes_verified_new": 12,
+  "annual_records_verified": 17520,
+  "original_annual_records_compared": 17520,
+  "probe_records_verified": 404,
+  "branch_records_verified": 30,
+  "changed_dispatch_hours": [
+    7938,
+    7939,
+    7940
+  ],
+  "conditions": {
+    "pf": 0.95,
+    "route_factor": 1.6,
+    "transformer_kva": 5,
+    "policy": "B42_Q0",
+    "placement": "head",
+    "equipment_id": "EC-4b0eef1e0f4d2e4e80cf"
+  },
+  "cases": [
+    {
+      "option": "22_ALL3",
+      "energy_sha": "9c6127dcc186435ad1b5fff71fc465a5fef1cbe5754ff46894cc71dfede795ae",
+      "ac_sha": "80f92e52e6d0a55d776b7d0b510fc07024acdb9a21af3a5c93ed3c2488190257",
+      "old_sha": "d4a659b3fa467736d2a2c25508d82699ec1d0fbb2dd31bc0b8456b17fd94972b",
+      "original_p_kw": [
+        4.7532460507,
+        1.4708066994,
+        1.9588778137
+      ],
+      "corrected_p_kw": [
+        4.5803463314,
+        1.5142308808,
+        2.0883533517
+      ],
+      "converged_hours": 8760,
+      "pass_hours": 8760,
+      "failed_hours": 0,
+      "min_voltage_pu": 0.9517563613629736,
+      "max_voltage_pu": 0.9973761108831728,
+      "peak_trafo_pct": 99.85906710858931,
+      "peak_line_pct": 3.164715442048853,
+      "ac_import_kwh": 3236.7915952444678,
+      "ac_loss_kwh": 561.4279995208184
+    },
+    {
+      "option": "22_SHARED4",
+      "energy_sha": "c777b44ccc094fcef1f4b0741336601cf61b431b6e9a4ef64d65bda0f6ccf279",
+      "ac_sha": "17c43830854cedd3ce35b40f0a22fec689281e9a6dd102d52caeefdc5b949592",
+      "old_sha": "f52412565d429d0ba9ff6d2538f0f15a01c0f4d6fdec440ee53b5fc40ede19aa",
+      "original_p_kw": [
+        4.7532460507,
+        1.4708066994,
+        1.9588778137
+      ],
+      "corrected_p_kw": [
+        4.6235048441,
+        1.5142308808,
+        2.045194839
+      ],
+      "converged_hours": 8760,
+      "pass_hours": 8760,
+      "failed_hours": 0,
+      "min_voltage_pu": 0.952104886868382,
+      "max_voltage_pu": 0.9973800870640862,
+      "peak_trafo_pct": 99.86905661660434,
+      "peak_line_pct": 2.367609770850907,
+      "ac_import_kwh": 3195.1072793371827,
+      "ac_loss_kwh": 519.7437405573154
+    }
+  ],
+  "max_recomputed_energy_ac_balance_kw": 1.0000045236324695e-10,
+  "max_recomputed_dc_balance_kw": 1.36842537301618e-10,
+  "max_recomputed_cyclic_soc_residual_kwh": 1.4379786250628968e-10,
+  "method": "Independent connector readback of raw ZIP bytes, custom SHA-256 known-vector test, raw DEFLATE, CRC32 known-vector test, local/central directory reconciliation; exact trace receipt and inner hash checks; row-by-row 2025 clocks, source gross load/PV parity, paired energy/AC, original and revised B42 classifications, recomputed summary and energy KPIs, original versus corrected inverter P differences, sampled probe contiguous tails, branch inventory parity. SOC recurrence checked using symmetric sqrt(0.95) efficiencies. No new LP/AC.",
+  "limitations": "No independent solver rerun, independent grid-export/unserved energy column check or checkpoint sidecar rehash; runner validates trajectory. No field or economic feasibility claim. Fixed severe scenario, narrow transformer headroom, offline perfect foresight. Sampled intervals not continuous proof."
+}
