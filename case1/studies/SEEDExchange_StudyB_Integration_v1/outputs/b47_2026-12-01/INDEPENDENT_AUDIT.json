@@ -1,0 +1,82 @@
+{
+  "pipeline": 3137530698,
+  "source": "c3b6f02509c021745879969cefdf9bb0be749e3d",
+  "audits": [
+    {
+      "job": 18526306201,
+      "n": 5,
+      "sha256": "20a7822df278965e3c9958f917d04e80e75c6e58b8ec71e0601e74522a8998e5",
+      "bytes": 45461,
+      "chunks": 16,
+      "crc_members": 5,
+      "output_hashes": {
+        "configurations.csv": "8fe48972e794f23efcaf373af7201570cc9cb368b9096d7380d1b20f73986c71",
+        "points.csv": "584a59df4be2e7faee3babae536ed9261cd2cf73e4c37dd866d9bb2d6cf3030a",
+        "selected_hours.csv": "a3f76501dbdef373bbcddc5aa2b97b0626f06260324898521047adfabe95b060",
+        "summary.csv": "22708c4314a20d663712c19480ee8b0ed00b0f9a7b1f88decc8565fe27126828"
+      },
+      "points": 420,
+      "configs": 24,
+      "hours": 70,
+      "summaries": 24,
+      "converged": 420
+    },
+    {
+      "job": 18526306202,
+      "n": 10,
+      "sha256": "882100c386aec214a61bb596ddb530292fb0f39e9ceb10f30b510e478b941a16",
+      "bytes": 47939,
+      "chunks": 16,
+      "crc_members": 5,
+      "output_hashes": {
+        "configurations.csv": "600c38bc3e91f5c5057f5a11352698eabf42087a3f02d50113ad716bf2eca045",
+        "points.csv": "18fce0e5b3f10bfe033ea76126d71a6f2665f845239f70ed430e28181510b862",
+        "selected_hours.csv": "c6dc1f8991c7177362c408c99f9fc214e65e983f78c8e04a0b5d536aa24257f3",
+        "summary.csv": "709b72bd4efafa330bedcd1fcfdaf9515182e0bb8212b1d809233c0aed3ce057"
+      },
+      "points": 408,
+      "configs": 24,
+      "hours": 68,
+      "summaries": 24,
+      "converged": 408
+    },
+    {
+      "job": 18526306203,
+      "n": 15,
+      "sha256": "87fc921c586993b4f2e3541ab5323778429c8088887e86b220bd05eea0ded0f8",
+      "bytes": 75581,
+      "chunks": 26,
+      "crc_members": 5,
+      "output_hashes": {
+        "configurations.csv": "89ef8b21aa8f105a6d70917b05fff8a2d170e4a077bf0472ad93f778b530b4e1",
+        "points.csv": "4e98a1e7e28ddfaece6544c357996e425d7b1651988256ef245fcc519bb07d5c",
+        "selected_hours.csv": "ba15f4dc013657e0b003798ad7e1c50d254e16676a8555a922f2312a66e86d35",
+        "summary.csv": "8068caa5bfdd6c99d418516e6eb972eeb19a75d022c96a15eb118289d8e71eeb"
+      },
+      "points": 648,
+      "configs": 24,
+      "hours": 108,
+      "summaries": 24,
+      "converged": 648
+    },
+    {
+      "job": 18526306200,
+      "n": 0,
+      "sha256": "00dd8b99e04893636b6360b0e46e283cc4759b989d89990285ae482a77c01a59",
+      "bytes": 298664,
+      "chunks": 100,
+      "crc_members": 9,
+      "output_hashes": {
+        "76_n5_annual_electrical_limits.png": "8aa0e420d9d966f8984302f174f4accf0bc2685d4d6211116afb73b34ba7a653",
+        "77_n5_annual_loss_and_cost.png": "8931385810c88a37e2b1addc1618879099fe9fa08a02143f1fcd7239ec709acd",
+        "78_n5_voltage_duration.png": "c6a06ec6066637ce69488e36277c4d0813cde178948dafeeeec60046e1117d62",
+        "79_n5_cable_break_even.png": "30aafc11525f5bca4ef8fa99b88a977b7e37e83c8438b93a506dfb1788f7dbc0",
+        "76_n5_annual_electrical_limits.svg": "c3290df14f22939eb60e903240e34ecf03e2ca463c247a59d742679884b718f6",
+        "77_n5_annual_loss_and_cost.svg": "35a89db3e16f64e393fa02b962821a9823c83187d60111ef389d97a29d9d6c9c",
+        "78_n5_voltage_duration.svg": "9d42b77cd172a59f163333cbc2272317c5cb4936888d3fa194c070ad7f70807e",
+        "79_n5_cable_break_even.svg": "35c3523b8f4a2c237a6842e5ce7a99b8143080824df8769bd52b97f075a0de8c"
+      }
+    }
+  ],
+  "method": "SHA256/CRC, trace receipt/member hashes, config factors/identities/route, matched hours/dispatch, all-LV classifications, summary extrema/paired counts/medians; no independent solver rerun or parent annual ZIP reread in this audit."
+}
