@@ -1,0 +1,17 @@
+{
+  "option": "22_ALL3",
+  "job_id": 18522982868,
+  "archives": {
+    "ENERGY": {
+      "sha256": "9c6127dcc186435ad1b5fff71fc465a5fef1cbe5754ff46894cc71dfede795ae",
+      "bytes": 410175,
+      "chunks": 137
+    },
+    "AC": {
+      "sha256": "80f92e52e6d0a55d776b7d0b510fc07024acdb9a21af3a5c93ed3c2488190257",
+      "bytes": 979969,
+      "chunks": 327
+    }
+  },
+  "level": "archive transport SHA/size only; no independent decompression or hourly classification"
+}
