@@ -1,0 +1,146 @@
+{
+  "status": "PASS_INDEPENDENT_N10_ARCHIVE_AND_HOURLY_REVIEW",
+  "date": "2026-12-01",
+  "source_pipeline": 3134895703,
+  "method": "Read actual GitLab base64 archive bytes, independent JavaScript SHA256 (abc known-vector check), DEFLATE decoding and CRC32 for all local ZIP entries; compare archive SHA to previously recorded live runner hash; compare three inner output hashes, configuration, summary and source trajectory identity; compare all fields of compact live trace receipt against inner receipt; check exact 8760 hourly index and timestamps; independently aggregate hourly convergence, all-LV pass, voltage/thermal/reverse failure counts, extrema, residual, demand, available PV, positive PCC imports and loss. No solver runs.",
+  "limitations": "No independent block-sidecar recovery or block hash revalidation; six-member archive excludes individual checkpoint files. Internal receipt block ledger is not independently revalidated here. Original per-hour source trajectories not re-read in this turn; configuration and embedded source qualification hashes checked against trace receipts. Prior case09 authentication retained.",
+  "cases": [
+    {
+      "case_id": "B43_Q0_10",
+      "job_id": 18507375876,
+      "sha256": "cef291f354db942013e6ed17f0550692e87c924723db5c9849e4e9e06607c38c",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    },
+    {
+      "case_id": "B43_Q0_11",
+      "job_id": 18507375877,
+      "sha256": "ee280f90cdc5b3bd1524959f4c255a1baee20cd3b428f5f0aa49f7c761fb1d4a",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    },
+    {
+      "case_id": "B43_Q0_12",
+      "job_id": 18507375878,
+      "sha256": "e399a3f497e63b8465eb333ffc265cdbc41bbeffa32de86282d422197bac419c",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    },
+    {
+      "case_id": "B43_Q0_13",
+      "job_id": 18507375879,
+      "sha256": "1020fa3f1cdf8f4979e0ef71f637e9669f677d16e4ee280b074012bac3af97da",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    },
+    {
+      "case_id": "B43_Q0_14",
+      "job_id": 18507375880,
+      "sha256": "556e386fb36b2502a7819edfcf930a5aed8c17aec4df68eddd4b0d19757035be",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.8194335754960775e-11,
+      "failed_hours": 1
+    },
+    {
+      "case_id": "B43_Q0_15",
+      "job_id": 18507375881,
+      "sha256": "4145c0896ed23c05159fababf88dd3223c59aa9dcb0cf858a6b0b804097dd6dd",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    },
+    {
+      "case_id": "B43_Q0_16",
+      "job_id": 18507375882,
+      "sha256": "d945ff7be6f183ffcf69b38b790dd1a2f95114b235f30f4e9413a19647611e6a",
+      "members_crc_pass": 6,
+      "output_sha_pass": 3,
+      "hourly_records": 8760,
+      "compact_receipt_match": true,
+      "max_annual_metric_abs_delta": 2.546585164964199e-11,
+      "failed_hours": 0
+    }
+  ],
+  "failure": {
+    "case_id": "B43_Q0_14",
+    "hour_index": 6860,
+    "timestamp": "2025-10-13 20:00:00",
+    "min_voltage_pu": 0.9474833043472264,
+    "inverter_p_kw": 0.0345749531,
+    "gross_kw": 4.4432006303,
+    "battery_soc_usable_kwh": 1.374
+  },
+  "N15": {
+    "source": "61fce1d944d1e4e25513d6b369febe6673f617b6",
+    "execution": "2359c0510bea24bfe6225a006296a1ce8c471aa4",
+    "pipeline": 3136051990,
+    "jobs": [
+      {
+        "id": 18515601382,
+        "name": "b43_n15_case_24",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601381,
+        "name": "b43_n15_case_23",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601380,
+        "name": "b43_n15_case_22",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601379,
+        "name": "b43_n15_case_21",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601378,
+        "name": "b43_n15_case_20",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601377,
+        "name": "b43_n15_case_19",
+        "status": "waiting_for_resource"
+      },
+      {
+        "id": 18515601376,
+        "name": "b43_n15_case_18",
+        "status": "running"
+      },
+      {
+        "id": 18515601375,
+        "name": "b43_n15_case_17",
+        "status": "waiting_for_resource"
+      }
+    ],
+    "planned_ac": 70080,
+    "planned_lp": 0,
+    "expected_sample_regressions": 232
+  },
+  "main": "80abc7719cfe95b8fa9f9c001e04d5b7e73fb35e"
+}
