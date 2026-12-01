@@ -1,0 +1,17 @@
+{
+  "option": "22_SHARED4",
+  "job_id": 18522982869,
+  "archives": {
+    "ENERGY": {
+      "sha256": "c777b44ccc094fcef1f4b0741336601cf61b431b6e9a4ef64d65bda0f6ccf279",
+      "bytes": 410122,
+      "chunks": 137
+    },
+    "AC": {
+      "sha256": "17c43830854cedd3ce35b40f0a22fec689281e9a6dd102d52caeefdc5b949592",
+      "bytes": 978852,
+      "chunks": 327
+    }
+  },
+  "level": "archive transport SHA/size only; no independent decompression or hourly classification"
+}

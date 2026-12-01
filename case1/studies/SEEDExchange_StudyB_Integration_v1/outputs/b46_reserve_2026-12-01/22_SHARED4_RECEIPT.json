@@ -1,0 +1,118 @@
+{
+  "status": "B46_REDISPATCH_ANNUAL_COMPLETE",
+  "case_year_id": "B43_Q0_22",
+  "option": "22_SHARED4",
+  "probe_AC_solves": 204,
+  "new_LP_attempts": 1,
+  "new_AC_solves": 8760,
+  "original_parity_AC_solves": 31,
+  "target_hour_pass": [
+    true,
+    true
+  ],
+  "original_failed_hours": 2,
+  "original_ac_import_kwh": 3195.1106807551987,
+  "original_ac_loss_kwh": 519.7471422144306,
+  "original_cost_proxy_usd": 6401.534413562077,
+  "energy": {
+    "status": "FIXED_HARDWARE_LP_OPTIMAL",
+    "case_year_id": "22_SHARED4",
+    "new_LP_attempts": 1,
+    "original": {
+      "import_kwh": 2675.3752502683,
+      "curtailed_dc_kwh": 7476.863658793701,
+      "charge_dc_kwh": 15240.077113177202,
+      "discharge_dc_kwh": 14478.0732575208,
+      "min_soc_usable_kwh": 2.519,
+      "max_soc_usable_kwh": 47.575,
+      "target_p_kw": [
+        1.4708066994,
+        1.9588778137
+      ],
+      "target_soc_before_kwh": [
+        6.9183345201,
+        5.3298968003
+      ],
+      "target_soc_after_kwh": [
+        5.3298968003,
+        3.2143533991
+      ],
+      "equivalent_full_cycles": 329.68283340996385
+    },
+    "redispatched": {
+      "import_kwh": 2675.3752502684,
+      "curtailed_dc_kwh": 7476.863658793701,
+      "charge_dc_kwh": 15240.077113177202,
+      "discharge_dc_kwh": 14478.0732575207,
+      "min_soc_usable_kwh": 2.519,
+      "max_soc_usable_kwh": 47.575,
+      "target_p_kw": [
+        1.5142308808,
+        2.045194839
+      ],
+      "target_soc_before_kwh": [
+        7.0584520668,
+        5.4231172208
+      ],
+      "target_soc_after_kwh": [
+        5.4231172208,
+        3.2143533991
+      ],
+      "equivalent_full_cycles": 329.6828334099616
+    },
+    "changed_p_hours": 3,
+    "soc_floor_usable_kwh": 2.519000000000001,
+    "physical_soc_min": 0.19999999999999998,
+    "trajectory_sha256": "c719396c93bf06cf064f7aa4deae1467c849b8d992404ec7dc9d3f3468625e38",
+    "config_sha256": "ae6e7bd174a0ddc98de13240d306e1a51b48e8a8fa44606030e30fc70d320fe3",
+    "target_corridors": {
+      "7939": [
+        1.5142308807809999,
+        5.8132248375
+      ],
+      "7940": [
+        2.04519483901,
+        6.2747290792
+      ]
+    },
+    "probe_count": 202
+  },
+  "summary": {
+    "hours": 8760,
+    "converged_hours": 8760,
+    "pass_hours": 8760,
+    "failed_hours": 0,
+    "nonconvergent_hours": 0,
+    "full_year_pass": true,
+    "under_voltage_hours": 0,
+    "over_voltage_hours": 0,
+    "trafo_overload_hours": 0,
+    "line_overload_hours": 0,
+    "reverse_export_hours": 0,
+    "min_voltage_pu": 0.952104886868382,
+    "max_voltage_pu": 0.9973800870640862,
+    "peak_trafo_pct": 99.86905661660434,
+    "peak_line_pct": 2.367609770850907,
+    "max_balance_residual_kw": 0.00003341867893850992,
+    "complete_converged_energy_accounting": true,
+    "energy_only_import_kwh": 2675.3752502684,
+    "ac_import_kwh": 3195.1072793371845,
+    "ac_loss_kwh": 519.7437405573158,
+    "curtailment_dc_kwh": 7476.863658793701,
+    "battery_discharge_dc_kwh": 14478.0732575207,
+    "annual_equipment_usd": 5474.95231614307,
+    "energy_only_import_cost_usd": 775.858822577836,
+    "ac_import_cost_usd": 926.5811110077834,
+    "ac_import_plus_der_equipment_usd": 6401.533427150853,
+    "economically_feasible_design_claim": false
+  },
+  "output_sha256": {
+    "configuration.json": "6ee5a993addf767aa3ae79c5feabb6d389e1e91be8e872f2dd10e3332e17cb68",
+    "annual_hourly.csv": "a469e9be72d5e5166ba4550e448a03b637311d5793758838a348fc806b550ecb",
+    "energy_receipt.json": "741401e0b5d6495f3dc764fae30b5fd815d569d4482581ed2e1a9984ebaa7918",
+    "redispatched_hourly.csv": "c719396c93bf06cf064f7aa4deae1467c849b8d992404ec7dc9d3f3468625e38",
+    "p_probes.csv": "b3581fb5f5e80894b9f5fe21595b67ea9d635acb29a099558f7eb51d7939052b",
+    "branch_inventory.csv": "672e11514680a05fcff00e7579caf38efa4cc2bdbe87075aa4e89b8a5ec69688"
+  },
+  "interpretation": "Fixed original hardware, offline perfect-foresight chronological PyPSA, independent full-year Q0 AC; not loss-integrated dispatch, field approval or causal controller."
+}
