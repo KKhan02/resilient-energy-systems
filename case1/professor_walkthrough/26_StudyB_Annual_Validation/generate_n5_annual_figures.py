@@ -65,8 +65,8 @@ def run(root,out):
         vals=[float(x[(x.transformer_kva==r)&(x.condition==c)&(x.topology==k)].min_voltage_pu.iloc[0]) for r,c in groups]
         ax[0].plot(np.arange(4)+(j-.5)*.24,vals,linestyle="none",marker="o",markersize=7,label=k,color=colors[k])
     ax[0].set_xticks(range(4),labels);ax[0].set_ylabel("Minimum all-LV voltage (pu)");ax[0].grid(axis="y",alpha=.22)
-    ax[0].set_ylim(.94,1.005);ax[0].axhline(.95,color="firebrick",ls="--",lw=1,label="0.95 pu floor");ax[0].legend(frameon=False,loc="lower right")
-    bars(ax[1],"peak_trafo_pct","Peak transformer loading (%)");ax[1].axhline(100,color="firebrick",ls="--",lw=1,label="100% limit");ax[1].set_ylim(0,105);ax[1].legend(frameon=False,loc="upper right")
+    ax[0].set_ylim(.94,1.005);ax[0].axhline(.95,color="firebrick",ls="--",lw=1,label="0.95 pu floor");ax[0].legend(frameon=True,loc="center right",facecolor="white",framealpha=1)
+    bars(ax[1],"peak_trafo_pct","Peak transformer loading (%)");ax[1].axhline(100,color="firebrick",ls="--",lw=1,label="100% limit");ax[1].set_ylim(0,105);ax[1].legend(frameon=True,loc="center right",facecolor="white",framealpha=1)
     fig.suptitle("N5 | Annual voltage and transformer acceptance (8,760 h per case)");save(fig,"76_n5_annual_electrical_limits")
     fig,ax=plt.subplots(1,2,figsize=(11,4.6));bars(ax[0],"ac_loss_kwh","Combined network losses (kWh/year)");bars(ax[1],"ac_import_plus_der_equipment_usd","DER + grid imports (USD/year)")
     for a in ax:
