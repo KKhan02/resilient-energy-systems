@@ -1,4 +1,4 @@
-# B44 targeted N15 placement diagnosis only.
+# B45 N15 equivalent impedance sensitivity only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'e8a3afb8b115311daf8142f78ece538f6ffd72d4'
+      $source = '7c4c2d548a8320fc9572e2c8f46c5bd2bfe4766e'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,19 +36,19 @@ stages: [annual]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
       $archive = "$study/outputs/b4_2026-11-28/B4_VERIFIED_ANNUAL_TRAJECTORIES.zip"
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b44_n15_placement_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b45_n15_impedance_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Annual syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
 
-b44_n15_placement:
+b45_n15_impedance:
   extends: .b43_annual_common
   stage: annual
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.b44_n15_placement_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b44-n15-placement
-      if ($LASTEXITCODE -ne 0) { throw 'B44 placement failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b45_n15_impedance_v1 --b1 remote-research/integration-b1 --archive $archive --out remote-research/b45-n15-impedance
+      if ($LASTEXITCODE -ne 0) { throw 'B45 impedance failed' }
   artifacts:
     when: always
-    paths: [remote-research/b44-n15-placement/, remote-research/B44_TARGETED_PLACEMENT.zip]
+    paths: [remote-research/b45-n15-impedance/, remote-research/B45_IMPEDANCE_DIAGNOSTICS.zip]
     expire_in: 90 days
