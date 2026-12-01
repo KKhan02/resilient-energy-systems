@@ -1,0 +1,38 @@
+{
+  "status": "N5_STAGE26_GENERATED_PENDING_VISUAL_REVIEW",
+  "annual_cases": 8,
+  "annual_case_hours": 70080,
+  "new_AC_solves": 0,
+  "new_LP_solves": 0,
+  "source_sha256": {
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_01_ANNUAL.zip": "8678cc322dd64be401065924c89323a406b38ee56af8de4dfea919d90594d2b8",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_01_ANNUAL_RECEIPT.json": "8dabf286095d7deb37fc768bbc51862f05a3df1d3fb8d09b5ccc0692be0effaa",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_02_ANNUAL.zip": "2cd9e646ef71ef16f6732fdaead7273ee4299aeb1d66811ae8ca40c2e95f002b",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_02_ANNUAL_RECEIPT.json": "241a89acd54372da94e1e763fee7c2e26b6b9f19f5a3fd39709fec526b5b3d04",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_03_ANNUAL.zip": "02b200877600aecb2c96dd7fd6cffa44dc8170b414f225b0aae2c11cf7d7d1e3",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_03_ANNUAL_RECEIPT.json": "1cb66c5f3a48a72e0a9e1f6acad9f4d1e544548ccb2b8a713a108fa8bfa7c127",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_04_ANNUAL.zip": "3dff9e364576c583f7caa0877e7f6e9430fa9a5559c572a279375e9c42262c2c",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_04_ANNUAL_RECEIPT.json": "ba0d02203516735574e3a4b989da92ecc9bfc50ec5547a9bfb86329bdb43a710",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_05_ANNUAL.zip": "adc91b64ece91ee285a4a970d6ef67129748667ce5eccea49aee94cee31d0cdb",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_05_ANNUAL_RECEIPT.json": "86f8879769131beaf965e1e321a09829212c3f66279444b4279f82521340cd84",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_06_ANNUAL.zip": "c9fed9ee268b29e35f7dd5dcfe74b7c4869a957fa0c10afb63babb9cb03efeb6",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_06_ANNUAL_RECEIPT.json": "9344ab4d5e50f9fe579118e88d347d7fd31343a3c538509642a1e5850861003b",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_07_ANNUAL.zip": "4935c51a3167e7831bb90787865d28af32f02702f684287897d7e201362e84ea",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_07_ANNUAL_RECEIPT.json": "c438ada4d089ede46fd95eae407050b893e599dcbfd8639e961e181252215dc4",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b43_annual_2026-11-30\\B43_Q0_08_ANNUAL.zip": "956a4d484d181e531deda319f96ffbdbc7fd16a2ac6c029108125a9bdbc12416",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_Q0_08_ANNUAL_RECEIPT.json": "4d39fb77ae8b622be447db7d837b79a7ae41cc7a5b4643a2960bca278930718d",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b31_2026-11-28\\B31_NUMERICAL_TABLES.zip": "e6e3eee673e0436c46916df1cfbe0384ffbb72444ed4088530c79c96f681f606",
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B43_N5_TOPOLOGY_CONTRASTS.csv": "15399022a98e445fb5296eaf79e6faf5ba0bf0c67d7d45ebdddba68a13f2be0c"
+  },
+  "script_sha256": "cdfa8c2be8c23fd6bf99648788b1652cdd080bd1b85e3c9ea55328d224668cf4",
+  "output_sha256": {
+    "76_n5_annual_electrical_limits.png": "da0f05c1d439beb164dcbbaf1a76e70224e98fa3a245488a24550258dc2eb669",
+    "77_n5_annual_loss_and_cost.png": "8931385810c88a37e2b1addc1618879099fe9fa08a02143f1fcd7239ec709acd",
+    "78_n5_voltage_duration.png": "c6a06ec6066637ce69488e36277c4d0813cde178948dafeeeec60046e1117d62",
+    "79_n5_cable_break_even.png": "30aafc11525f5bca4ef8fa99b88a977b7e37e83c8438b93a506dfb1788f7dbc0",
+    "76_n5_annual_electrical_limits.svg": "ebc1ee0eecf1e3d061d899477fc7f12a2862ae0ef1dafe0770d35af021ac1303",
+    "77_n5_annual_loss_and_cost.svg": "b458392b4e6e800adb97d92d11bd38b17e7f3c8445458ecb171af8c5d0e756b6",
+    "78_n5_voltage_duration.svg": "39ed00ad1a72d10702bc59c3396b91cf7de76890ceb89d86c3c09e7784e63a5e",
+    "79_n5_cable_break_even.svg": "4273ec330add3768a078adabec265436b2567215f1434a48a8c240eefb82a056"
+  }
+}

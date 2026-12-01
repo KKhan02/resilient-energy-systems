@@ -1,0 +1,54 @@
+{
+  "pipeline": 3137212579,
+  "archive_audits": [
+    {
+      "label": "76_79",
+      "job": 18524127602,
+      "sha": "b1200c00bc7061f04d6b099f10adfcdab7de350669f9521ebf59a171725f5b85",
+      "bytes": 298415,
+      "chunks": 100,
+      "members": 9,
+      "output_sha256": {
+        "76_n5_annual_electrical_limits.png": "da0f05c1d439beb164dcbbaf1a76e70224e98fa3a245488a24550258dc2eb669",
+        "77_n5_annual_loss_and_cost.png": "8931385810c88a37e2b1addc1618879099fe9fa08a02143f1fcd7239ec709acd",
+        "78_n5_voltage_duration.png": "c6a06ec6066637ce69488e36277c4d0813cde178948dafeeeec60046e1117d62",
+        "79_n5_cable_break_even.png": "30aafc11525f5bca4ef8fa99b88a977b7e37e83c8438b93a506dfb1788f7dbc0",
+        "76_n5_annual_electrical_limits.svg": "ebc1ee0eecf1e3d061d899477fc7f12a2862ae0ef1dafe0770d35af021ac1303",
+        "77_n5_annual_loss_and_cost.svg": "b458392b4e6e800adb97d92d11bd38b17e7f3c8445458ecb171af8c5d0e756b6",
+        "78_n5_voltage_duration.svg": "39ed00ad1a72d10702bc59c3396b91cf7de76890ceb89d86c3c09e7784e63a5e",
+        "79_n5_cable_break_even.svg": "4273ec330add3768a078adabec265436b2567215f1434a48a8c240eefb82a056"
+      }
+    },
+    {
+      "label": "80_82",
+      "job": 18524127603,
+      "sha": "2f833c9c5c9d4d4b1ebd0c51816938e968aa4ab9efb8e19a9d30faa83d19e0c4",
+      "bytes": 202717,
+      "chunks": 68,
+      "members": 7,
+      "output_sha256": {
+        "80_all_annual_failed_hours.png": "7ebcbc5a1bcf68f7c4408f6f18cac737ccf7f0e4bfb5a8fc83df5fcf18535f74",
+        "81_all_annual_electrical_limits.png": "6bd8978df59201531852b58b68e4286e9481585e806123b450a9885b08171b0d",
+        "82_chronological_reserve.png": "10ca560c9b0ac805eec1f83979234e82deeb5d2b35ef18503c463dabb5a91549",
+        "80_all_annual_failed_hours.svg": "16dac8f69823c6cd6f8bd2c3c41fb5fdac2c05799886de0b1477d0120bef085f",
+        "81_all_annual_electrical_limits.svg": "65e50a9c0f7b16fa01a043b701b749fa2432f33060d81f3a4ccefa7f6485a1b0",
+        "82_chronological_reserve.svg": "cdd9a524210c4805608f543ff57a280f187481981651f0a9846708c17fe31f8b"
+      }
+    },
+    {
+      "label": "83_84",
+      "job": 18524127603,
+      "sha": "e9a0ace84c23b0fcae4a96cd48d0171f336c6dd5f84ff047ab7b36dfa8145c99",
+      "bytes": 175095,
+      "chunks": 59,
+      "members": 5,
+      "output_sha256": {
+        "83_n15_targeted_placement.png": "97f8eb90e7031b28bc61fb99e0191126a9c7cdc3d419cd27af7b07069a0ad974",
+        "84_n15_impedance_tradeoff.png": "c2cf470e377ed14dd2b37a6d1eabfb5333a24084fb0bd19fc833fe2beb5fa3ea",
+        "83_n15_targeted_placement.svg": "9c19912c389dbd7d4a0a1bf79a636e5d81417d345b37fbfa3a72c4b6cbf8f457",
+        "84_n15_impedance_tradeoff.svg": "2d800bc1010580fe1a9debff897dddf56f8a07bc4a9e8afba6ec23c9468d8622"
+      }
+    }
+  ],
+  "visual_review": "pending"
+}
