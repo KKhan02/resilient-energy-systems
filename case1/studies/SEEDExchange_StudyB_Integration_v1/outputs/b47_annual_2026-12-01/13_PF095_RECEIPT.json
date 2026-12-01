@@ -1,0 +1,53 @@
+{
+  "job_id": 18535079968,
+  "archive_sha256": "556ff777a1a926e6c313cc5d067a0dd8fb642f865f1bc721479dfd47bc2fabba",
+  "archive_bytes": 969880,
+  "chunks": 324,
+  "receipt": {
+    "status": "B47_FIXED_DISPATCH_ANNUAL_COMPLETE",
+    "option": "13_PF095",
+    "case_year_id": "B43_Q0_13",
+    "severe_case_year_id": "B43_Q0_14",
+    "new_AC_solves": 8760,
+    "signed_sample_parity": 17,
+    "new_LP_solves": 0,
+    "original_failed_hours": 0,
+    "severe_failed_hours": 1,
+    "original_ac_loss_kwh": 392.7955439035597,
+    "severe_ac_loss_kwh": 471.5677970145999,
+    "summary": {
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8760,
+      "failed_hours": 0,
+      "nonconvergent_hours": 0,
+      "full_year_pass": true,
+      "under_voltage_hours": 0,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9583875796082578,
+      "max_voltage_pu": 0.998290257112856,
+      "peak_trafo_pct": 97.51164594014816,
+      "peak_line_pct": 6.972099794023051,
+      "max_balance_residual_kw": 0.00002209938427148728,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 4205.9217683111,
+      "ac_import_kwh": 4616.618630004484,
+      "ac_loss_kwh": 410.7130827533257,
+      "curtailment_dc_kwh": 2017.0385238804001,
+      "battery_discharge_dc_kwh": 7428.3339222837,
+      "annual_equipment_usd": 2826.508710157752,
+      "energy_only_import_cost_usd": 1219.717312810219,
+      "ac_import_cost_usd": 1338.8194027013003,
+      "ac_import_plus_der_equipment_usd": 4165.328112859052,
+      "economically_feasible_design_claim": false
+    },
+    "output_sha256": {
+      "configuration.json": "d5986cfd112335fb8e7bc18c1fe844cfb3614b42e25790a9146a11e3f6ce5e23",
+      "annual_hourly.csv": "c8b97ad0176daadcb93047fb8d65f7ddcf877a0e98a45e1e2e0d014d39b830c3"
+    },
+    "interpretation": "Original fixed dispatch and equipment, independently varied PF or route length. Conditional annual AC screening, not causal control or full economic/field validation."
+  }
+}
