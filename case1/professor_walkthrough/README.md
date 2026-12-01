@@ -1,5 +1,7 @@
 # SEEDExchange | Research walkthrough
 
+**Latest checkpoint: 1 December 2026. 84 active figures.** [Stage 26](26_StudyB_Annual_Validation/) includes annual validation and corrective diagnostics. [Verified manifest](STUDY_B_FIGURES_76_84_VERIFIED_MANIFEST.json). Historical checkpoints follow.
+
 **Current checkpoint: 28 November 2026. Study B B3 qualification complete; B3.1 submitted.** Study A contains 49 figures across stages 01–18; the current index includes five additional verified Study B figures. Nine new Python-only figures (41–49) were rendered on the Research-Laptop, independently byte-verified and visually inspected. See the [verified manifest](STUDY_A_FIGURES_41_49_VERIFIED_MANIFEST.json).
 
 

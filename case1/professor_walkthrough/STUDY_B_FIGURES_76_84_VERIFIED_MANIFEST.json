@@ -1,0 +1,120 @@
+{
+  "status": "ACTIVE_EXISTING_AUTHENTICATED_FILES",
+  "pipeline": [
+    3137212579,
+    3137530698
+  ],
+  "original_evidence_commit": "3151c5f8eb3eadc0be367cb5d3784ddb61c70c86",
+  "revision_evidence_commit": "978363d870141c4bec3e037b97578720fa4e6eb4",
+  "files": [
+    {
+      "figure": 76,
+      "path": "26_StudyB_Annual_Validation/original_runner/layout76_2026-12-01/76_n5_annual_electrical_limits.png",
+      "sha256": "8aa0e420d9d966f8984302f174f4accf0bc2685d4d6211116afb73b34ba7a653",
+      "archive": "26_StudyB_Annual_Validation/original_runner/layout76_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 77,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/77_n5_annual_loss_and_cost.png",
+      "sha256": "8931385810c88a37e2b1addc1618879099fe9fa08a02143f1fcd7239ec709acd",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 78,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/78_n5_voltage_duration.png",
+      "sha256": "c6a06ec6066637ce69488e36277c4d0813cde178948dafeeeec60046e1117d62",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 79,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/79_n5_cable_break_even.png",
+      "sha256": "30aafc11525f5bca4ef8fa99b88a977b7e37e83c8438b93a506dfb1788f7dbc0",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 76,
+      "path": "26_StudyB_Annual_Validation/original_runner/layout76_2026-12-01/76_n5_annual_electrical_limits.svg",
+      "sha256": "c3290df14f22939eb60e903240e34ecf03e2ca463c247a59d742679884b718f6",
+      "archive": "26_StudyB_Annual_Validation/original_runner/layout76_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 77,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/77_n5_annual_loss_and_cost.svg",
+      "sha256": "b458392b4e6e800adb97d92d11bd38b17e7f3c8445458ecb171af8c5d0e756b6",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 78,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/78_n5_voltage_duration.svg",
+      "sha256": "39ed00ad1a72d10702bc59c3396b91cf7de76890ceb89d86c3c09e7784e63a5e",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 79,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/79_n5_cable_break_even.svg",
+      "sha256": "4273ec330add3768a078adabec265436b2567215f1434a48a8c240eefb82a056",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/76_79.zip"
+    },
+    {
+      "figure": 80,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_all_annual_failed_hours.png",
+      "sha256": "7ebcbc5a1bcf68f7c4408f6f18cac737ccf7f0e4bfb5a8fc83df5fcf18535f74",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 81,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/81_all_annual_electrical_limits.png",
+      "sha256": "6bd8978df59201531852b58b68e4286e9481585e806123b450a9885b08171b0d",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 82,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/82_chronological_reserve.png",
+      "sha256": "10ca560c9b0ac805eec1f83979234e82deeb5d2b35ef18503c463dabb5a91549",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 80,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_all_annual_failed_hours.svg",
+      "sha256": "16dac8f69823c6cd6f8bd2c3c41fb5fdac2c05799886de0b1477d0120bef085f",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 81,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/81_all_annual_electrical_limits.svg",
+      "sha256": "65e50a9c0f7b16fa01a043b701b749fa2432f33060d81f3a4ccefa7f6485a1b0",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 82,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/82_chronological_reserve.svg",
+      "sha256": "cdd9a524210c4805608f543ff57a280f187481981651f0a9846708c17fe31f8b",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/80_82.zip"
+    },
+    {
+      "figure": 83,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_n15_targeted_placement.png",
+      "sha256": "97f8eb90e7031b28bc61fb99e0191126a9c7cdc3d419cd27af7b07069a0ad974",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_84.zip"
+    },
+    {
+      "figure": 84,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/84_n15_impedance_tradeoff.png",
+      "sha256": "c2cf470e377ed14dd2b37a6d1eabfb5333a24084fb0bd19fc833fe2beb5fa3ea",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_84.zip"
+    },
+    {
+      "figure": 83,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_n15_targeted_placement.svg",
+      "sha256": "9c19912c389dbd7d4a0a1bf79a636e5d81417d345b37fbfa3a72c4b6cbf8f457",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_84.zip"
+    },
+    {
+      "figure": 84,
+      "path": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/84_n15_impedance_tradeoff.svg",
+      "sha256": "2d800bc1010580fe1a9debff897dddf56f8a07bc4a9e8afba6ec23c9468d8622",
+      "archive": "26_StudyB_Annual_Validation/original_runner/revised_2026-12-01/83_84.zip"
+    }
+  ],
+  "visual_review": "All nine PNGs inspected in preceding turns. Revised figure 76 opaque legend masks part of the 0.95 threshold, visible elsewhere and explicitly labeled. No numerical changes. Active index points directly to original immutable evidence rather than copying binaries."
+}
