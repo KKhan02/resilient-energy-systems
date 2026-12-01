@@ -1,0 +1,3 @@
+# B47 | Selective annual sensitivity
+
+Six cases: original B43 reference pairs 13 (N10 MST), 21 (N15 MST), 23 (N15 STAR), all 5 kVA, each PF095 and ROUTE16. These isolate each factor from the two signed annual parent conditions. Fixed original hardware, household demand, PV, chronological dispatch, AAC1/0, head Q0. 52,560 new AC evaluations, zero new LP, no annual baseline repeats. Authenticate B47 samples and both B43 parent archives; match sampled results within 1e-7 during full-year run. Retain all violations/nonconvergence. Selection prioritizes voltage threshold and transformer overload contrasts; not a full factorial annual analysis. No further N15 reinforcement. Follow with intermediate counts and alternative DER architectures.
