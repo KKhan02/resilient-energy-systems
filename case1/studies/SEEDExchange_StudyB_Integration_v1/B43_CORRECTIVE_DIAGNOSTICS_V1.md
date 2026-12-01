@@ -1,0 +1,3 @@
+# B43 corrective diagnostics v1
+
+One common-schedule direction: signed 10 kVA P applied to the matched 5 kVA case at 104 changed hours, with 104 original-P parity replays. Two isolated failures Q0_14 and Q0_24: original replay and up to 22 P points each, within existing inverter and gross-demand bounds, Q0. Total at most 254 AC points, zero LP, no annual reruns. Preserve all original archives. The chosen direction and 21 equally spaced P samples are diagnostic design choices, not engineering assumptions. No continuous corridor or chronological feasibility claim. Runtime qualification pending. Next: if feasible P points exist, check a full-year SOC-constrained dispatch; investigate N15 MST placement separately. No new conductor, route, rating or Q policy.
