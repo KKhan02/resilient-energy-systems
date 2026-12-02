@@ -1,0 +1,88 @@
+{
+  "status": "B49_ANNUAL_FIXED_DISPATCH_COMPLETE",
+  "option": "D10_T10_STAR_SEVERE",
+  "new_AC_solves": 8760,
+  "new_LP_solves": 0,
+  "signed_sample_parity": 25,
+  "summary": {
+    "hours": 8760,
+    "converged_hours": 8760,
+    "pass_hours": 8760,
+    "failed_hours": 0,
+    "nonconvergent_hours": 0,
+    "full_year_pass": true,
+    "under_voltage_hours": 0,
+    "over_voltage_hours": 0,
+    "trafo_overload_hours": 0,
+    "line_overload_hours": 0,
+    "reverse_export_hours": 0,
+    "min_voltage_pu": 0.9774134720656492,
+    "max_voltage_pu": 0.9987871976114764,
+    "peak_trafo_pct": 56.52874980991204,
+    "peak_line_pct": 1.8275496099277675,
+    "max_balance_residual_kw": 0.000025253212395146,
+    "complete_converged_energy_accounting": true,
+    "energy_only_import_kwh": 4506.353790556201,
+    "ac_import_kwh": 5125.090835756015,
+    "ac_loss_kwh": 618.7432487495042,
+    "curtailment_dc_kwh": 1927.9840620207,
+    "battery_discharge_dc_kwh": 9462.9918945108,
+    "annual_equipment_usd": 3515.294661198813,
+    "energy_only_import_cost_usd": 1306.8425992612981,
+    "ac_import_cost_usd": 1486.2763423692443,
+    "ac_import_plus_der_equipment_usd": 5001.571003568058,
+    "economically_feasible_design_claim": false
+  },
+  "dispatch_delta": {
+    "demand_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "grid_import_kw": {
+      "max_abs": 1.1771427688,
+      "hours_over_1e_7": 41
+    },
+    "pv_dc_available_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "curtailed_pv_dc_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "pv_dc_generated_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "inverter_ac_kw": {
+      "max_abs": 1.1771427687999996,
+      "hours_over_1e_7": 41
+    },
+    "battery_charge_dc_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "battery_discharge_dc_kw": {
+      "max_abs": 1.2390976514000003,
+      "hours_over_1e_7": 41
+    },
+    "battery_soc_usable_kwh": {
+      "max_abs": 1.2712873665000002,
+      "hours_over_1e_7": 26
+    },
+    "grid_export_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "unserved_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    }
+  },
+  "output_sha256": {
+    "configuration.json": "33024fa76f091c828dcc76112d784c428fda1d2a53a141cc519db7d48f6e991c",
+    "annual_hourly.csv": "f72abdbfb973c4d4937b48d44d3a1f838efedb3ed504feb5b48b205a2fa32d50",
+    "dispatch_delta.json": "3251e40b4eff5c094e4da5db9fbc4c5f542d1a95be1e13865d94c60cc2f2433d"
+  },
+  "interpretation": "Conditional annual Q0 AC replay; crossed ratings are counterfactual, not optimized or operational recommendations. Infrastructure costs excluded."
+}
