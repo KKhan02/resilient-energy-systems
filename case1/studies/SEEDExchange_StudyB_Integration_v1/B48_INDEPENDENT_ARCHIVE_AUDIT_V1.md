@@ -1,0 +1,3 @@
+# B48 independent stored-evidence audit
+
+Pinned archive source 6d0d8bf1ef9e1d8a9037bb3dbba303197460a83d; original pipeline 3142620681, jobs 18565327358–18565327365. Original archive SHA-256 and size recorded directly from each B48_ARCHIVE trace line. No LP or AC solver invoked. Independently validate original ZIPs, external and embedded receipts, member hashes, signed preflight plan, frozen load/PV sources, hourly demand and PV, power limits, AC/DC/cyclic SOC balances, annual KPIs, 72 condition groups and B42 classifications. Match transformer ratings only at common selected hours; compute numerical dispatch deltas, not byte hash equality. Report no annual AC feasibility, field validation, hardware optimality or causal inference. No changes to historical evidence.
