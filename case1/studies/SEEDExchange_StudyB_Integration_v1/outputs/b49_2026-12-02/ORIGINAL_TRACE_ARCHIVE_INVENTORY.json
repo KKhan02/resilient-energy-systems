@@ -32,6 +32,24 @@
       "job_id": 18582323820,
       "sha256": "88a85c5b2be6a3413cb90dc477951b5b39f1a3497fff5e52d82bab1dd8ae3fb7",
       "bytes": 976320
+    },
+    {
+      "option": "D10_T5_MST_SEVERE",
+      "job_id": 18582323821,
+      "sha256": "c5c7aa4608af72d353b6888396aaa816af3534030e24348a7e69ef75d8ec6b97",
+      "bytes": 977693
+    },
+    {
+      "option": "D10_T10_STAR_REFERENCE",
+      "job_id": 18582323822,
+      "sha256": "14767cf4da298bee8d9394cbdf99104a6579abbf9cde7c4a332ec08952e09d76",
+      "bytes": 960220
+    },
+    {
+      "option": "D5_T5_MST_REFERENCE",
+      "job_id": 18585216459,
+      "sha256": "785c5b449413f75a199663591efe4c51d8d0ccbade6911ac82e70f075502ceb8",
+      "bytes": 975620
     }
   ]
 }
