@@ -80,10 +80,26 @@ def preflight_inputs(root,b1):
         for c in cases.itertuples():
             no=g["network_nodes"];no=no[no.case_id.eq(c.case_id)]
             en=g["network_branches"];en=en[en.case_id.eq(c.case_id)]
-            check(len(no)==n+1 and len(en)==n and set(no.house_id.dropna().astype(str))- {""}==set(members),"Geometry counts")
+            # B1 contracts a household coincident with the supply into one node.
+            # Preserve the signed topology; do not insert an artificial zero-length line.
+            site_rows=g["supply_sites"];site_rows=site_rows[site_rows.site_id.eq(site.site_id)]
+            check(len(site_rows)==1,"Supply site identity "+str(site.site_id))
+            coloc=site_rows.iloc[0].colocated_house
+            coloc=None if pd.isna(coloc) or not str(coloc) else str(coloc)
+            root_node=no[no.node_id.eq("SUPPLY")]
+            check(len(root_node)==1 and root_node.iloc[0].node_type=="supply","Supply node identity "+str(c.case_id))
+            root_house=root_node.iloc[0].house_id
+            root_house=None if pd.isna(root_house) or not str(root_house) else str(root_house)
+            check(root_house==coloc and (coloc is None or coloc in members),"Co-location identity "+str(c.case_id))
+            contracted=int(coloc is not None)
+            node_houses=[str(v) for v in no.house_id.dropna() if str(v)]
+            check(len(no)==n+1-contracted and len(en)==n-contracted and len(node_houses)==n and set(node_houses)==set(members),"Contracted geometry counts "+str(c.case_id))
+            check(no.node_id.is_unique and en.branch_id.is_unique and en.base_length_m.gt(0).all(),"Unique positive branches "+str(c.case_id))
+            check(set(en.from_node)|set(en.to_node)==set(no.node_id),"Branch endpoints "+str(c.case_id))
+            check(abs(float(en.base_length_m.sum())-float(c.total_base_m))<1e-6,"Signed route length "+str(c.case_id))
             terr,lengths,_=make_territory(no,en,1.,"UNIFORM_AAC10",5.)
             check({a["house"] for a in terr.attachments}==set(members),"Geometry mapping")
-            geometry.append(dict(house_count=n,site_id=site.site_id,group_id=site.group_id,case_id=c.case_id,topology=c.topology,members=";".join(members),base_route_m=float(sum(lengths.values())),signed_critical_hours=len(h),demand_kwh=float(x[members].sum().sum())))
+            geometry.append(dict(house_count=n,site_id=site.site_id,group_id=site.group_id,case_id=c.case_id,topology=c.topology,members=";".join(members),base_route_m=float(sum(lengths.values())),colocated_house=coloc or "",physical_nodes=len(no),physical_branches=len(en),signed_critical_hours=len(h),demand_kwh=float(x[members].sum().sum())))
         labels=["8_homes_H01","8_homes_H02"] if n==8 else [f"{n}_homes"]
         for label in labels:
             pool=cat[cat.case.eq(label)].copy()
