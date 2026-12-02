@@ -80,7 +80,7 @@ def run(manifest,out):
             check(int(x["hour_index"])==i and a.datetime.fromisoformat(x["timestamp"])==a.datetime(2025,1,1)+a.timedelta(hours=i)==a.datetime.fromisoformat(y["timestamp_lst"]),option+" clock")
             for k,v in (("gross_kw","demand_kw"),("inverter_p_kw","inverter_ac_kw"),("pv_dc_available_kw","pv_dc_available_kw"),("battery_soc_usable_kwh","battery_soc_usable_kwh")):
                 check(close(x[k],y[v],1e-8),option+" signed input "+k)
-            cv=a.flag(x["converged"]);ok=a.flag(x["all_lv_pass"]);hp=a.flag(x["screen_pass"]);check(float(x["q_kvar"])==0.,"Q0")
+            cv=a.flag(x["converged"]);ok=a.flag(x["all_lv_pass"]);hp=a.flag(x["screen_pass"]) if cv else False;check(float(x["q_kvar"])==0.,"Q0")
             if cv:
                 v={k:a.number(x[k]) for k in MET}
                 u=v["min_lv_voltage_pu"]<.95-1e-8;o=v["max_lv_voltage_pu"]>1.05+1e-8
@@ -91,7 +91,7 @@ def run(manifest,out):
                 under+=u;over+=o;thermal+=th;line+=ln;reverse+=rv
                 loss+=v["loss_kw"];imports+=max(0.,v["pcc_p_kw"]);vals.append(v)
             else:
-                check(not ok and all(x[k]=="" for k in MET),option+" nonconvergence")
+                check(not ok and x["screen_pass"] in ("","False") and all(x[k]=="" for k in MET),option+" nonconvergence")
                 bad+=1;u=o=th=ln=rv=False
             if not ok:violations.append(dict(option=option,hour_index=i,timestamp=x["timestamp"],undervoltage=u,overvoltage=o,transformer_overload=th,line_overload=ln,reverse=rv,nonconvergence=not cv))
             if dr==tr and i in samples:
