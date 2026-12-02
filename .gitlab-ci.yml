@@ -1,10 +1,10 @@
-# B48 intermediate cohort preflight only. No LP or AC.
+# B48 fixed hardware chronological dispatch and sampled AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [preflight]
+stages: [screening]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [preflight]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '779ce016842eb071884f2dbb5116d0268b70b08b'
+      $source = 'c067732263cc6463c28752582300322c9cfa74de'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,19 +37,139 @@ stages: [preflight]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b48_intermediate_preflight:
+b48_n6:
   extends: .figure_common
-  stage: preflight
+  stage: screening
   script:
     - |
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile "$study/run_b48_intermediate_preflight.py"
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python "$study/run_b48_intermediate_preflight.py" --repo-root . --b1 remote-research/integration-b1 --out remote-research/b48-preflight
-      if ($LASTEXITCODE -ne 0) { throw 'B48 source and plan preflight failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n6 --houses 6
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
   artifacts:
     when: always
-    paths: [remote-research/b48-preflight/, remote-research/B48_PREFLIGHT.zip]
+    paths: [remote-research/b48-n6/]
     expire_in: 90 days
+
+b48_n7:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n7 --houses 7
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n7/]
+    expire_in: 90 days
+
+b48_n8:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n8 --houses 8
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n8/]
+    expire_in: 90 days
+
+b48_n9:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n9 --houses 9
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n9/]
+    expire_in: 90 days
+
+b48_n11:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n11 --houses 11
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n11/]
+    expire_in: 90 days
+
+b48_n12:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n12 --houses 12
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n12/]
+    expire_in: 90 days
+
+b48_n13:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n13 --houses 13
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n13/]
+    expire_in: 90 days
+
+b48_n14:
+  extends: .figure_common
+  stage: screening
+  script:
+    - |
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b48_intermediate_execution_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B48 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b48_intermediate_execution_v1 --b1 remote-research/integration-b1 --out remote-research/b48-n14 --houses 14
+      if ($LASTEXITCODE -ne 0) { throw 'B48 fixed dispatch or sampled AC failed' }
+  artifacts:
+    when: always
+    paths: [remote-research/b48-n14/]
+    expire_in: 90 days
+
