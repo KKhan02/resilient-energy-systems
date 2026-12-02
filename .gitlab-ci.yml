@@ -1,10 +1,10 @@
-# B49 bounded N12 annual replay. Protected API-only execution.
+# B49 independent stored-evidence audit only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [preflight, annual]
+stages: [screening]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [preflight, annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'f686f76e88d862151f9069cc01f9b0aadcf9becf'
+      $source = 'eb2b6bb2823157c198e1308df71005037933b428'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,195 +37,16 @@ stages: [preflight, annual]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b49_signed_preflight:
+b49_independent_annual_audit:
   extends: .figure_common
-  stage: preflight
+  stage: screening
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -c "from pathlib import Path; import json; from case1.workflows.b49_n12_annual_v1 import inputs,OPTIONS; a,b,c,d=inputs(Path('remote-research/integration-b1').resolve()); print('B49_PREFLIGHT_PASS '+json.dumps(dict(options=OPTIONS,dispatch_delta=d),allow_nan=False))"
-      if ($LASTEXITCODE -ne 0) { throw 'B49 signed preflight failed' }
-
-b49_d5_t5_star_reference:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D5_T5_STAR_REFERENCE --option D5_T5_STAR_REFERENCE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_independent_annual_audit_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B49 audit syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b49_independent_annual_audit_v1 --manifest case1/studies/SEEDExchange_StudyB_Integration_v1/outputs/b49_2026-12-02/ORIGINAL_TRACE_ARCHIVE_INVENTORY.json --out remote-research/b49-independent-audit
+      if ($LASTEXITCODE -ne 0) { throw 'B49 independent evidence audit failed' }
   artifacts:
     when: always
-    paths: [remote-research/b49-D5_T5_STAR_REFERENCE/]
-    expire_in: 90 days
-
-b49_d5_t5_star_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D5_T5_STAR_SEVERE --option D5_T5_STAR_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D5_T5_STAR_SEVERE/]
-    expire_in: 90 days
-
-b49_d5_t5_mst_reference:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D5_T5_MST_REFERENCE --option D5_T5_MST_REFERENCE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D5_T5_MST_REFERENCE/]
-    expire_in: 90 days
-
-b49_d5_t5_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D5_T5_MST_SEVERE --option D5_T5_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D5_T5_MST_SEVERE/]
-    expire_in: 90 days
-
-b49_d5_t10_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D5_T10_MST_SEVERE --option D5_T10_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D5_T10_MST_SEVERE/]
-    expire_in: 90 days
-
-b49_d10_t5_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D10_T5_MST_SEVERE --option D10_T5_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D10_T5_MST_SEVERE/]
-    expire_in: 90 days
-
-b49_d10_t10_star_reference:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D10_T10_STAR_REFERENCE --option D10_T10_STAR_REFERENCE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D10_T10_STAR_REFERENCE/]
-    expire_in: 90 days
-
-b49_d10_t10_star_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D10_T10_STAR_SEVERE --option D10_T10_STAR_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D10_T10_STAR_SEVERE/]
-    expire_in: 90 days
-
-b49_d10_t10_mst_reference:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D10_T10_MST_REFERENCE --option D10_T10_MST_REFERENCE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D10_T10_MST_REFERENCE/]
-    expire_in: 90 days
-
-b49_d10_t10_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b49_n12_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B49 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b49_n12_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b49-D10_T10_MST_SEVERE --option D10_T10_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B49 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b49-D10_T10_MST_SEVERE/]
+    paths: [remote-research/b49-independent-audit/]
     expire_in: 90 days
