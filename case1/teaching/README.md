@@ -1,5 +1,11 @@
-# Teaching notebooks
+# Energy and electrical network modelling
 
-Read in order: [01 PyPSA](01_PyPSA_Model.ipynb), [02 pandapower](02_Pandapower_Model.ipynb), [03 integrated model](03_Integrated_Model.ipynb).
+Read these lessons in sequence:
 
-These notebooks import the same shared core and original network builder. Each uses an invented two-house 24-hour fixture, so the model can be explained without launching annual scientific campaigns or confusing the teaching data with the frozen 35-house baseline. They are not annual economic/AC evidence. The first and third notebooks run only short fixed-hardware LPs. The second runs a single fixed AC point. Use the qualified research environment and a checkout; open the notebooks within the checkout. Runner code-cell verification passed 11/11 across three notebooks. See [receipt](../repository_audits/consolidation_2026-11-29/TEACHING_RECEIPT.json). The noninteractive Python execution does not verify Jupyter visual rendering. Original scientific data and results remain under studies; see [navigation](../MODEL_ENTRY_POINTS.md).
+1. [PyPSA: energy system modelling](01_PyPSA_Model.ipynb)
+2. [pandapower: electrical network modelling](02_Pandapower_Model.ipynb)
+3. [Integrated energy and AC analysis](03_Integrated_Model.ipynb)
+
+Open Jupyter from the repository checkout in the research Python environment. Each notebook runs independently. The examples share five named households and the original 2025 demand and NASA POWER-derived PV availability. The selected day is 1 January 2025. Demand represents estimated profiles; network routes are proposed geometric connections. The investment and fixed-hardware models use the original equations, while the electrical calculations use the original network builder and common AC calculation. The optional annual investment cell is disabled by default.
+
+The preceding short regression notebooks remain available in Git history. These expanded lessons have been reviewed against the original source but are awaiting execution in the research environment. They do not replace archived numerical research results.
