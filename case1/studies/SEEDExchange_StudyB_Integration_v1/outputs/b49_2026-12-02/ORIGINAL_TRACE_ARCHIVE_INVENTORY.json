@@ -1,0 +1,19 @@
+{
+  "pipeline_id": 3144695638,
+  "execution_sha": "c0be150926a99d73bd0c40aea05138d2af887815",
+  "status": "PARTIAL_ORIGINAL_TRACE_INVENTORY_NOT_FULL_AUDIT_INPUT",
+  "archives": [
+    {
+      "option": "D5_T5_STAR_REFERENCE",
+      "job_id": 18582323816,
+      "sha256": "ab181334b988d1d8353a9e3f7030ff1db456ad2d39e709d839b4c32129e283e7",
+      "bytes": 965212
+    },
+    {
+      "option": "D5_T5_STAR_SEVERE",
+      "job_id": 18582323817,
+      "sha256": "cf5ea761f4e74a45a738ebaebb9c485450b0254bb19349b993a8de6ca733e062",
+      "bytes": 969223
+    }
+  ]
+}
