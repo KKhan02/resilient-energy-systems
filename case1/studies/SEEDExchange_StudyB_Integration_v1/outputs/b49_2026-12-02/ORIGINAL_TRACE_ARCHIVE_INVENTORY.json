@@ -1,7 +1,7 @@
 {
   "pipeline_id": 3144695638,
   "execution_sha": "c0be150926a99d73bd0c40aea05138d2af887815",
-  "status": "PARTIAL_ORIGINAL_TRACE_INVENTORY_NOT_FULL_AUDIT_INPUT",
+  "status": "COMPLETE_ORIGINAL_TRACE_INVENTORY",
   "archives": [
     {
       "option": "D5_T5_STAR_REFERENCE",
@@ -50,6 +50,18 @@
       "job_id": 18585216459,
       "sha256": "785c5b449413f75a199663591efe4c51d8d0ccbade6911ac82e70f075502ceb8",
       "bytes": 975620
+    },
+    {
+      "option": "D5_T5_MST_SEVERE",
+      "job_id": 18585216957,
+      "sha256": "b9c0cf0b8610754eb10098f0539b0dad99dc95d2349a37173382b1254efc6c97",
+      "bytes": 977974
+    },
+    {
+      "option": "D10_T10_STAR_SEVERE",
+      "job_id": 18583071064,
+      "sha256": "8ce21231b52a09c7586a876296bad94ade1b5e53c66292a2370d248b50c45673",
+      "bytes": 965343
     }
   ]
 }
