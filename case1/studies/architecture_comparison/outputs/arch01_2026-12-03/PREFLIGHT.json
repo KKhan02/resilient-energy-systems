@@ -1,0 +1,64 @@
+{
+  "status": "ARCH01_SIGNED_MULTISITE_REGRESSION_PASS",
+  "regressions": 28,
+  "max_abs_metric_delta": 1.4210854715202004e-14,
+  "original_archive_sha256": "6b10c7ae3cdcbb6f89a6686469a06e3a186a886146e0a6afa44a993708916087",
+  "original_annual_sha256": {
+    "D5_T5_STAR_REFERENCE": "ab181334b988d1d8353a9e3f7030ff1db456ad2d39e709d839b4c32129e283e7",
+    "D5_T5_STAR_SEVERE": "cf5ea761f4e74a45a738ebaebb9c485450b0254bb19349b993a8de6ca733e062",
+    "D5_T5_MST_REFERENCE": "785c5b449413f75a199663591efe4c51d8d0ccbade6911ac82e70f075502ceb8",
+    "D5_T5_MST_SEVERE": "b9c0cf0b8610754eb10098f0539b0dad99dc95d2349a37173382b1254efc6c97"
+  },
+  "geometry": [
+    {
+      "topology": "STAR",
+      "condition": "REFERENCE",
+      "route_m": 2991.805640907621,
+      "original_archive": "ab181334b988d1d8353a9e3f7030ff1db456ad2d39e709d839b4c32129e283e7"
+    },
+    {
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "route_m": 4786.889025452194,
+      "original_archive": "cf5ea761f4e74a45a738ebaebb9c485450b0254bb19349b993a8de6ca733e062"
+    },
+    {
+      "topology": "MST",
+      "condition": "REFERENCE",
+      "route_m": 1739.8557213184565,
+      "original_archive": "785c5b449413f75a199663591efe4c51d8d0ccbade6911ac82e70f075502ceb8"
+    },
+    {
+      "topology": "MST",
+      "condition": "SEVERE",
+      "route_m": 2783.7691541095305,
+      "original_archive": "b9c0cf0b8610754eb10098f0539b0dad99dc95d2349a37173382b1254efc6c97"
+    }
+  ],
+  "groups": {
+    "A": [
+      "H02",
+      "H03",
+      "H04",
+      "H24",
+      "H25",
+      "H26"
+    ],
+    "B": [
+      "H01",
+      "H27",
+      "H28",
+      "H29",
+      "H34",
+      "H35"
+    ]
+  },
+  "core_sources": {
+    "case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "case1/core/b_adapter.py": "be6dc7dd95bf53f8ab0b7abeb0cc0074886ecacccbe6e2ea11e72271992dfb53"
+  },
+  "new_LP": 0
+}

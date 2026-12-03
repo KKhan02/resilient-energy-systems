@@ -1,0 +1,22 @@
+{
+  "pipeline": 3149329159,
+  "job": 18616416595,
+  "source_sha": "786feb5e0fcc8dc328a4f41c90e3598fd0ed7096",
+  "execution_sha": "bd5561bb6795adb5bd468a61088e6a9ce8bde066",
+  "archives": [
+    {
+      "name": "ARCH01_ENERGY",
+      "sha256": "e7ffcb8ac318da1178efe1003cc5e4888e343baef69c901effeca359d9f14f33",
+      "bytes": 595659,
+      "chunks": 199,
+      "commit": "6dd4ca90764d2bd5df206f26501b646ae739c3e5"
+    },
+    {
+      "name": "ARCH01_SAMPLED",
+      "sha256": "3696f4cb5202a96a0ac70b87ca9056b2d115983a443e2bba86429483e654f237",
+      "bytes": 74180,
+      "chunks": 25,
+      "commit": "d97bd2f7eff736df0b7a1f5ee9da558535340506"
+    }
+  ]
+}

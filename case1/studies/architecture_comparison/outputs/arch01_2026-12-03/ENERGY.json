@@ -1,0 +1,21 @@
+{
+  "status": "ARCH01_CENTRAL_40P_LP_AND_SPLIT_VALIDATED",
+  "rows": 8760,
+  "per_site_rows": 8760,
+  "annual_demand_kwh": 22776,
+  "annual_import_kwh": 4737.683354335231,
+  "self_sufficiency_pct": 79.19879103295034,
+  "curtailment_dc_kwh": 1653.9698593548644,
+  "physical_window_efc": 289.92059735469303,
+  "annual_equipment_usd": 3483.681537318088,
+  "annual_energy_equipment_usd": 4857.609710075305,
+  "original_41p_import_kwh": 4506.3537905564,
+  "group_A_net_surplus_hours": 3272,
+  "group_B_net_surplus_hours": 3111,
+  "output_sha256": {
+    "energy_hourly.csv": "8d0f8a8add65a7dbce0ba590fe206bc835888b6c2aee11d8daa895deac604932",
+    "per_site_proportional.csv": "43386d0943f92cb32057fc30f1f803d0bc7db6ecdd34332fc6ea6b6d3f3f3f4c",
+    "configuration.json": "6b9ea024a75bc876dfb9bb545157f7acc0c0abad58283ac5020b4de53e3a94e0",
+    "preflight.json": "eae5f0f22debcc547acb2c52a73032d7f53ed57d3fa0dbefcc84bb879a99cbcd"
+  }
+}
