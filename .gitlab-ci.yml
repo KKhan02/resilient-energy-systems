@@ -1,10 +1,10 @@
-# B410 bounded intermediate annual replay. Protected API-only execution.
+# B410 independent stored-evidence audit only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [preflight, annual]
+stages: [screening]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [preflight, annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '38360dd761c58ad4a744be9665aeb060c6f29195'
+      $source = '788bbf189efd26a70f8ddd8196d918aaae02dde0'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,141 +37,16 @@ stages: [preflight, annual]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b410_signed_preflight:
+b410_independent_annual_audit:
   extends: .figure_common
-  stage: preflight
+  stage: screening
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -c "from pathlib import Path; import json; from case1.workflows.b410_intermediate_annual_v1 import inputs,OPTIONS; r={n:inputs(Path('remote-research/integration-b1').resolve(),n)[3] for n in (11,13,14)}; print('B410_PREFLIGHT_PASS '+json.dumps(dict(options=OPTIONS,dispatch_delta=r),allow_nan=False))"
-      if ($LASTEXITCODE -ne 0) { throw 'B410 signed preflight failed' }
-
-b410_n11_d5_t5_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N11_D5_T5_MST_SEVERE --option N11_D5_T5_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_independent_annual_audit_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'B410 audit syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.b410_independent_annual_audit_v1 --manifest case1/studies/SEEDExchange_StudyB_Integration_v1/outputs/b410_2026-12-03/ORIGINAL_TRACE_ARCHIVE_INVENTORY.json --out remote-research/b410-independent-audit
+      if ($LASTEXITCODE -ne 0) { throw 'B410 independent evidence audit failed' }
   artifacts:
     when: always
-    paths: [remote-research/b410-N11_D5_T5_MST_SEVERE/]
-    expire_in: 90 days
-
-b410_n13_d5_t5_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N13_D5_T5_MST_SEVERE --option N13_D5_T5_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N13_D5_T5_MST_SEVERE/]
-    expire_in: 90 days
-
-b410_n13_d10_t10_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N13_D10_T10_MST_SEVERE --option N13_D10_T10_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N13_D10_T10_MST_SEVERE/]
-    expire_in: 90 days
-
-b410_n14_d5_t5_star_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N14_D5_T5_STAR_SEVERE --option N14_D5_T5_STAR_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N14_D5_T5_STAR_SEVERE/]
-    expire_in: 90 days
-
-b410_n14_d5_t5_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N14_D5_T5_MST_SEVERE --option N14_D5_T5_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N14_D5_T5_MST_SEVERE/]
-    expire_in: 90 days
-
-b410_n14_d10_t10_star_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N14_D10_T10_STAR_SEVERE --option N14_D10_T10_STAR_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N14_D10_T10_STAR_SEVERE/]
-    expire_in: 90 days
-
-b410_n14_d10_t10_mst_severe:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b410_intermediate_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B410 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b410_intermediate_annual_v1 --b1 remote-research/integration-b1 --out remote-research/b410-N14_D10_T10_MST_SEVERE --option N14_D10_T10_MST_SEVERE
-      if ($LASTEXITCODE -ne 0) { throw 'B410 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/b410-N14_D10_T10_MST_SEVERE/]
+    paths: [remote-research/b410-independent-audit/]
     expire_in: 90 days
