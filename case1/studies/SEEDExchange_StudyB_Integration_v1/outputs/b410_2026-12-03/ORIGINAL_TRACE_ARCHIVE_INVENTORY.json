@@ -1,0 +1,49 @@
+{
+  "pipeline_id": 3145523676,
+  "execution_sha": "8d08420a4056bf3dc23c48f732f44ada59783a25",
+  "archives": [
+    {
+      "option": "N11_D5_T5_MST_SEVERE",
+      "job_id": 18588626471,
+      "sha256": "f26bf0dc42c7dfd2eb240772bba5199272de5888c993fe499f4f11e832939bd6",
+      "bytes": 913825
+    },
+    {
+      "option": "N13_D5_T5_MST_SEVERE",
+      "job_id": 18588626472,
+      "sha256": "b0579b5d918ea7c47d1b1bd8dd30ac5174608f71f043038e25a23d0ae12df24c",
+      "bytes": 977350
+    },
+    {
+      "option": "N13_D10_T10_MST_SEVERE",
+      "job_id": 18588626473,
+      "sha256": "9dc35075acdbd69e1565c64bd77c96cc6d5ebeb8bc541b5c3cf550713f340554",
+      "bytes": 974524
+    },
+    {
+      "option": "N14_D5_T5_STAR_SEVERE",
+      "job_id": 18588626474,
+      "sha256": "9d22f8e507674b30fb35e81d802abaabbcdf85d25ade765a3dd94c03e86167b4",
+      "bytes": 968195
+    },
+    {
+      "option": "N14_D5_T5_MST_SEVERE",
+      "job_id": 18588626475,
+      "sha256": "1365e403e90ddc3a8fe48702b2bf032c3ec837105363a70ef80b68f3317f6998",
+      "bytes": 973303
+    },
+    {
+      "option": "N14_D10_T10_STAR_SEVERE",
+      "job_id": 18588626476,
+      "sha256": "c47dcf283c3bf107db3d329f6e8988328e387da7e0d8acd1eadffe50b911c7ae",
+      "bytes": 963126
+    },
+    {
+      "option": "N14_D10_T10_MST_SEVERE",
+      "job_id": 18588626477,
+      "sha256": "109f5c96c9bb1fe86e6450e510da135ced2740efeeedecd736504c37c72c45cc",
+      "bytes": 969890
+    }
+  ],
+  "provenance": "Original runner trace SHA256 and byte sizes independently matched to GitLab repository archive metadata; no recomputation."
+}
