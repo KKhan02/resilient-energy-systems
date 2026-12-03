@@ -1,0 +1,20 @@
+{
+  "status": "ORIGINALS_HASH_VERIFIED_VISUAL_REVIEW_COMPLETE_REVISIONS_REQUIRED",
+  "pipeline": 3149082219,
+  "job": 18614365806,
+  "source_sha": "4f5e1f8a8acc7570d9e078af18d5f9a78ea6ca47",
+  "execution_sha": "617d83693c81f22ee13758582211b7276a590303",
+  "original_files_verified": 24,
+  "original_zip_crc_members_verified": 16,
+  "visual_review": {
+    "85": "PASS",
+    "86": "PASS; low failure counts visually overlap, exact values in source/narrative",
+    "87": "REVISE legend overlaps bars; keep count labels and cap labelled percentage ticks at 100",
+    "88": "PASS; overlapping points reflect matched annual aggregate KPIs, not dispatch equality",
+    "89": "PASS",
+    "90": "PASS",
+    "91": "REVISE legend overlaps 117-hour bar",
+    "92": "REVISE separate non-additive nominal iron reference from solved stacked losses"
+  },
+  "notes": "Original ZIP bytes and all 16 decoded members checked against original trace/manifest GitLab hashes; original runner images inspected. Do not activate revised figures before original revised output recovery, SHA/CRC and visual review."
+}
