@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE_ORIGINAL_TRACE_INVENTORY",
+  "pipeline_id": 3147962440,
+  "execution_sha": "9527de05a5759fbce41a8f9160e89d9bf50d2712",
+  "source_sha": "0c86eafab654df8fc8d213f1cc63621d658f58b6",
+  "archives": [
+    {
+      "option": "N13_D5_T10_MST_SEVERE",
+      "job_id": 18605675455,
+      "sha256": "dcf7bd1f47f76409fcadce55fe3ab37a0500fb60d433d1fb71666cc3cc827148",
+      "bytes": 1188544,
+      "chunks": 397,
+      "commit": "74d73bf82f5b694c7155f1bd5f90d2106f8259fc",
+      "file": "N13_D5_T10_MST_SEVERE_B411_ANNUAL.zip",
+      "receipt": "N13_D5_T10_MST_SEVERE_RECEIPT.json"
+    },
+    {
+      "option": "N13_D10_T5_MST_SEVERE",
+      "job_id": 18605675456,
+      "sha256": "a09dcac842797bf11f6c204698c83b169027328eba10a575836065188e97ffe1",
+      "bytes": 1191522,
+      "chunks": 398,
+      "commit": "c9f09d295e3b9b5f8aae86cd69ff8b7e6440ffaa",
+      "file": "N13_D10_T5_MST_SEVERE_B411_ANNUAL.zip",
+      "receipt": "N13_D10_T5_MST_SEVERE_RECEIPT.json"
+    },
+    {
+      "option": "N14_D5_T10_MST_SEVERE",
+      "job_id": 18605675457,
+      "sha256": "6b95b7d964854679fe46a9300d184b661100caf157061f83d9a6cca3674d121f",
+      "bytes": 1185341,
+      "chunks": 396,
+      "commit": "e6e542c1c80bb173cb6e8bd0aeb881be127e61d8",
+      "file": "N14_D5_T10_MST_SEVERE_B411_ANNUAL.zip",
+      "receipt": "N14_D5_T10_MST_SEVERE_RECEIPT.json"
+    },
+    {
+      "option": "N14_D10_T5_MST_SEVERE",
+      "job_id": 18605675458,
+      "sha256": "4f8076bd13327c07139f1999e95011970301f180d0a69a4ad8a30a6a6027f979",
+      "bytes": 1187445,
+      "chunks": 396,
+      "commit": "75893436f64c509a82b497a0dcef25829094b864",
+      "file": "N14_D10_T5_MST_SEVERE_B411_ANNUAL.zip",
+      "receipt": "N14_D10_T5_MST_SEVERE_RECEIPT.json"
+    }
+  ],
+  "total_bytes": 4752852,
+  "total_chunks": 1587,
+  "new_AC": 0,
+  "new_LP": 0,
+  "interpretation": "Original job trace bytes verified by complete chunk reconstruction and exact GitLab SHA256/size readback. Numerical contents still require independent audit."
+}
