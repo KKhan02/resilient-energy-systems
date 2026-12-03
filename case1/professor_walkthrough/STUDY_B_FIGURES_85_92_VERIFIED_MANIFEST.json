@@ -1,0 +1,142 @@
+{
+  "status": "ACTIVE_EXISTING_AUTHENTICATED_FILES",
+  "pipeline": [
+    3149082219,
+    3149157199
+  ],
+  "original_evidence_commit": "7ef5ca7fecfed86f02ede5da0df9fc56090a2cb5",
+  "revision_evidence_commit": "42bb3067ac9631636824547a67d7228640aa925f",
+  "original_files_verified": 24,
+  "revised_files_verified": 9,
+  "original_member_crc_verified": 16,
+  "revised_member_crc_verified": 6,
+  "source_sha256": {
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B46_INDEPENDENT_QUALIFICATION_2026-12-01.json": {
+      "checkout_sha256": "ecc96d0ec8625cf5d15b6ed481e7a11d81f88d30e20754aaa136dd583f64b3c4",
+      "git_sha256": "f440b7ce15736f4467587874c9baf125a217057720251d0fe4f9c7566b085eac"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B48_INDEPENDENT_QUALIFICATION_2026-12-02.json": {
+      "checkout_sha256": "da19f27c9557fdaedc58f8619af5e94e0d47695a79c8d8b7726e9bad2c7517b5",
+      "git_sha256": "e8df31efd3a7018180bce6f22200395768a2bde722d18ebfec619323ec23742e"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B49_INDEPENDENT_QUALIFICATION_2026-12-02.json": {
+      "checkout_sha256": "a24302c473d37f58f1c51e28091c4fd4b7b2ead59b73526ef9b2a2030f884ebc",
+      "git_sha256": "bda4417f5eb5430bb533890b28e13088ce3f2f4645d6ce95df4cd7007d5af65e"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B410_INDEPENDENT_QUALIFICATION_2026-12-03.json": {
+      "checkout_sha256": "7bef07ac8a899420d3130261a2f81c737e76d9d56007cc9c9ab4cba94b2cd917",
+      "git_sha256": "5c7c6f9adec6e56bd3780aea74b9948dbcb3b439b1af496d1a6a72dcc9ef8394"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\B411_INDEPENDENT_QUALIFICATION_2026-12-03.json": {
+      "checkout_sha256": "ef1f9eab60231d38b0c86594a07ba807a2f94a3ff11c4bd4b41463698c8b946e",
+      "git_sha256": "51afbbce7fbc47058bd2386d6eac1d81b5312973ab13f74941bae90e4db78140"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b47_annual_2026-12-01\\B47_FACTORIAL_CONTRASTS.csv": {
+      "checkout_sha256": "0e08f82b46e23609f4288969bfa658310c12b69f21111cdb04e78da4699f1a6a",
+      "git_sha256": "9e4a5b6420c93d37a2b9bbd9f01961684acb02cf996e776300ef05d899eae0c9"
+    },
+    "case1\\studies\\SEEDExchange_StudyB_Integration_v1\\outputs\\b411_2026-12-03\\B411_INDEPENDENT_AUDIT.zip": {
+      "checkout_sha256": "1cf9572b696a3afa540edd0f571c498fc3e327fa240896bb0fc4819a8f821481",
+      "git_sha256": "1cf9572b696a3afa540edd0f571c498fc3e327fa240896bb0fc4819a8f821481"
+    }
+  },
+  "files": [
+    {
+      "figure": 85,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/85_reinforced_chronological_reserve.png",
+      "sha256": "4dfa5165e43d261a7286a9fbac4812cfbd2f522f3baed74b418bed55976bc29b",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/85_reinforced_chronological_reserve.zip"
+    },
+    {
+      "figure": 85,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/85_reinforced_chronological_reserve.svg",
+      "sha256": "78e31b186afa9b3adb723d10cdb11020af81dcc0c7627fa1446b591b087e3e7f",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/85_reinforced_chronological_reserve.zip"
+    },
+    {
+      "figure": 86,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/86_pf_route_factorial.png",
+      "sha256": "7c64d9ce7b30b73a03da3e3574deff74f2bf73678ab7a3a0e83b07b0a49d838d",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/86_pf_route_factorial.zip"
+    },
+    {
+      "figure": 86,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/86_pf_route_factorial.svg",
+      "sha256": "43ee6324bb467a4b2d8850b8d7982782f73c22ba97ac1b1a1ae85c31e64e342c",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/86_pf_route_factorial.zip"
+    },
+    {
+      "figure": 87,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/87_intermediate_sampled_ac.png",
+      "sha256": "c8a3644534955895da7c22cf2907a6cf74f5b7b9d6aa6f8ab07d93fabde34d0c",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/87_intermediate_sampled_ac.zip"
+    },
+    {
+      "figure": 87,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/87_intermediate_sampled_ac.svg",
+      "sha256": "9c5b5b0d1c971a02a0d6810b9ef4aa88bb221dfbfebd0a25b2a60fdce5cee115",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/87_intermediate_sampled_ac.zip"
+    },
+    {
+      "figure": 88,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/88_intermediate_energy_operation.png",
+      "sha256": "3dc666f90732a4c425ac2453caddca3c4e60370122c85d0affeda445fc429c14",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/88_intermediate_energy_operation.zip"
+    },
+    {
+      "figure": 88,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/88_intermediate_energy_operation.svg",
+      "sha256": "9fd3073ef4f1e60e62bedfaccce0f595f2d1a29efa17e18ae2b22762a2cc6cda",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/88_intermediate_energy_operation.zip"
+    },
+    {
+      "figure": 89,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/89_n12_annual_matrix.png",
+      "sha256": "a4c75b327230a461856f2c452c2a52edc5527746ee7984c02078b62a994c0c92",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/89_n12_annual_matrix.zip"
+    },
+    {
+      "figure": 89,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/89_n12_annual_matrix.svg",
+      "sha256": "1457afe3dcff73da971c042d273a4c86e19cb91db4a12be380271aea21e4dcb6",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/89_n12_annual_matrix.zip"
+    },
+    {
+      "figure": 90,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/90_intermediate_annual_matrix.png",
+      "sha256": "1dbc39cc1c59cc0f798c82f1e6a868ea4e58c95561f779cca01369cc7499f0f1",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/90_intermediate_annual_matrix.zip"
+    },
+    {
+      "figure": 90,
+      "path": "27_StudyB_Closure/original_runner/2026-12-03/90_intermediate_annual_matrix.svg",
+      "sha256": "7ad903161e24293ff39563f95e2789ea3462711ee25b4154703095544b388589",
+      "archive": "27_StudyB_Closure/original_runner/2026-12-03/90_intermediate_annual_matrix.zip"
+    },
+    {
+      "figure": 91,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/91_matched_hour_transitions.png",
+      "sha256": "995e680096e7636facd89bcb81910f054b7288834e140799d1d62fca6b46db8a",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/91_matched_hour_transitions.zip"
+    },
+    {
+      "figure": 91,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/91_matched_hour_transitions.svg",
+      "sha256": "ad4a8acdc4ef765e6f06b2a9b91471ecac9edb68588b39ad08e1fac2bfde03a7",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/91_matched_hour_transitions.zip"
+    },
+    {
+      "figure": 92,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/92_crossed_loss_components.png",
+      "sha256": "79f633b0bc0bad452b942639c3744e89964fed7b69ae030dd157941aaf29e7e1",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/92_crossed_loss_components.zip"
+    },
+    {
+      "figure": 92,
+      "path": "27_StudyB_Closure/revised_runner/2026-12-03/92_crossed_loss_components.svg",
+      "sha256": "71c29bf55ff45fd794f2c4da970f660ae54671f09181d0154fdc553dc184bf28",
+      "archive": "27_StudyB_Closure/revised_runner/2026-12-03/92_crossed_loss_components.zip"
+    }
+  ],
+  "visual_review": "All eight original PNGs and three revised PNGs inspected. Revisions 87/91 legends clear data; 92 nominal iron reference in separate panel. No change to numerical data. Active index points directly to verified immutable evidence."
+}

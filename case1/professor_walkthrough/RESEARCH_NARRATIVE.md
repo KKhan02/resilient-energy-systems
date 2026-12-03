@@ -1,3 +1,7 @@
+# Latest continuation (3 December 2026)
+
+[Stage 27](27_StudyB_Closure/) publishes figures 85–92, verified original and revised output bytes and visually reviewed. [Study B selected numerical conclusions](STUDY_B_SELECTED_CONCLUSIONS_2026-12-03.md). B49–B411 independently qualified 183,960 records in 21 annual cases. N13/14 crossed tests isolate rating from dispatch; larger transformer improves selected severe MST cases, residual N13 voltage limits remain. N6–9 sampled only. No universal hosting capacity or cost optimum. Advance matched architecture comparison and C1; no further routine B expansion.
+
 # Current continuation (28 November 2026)
 
 ## Current Study B checkpoint, 28 November 2026
