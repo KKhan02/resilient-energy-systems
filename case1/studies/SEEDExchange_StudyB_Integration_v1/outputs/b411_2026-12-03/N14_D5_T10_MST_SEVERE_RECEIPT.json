@@ -1,0 +1,111 @@
+{
+  "status": "B411_ANNUAL_CROSSED_DISPATCH_COMPLETE",
+  "option": "N14_D5_T10_MST_SEVERE",
+  "new_AC_solves": 8760,
+  "new_LP_solves": 0,
+  "signed_sample_parity": 0,
+  "summary": {
+    "hours": 8760,
+    "converged_hours": 8760,
+    "pass_hours": 8760,
+    "failed_hours": 0,
+    "nonconvergent_hours": 0,
+    "full_year_pass": true,
+    "under_voltage_hours": 0,
+    "over_voltage_hours": 0,
+    "trafo_overload_hours": 0,
+    "line_overload_hours": 0,
+    "reverse_export_hours": 0,
+    "min_voltage_pu": 0.9595209884163513,
+    "max_voltage_pu": 0.9985243502172024,
+    "peak_trafo_pct": 51.27516477819566,
+    "peak_line_pct": 8.306799728947599,
+    "max_balance_residual_kw": 0.0000316778863520828,
+    "complete_converged_energy_accounting": true,
+    "energy_only_import_kwh": 7679.448267268599,
+    "ac_import_kwh": 8517.58739376139,
+    "ac_loss_kwh": 838.1674233220265,
+    "curtailment_dc_kwh": 1307.1191605759,
+    "battery_discharge_dc_kwh": 8801.3145562457,
+    "annual_equipment_usd": 3515.294661198813,
+    "energy_only_import_cost_usd": 2227.0399975078935,
+    "ac_import_cost_usd": 2470.1003441908033,
+    "ac_import_plus_der_equipment_usd": 5985.395005389617,
+    "economically_feasible_design_claim": false
+  },
+  "dispatch_delta": {
+    "demand_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "grid_import_kw": {
+      "max_abs": 4.397463659,
+      "hours_over_1e_7": 226
+    },
+    "pv_dc_available_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "curtailed_pv_dc_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "pv_dc_generated_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "inverter_ac_kw": {
+      "max_abs": 4.3974636589000005,
+      "hours_over_1e_7": 226
+    },
+    "battery_charge_dc_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "battery_discharge_dc_kw": {
+      "max_abs": 4.6289091147,
+      "hours_over_1e_7": 226
+    },
+    "battery_soc_usable_kwh": {
+      "max_abs": 4.7491605455000006,
+      "hours_over_1e_7": 185
+    },
+    "grid_export_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    },
+    "unserved_kw": {
+      "max_abs": 0,
+      "hours_over_1e_7": 0
+    }
+  },
+  "materiality": {
+    "house_count": 14,
+    "changed_hours": 226,
+    "old_failed_changed": 37,
+    "new_failed_changed": 0,
+    "rescued": 37,
+    "rescued_changed": 37,
+    "both_failed": 0,
+    "both_failed_changed": 0,
+    "native_sha256": {
+      "N14_D5_T5_MST_SEVERE": "1365e403e90ddc3a8fe48702b2bf032c3ec837105363a70ef80b68f3317f6998",
+      "N14_D10_T10_MST_SEVERE": "109f5c96c9bb1fe86e6450e510da135ced2740efeeedecd736504c37c72c45cc"
+    }
+  },
+  "loss_components": {
+    "complete": true,
+    "feeder_loss_kwh": 253.6474920644548,
+    "transformer_loss_kwh": 584.519931257572,
+    "nominal_iron_loss_kw": 0.06,
+    "nominal_iron_energy_kwh": 525.6,
+    "interpretation": "Transformer total includes winding and excitation losses; nominal iron energy is a reference at rated voltage, not exact solved iron loss."
+  },
+  "output_sha256": {
+    "configuration.json": "5c15fcdc63c462d206edcea05ba5532f3ecd13fb6227b101338293918c8b6bdf",
+    "annual_hourly.csv": "8fcc60ca18007b743988a811d9bf2d6d2813a2e143e85b9a12fb2a99c58b1cd4",
+    "dispatch_delta.json": "b8b30b785f36b949bb93ec426109faf7c50e12a6f339ac86b6c24760d60eb189",
+    "loss_components.csv": "e6702398fd7c9cd51037476480af52a12e6c9fced3637f4f46f3f6a147d2b8de"
+  },
+  "interpretation": "Conditional annual Q0 AC replay; crossed ratings are counterfactual, not optimized or operational recommendations. Infrastructure costs excluded."
+}
