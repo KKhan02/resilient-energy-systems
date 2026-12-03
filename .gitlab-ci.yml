@@ -1,10 +1,10 @@
-# Qualified B46-B411 figure generation; no AC/LP.
+# ARCH01 bounded signed regression and one fixed-hardware LP plus sampled AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [figures]
+stages: [pilot]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [figures]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'ab4c06d92aa648a43ce191f49bcb615a65f04cc8'
+      $source = '786feb5e0fcc8dc328a4f41c90e3598fd0ed7096'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,17 +37,19 @@ stages: [figures]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b_closure_layout:
+arch01_matched_placement:
   extends: .figure_common
-  stage: figures
+  stage: pilot
   script:
     - |
-      $script = 'case1/professor_walkthrough/27_StudyB_Closure/revise_qualified_closure_layout.py'
-      & $conda run --no-capture-output -n research python -m py_compile "$script"
-      if ($LASTEXITCODE -ne 0) { throw 'Closure figure syntax failed' }
-      & $conda run --no-capture-output -n research python "$script" --repo-root . --out remote-research/b-closure-layout
-      if ($LASTEXITCODE -ne 0) { throw 'Closure figures failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch01_matched_placement_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch01_matched_placement_v1 --b1 remote-research/integration-b1 --out remote-research/arch01-matched-placement
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 bounded pilot failed' }
   artifacts:
     when: always
-    paths: [remote-research/b-closure-layout/]
+    paths: [remote-research/arch01-matched-placement/]
     expire_in: 90 days
