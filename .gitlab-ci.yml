@@ -1,10 +1,10 @@
-# B411 independent stored-evidence audit only. Zero new AC/LP.
+# Qualified B46-B411 figure generation; no AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [audit]
+stages: [figures]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [audit]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '13ec8cd04a4ea9ec8bb36eae07ff57d8c969dcaf'
+      $source = '4f5e1f8a8acc7570d9e078af18d5f9a78ea6ca47'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,17 +37,17 @@ stages: [audit]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b411_independent_audit:
+b_closure_figures:
   extends: .figure_common
-  stage: audit
+  stage: figures
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/b411_independent_annual_audit_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'B411 audit syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.b411_independent_annual_audit_v1 --manifest "$study/outputs/b411_2026-12-03/ORIGINAL_TRACE_ARCHIVE_INVENTORY.json" --out remote-research/b411-independent-audit
-      if ($LASTEXITCODE -ne 0) { throw 'B411 independent stored evidence audit failed' }
+      $script = 'case1/professor_walkthrough/27_StudyB_Closure/generate_qualified_closure_figures.py'
+      & $conda run --no-capture-output -n research python -m py_compile "$script"
+      if ($LASTEXITCODE -ne 0) { throw 'Closure figure syntax failed' }
+      & $conda run --no-capture-output -n research python "$script" --repo-root . --out remote-research/b-closure-figures
+      if ($LASTEXITCODE -ne 0) { throw 'Closure figures failed' }
   artifacts:
     when: always
-    paths: [remote-research/b411-independent-audit/]
+    paths: [remote-research/b-closure-figures/]
     expire_in: 90 days
