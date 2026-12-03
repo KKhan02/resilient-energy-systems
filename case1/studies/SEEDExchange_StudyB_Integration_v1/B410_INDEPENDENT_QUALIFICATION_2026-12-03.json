@@ -1,0 +1,461 @@
+{
+  "status": "B410_INDEPENDENT_STORED_EVIDENCE_AUDIT_PASS",
+  "archives": 7,
+  "crc_members": 28,
+  "member_sha_checks": 21,
+  "annual_rows": 61320,
+  "signed_sample_parity": 195,
+  "new_LP": 0,
+  "new_AC": 0,
+  "dispatch_delta": {
+    "11": {
+      "demand_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "grid_import_kw": {
+        "max_abs": 0.014151013600000262,
+        "hours_over_1e_7": 2
+      },
+      "pv_dc_available_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "curtailed_pv_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "pv_dc_generated_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "inverter_ac_kw": {
+        "max_abs": 0.01415101360000004,
+        "hours_over_1e_7": 2
+      },
+      "battery_charge_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "battery_discharge_dc_kw": {
+        "max_abs": 0.0148958038,
+        "hours_over_1e_7": 2
+      },
+      "battery_soc_usable_kwh": {
+        "max_abs": 0.015282772199999961,
+        "hours_over_1e_7": 2
+      },
+      "grid_export_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "unserved_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      }
+    },
+    "13": {
+      "demand_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "grid_import_kw": {
+        "max_abs": 2.9131613283,
+        "hours_over_1e_7": 121
+      },
+      "pv_dc_available_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "curtailed_pv_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "pv_dc_generated_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "inverter_ac_kw": {
+        "max_abs": 2.9131613283,
+        "hours_over_1e_7": 121
+      },
+      "battery_charge_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "battery_discharge_dc_kw": {
+        "max_abs": 3.0664856088000003,
+        "hours_over_1e_7": 121
+      },
+      "battery_soc_usable_kwh": {
+        "max_abs": 3.1461478516,
+        "hours_over_1e_7": 88
+      },
+      "grid_export_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "unserved_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      }
+    },
+    "14": {
+      "demand_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "grid_import_kw": {
+        "max_abs": 4.397463659,
+        "hours_over_1e_7": 226
+      },
+      "pv_dc_available_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "curtailed_pv_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "pv_dc_generated_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "inverter_ac_kw": {
+        "max_abs": 4.3974636589000005,
+        "hours_over_1e_7": 226
+      },
+      "battery_charge_dc_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "battery_discharge_dc_kw": {
+        "max_abs": 4.6289091147,
+        "hours_over_1e_7": 226
+      },
+      "battery_soc_usable_kwh": {
+        "max_abs": 4.7491605455000006,
+        "hours_over_1e_7": 185
+      },
+      "grid_export_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      },
+      "unserved_kw": {
+        "max_abs": 0,
+        "hours_over_1e_7": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "option": "N11_D5_T5_MST_SEVERE",
+      "house_count": 11,
+      "dispatch_rating_kva": 5,
+      "network_rating_kva": 5,
+      "topology": "MST",
+      "condition": "SEVERE",
+      "archive_sha256": "f26bf0dc42c7dfd2eb240772bba5199272de5888c993fe499f4f11e832939bd6",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8758,
+      "failed_hours": 2,
+      "nonconvergent_hours": 0,
+      "full_year_pass": false,
+      "under_voltage_hours": 2,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9486117401070776,
+      "max_voltage_pu": 0.9980832904046508,
+      "peak_trafo_pct": 98.02855294920806,
+      "peak_line_pct": 8.704475895900393,
+      "max_balance_residual_kw": 0.000025373879418727485,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 3137.3933653033,
+      "ac_import_kwh": 3656.48014705222,
+      "ac_loss_kwh": 519.1055459748501,
+      "curtailment_dc_kwh": 2477.0888896174,
+      "battery_discharge_dc_kwh": 9610.7916650834,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 909.844075937957,
+      "ac_import_cost_usd": 1060.3792426451437,
+      "ac_import_plus_der_equipment_usd": 4575.673903843957
+    },
+    {
+      "option": "N13_D5_T5_MST_SEVERE",
+      "house_count": 13,
+      "dispatch_rating_kva": 5,
+      "network_rating_kva": 5,
+      "topology": "MST",
+      "condition": "SEVERE",
+      "archive_sha256": "b0579b5d918ea7c47d1b1bd8dd30ac5174608f71f043038e25a23d0ae12df24c",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8650,
+      "failed_hours": 110,
+      "nonconvergent_hours": 0,
+      "full_year_pass": false,
+      "under_voltage_hours": 110,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 11,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9331601898777072,
+      "max_voltage_pu": 0.9977977482422584,
+      "peak_trafo_pct": 101.83364683603394,
+      "peak_line_pct": 9.409952990159423,
+      "max_balance_residual_kw": 0.00002981059070696068,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 6059.6325939485,
+      "ac_import_kwh": 6743.040851063304,
+      "ac_loss_kwh": 683.4317952566049,
+      "curtailment_dc_kwh": 1580.4879598068,
+      "battery_discharge_dc_kwh": 9170.9939044384,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 1757.2934522450648,
+      "ac_import_cost_usd": 1955.4818468083581,
+      "ac_import_plus_der_equipment_usd": 5470.776508007171
+    },
+    {
+      "option": "N13_D10_T10_MST_SEVERE",
+      "house_count": 13,
+      "dispatch_rating_kva": 10,
+      "network_rating_kva": 10,
+      "topology": "MST",
+      "condition": "SEVERE",
+      "archive_sha256": "9dc35075acdbd69e1565c64bd77c96cc6d5ebeb8bc541b5c3cf550713f340554",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8751,
+      "failed_hours": 9,
+      "nonconvergent_hours": 0,
+      "full_year_pass": false,
+      "under_voltage_hours": 9,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9448355816119424,
+      "max_voltage_pu": 0.9987274280084316,
+      "peak_trafo_pct": 63.40989578754008,
+      "peak_line_pct": 9.249091692142471,
+      "max_balance_residual_kw": 0.000028227421643545192,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 6059.6325939481,
+      "ac_import_kwh": 6958.663270542537,
+      "ac_loss_kwh": 899.0599464624082,
+      "curtailment_dc_kwh": 1580.4879598068,
+      "battery_discharge_dc_kwh": 9170.9939044385,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 1757.2934522449489,
+      "ac_import_cost_usd": 2018.0123484573357,
+      "ac_import_plus_der_equipment_usd": 5533.307009656149
+    },
+    {
+      "option": "N14_D5_T5_STAR_SEVERE",
+      "house_count": 14,
+      "dispatch_rating_kva": 5,
+      "network_rating_kva": 5,
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "archive_sha256": "9d22f8e507674b30fb35e81d802abaabbcdf85d25ade765a3dd94c03e86167b4",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8758,
+      "failed_hours": 2,
+      "nonconvergent_hours": 0,
+      "full_year_pass": false,
+      "under_voltage_hours": 0,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 2,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9635685273413082,
+      "max_voltage_pu": 0.9974080664358592,
+      "peak_trafo_pct": 100.62127083712645,
+      "peak_line_pct": 1.867832533540384,
+      "max_balance_residual_kw": 0.00003122004324523919,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 7679.4482672686,
+      "ac_import_kwh": 8125.474368191497,
+      "ac_loss_kwh": 446.0487154237374,
+      "curtailment_dc_kwh": 1307.1191605759,
+      "battery_discharge_dc_kwh": 8801.3145562457,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 2227.039997507894,
+      "ac_import_cost_usd": 2356.3875667755337,
+      "ac_import_plus_der_equipment_usd": 5871.6822279743465
+    },
+    {
+      "option": "N14_D5_T5_MST_SEVERE",
+      "house_count": 14,
+      "dispatch_rating_kva": 5,
+      "network_rating_kva": 5,
+      "topology": "MST",
+      "condition": "SEVERE",
+      "archive_sha256": "1365e403e90ddc3a8fe48702b2bf032c3ec837105363a70ef80b68f3317f6998",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8723,
+      "failed_hours": 37,
+      "nonconvergent_hours": 0,
+      "full_year_pass": false,
+      "under_voltage_hours": 30,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 21,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9462970763795466,
+      "max_voltage_pu": 0.9973905141244264,
+      "peak_trafo_pct": 102.37604019222574,
+      "peak_line_pct": 8.348294763930038,
+      "max_balance_residual_kw": 0.0000316938267266309,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 7679.4482672686,
+      "ac_import_kwh": 8315.039628734272,
+      "ac_loss_kwh": 635.6182745475884,
+      "curtailment_dc_kwh": 1307.1191605759,
+      "battery_discharge_dc_kwh": 8801.3145562457,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 2227.039997507894,
+      "ac_import_cost_usd": 2411.3614923329387,
+      "ac_import_plus_der_equipment_usd": 5926.656153531752
+    },
+    {
+      "option": "N14_D10_T10_STAR_SEVERE",
+      "house_count": 14,
+      "dispatch_rating_kva": 10,
+      "network_rating_kva": 10,
+      "topology": "STAR",
+      "condition": "SEVERE",
+      "archive_sha256": "c47dcf283c3bf107db3d329f6e8988328e387da7e0d8acd1eadffe50b911c7ae",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8760,
+      "failed_hours": 0,
+      "nonconvergent_hours": 0,
+      "full_year_pass": true,
+      "under_voltage_hours": 0,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9737469272303052,
+      "max_voltage_pu": 0.9985330941316694,
+      "peak_trafo_pct": 69.4239956257418,
+      "peak_line_pct": 1.831922252966375,
+      "max_balance_residual_kw": 0.000028258909297668167,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 7679.4482672691,
+      "ac_import_kwh": 8331.422943254438,
+      "ac_loss_kwh": 651.9852691588735,
+      "curtailment_dc_kwh": 1307.1191605759,
+      "battery_discharge_dc_kwh": 8801.3145562463,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 2227.039997508039,
+      "ac_import_cost_usd": 2416.112653543787,
+      "ac_import_plus_der_equipment_usd": 5931.407314742601
+    },
+    {
+      "option": "N14_D10_T10_MST_SEVERE",
+      "house_count": 14,
+      "dispatch_rating_kva": 10,
+      "network_rating_kva": 10,
+      "topology": "MST",
+      "condition": "SEVERE",
+      "archive_sha256": "109f5c96c9bb1fe86e6450e510da135ced2740efeeedecd736504c37c72c45cc",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "pass_hours": 8760,
+      "failed_hours": 0,
+      "nonconvergent_hours": 0,
+      "full_year_pass": true,
+      "under_voltage_hours": 0,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "min_voltage_pu": 0.9576280878707996,
+      "max_voltage_pu": 0.9985243502172024,
+      "peak_trafo_pct": 70.29659798783567,
+      "peak_line_pct": 8.306799728947599,
+      "max_balance_residual_kw": 0.0000316778863520828,
+      "complete_converged_energy_accounting": true,
+      "energy_only_import_kwh": 7679.4482672691,
+      "ac_import_kwh": 8518.406050870348,
+      "ac_loss_kwh": 838.9861399246704,
+      "curtailment_dc_kwh": 1307.1191605759,
+      "battery_discharge_dc_kwh": 8801.3145562463,
+      "annual_equipment_usd": 3515.294661198813,
+      "economically_feasible_design_claim": false,
+      "energy_only_import_cost_usd": 2227.039997508039,
+      "ac_import_cost_usd": 2470.3377547524005,
+      "ac_import_plus_der_equipment_usd": 5985.632415951213
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast": "N14_fixed_rating_and_dispatch_topology",
+      "old": "N14_D5_T5_STAR_SEVERE",
+      "new": "N14_D5_T5_MST_SEVERE",
+      "hours": 8760,
+      "rescued": 0,
+      "lost": 35,
+      "both_failed": 2,
+      "loss_delta_kwh": 189.56955912385098
+    },
+    {
+      "contrast": "N14_fixed_rating_and_dispatch_topology",
+      "old": "N14_D10_T10_STAR_SEVERE",
+      "new": "N14_D10_T10_MST_SEVERE",
+      "hours": 8760,
+      "rescued": 0,
+      "lost": 0,
+      "both_failed": 0,
+      "loss_delta_kwh": 187.0008707657969
+    },
+    {
+      "contrast": "native_rating_and_dispatch_joint_change",
+      "old": "N13_D5_T5_MST_SEVERE",
+      "new": "N13_D10_T10_MST_SEVERE",
+      "hours": 8760,
+      "rescued": 101,
+      "lost": 0,
+      "both_failed": 9,
+      "loss_delta_kwh": 215.6281512058033
+    },
+    {
+      "contrast": "native_rating_and_dispatch_joint_change",
+      "old": "N14_D5_T5_STAR_SEVERE",
+      "new": "N14_D10_T10_STAR_SEVERE",
+      "hours": 8760,
+      "rescued": 2,
+      "lost": 0,
+      "both_failed": 0,
+      "loss_delta_kwh": 205.9365537351361
+    },
+    {
+      "contrast": "native_rating_and_dispatch_joint_change",
+      "old": "N14_D5_T5_MST_SEVERE",
+      "new": "N14_D10_T10_MST_SEVERE",
+      "hours": 8760,
+      "rescued": 37,
+      "lost": 0,
+      "both_failed": 0,
+      "loss_delta_kwh": 203.367865377082
+    }
+  ],
+  "output_sha256": {
+    "annual_summary.csv": "2d8f7f0bd11ef0d4a2c322db57d592e0e81081e97f293a01c4f7f089e3be68e9",
+    "contrasts.csv": "236ec380824397f31b0ec09260f869faf7b3c37c3a17bc1106093ae99d6b294b",
+    "violations.csv": "fea5ef1b1d632847a878da3edf25cd0e865d25c2bd922e21a165f72de2bdf6a3"
+  }
+}
