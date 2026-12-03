@@ -1,0 +1,178 @@
+## 2. Live GitLab findings, verified 6 November 2026
+
+| Research result | Verified numerical status | Source |
+|---|---|---|
+| Historical investment campaign | 6,840 annual PyPSA/Linopy tasks, 6,820 energy-optimal, 20 infeasible; 12 household configurations spanning 5–15 households including 8-house H01 and H02 synthetic variants, with five assumed transformer ratings | studies/pypsa_joint_optimization_v1/outputs/full_study/complete_study_results.csv and study_manifest.json |
+| Full-campaign reuse index | 6,339 distinct fixed-hardware combinations; 1,584 GIS-mapped energy-only; 1,214 assigned to new SOC+AC work; 5,125 unmapped or equipment-review cases. This is a queue, NOT 1,214 AC passes | studies/ac_aware_redispatch_v1/outputs/campaign_reuse_index_v18_01/campaign_reuse_manifest.json |
+| 7-house EPM 94022 | 26 × 435 W panels, 5 battery modules, 7.6 kVA inverter; with 20% physical min SOC and full-year active-P feedback: 8,760/8,760 independently checked 0.97–1.03 pu strict research passes; min 0.9700987 pu, max trafo 58.5846%, modeled losses 367.15 kWh. Earlier manufacturer SOC baseline had four strict-band failures but passed 0.95–1.05 pu | studies/ac_aware_redispatch_v1/outputs/seven_annual_feedback_ac_check_01/annual_ac_summary.json |
+| 12-house EPM 106039 | 41 panels, 8 modules, 12 kVA inverter; 20% SOC manufacturer baseline, night Q off, 8,760/8,760 AC passes at 0.95–1.05 pu; min 0.955651 pu, max trafo 94.4387%, modeled AC losses 456.31 kWh. **5 kVA is a hypothetical nameplate for 106039, not verified by EPM** | studies/ac_aware_redispatch_v1/outputs/twelve_ac_full_02/annual_ac_summary.json |
+| Manufacturer SOC economic adjustment | Seven-house energy-only $2,772.94/y -> $2,810.01/y with SOC floor; twelve-house $4,767.83/y -> $4,820.76/y. Seven-house AC feedback adds $0/y against its manufacturer baseline. These are modeled costs excluding certified EPM tariff and full feeder/site expense | professor_walkthrough/RESEARCH_NARRATIVE.md |
+| Existing robustness | Seven-house PF 0.90, service factor 1.6 fixed-operation 8,760-hour stress still passes 0.95–1.05 pu, but 111 hours fail the old 0.97 pu floor. Twelve-house PF/service stress covered 96 critical hours per scenario, NOT 8,760 per scenario. Worst 0.94411 pu and 106.86% trafo loading | studies/ac_aware_redispatch_v1/outputs/seven_robustness_worst_full_01/ and twelve_robustness_critical_01/ |
+| Campaign partial annual AC | Four EC-* candidate output folders under studies/ac_aware_redispatch_v1/outputs/campaign_AC_01; some AC scenarios saved, some reuse prior checks. Do not treat the partial set as a completed AC-feasible frontier or 1,214 validated cases | studies/ac_aware_redispatch_v1/outputs/campaign_AC_01/ |
+| 5-kVA archived 5–15 household frontier | 1,348 optimal 5-kVA task rows, 1,255 distinct hardware combinations; 452 sampled nondominated task rows, 387 nondominated equipment combinations, 50 deduplicated initial economic/SS anchors, 296 exact fixed-PV hardware-switch boundary configurations. **Energy-only, no new AC for these 50** | studies/household_frontier_reuse_v1/README.md and outputs/frontier_source_manifest.json |
+| Minimum-cost transitions | Five houses: 17 panels / 3 batteries / 5 kVA inverter, $1,991.78/y. Fifteen houses: 67/11/20 kVA, $6,133.19/y. Nine to ten houses stay 34/6/10; eleven to fourteen stay 41/8/12. Annual cost increases despite identical hardware across some neighboring populations | studies/household_frontier_reuse_v1/README.md |
+| Professor review | 24 figures curated in 11 numbered stages and a source-linked research narrative, including full-year AC feedback and remaining conditionality | professor_walkthrough/README.md, RESEARCH_NARRATIVE.md, FIGURE_INDEX.csv |
+| ZIP relocation | 12 historical WP1 versioned/patch ZIPs relocated from root to research_archive/versioned_wp1_packages/; exact former paths indexed. Python, tests and outputs left active | research_archive/RELOCATION_INDEX.csv, commits 92239bd8 / 8184fb0b / bfc95c1b |
+
+**All paths in this handover are relative to the case1/ folder unless specified otherwise.** Source results are from GitLab read-only audits, not freshly executed solvers. The old case1/wp1_v3 heuristic, legacy independent Case 1 and source PyPSA v18 / pandapower v5 notebooks are separate historical studies. Avoid silently mixing figures or stale stage-specific README status with newer output manifests.
+
+## 3. Latest engineering decisions
+
+- Include every 5–15 house count and preserve the two 8-house synthetic variants, not an arbitrary six-design subset.
+- Principal load PF scenarios: **0.95, 0.98 and 1.00**. PF 0.90 is an *optional* inductive stress assumption, not required of all final equipment.
+- Distinguish existing EPM GIS connections from a **proposed new** community network. Do not relocate or duplicate mapped houses by accounting alone.
+- Proposed new transformer **5 kVA** is an initial planning sensitivity. Only revisit based on demonstrated hourly voltage/thermal need and documented location/nameplate choices; do not presume it serves all 15 homes.
+- Principal proposed engineering voltage band **0.95–1.05 pu**. Preserve **0.97–1.03 pu** as old strict research sensitivity, not official regulation. All AC results remain conditional balanced-feeder proxies.
+- Enforce Deye manufacturer **20% physical min SOC** for new studies, hour-to-hour chronology, feasible BESS charge/discharge and inverter AC kVA. Treat nighttime Q support as **off** until manufacturer proof.
+- Use original 70/80/90/95% self-sufficiency targets, minimum cost and maximum self-sufficiency for Stage A (50 equipment anchors); remaining nondominated points Stage B, exact transition-boundary designs Stage C (296) and complete archive Stage D. AC candidate expansion should be guided by actual pass/fail and hardware transitions.
+- Keep full original 6,840-task investment results, the 35-property spatial evidence, existing source paths, historical figures and tests intact. New network topologies must be labelled hypothetical until real design inputs exist.
+- Use manufacturer battery/current, inverter-string and PV constraints before procurement recommendation. Original economic model omits full site cost, physical feeder losses, actual EPM tariff, verified service reconnection cost and some hardware cost increments.
+
+## 4. Unfinished work, organized by dependency (parallel tracks)
+
+**Execution order clarified 6 Nov:** Advance (A) proposed feeder topology specification, (B) 5-to-15-house equipment candidate preparation and manufacturer-SOC annual dispatch, and (C) reuse/reconciliation of existing EPM GIS annual AC evidence **in parallel**. New-feeder AC must wait for A, but neither B nor existing-EPM work must wait for A. The selection does not impose an arbitrary cap: 50 first economic anchors, then sampled nondominated and hardware-transition candidates when AC results justify. Do not claim all 50 require immediate runs. No new historical investment sweep.
+
+
+### Parallel track A: Define a defensible proposed LV topology, NOT YET SIMULATED
+
+Study protocol exists: studies/household_frontier_reuse_v1/PROPOSED_LV_NETWORK_PROTOCOL.md.
+
+- Choose a consistent proposed transformer/PCC position and **15 nested participating household positions**, keeping a fixed first 5, first 6, … first 15 arrangement.
+- Use mapped geographic evidence, clearly distinguishing hypothetical supply routes from actual EPM GIS-owned conductors. Derive conductor type, R/X, ampacity, LV nominal phase/neutral assumptions, service lengths and a defensible radial or branched scheme.
+- Define whether one supplied solar inverter at the shared PCC or a separately documented arrangement applies. Make zero-export logic, source voltage, protection and 5 kVA sensitivity explicit.
+- First run **load-only baseline** and representative worst-hour voltage, transformer and branch-current checks; document basic plausibility before launching selected PV+BESS AC.
+
+### Parallel track B: Reuse archived investment choices without rerunning MILP
+
+- Read stage A 50 anchors and Stage B/C from studies/household_frontier_reuse_v1/outputs/archived_hardware_pool_5kva.csv; retain **all** household counts.
+- Reconstruct full 8,760-hour fixed-hardware operation with manufacturer SOC and realistic power constraints; preserve original source hash and initial objective.
+- Verify Deye SE-G5.1 current, 20% SOC, battery DC power sizing, inverter/PV string constraints and zero/incomplete cost proxies.
+
+### Network-specific AC: resume existing GIS checks now; proposed network after track A
+
+- Reuse prior annual 94022/106039 AC and partial campaign results. Run **independent** full-year AC for the proposed new LV network and each relevant selected PF, voltage and route assumption.
+- Store convergence, Vmin/Vmax, line and transformer loading, losses, ENS, self-sufficiency and lifecycle-cost impacts; distinguish fixed-energy schedules from true AC-constrained redispatch.
+- When AC fails, resample feasible P/Q regions for the same network/PF/topology, reoptimize **all 8,760 chronological SOC hours**, then independently AC-revalidate. Never transfer existing seven-house P constraints to another network.
+- Only after validated AC runs form an AC-feasible cost/self-sufficiency Pareto. Targeted finalist PF/route stress must run all 8,760 hours before an annual claim. Do not turn a 77/96 critical-hour sample into annual certification.
+
+### Later gate: Field validity and extensions
+
+- Verify customer meter and actual transformer associations, nameplates (especially 106039), conductor impedances/current ratings, service routes, actual LV phase/split-phase and neutral, household PF, inverter night Q support, manufacturer battery power, actual tariffs, battery replacement and local civil/permit costs.
+- Include AC losses and site/interconnection expenses in economics, and test uncertainty. Then move toward resilience/outage, practical forecasting/causal control, and household hosting/reassignment as independent, costed options.
+
+## 5. Repo map and current source-of-truth links
+
+- [Start here](READ_ME_FIRST.md)
+- [Older overall audit](RESEARCH_STATUS_AND_AUDIT.md), superseded where newer manifests disagree.
+- [Research walkthrough](professor_walkthrough/README.md) and [narrative](professor_walkthrough/RESEARCH_NARRATIVE.md).
+- [Full saved PyPSA study](studies/pypsa_joint_optimization_v1/outputs/full_study/).
+- [5–15-house archived economic frontier and equipment selection](studies/household_frontier_reuse_v1/README.md).
+- [Proposed LV network assumptions and required missing inputs](studies/household_frontier_reuse_v1/PROPOSED_LV_NETWORK_PROTOCOL.md).
+- [Manufacturer SOC and annual AC work](studies/ac_aware_redispatch_v1/).
+- [Historical ZIP relocation](research_archive/RELOCATION_INDEX.csv).
+- [EPM GIS topology and Q work](studies/epm_gis_pandapower_v1/README.md).
+
+## 6. Session and change log
+
+| Date | Action | Outcome |
+|---|---|---|
+| 3–6 Nov 2026 | Earlier archive and professor walkthrough organization | 24 figures / 11 stages; older images, raw notebooks, transfer ZIPs archived and indexed |
+| 4–6 Nov 2026 | Manufacturer SOC + EPM-grid tests | 94022 seven-house 8,760 AC pass with P feedback at old strict screen; 106039 twelve-house 8,760 AC pass at proposed engineering screen; uncertainties stated |
+| 5 Nov 2026 | Original campaign reuse index | 6,840 original tasks retained, 1,214 index-ready for further SOC+AC; no presumption of passing |
+| 6 Nov 2026 | ZIP cleanup and 5–15-house frontier | 12 versioned ZIPs moved; 1,255 distinct 5-kVA hardware options, 387 sampled frontier hardware, 50 initial anchors, 296 hardware transitions; no new AC |
+| **6 Nov 2026** | **Recovered project after chat context limit** | Located live private GitLab.com repo, verified latest commit and exact sources/manifest values, established this rolling handover. NEXT: define proposed feeder geometry, then baseline AC |
+
+| **6 Nov 2026** | **User reconfirmed original methodology** | Primary research space remains 5–15 households (12 synthetic scenarios). Existing EPM connections and proposed LV network are two separate validations, not sequential alternative scopes. Proceed with economic/SOC selection and existing EPM AC work while defining proposed LV topology. Earlier summary incorrectly implied the topology was an overall research gate. No new numerical calculations executed. NEXT: dependency-aware parallel execution, then adaptive full-year AC. |
+
+| **6 Nov 2026** | **Implemented agreed Stage A validation routing** | Reconciled 50 economic anchors with original 6,820 task-key index; all 50 exactly matched. 10 existing-GIS-runner eligible (4 seven, 3 nine, 3 twelve); 40 need an explicit new-LV network. One Stage A archive ID has saved AC evidence. Retained 337 B, 247 C, 621 D disjoint tiers and 296 overlapping transition designs. Wrote Stage A routing CSV, manifest, EPM dry-run manual and empty proposed-LV input contract. Extended existing AC batch tool with principal PF 0.98/0.95/1.0, preserving legacy 0.9 stress; new regression assertions added. No new AC or energy runs. Existing GitLab lacks campaign_manufacturer_01/ although campaign_AC_01/ has 4 candidate folders: before claiming reproducibility inspect local source trajectory hashes. NEXT: verify local simulation state, execute pending 9 eligible Stage A fixed-hardware energy/AC batches as resources allow; define nested 15-site geometry in parallel. |\n\n| **6 Nov 2026** | **Reconfirmed coding and decision protocol, read-only evidence audit** | Historical 26/27 Oct handovers verified: investigate first; settle substantive engineering assumptions with the user; then implement in a scoped tested MR; preserve original data. Direct-main runner edit 3e9f526 departed from MR process; test execution not claimed. Read-only comparison of 4 saved 12-home PF0.98 annual AC trajectories confirmed they are **not identical** despite equal worst-case headline values; 7-module EC-83dc vs 8-module EC-84f have 622/8760 inverter-P differences and maximum 3.7488 kW P difference. No new code, simulation or GitLab CI run. Next work: explicitly decide proposed nested-site geometry/topology, inspect local source manufacturer trajectories and existing active simulation state before new execution. |\n\n## Decision clarification, 6 November 2026: source of the 50 Stage A designs and third network comparison
+
+- **Origin of 50:** The number was **computed from the existing archive, not chosen as a hard simulation cap**, in the 6 Nov 2026 analysis commit `8184fb0bb8bd51271cb16d8987d232ec1080d195` (13:01:50 CET), documented at `case1/studies/household_frontier_reuse_v1/README.md`, later illustrated in commit `bfc95c1b`. Original study: 6,840 PyPSA tasks; 1,348 optimal 5-kVA task rows and 1,255 distinct hardware arrangements.
+- Per one of the 12 **household-case variants** (N=5 to 15; 8-house H01 and H02 are separate synthetic load cases), take source-defined **minimum cost**, **highest self-sufficiency**, and the **least-cost designs exceeding 70%, 80%, 90% and 95% self-sufficiency**, deduplicate equipment within each case. Counts: 5 houses 5, 6 houses 5, 7 houses 4, 8-H01 4, 8-H02 4, 9 houses 4, 10 houses 5, 11 houses 4, 12 houses 4, 13 houses 4, 14 houses 4, 15 houses 3 = **50 across the entire 5–15-house design space**, not 50 designs for one house, and not 50 per household.
+- The 50 Stage A anchors were the initial **energy-economic** candidate set, not 50 required annual AC runs, not 50 verified physical installations, and not an imposed maximum. The sampled nondominated and hardware transition archives provide adaptive expansion when actual AC outcomes warrant. Do not equate the two 8-house *synthetic demand variants* to as-built customer identity.
+- **Three comparison scenarios now intended:** (A) existing EPM GIS-connected transformer/customer networks with provisional service mappings; (B) an explicitly designed hypothetical community LV network for comparable 5–15-home expansion; (C) a **Site A clearing-based shared PV+BESS** network, connecting selected nearby mapped properties where a credible LV cable path and EPM interconnection can be proposed. Scenario C is a distinct location-specific alternative to study, not proof that these houses are presently supplied by Site A and **does not imply a new transformer at Site A**. Compare with B as distinct layouts only where assumptions differ; avoid double-counting identical cases.
+- The previous straight-line nearest-15-house exercise is **geographic screening only** and remains an optional input for C, not an approved existing EPM feeder map, no frozen nested membership. H25 may be nonresidential; H23 is a possible alternative. Existing mapped transformer locations and evidence already exist; **do not restart transformer georeferencing**. No new physical site/network parameters approved at this turn.
+- **Coding and GitLab boundary reconfirmed:** After discussion and agreement, deliver local packages; user runs and supplies results; iterative debugging stays local; synchronize model/code only after sufficient locally verified progress and explicit user instruction. The standing exception is this rolling GitLab handover: update it after every response. **No other GitLab modifications without specific authorization.**
+
+| **6 Nov 2026** | **Clarified 50-design provenance, Site A scenario, GitLab boundaries** | 50 was criteria-derived from archived 5–15-household cases in commit 8184fb0b, not a hard run cap nor a single-house design count. Accepted Site A clearing as third *proposed* location-specific PV+BESS/nearby-house comparison, no new transformer implied. Local-first code iterations; only this handover may be committed after every response. No project code or study files modified. |\n\n## Local-first execution checkpoint, 6 November 2026: no arbitrary 50-design AC cap
+
+**User decision:** The 50 criterion-selected Stage A designs are **neither a minimum nor a maximum nor a fixed required count**. We may validate all 50 in annual AC, and then as many more of the remaining archived 1,255 5-kVA designs as are informative and computationally warranted. The user specifically objects to over-rigid statements implying we should not run all 50. Preserve every 5–15-household variant, both synthetic 8-house alternatives and all historical 6,840 PyPSA investment tasks. Reuse annual AC results where provenance matches; do not mistake simple annual output similarity for matching hardware trajectories. The constraint is correct network membership/topology, not an arbitrary run count.
+
+**Prepared during this assistant turn, LOCAL PACKAGE ONLY:**
+- `SEEDExchange_Local_Validation_Audit_v1.zip` with stand-alone Python source `review_validation_queue.py`, README and four local regression tests.
+- Default `--scope anchors` audits **all 50** Stage A designs. `--scope all` audits **all 1,255** distinct archived 5-kVA hardware designs, including B/C/D. Neither mode runs energy optimization nor pandapower.
+- Verifies exact historical task-key to candidate-ID matching, active GIS runner eligibility, SHA256/8,760-row manufacturer-SOC local trajectory, saved full-year PF0.98/service1.0 AC summary and hourly count with matching energy-source SHA. Missing local manufacturer trajectories remain explicitly unverified.
+- Writes a candidate-by-network validation ledger, source status summary, and existing-GIS dry-run commands to a **new output directory outside the checkout**. No source code, remote data or existing simulation folder is modified. Future user-launched annual PyPSA fixed-hardware dispatch and AC is a separate explicit `--execute` action through the existing source runner.
+- Offline fixture tests were executed: **4 passed**, then Python bytecode compilation verified. These are validation-*audit* tests, not proof the full GIS/PyPSA numerical runtime works. **No new annual AC calculations have been executed**.
+- Three comparison configurations remain: A, existing EPM GIS; B, physically specified generic proposed LV for 5–15; C, Site A clearing-based PV+BESS and proposed nearby connections. No new B/C physical feeder, new EPM customer mapping, transformer installation, ratings or cable routing has been approved or implemented.
+
+**NEXT LOCAL ACTION:** User runs `python review_validation_queue.py --repo-root <local checkout> --output-dir <fresh path> --scope anchors` after extracting the ZIP, then returns `validation_audit_summary.json` and `candidate_validation_ledger.csv`. With those, verify local historical `campaign_manufacturer_01/` chronologies, resume eligible existing-GIS jobs without overwriting, and develop the B/C network choices through discussion before their AC simulations. The full 1,255-design audit can be run whenever useful, without an artificial selection ceiling.
+
+**GitLab permissions this turn:** the user authorizes committing **only** this rolling handover after each response. No repository code, model, simulation or other file may be edited on GitLab without a specific user instruction. This update is documentation only, `[ci skip]`. Local audit ZIP has **not** been pushed to GitLab.
+
+## 7 November 2026: user local audit run and missing GitLab routing CSV
+
+**User executed the delivered `SEEDExchange_Local_Validation_Audit_v1.zip` locally** under `D:\\0. UoL\\3rd Sem\\5.06.M308 Resilient Energy Systems\\resilient-energy-systems\\SEEDExchange_Local_Validation_Audit`. `python -m pytest -q tests` returned **4 passed in 0.47 s**. The follow-up `python review_validation_queue.py --repo-root ... --output-dir D:\\SEEDExchange_Validation_Review_01 --scope anchors` failed during source preflight, before producing any ledger or running any PyPSA/AC calculations:
+
+```
+review_validation_queue.py: error: Required source not found:
+D:\\0. UoL\\3rd Sem\\5.06.M308 Resilient Energy Systems\\resilient-energy-systems\\case1\\studies\\household_frontier_reuse_v1\\outputs\\stage_a_50_network_routing.csv
+```
+
+**Diagnosis source-verified:** the missing source exists on GitLab main as of 7 Nov, exact path `case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv`, introduced in commit `3e9f526536c5d383ee7e0133b2022374f9e3e383`. Since the script reads `all_distinct_equipment_candidates.csv` *before* this routing file, it apparently found the equipment index locally. Local repository is likely missing recent direct-GitLab file commits. The four standalone unit tests did not exercise full repo data availability; no new solver or AC run was attempted.
+
+**Minimal proposed local fix, not executed by assistant:** from the local repository root:
+```bat
+git fetch origin main
+git show origin/main:case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv > "case1\\studies\\household_frontier_reuse_v1\\outputs\\stage_a_50_network_routing.csv"
+```
+This fetches current remote Git objects and writes only the missing local CSV without pulling/updating user code or switching branches. Then rerun `python review_validation_queue.py --repo-root "<repo root>" --output-dir "D:\\SEEDExchange_Validation_Review_01" --scope anchors`. If the output folder already exists, use a new one. **Next user evidence:** returned `validation_audit_summary.json` and `candidate_validation_ledger.csv`, or new error/output text. Need inspect hashes and existing manufacturer source trajectories before proposing expensive annual AC reruns.
+
+**Standing remote-write policy:** update ONLY `case1/PROJECT_HANDOVER_LIVE.md` after each substantive assistant reply. All model/source changes and numerical work remain local-first and require user's explicit authorization before GitLab synchronization. No other GitLab file or CI action performed in this turn.
+
+## 7 November 2026: clarify local main vs origin/main and missing destination folder
+
+**User log:** Local audit tests passed 4/4 in prior turn. In local Windows CMD, running `git fetch origin main` succeeded and updated local remote-tracking reference `origin/main` from `1ac4d5d` to `ac17158` at that fetch. Then `git show origin/main:case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv > "case1\\studies\\household_frontier_reuse_v1\\outputs\\stage_a_50_network_routing.csv"` failed with **"The system cannot find the path specified."**
+
+**Diagnosis:** `main` is the user's local checked-out branch; `origin/main` is a remote-tracking ref for the same GitLab main. Fetch alone does not update checked-out local files. Windows redirection cannot create a target file when parent directories are missing. This error indicates the destination parent path is missing or inaccessible locally, not evidence of two separately created development branches and not evidence the GitLab source file is absent. GitLab main still contains the exact routing CSV at the expected path.
+
+**User command / standing policy (7 Nov):** **All authorized project pushes on the existing main branch only**, after enough local code and simulation work and explicit instruction from the user. No default feature branch or MR workflow. Continue committing only this rolling handover after each substantive reply with [ci skip]; never modify any other repository file on GitLab without user direction. Existing past commits and local branches (if any) are not to be altered or deleted merely because of this preference.
+
+**Safe local check, not executed by assistant:**
+```bat
+cd /d "D:\\0. UoL\\3rd Sem\\5.06.M308 Resilient Energy Systems\\resilient-energy-systems"
+git branch --show-current
+git status --short
+git log -1 --oneline
+```
+If checked out on `main`, no uncommitted or untracked conflicts, and no active simulations: `git pull --ff-only origin main` incorporates the missing CSV and other committed files without creating a feature branch. If there are local changes, do not pull blindly; inspect status. For isolated CSV recovery when avoiding a pull, create the parent directory `mkdir "case1\\studies\\household_frontier_reuse_v1\\outputs"` and then repeat the `git show origin/main:... > ...` operation; this only reconstructs a missing local CSV after parent directory exists. Verify CSV and rerun original audit from `SEEDExchange_Local_Validation_Audit`, with a fresh output directory if necessary.
+
+No project code or numerical models were updated this turn; GitLab write scope: only this handover.
+
+## 7 November 2026: first successful LOCAL Stage A validation audit
+
+**User ran the local ZIP auditor (no change to GitLab code).** In the local Windows Conda base environment from `SEEDExchange_Local_Validation_Audit`:
+- `python -m pytest -q tests` => **4 passed in 0.28s**.
+- `python review_validation_queue.py --repo-root "D:\\0. UoL\\3rd Sem\\5.06.M308 Resilient Energy Systems\\resilient-energy-systems" --output-dir "D:\\SEEDExchange_Validation_Review_01" --scope anchors` => **successful**, wrote new read-only provenance audit results.
+
+Exact user-reported summary:
+```json
+{
+  "written_to": "D:\\SEEDExchange_Validation_Review_01",
+  "status": "READ_ONLY_LOCAL_PROVENANCE_AUDIT_NO_NEW_OPTIMIZATION_OR_AC",
+  "scope": "anchors",
+  "candidate_count": 50,
+  "tier_counts": {"A_DEFINED_TARGET_ANCHOR": 50},
+  "GIS_eligible_count": 10,
+  "manufacturer_SOC_status_counts": {
+    "NOT_IN_LOCAL_CHECKOUT": 47,
+    "LOCAL_TRAJECTORY_HASH_VERIFIED_8760": 3
+  },
+  "existing_EPM_reference_AC_status_counts": {
+    "NOT_APPLICABLE_NO_GIS_MEMBERSHIP": 40,
+    "NOT_IN_LOCAL_CHECKOUT": 9,
+    "CONDITIONAL_ANNUAL_AC_PASS_PROVENANCE_MATCHED": 1
+  },
+  "source_plant_sizing_recomputed": 0,
+  "AC_simulations_performed": 0
+}
+```

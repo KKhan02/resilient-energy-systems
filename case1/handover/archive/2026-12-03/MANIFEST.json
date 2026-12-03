@@ -1,0 +1,200 @@
+{
+  "original_path": "PROJECT_HANDOVER_LIVE.md",
+  "original_commit": "505042eee3e1e4657b9d2fd7e85802edb56efe8e",
+  "original_sha256": "27c7182b075a11e6a18c60866f496c038e0a97e99d0f9622f2e3c7d8b9b8eb18",
+  "original_characters": 617902,
+  "original_utf8_bytes": 618430,
+  "original_lines": 1246,
+  "method": "Concatenate chunks exactly in listed order with no separators; original source is also immutable at pinned commit.",
+  "chunks": [
+    {
+      "path": "case1/handover/archive/2026-12-03/01_B_annual_and_sensitivity.md",
+      "lines_from": 1,
+      "lines_to": 22,
+      "topic": "B_annual_and_sensitivity",
+      "characters": 27154
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/02_B_annual_and_sensitivity.md",
+      "lines_from": 23,
+      "lines_to": 46,
+      "topic": "B_annual_and_sensitivity",
+      "characters": 26365
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/03_B_annual_and_sensitivity.md",
+      "lines_from": 47,
+      "lines_to": 64,
+      "topic": "B_annual_and_sensitivity",
+      "characters": 26162
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/04_B_annual_and_sensitivity.md",
+      "lines_from": 65,
+      "lines_to": 70,
+      "topic": "B_annual_and_sensitivity",
+      "characters": 10727
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/05_software_consolidation.md",
+      "lines_from": 71,
+      "lines_to": 90,
+      "topic": "software_consolidation",
+      "characters": 26835
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/06_software_consolidation.md",
+      "lines_from": 91,
+      "lines_to": 114,
+      "topic": "software_consolidation",
+      "characters": 25959
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/07_B_entry_and_early_modeling.md",
+      "lines_from": 115,
+      "lines_to": 144,
+      "topic": "B_entry_and_early_modeling",
+      "characters": 27535
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/08_B_entry_and_early_modeling.md",
+      "lines_from": 145,
+      "lines_to": 166,
+      "topic": "B_entry_and_early_modeling",
+      "characters": 20423
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/09_A_closure_and_remote_execution.md",
+      "lines_from": 167,
+      "lines_to": 200,
+      "topic": "A_closure_and_remote_execution",
+      "characters": 26600
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/10_A_closure_and_remote_execution.md",
+      "lines_from": 201,
+      "lines_to": 234,
+      "topic": "A_closure_and_remote_execution",
+      "characters": 26996
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/11_A_closure_and_remote_execution.md",
+      "lines_from": 235,
+      "lines_to": 250,
+      "topic": "A_closure_and_remote_execution",
+      "characters": 13051
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/12_A_research_and_team_history.md",
+      "lines_from": 251,
+      "lines_to": 292,
+      "topic": "A_research_and_team_history",
+      "characters": 27341
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/13_A_research_and_team_history.md",
+      "lines_from": 293,
+      "lines_to": 326,
+      "topic": "A_research_and_team_history",
+      "characters": 26451
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/14_A_research_and_team_history.md",
+      "lines_from": 327,
+      "lines_to": 364,
+      "topic": "A_research_and_team_history",
+      "characters": 27009
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/15_A_research_and_team_history.md",
+      "lines_from": 365,
+      "lines_to": 395,
+      "topic": "A_research_and_team_history",
+      "characters": 26981
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/16_A_research_and_team_history.md",
+      "lines_from": 396,
+      "lines_to": 409,
+      "topic": "A_research_and_team_history",
+      "characters": 15337
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/17_A_research_and_team_history.md",
+      "lines_from": 410,
+      "lines_to": 410,
+      "topic": "A_research_and_team_history",
+      "characters": 28314
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/18_A_research_and_team_history.md",
+      "lines_from": 411,
+      "lines_to": 429,
+      "topic": "A_research_and_team_history",
+      "characters": 16841
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/19_early_A_and_scope_rulings.md",
+      "lines_from": 430,
+      "lines_to": 499,
+      "topic": "early_A_and_scope_rulings",
+      "characters": 27142
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/20_early_A_and_scope_rulings.md",
+      "lines_from": 500,
+      "lines_to": 563,
+      "topic": "early_A_and_scope_rulings",
+      "characters": 11500
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/21_original_research_history.md",
+      "lines_from": 564,
+      "lines_to": 741,
+      "topic": "original_research_history",
+      "characters": 27601
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/22_original_research_history.md",
+      "lines_from": 742,
+      "lines_to": 862,
+      "topic": "original_research_history",
+      "characters": 27472
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/23_original_research_history.md",
+      "lines_from": 863,
+      "lines_to": 974,
+      "topic": "original_research_history",
+      "characters": 27829
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/24_original_research_history.md",
+      "lines_from": 975,
+      "lines_to": 1092,
+      "topic": "original_research_history",
+      "characters": 27381
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/25_original_research_history.md",
+      "lines_from": 1093,
+      "lines_to": 1096,
+      "topic": "original_research_history",
+      "characters": 1133
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/26_early_workflow_and_demand.md",
+      "lines_from": 1097,
+      "lines_to": 1201,
+      "topic": "early_workflow_and_demand",
+      "characters": 27783
+    },
+    {
+      "path": "case1/handover/archive/2026-12-03/27_early_workflow_and_demand.md",
+      "lines_from": 1202,
+      "lines_to": 1246,
+      "topic": "early_workflow_and_demand",
+      "characters": 13980
+    }
+  ]
+}
