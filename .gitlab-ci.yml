@@ -25,7 +25,7 @@ stages: [figures]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '4f5e1f8a8acc7570d9e078af18d5f9a78ea6ca47'
+      $source = 'ab4c06d92aa648a43ce191f49bcb615a65f04cc8'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,17 +37,17 @@ stages: [figures]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-b_closure_figures:
+b_closure_layout:
   extends: .figure_common
   stage: figures
   script:
     - |
-      $script = 'case1/professor_walkthrough/27_StudyB_Closure/generate_qualified_closure_figures.py'
+      $script = 'case1/professor_walkthrough/27_StudyB_Closure/revise_qualified_closure_layout.py'
       & $conda run --no-capture-output -n research python -m py_compile "$script"
       if ($LASTEXITCODE -ne 0) { throw 'Closure figure syntax failed' }
-      & $conda run --no-capture-output -n research python "$script" --repo-root . --out remote-research/b-closure-figures
+      & $conda run --no-capture-output -n research python "$script" --repo-root . --out remote-research/b-closure-layout
       if ($LASTEXITCODE -ne 0) { throw 'Closure figures failed' }
   artifacts:
     when: always
-    paths: [remote-research/b-closure-figures/]
+    paths: [remote-research/b-closure-layout/]
     expire_in: 90 days
