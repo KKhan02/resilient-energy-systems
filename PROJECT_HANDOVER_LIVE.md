@@ -9,7 +9,7 @@ Study A selected numerical comparisons complete; field validation and infrastruc
 ## Immediate next actions
 1. Figures 85–92 publication complete. Original pipeline3149082219, revised pipeline3149157199 success; 33/33 file hashes and 22 member CRC checks, visual review passed. [92 active figures](case1/professor_walkthrough/README.md). No more figure reruns.
 2. [Selected Study B conclusions](case1/professor_walkthrough/STUDY_B_SELECTED_CONCLUSIONS_2026-12-03.md) committed; no more routine B simulations. Preserve conditional field/economic limitations.
-3. [N12 geometry and hardware gate](case1/studies/architecture_comparison/N12_MATCHED_GEOMETRY_AND_HARDWARE_GATE_2026-12-03.md) prepared: root-branch 6+6 and compact alternatives; existing 41 panels cannot split across 2x6kVA under DC/AC1.5. Recommend 40-panel matched control, retain 41-panel original. Review engineering alternatives before coding. Advance C1 separately, C2 only if justified.
+3. ARCH01 user proceeded; [method](case1/studies/architecture_comparison/ARCH01_MATCHED_PLACEMENT_METHOD_2026-12-03.md), [pipeline 3149329159](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3149329159), job18616416595 running at readback. Signed regressions, one 40-panel fixed LP, proportional C/K/HA/HB placement sample at T5; recover and independently qualify original evidence before expanding. C1 read-only candidate endpoint FID47053144,191.851m; verify exact A1 graph node and candidate branch. C2 conditional.
 
 ## Topic navigation
 - [Scope and standing rulings](case1/handover/SCOPE_AND_RULINGS.md) (mandatory).
