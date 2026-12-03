@@ -1,10 +1,10 @@
-# ARCH01 bounded signed regression and one fixed-hardware LP plus sampled AC.
+# ARCH01 independent stored evidence qualification; zero solves.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [pilot]
+stages: [audit]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [pilot]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '786feb5e0fcc8dc328a4f41c90e3598fd0ed7096'
+      $source = '14bf155b04a7db604d0e698763c24822247145c6'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,19 +37,16 @@ stages: [pilot]
       $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-arch01_matched_placement:
+arch01_independent_audit:
   extends: .figure_common
-  stage: pilot
+  stage: audit
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch01_matched_placement_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch01_matched_placement_v1 --b1 remote-research/integration-b1 --out remote-research/arch01-matched-placement
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 bounded pilot failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch01_independent_audit_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 audit syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch01_independent_audit_v1 --out remote-research/arch01-independent
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH01 independent audit failed' }
   artifacts:
     when: always
-    paths: [remote-research/arch01-matched-placement/]
+    paths: [remote-research/arch01-independent/]
     expire_in: 90 days
