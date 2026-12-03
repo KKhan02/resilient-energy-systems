@@ -139,7 +139,7 @@ def run(b1,out):
     hw=energy.fixed_module.Hardware(40,8,12.,12.,5.,.9,.98,"zero",0.,0.)
     cfg=dict(architecture=PLACEMENTS,panels=40,battery_modules=8,battery_power_dc_kw=12.,inverter_kva=12.,transformer_kva=5.,energy_pf=.98,loading_pu=.9,physical_soc_min=.20,
              allocation="Central aggregate optimized; split every DC, AC and SOC trajectory by exactly 0.5 for two identical banks. Shared AC pool, no separate PCC or independent optimizer.",
-             geometry_basis="signed B1 same graph, UNIFORM_AAC10",original_reference_panels=41,original_trajectory_sha256=sha((audit.DATA/"12_homes_MIN_HIST_COST_PVBESS_5kVA.zip").read_bytes()),
+             geometry_basis="signed B1 same graph, UNIFORM_AAC10",original_reference_panels=41,original_41p_archive_sha256=archive,
              source_hashes=energy.source_hashes,workflow_sha256=sha(Path(__file__).read_bytes()))
     d.json_new(out/"configuration.json",cfg)
     try:t,s=energy.fixed(hw,demand,pv,None,.20)
