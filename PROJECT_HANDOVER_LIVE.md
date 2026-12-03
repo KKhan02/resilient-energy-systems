@@ -9,7 +9,7 @@ Study A selected numerical comparisons complete; field validation and infrastruc
 ## Immediate next actions
 1. Figures 85–92 publication complete. Original pipeline3149082219, revised pipeline3149157199 success; 33/33 file hashes and 22 member CRC checks, visual review passed. [92 active figures](case1/professor_walkthrough/README.md). No more figure reruns.
 2. [Selected Study B conclusions](case1/professor_walkthrough/STUDY_B_SELECTED_CONCLUSIONS_2026-12-03.md) committed; no more routine B simulations. Preserve conditional field/economic limitations.
-3. Advance matched shared-cluster architecture study and C1 using existing evidence, explicit assumptions and scope gates; C2 only if justified. Compare team submissions when received.
+3. [N12 geometry and hardware gate](case1/studies/architecture_comparison/N12_MATCHED_GEOMETRY_AND_HARDWARE_GATE_2026-12-03.md) prepared: root-branch 6+6 and compact alternatives; existing 41 panels cannot split across 2x6kVA under DC/AC1.5. Recommend 40-panel matched control, retain 41-panel original. Review engineering alternatives before coding. Advance C1 separately, C2 only if justified.
 
 ## Topic navigation
 - [Scope and standing rulings](case1/handover/SCOPE_AND_RULINGS.md) (mandatory).
