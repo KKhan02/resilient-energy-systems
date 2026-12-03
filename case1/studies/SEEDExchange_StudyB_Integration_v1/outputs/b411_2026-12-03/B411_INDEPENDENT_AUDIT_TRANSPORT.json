@@ -1,0 +1,10 @@
+{
+  "pipeline": 3149006214,
+  "job": 18613749693,
+  "execution_sha": "e91eb32be680ddf175e3825e3737300ab3d58b57",
+  "source_sha": "13ec8cd04a4ea9ec8bb36eae07ff57d8c969dcaf",
+  "sha256": "1cf9572b696a3afa540edd0f571c498fc3e327fa240896bb0fc4819a8f821481",
+  "bytes": 34565,
+  "chunks": 12,
+  "transport": "original ordered job trace chunks; verify committed GitLab SHA/size"
+}
