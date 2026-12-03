@@ -1,0 +1,15 @@
+{
+  "status": "B49_B410_AUDIT_TABLE_RECOVERY_PASS",
+  "files": {
+    "B49/annual_summary.csv": "5587acc8dc32b922a55a360db77fdeced28413216906041d74956e2aa9a5e3cb",
+    "B49/contrasts.csv": "438288c58b75c5e0400c3ada296d569d123de110c79fa439e7db221a2bdeaee3",
+    "B49/violations.csv": "a47e8b994ec2f9368b9c7989b5407d187ec546fbc2cb27062cda3b532a6d8eae",
+    "B410/annual_summary.csv": "2d8f7f0bd11ef0d4a2c322db57d592e0e81081e97f293a01c4f7f089e3be68e9",
+    "B410/contrasts.csv": "236ec380824397f31b0ec09260f869faf7b3c37c3a17bc1106093ae99d6b294b",
+    "B410/violations.csv": "fea5ef1b1d632847a878da3edf25cd0e865d25c2bd922e21a165f72de2bdf6a3"
+  },
+  "archive_sha256": "9d3fb7f7156f52dde660dd5002a744e71548e724bd3ccb47376a752a0f75003d",
+  "archive_bytes": 7383,
+  "new_AC": 0,
+  "new_LP": 0
+}
