@@ -1,10 +1,10 @@
-# Corrected ARCH02 figure-only recovery, zero solves; WP3 remains on original pipeline.
+# Bounded ARCH03a fixed-total split probes; no new annual AC or LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [audit]
+stages: [diagnostic]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [audit]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '4a7a6044d4970f838876b529e0bac17beef7263c'
+      $source = '30aaae9cfd7986eb972e8e2f695a8b44e5839154'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,17 +39,22 @@ stages: [audit]
 
 
 
-arch02_figures_93_97:
+arch03a_fixed_total_split:
   extends: .figure_common
-  stage: audit
+  stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile "$walk/generate_arch02_figures.py"
-      if ($LASTEXITCODE -ne 0) { throw 'Figure syntax failed' }
-      & $conda run --no-capture-output -n research python "$walk/generate_arch02_figures.py" --repo-root . --out remote-research/arch02-figures
-      if ($LASTEXITCODE -ne 0) { throw 'Figure generation failed; inspect receipt' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch03a_fixed_total_split_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH03a syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch03a_fixed_total_split_v1 --self-test
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH03a envelope tests failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch03a_fixed_total_split_v1 --b1 remote-research/integration-b1 --out remote-research/arch03a
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH03a diagnostic failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch02-figures/]
+    paths: [remote-research/arch03a/]
     expire_in: 90 days
