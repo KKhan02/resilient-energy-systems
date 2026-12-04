@@ -1,5 +1,5 @@
 {
-  "status": "SEVEN_OF_EIGHT_PRESERVED_RETRY_PENDING",
+  "status": "COMPLETE_ORIGINAL_TRACE_INVENTORY",
   "pipeline": 3150529153,
   "source_sha": "4715000591e7a6f59611b2479f5786a004f2a4ad",
   "execution_sha": "9990b96997666947a6325c0a2d342ab17276b221",
@@ -54,6 +54,13 @@
       "sha256": "070e029f35a4ad31e83389b083b08cb51bd5fbc5736d42bbdf5f0153ff636c81",
       "bytes": 1197872,
       "chunks": 400
+    },
+    {
+      "option": "MST_REFERENCE_K",
+      "job_id": 18636262481,
+      "sha256": "9b0926532cfd507b9aa85a1a4c52f2ebc9d7361ef67c8244bd8fb5f8250e55f8",
+      "bytes": 1203783,
+      "chunks": 402
     }
   ]
 }
