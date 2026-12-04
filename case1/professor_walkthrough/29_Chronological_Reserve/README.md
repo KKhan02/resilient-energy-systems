@@ -1,0 +1,3 @@
+# Stage 29 | Chronological battery reserve
+
+Pending final independent ARCH03f stored audit and visual/hash review. Figures 98–102 planned: electrical progression, voltage lower tail, deterministic event windows (worst original and final), failure chronology and energy/economics. Same N12 T5 severe MST, 40 panels/8 modules/12 kW DC/12 kVA, Q0, perfect foresight. No additional AC or LP. Retain two final residual undervoltage hours and tighter .97 pu trade-off. No claim of full feasibility, causal control, outage performance or lifecycle cost. Audit must pass before plotting; index remains at 97 until visual and exact SHA review.
