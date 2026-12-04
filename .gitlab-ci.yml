@@ -1,4 +1,4 @@
-# Qualified ARCH04a gate then matched WP1 causal reserve policies; zero AC/LP.
+# Independent ARCH04b audit then targeted ARCH04c matched AC screen; no LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'b5a4143cfa273936fb28a1d9dc2f20fb17d9ce18'
+      $source = 'c7e86e5b6ef9c7097dbd4b2e44b7f34f1b746caa'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,17 +39,20 @@ stages: [diagnostic]
 
 
 
-arch04b_causal_reserve:
+arch04c_targeted_causal_ac:
   extends: .figure_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch04b_causal_reserve_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH04b syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch04b_causal_reserve_v1 --audit-sha 1429356c273782a6cdad62ef99dee6d73cdddfc049876019edd039b735044482 --out remote-research/arch04b
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH04b causal reserve screen failed; inspect evidence' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch04c_causal_ac_screen_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04c syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch04c_causal_ac_screen_v1 --b1 remote-research/integration-b1 --audit-out remote-research/arch04b-independent --out remote-research/arch04c
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04b audit or ARCH04c targeted screen failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch04b/]
+    paths: [remote-research/arch04b-independent/, remote-research/arch04c/]
     expire_in: 90 days
