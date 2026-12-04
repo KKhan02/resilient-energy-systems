@@ -11,3 +11,6 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 4 Dec WP3 r.sun ZIP inventory PASS job18636404329, 52 members CRC, 51,478,584 bytes, receipt and review in wp3_2026-12-03. Five sites; 94022 distinct from prior Site A, two candidate cells, 30.9m LV distance not approved route; mixed existing/proposed GIS. 12 representative days, 10-degree slope/270 aspect, reported irradiation not electrical yield. Read-only deeper validation pending. Existing Andrés review reread; separate attachment search empty. Main untouched.
+
+
+4 Dec source-pinned detailed WP3 inspection submitted pipeline3153188621, exact source ZIP 91765f5c/19ef7e0c..., read-only script AST, GPKG schema/status/membership counts, separate nearest distances, raster sample and monthly weight hypothesis. No colleague code executed, no changes to frozen inputs, dependency-limited outputs explicitly partial if unavailable. Pending job results; no field approval or yield claim. Main still91765f5c.
