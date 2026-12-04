@@ -1,0 +1,31 @@
+{
+  "status": "PLOT_GENERATION_ONLY_PENDING_VISUAL_REVIEW",
+  "new_AC": 0,
+  "new_LP": 0,
+  "source_sha256": {
+    "ARCH04D_ANNUAL_CAUSAL_AC": "cd33fc4b6874c985294b9f29e3e54716bd23e6ab6c6d45a708fc0c8a6b034dfa",
+    "ARCH04C_INDEPENDENT_AUDIT": "84b59384c74242b4ec778b957d906abff92502204a7a1b92b07d1724e42e9413",
+    "ARCH04C_TARGETED_AC": "f6611076acbe32b6b9d47d5b6bb4c9f331bbb32cc1d0b3f82d016c6e7adc865c",
+    "ARCH04B_INDEPENDENT_AUDIT": "19a534c6c0e263d79e74175d43b7f6293d869d102c8cd35b0245a8186090026a",
+    "ARCH04B_CAUSAL_RESERVE": "7ecd169f993c5f6c7334c6357cacdf8af0ff13a8962d3a532f324714ca13221f",
+    "ARCH02_CLUSTERED": "123d518c6554aad560973d577793bc980031c3644d363c07d405c07a94380482",
+    "ARCH03F_ANNUAL_AC": "d9b9aed28512faa8a35f3484ca52b84650c187b6fb428a5567fd5eb970ee7531"
+  },
+  "audit_output_sha256": {
+    "qualified_combined_summary.csv": "7875e3d40467a1cc3b82cf8c528ae49e7ca6bb286a0084f0c15ddc1563156d9d",
+    "matched_failure_events.csv": "6e88cd0799935d08d86dd9d39c0275ef2014b72ba2bf1be6d6879b3462191d2f"
+  },
+  "script_sha256": "729f2f2f8d873cde84b3b8aeed09bef271d85686ec84490a5148182247555941",
+  "output_sha256": {
+    "103_conditional_ens_distribution.png": "0bdbb9f866708bd2743bea3159592d9c22684e824a7710cd6682d1e421cbe92d",
+    "103_conditional_ens_distribution.svg": "83ee06927b5951147e4f722d1437fcad791fa79932b3fdf14b0fdebb072e83a2",
+    "104_cost_resilience_tradeoff.png": "0e00d9a9c70baa37bd522af54a9243cadc36d350c95747b244cc2f22ee9a195e",
+    "104_cost_resilience_tradeoff.svg": "a8c5c1b1ef17995914541ae00222367c08523a93cd29145c44dd28e3b1c13d09",
+    "105_causal_electrical_lower_tail.png": "dfa313511db71b1c859369af045d671bd739b7f22e6291f40a8ca18037a21d8a",
+    "105_causal_electrical_lower_tail.svg": "8d2c96c949cbb7e5b0e5f8e930cbff8d55f3e0a6fdafd2fc7448c03198ce1fde",
+    "106_causal_energy_utilization.png": "6c8f88f4e5cf60b9a7e896e1ba1fc25c0ec736b7e85c13302c0191bc2e7a1d24",
+    "106_causal_energy_utilization.svg": "6384c4b92cf6041f95a705db17791ecd73d3159692bfe2e6f6568a05e04bff6a",
+    "107_causal_failure_chronology.png": "38386d78c1f3459c36779562523928f6812359f1c827cbc4077f8d215cf112ec",
+    "107_causal_failure_chronology.svg": "cbb8cab7f2b47cbcf9a11a7f43868847771752c7f986772252ab46fa06195204"
+  }
+}

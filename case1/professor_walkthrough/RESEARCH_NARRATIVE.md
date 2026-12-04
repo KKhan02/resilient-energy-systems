@@ -164,3 +164,8 @@ ARCH02 qualified 70,080 converged annual AC records across eight selected config
 ## Stage 29 | Chronological reserve
 
 Matched severe MST N12 T5 40p/8 modules/12kW DC/12kVA. Fixed-total redistribution could not resolve any residual within frozen SOC; nighttime reserve probes found passing equal allocation for all81 individually. Exact-target annual LPs preserve energy KPIs; annual AC violations 115 centralized→81 clustered→12 first reserve→2 final reserve. Independent audit35,040 rows,17,047 unchanged and93 target regressions. H25 two remaining evening undervoltages, minimum .949006pu, tighter .97 hours794→811 vs original clustered. No forced all-pass, no causal or outage claims. Figures98–102 exact runner outputs, 15 SHA/10 CRC, five visually reviewed. [Stage29](29_Chronological_Reserve/). [Conclusions](ARCH03_SELECTED_CONCLUSIONS_2026-12-04.md).
+
+
+## Stage 30 | Causal reserve and resilience
+
+WP1-aligned fixed causal SOC reserve20/40/60%, matched N12 severe MST. Independently qualified 26,280 normal policy rows,26,211 conditional 24h event replays and26,280 reconstructed AC rows (2071 unique new solves +6 regressions;92.12% annual duplicate solves avoided). Conditional mean ENS12.993/9.032/6.324kWh; annual violations82/84/147, overload22/22/31, added PCC cost0/417.97/1027.10 USD/a. No feasible fixed policy, no actual outage probability, islanding or tariff claim. Figures103–107 exact15 SHA/10 CRC, visual pass; 107 active. [Stage30](30_Causal_Reserve_and_Resilience/). [Conclusions](ARCH04_SELECTED_CONCLUSIONS_2026-12-04.md).
