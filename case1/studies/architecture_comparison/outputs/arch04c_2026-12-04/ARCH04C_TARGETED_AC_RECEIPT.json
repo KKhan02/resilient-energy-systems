@@ -1,0 +1,76 @@
+{
+  "status": "ARCH04C_TARGETED_CAUSAL_AC_SCREEN_COMPLETE",
+  "source_sha256": "7ecd169f993c5f6c7334c6357cacdf8af0ff13a8962d3a532f324714ca13221f",
+  "audit_sha256": {
+    "qualified_annual.csv": "e62748ced78c31999a200b867fe57d3d8be09ee4870d70e3996f25fa7cdbbfae",
+    "qualified_events.csv": "9607de87637f9045dfa59a373decc3cf56b4ea0496ad1a77ce96bcd4ab739877",
+    "qualified_tradeoff.csv": "3681d6f2428e92e10107d2e93879ac45ffdc281d543ad00f81ea60f1782a5c90"
+  },
+  "core_sources": {
+    "case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "case1/core/b_adapter.py": "be6dc7dd95bf53f8ab0b7abeb0cc0074886ecacccbe6e2ea11e72271992dfb53"
+  },
+  "route_m": 2783.7691541095305,
+  "pf": 0.95,
+  "route_factor": 1.6,
+  "transformer_kva": 5,
+  "placement": [
+    "H04",
+    "H28"
+  ],
+  "matched_hours": 127,
+  "preflight_regressions": 6,
+  "max_preflight_delta": 7.105427357601002e-15,
+  "new_AC": 387,
+  "new_LP": 0,
+  "summary": [
+    {
+      "case": "R20",
+      "matched_hours": 127,
+      "converged": 127,
+      "failed": 81,
+      "under_voltage": 81,
+      "trafo_overload": 22,
+      "line_overload": 0,
+      "over_voltage": 0,
+      "reverse_export": 0,
+      "min_v_pu": 0.9235368239490853,
+      "peak_trafo_pct": 115.52179905652619
+    },
+    {
+      "case": "R40",
+      "matched_hours": 127,
+      "converged": 127,
+      "failed": 81,
+      "under_voltage": 81,
+      "trafo_overload": 22,
+      "line_overload": 0,
+      "over_voltage": 0,
+      "reverse_export": 0,
+      "min_v_pu": 0.9235368239490853,
+      "peak_trafo_pct": 115.52179905652619
+    },
+    {
+      "case": "R60",
+      "matched_hours": 127,
+      "converged": 127,
+      "failed": 94,
+      "under_voltage": 94,
+      "trafo_overload": 31,
+      "line_overload": 0,
+      "over_voltage": 0,
+      "reverse_export": 0,
+      "min_v_pu": 0.9235368239490853,
+      "peak_trafo_pct": 116.18011309343454
+    }
+  ],
+  "limitation": "Selected stress hours only; not annual failure frequencies, costs, supply interruption, or field feasibility. No dispatch correction, no hardware change.",
+  "output_sha256": {
+    "selection.csv": "ad4c93cadeb4c6c1910534330c681e617b865d7525e68f7f2061715fced68144",
+    "matched_ac.csv": "bdf260829db757557925276df13bcc30b283dc81ee869ddbca332a7afab76bb3",
+    "summary.csv": "d9e24ce9a2e1fed48b52baf3ebff679f787133e5f515a03ff41f7e64f0597fc2"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "status": "ARCH04B_INDEPENDENT_STORED_AUDIT_PASS",
+  "source_sha256": "7ecd169f993c5f6c7334c6357cacdf8af0ff13a8962d3a532f324714ca13221f",
+  "normal_rows": 26280,
+  "matched_event_rows": 8737,
+  "independent_event_replays": 26211,
+  "max_event_replay_delta": 1.0055334342951028e-10,
+  "max_normal_balance": 1.369118152183546e-10,
+  "annual": [
+    {
+      "case": "R20",
+      "physical_reserve_pct": 20,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 4737.6833543309,
+      "energy_only_self_sufficiency_pct": 79.19879103297154,
+      "annual_curtailment_dc_kwh": 1653.9698593491,
+      "physical_window_efc": 289.9205973548556,
+      "minimum_physical_soc_pct": 20,
+      "mean_start_physical_soc_pct": 45.91187570658934,
+      "reference_proxy_above_4_5_hours": 25,
+      "reference_proxy_above_5_hours": 3,
+      "severe_proxy_above_5_hours": 5,
+      "max_reference_proxy_kva": 5.24899406622449,
+      "max_severe_proxy_kva": 5.414751773578947,
+      "equipment_plus_energy_import_usd": 4857.609710074049
+    },
+    {
+      "case": "R40",
+      "physical_reserve_pct": 40,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 6161.372898776101,
+      "energy_only_self_sufficiency_pct": 72.94795882167435,
+      "annual_curtailment_dc_kwh": 3231.4651994543,
+      "physical_window_efc": 242.998225956196,
+      "minimum_physical_soc_pct": 40,
+      "mean_start_physical_soc_pct": 59.98531512849018,
+      "reference_proxy_above_4_5_hours": 25,
+      "reference_proxy_above_5_hours": 3,
+      "severe_proxy_above_5_hours": 5,
+      "max_reference_proxy_kva": 5.24899406622449,
+      "max_severe_proxy_kva": 5.414751773578947,
+      "equipment_plus_energy_import_usd": 5270.479677963157
+    },
+    {
+      "case": "R60",
+      "physical_reserve_pct": 60,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 8225.156620159301,
+      "energy_only_self_sufficiency_pct": 63.88673770566196,
+      "annual_curtailment_dc_kwh": 5518.206164974699,
+      "physical_window_efc": 174.97944571090355,
+      "minimum_physical_soc_pct": 60.00000000000001,
+      "mean_start_physical_soc_pct": 73.6960533409873,
+      "reference_proxy_above_4_5_hours": 38,
+      "reference_proxy_above_5_hours": 4,
+      "severe_proxy_above_5_hours": 7,
+      "max_reference_proxy_kva": 5.283161143571428,
+      "max_severe_proxy_kva": 5.449997811263158,
+      "equipment_plus_energy_import_usd": 5868.976957164285
+    }
+  ],
+  "events": [
+    {
+      "case": "R20",
+      "events": 8737,
+      "mean_ens_kwh": 12.992894453729862,
+      "p95_ens_kwh": 32.1497424788,
+      "max_ens_kwh": 45.8025026924,
+      "mean_nens_pct": 19.838754715714874,
+      "p95_nens_pct": 47.22774222919997,
+      "full_service_events": 1104,
+      "mean_performance_loss_h": 5.498062233922616,
+      "mean_initial_physical_soc_pct": 45.89337667992762
+    },
+    {
+      "case": "R40",
+      "events": 8737,
+      "mean_ens_kwh": 9.031896085176193,
+      "p95_ens_kwh": 24.9718435288,
+      "max_ens_kwh": 38.2927720525,
+      "mean_nens_pct": 13.639127638808505,
+      "p95_nens_pct": 35.96112024647999,
+      "full_service_events": 1435,
+      "mean_performance_loss_h": 3.813862158842726,
+      "mean_initial_physical_soc_pct": 59.97547791918618
+    },
+    {
+      "case": "R60",
+      "events": 8737,
+      "mean_ens_kwh": 6.3238172830647015,
+      "p95_ens_kwh": 17.960891651479976,
+      "max_ens_kwh": 30.7074268216,
+      "mean_nens_pct": 9.445699148832116,
+      "p95_nens_pct": 25.63317955931997,
+      "full_service_events": 2138,
+      "mean_performance_loss_h": 2.6566728796074623,
+      "mean_initial_physical_soc_pct": 73.69199870770484
+    }
+  ],
+  "tradeoff": [
+    {
+      "case": "R20",
+      "additional_annual_energy_cost_usd": 0,
+      "mean_avoided_conditional_ens_kwh": 0,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 8737
+    },
+    {
+      "case": "R40",
+      "additional_annual_energy_cost_usd": 412.869967889108,
+      "mean_avoided_conditional_ens_kwh": 3.9609983685536685,
+      "improved": 5817,
+      "worsened": 0,
+      "unchanged": 2920
+    },
+    {
+      "case": "R60",
+      "additional_annual_energy_cost_usd": 1011.3672470902357,
+      "mean_avoided_conditional_ens_kwh": 6.669077170665161,
+      "improved": 6118,
+      "worsened": 0,
+      "unchanged": 2619
+    }
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "qualified_annual.csv": "e62748ced78c31999a200b867fe57d3d8be09ee4870d70e3996f25fa7cdbbfae",
+    "qualified_events.csv": "9607de87637f9045dfa59a373decc3cf56b4ea0496ad1a77ce96bcd4ab739877",
+    "qualified_tradeoff.csv": "3681d6f2428e92e10107d2e93879ac45ffdc281d543ad00f81ea60f1782a5c90"
+  }
+}
