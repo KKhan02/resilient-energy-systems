@@ -1,0 +1,3 @@
+# Stage 30 | Causal reserve and resilience
+
+Pending independent ARCH04d ledger audit, visual and hash verification. Five figure pairs 103–107: conditional ENS distribution; cost-resilience-electrical trade-off; annual voltage/loading tails; energy and battery utilization; failure chronology. Verify all26280 reconstructed rows, 2071 distinct new solves, same-hour/injection provenance, matched annual limits, cost, failure transitions, source SHA/CRC and member hashes. Zero new AC/LP. R20/R40/R60 failures82/84/147, overload22/22/31, mean conditional ENS12.993/9.032/6.324kWh, added PCC costs0/417.97/1027.10 USD/a. No feasible policy, actual islanding, outage probability, or tariff claim. No automatic refinement. Figure index remains102 until verified publication.
