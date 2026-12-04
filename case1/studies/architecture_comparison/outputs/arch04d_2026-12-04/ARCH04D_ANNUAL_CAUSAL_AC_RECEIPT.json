@@ -1,0 +1,111 @@
+{
+  "status": "ARCH04D_MATCHED_ANNUAL_CAUSAL_AC_COMPLETE",
+  "annual_rows": 26280,
+  "unique_new_solves": 2071,
+  "preflight_regressions": 6,
+  "max_preflight_delta": 7.105427357601002e-15,
+  "new_AC": 2077,
+  "new_LP": 0,
+  "ledger_source_counts": {
+    "ARCH02": 23165,
+    "NEW": 2836,
+    "ARCH03F": 132,
+    "SCREEN_R20": 97,
+    "SCREEN_R60": 23,
+    "SCREEN_R40": 27
+  },
+  "max_reuse_p_delta_kw": 3.9999997758499717e-10,
+  "summary": [
+    {
+      "case": "R20",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 82,
+      "under_voltage_hours": 82,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 22,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 794,
+      "min_voltage_pu": 0.9235368239490852,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 115.5217990565262,
+      "peak_line_pct": 7.325971821739159,
+      "annual_loss_kwh": 493.63531765012016,
+      "annual_feeder_loss_kwh": 161.51659785837393,
+      "annual_transformer_loss_kwh": 332.1187197917458,
+      "annual_pcc_import_kwh": 5231.292584197658,
+      "annual_equipment_plus_actual_import_usd": 5000.756386735408
+    },
+    {
+      "case": "R40",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 84,
+      "under_voltage_hours": 84,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 22,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 898,
+      "min_voltage_pu": 0.9235368239490852,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 115.5217990565262,
+      "peak_line_pct": 7.325971821739159,
+      "annual_loss_kwh": 511.2383018580982,
+      "annual_feeder_loss_kwh": 168.65246220688644,
+      "annual_transformer_loss_kwh": 342.5858396512115,
+      "annual_pcc_import_kwh": 6672.580335121238,
+      "annual_equipment_plus_actual_import_usd": 5418.729834503247
+    },
+    {
+      "case": "R60",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 147,
+      "under_voltage_hours": 147,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 31,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 1328,
+      "min_voltage_pu": 0.9235368239490852,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 116.18011309343454,
+      "peak_line_pct": 7.325971821739159,
+      "annual_loss_kwh": 547.8923138899466,
+      "annual_feeder_loss_kwh": 183.59828272162906,
+      "annual_transformer_loss_kwh": 364.2940311683173,
+      "annual_pcc_import_kwh": 8773.014049444413,
+      "annual_equipment_plus_actual_import_usd": 6027.855611656967
+    }
+  ],
+  "vs_R20": {
+    "R20": {
+      "resolved": 0,
+      "new_failures": 0,
+      "both_fail": 82,
+      "both_pass": 8678
+    },
+    "R40": {
+      "resolved": 0,
+      "new_failures": 2,
+      "both_fail": 82,
+      "both_pass": 8676
+    },
+    "R60": {
+      "resolved": 0,
+      "new_failures": 65,
+      "both_fail": 82,
+      "both_pass": 8613
+    }
+  },
+  "limitation": "Conditional balanced annual AC; no dispatch correction, no hardware change or causal network-aware controller. Energy-only policy may fail network limits; costs are hypothetical at full modeled demand, not certified feasible or tariff.",
+  "output_sha256": {
+    "configuration.json": "b19c968b7cbc8fd00c959f713e9f667d22c7422b81686feb1f8e7890b9cafa12",
+    "unique_new_ac.csv": "03bb8fc5e83e70e3e2f628c43cae2ef9f6334304bd92a51e24258e7aed8bad60",
+    "reconstruction_ledger.csv": "60070a76dd732b3fe54753481b52012a4b2ea9655e0a74c35276d299dd762b10",
+    "annual_summary.csv": "d784412ad958ed7456b77e182d867d344731e52925bdfeef969fcbc8dc9cff76",
+    "matched_failure_events.csv": "6e88cd0799935d08d86dd9d39c0275ef2014b72ba2bf1be6d6879b3462191d2f"
+  }
+}

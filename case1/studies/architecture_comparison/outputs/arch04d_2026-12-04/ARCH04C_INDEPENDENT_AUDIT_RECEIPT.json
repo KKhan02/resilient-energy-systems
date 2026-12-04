@@ -1,0 +1,33 @@
+{
+  "status": "ARCH04C_INDEPENDENT_STORED_AC_AUDIT_PASS",
+  "source_sha256": "f6611076acbe32b6b9d47d5b6bb4c9f331bbb32cc1d0b3f82d016c6e7adc865c",
+  "matched_hours": 127,
+  "rows": 381,
+  "identical_input_comparisons": 631,
+  "max_metric_delta": 4.068525072398188e-9,
+  "contrasts": {
+    "R20": {
+      "resolved": 0,
+      "new_failures": 0,
+      "both_fail": 81,
+      "both_pass": 46
+    },
+    "R40": {
+      "resolved": 0,
+      "new_failures": 0,
+      "both_fail": 81,
+      "both_pass": 46
+    },
+    "R60": {
+      "resolved": 0,
+      "new_failures": 13,
+      "both_fail": 81,
+      "both_pass": 33
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "matched_transitions.csv": "c2d99366181b5c5d050f46bdf99df9b4a5e7b45769933c1fe3a5123ca87c037c"
+  }
+}
