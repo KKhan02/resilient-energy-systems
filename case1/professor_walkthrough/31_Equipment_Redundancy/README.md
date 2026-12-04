@@ -1,0 +1,3 @@
+# Stage 31 | Equipment redundancy
+
+Pending independent ARCH05b audit and original figure readback/visual review. Figures108–111: matched failure and new-failure windows, site-loss asymmetry, selected-hour electrical tails, lost energy and grid compensation. Audit all1680 hourly records,1024 windows, selection/parent pins, reuse lineage and common-mode physical parity. Distinguish windows initially passing from those with at least one new violation hour. Minimum-voltage house counts identify worst location only, not count of affected homes. No AC/LP, no actual device reliability, ENS, protection or annual event probabilities. Index remains107 until verified publication. No automatic full-year failure sweep.
