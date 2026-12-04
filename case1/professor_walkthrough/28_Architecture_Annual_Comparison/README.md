@@ -1,0 +1,3 @@
+# Stage 28 | Matched annual architecture comparison
+
+Figures 93–97 planned from the authenticated ARCH02 audit and eight original annual archives. Pending runner generation, hash recovery and visual review; not active in index. Fixed proportional dispatch, 40 panels/8 modules/12 kW DC/12 kVA inverter, 5 kVA transformer; reference PF .98 route factor 1, severe .95/1.6. No new AC/LP. Figures show voltage lower tail, main limits, loss decomposition, matched event chronology and modeled annual import/equipment cost differences (infrastructure excluded). No islanding/field certification. See signed architecture conclusions.
