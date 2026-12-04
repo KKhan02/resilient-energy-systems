@@ -1,0 +1,37 @@
+{
+  "status": "WP2_WORKBOOK_READ_ONLY_EXTRACTION_PASS",
+  "source_ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "source_path": "Research Data/Francisco/CREG_101_072_2025_Summary.xlsx",
+  "source_sha256": "f7d62dbcde51a7894c02cb7401ed34fe934d64b8d3f4c28108f76eaccd09f9cb",
+  "source_bytes": 20125,
+  "sheets": [
+    {
+      "name": "Summary",
+      "cells": 24,
+      "formulas": 0,
+      "hyperlinks": 1
+    },
+    {
+      "name": "Key Provisions",
+      "cells": 65,
+      "formulas": 0,
+      "hyperlinks": 0
+    },
+    {
+      "name": "Implementation Checklist",
+      "cells": 57,
+      "formulas": 0,
+      "hyperlinks": 0
+    },
+    {
+      "name": "Sources and Amendments",
+      "cells": 19,
+      "formulas": 0,
+      "hyperlinks": 2
+    }
+  ],
+  "output_sha256": {
+    "workbook_cells.json": "4192f30c78b7d79d40a1e9e6a092d586ad354c96aca92f966ae381cf182bdc87"
+  },
+  "limitation": "Exact serialized nonempty cells and cached values, no formula recalculation, no legal interpretation or official verification."
+}
