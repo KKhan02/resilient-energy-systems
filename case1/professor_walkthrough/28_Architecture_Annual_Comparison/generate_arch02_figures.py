@@ -38,7 +38,23 @@ def run(root,out):
     s=pd.read_csv(io.BytesIO(a["annual_summary.csv"])).set_index("option")
     c=pd.read_csv(io.BytesIO(a["matched_contrasts.csv"])).set_index("option")
     ev=pd.read_csv(io.BytesIO(a["matched_failure_events.csv"]))
-    ck(set(s.index)==set(PINS) and len(c)==5,"options")
+    ck(set(s.index)==set(PINS) and s.index.is_unique and len(c)==5 and c.index.is_unique,"options")
+    # Verify all plotting fields before creating any output.
+    required_s=["failed_hours","peak_trafo_pct","annual_feeder_loss_kwh","annual_transformer_loss_kwh","annual_loss_kwh","annual_import_plus_equipment_usd"]
+    required_c=["reference","rescued","both_fail","new_failures"]
+    required_e=["option","hour_index","central_failed","alternative_failed"]
+    ck(set(required_s)<=set(s.columns) and set(required_c)<=set(c.columns) and set(required_e)<=set(ev.columns),"plot schema")
+    for row in r["cases"]:
+        for k in required_s:ck(abs(float(s.loc[row["option"],k])-float(row[k]))<1e-8,"summary field "+k)
+    for row in r["contrasts"]:
+        opt=row["option"];ck(c.loc[opt,"reference"]==row["reference"] and row["reference"] in s.index,"contrast identity")
+        for k in required_c[1:]:ck(int(c.loc[opt,k])==row[k],"contrast field "+k)
+        e=ev[ev.option.eq(opt)]
+        cf=e.central_failed.astype(str).str.lower()
+        af=e.alternative_failed.astype(str).str.lower()
+        ck(cf.isin(["true","false"]).all() and af.isin(["true","false"]).all(),"event booleans")
+        ck(e.hour_index.is_unique and e.hour_index.between(0,8759).all(),"event clock")
+        ck(int((cf.eq("true")&af.eq("false")).sum())==row["rescued"] and int((cf.eq("true")&af.eq("true")).sum())==row["both_fail"] and int((cf.eq("false")&af.eq("true")).sum())==row["new_failures"],"event reconciliation")
     data={}
     for opt,h in PINS.items():
         z=unpack(d/(opt+"_ARCH02.zip"),h);rec=json.loads(z["receipt.json"])
@@ -89,8 +105,8 @@ def run(root,out):
     # 95: actual solved loss components.
     fig,ax=plt.subplots(figsize=(11,5.2))
     f=s.loc[order]
-    ax.bar(x,f.feeder_loss_kwh,color="#3274a1",label="Feeder")
-    ax.bar(x,f.transformer_loss_kwh,bottom=f.feeder_loss_kwh,color="#e1812c",label="Transformer")
+    ax.bar(x,f["annual_feeder_loss_kwh"],color="#3274a1",label="Feeder")
+    ax.bar(x,f["annual_transformer_loss_kwh"],bottom=f["annual_feeder_loss_kwh"],color="#e1812c",label="Transformer")
     for i,v in enumerate(f.annual_loss_kwh):ax.annotate(f"{v:.1f}",(i,v),xytext=(0,4),textcoords="offset points",ha="center",fontsize=9)
     ax.set_ylim(0,max(f.annual_loss_kwh)*1.18);ax.set_xticks(x,labels,rotation=25,ha="right")
     ax.set_ylabel("Annual modeled losses (kWh)");ax.legend();grid(ax)

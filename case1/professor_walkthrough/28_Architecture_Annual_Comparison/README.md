@@ -1,3 +1,5 @@
 # Stage 28 | Matched annual architecture comparison
 
 Figures 93–97 planned from the authenticated ARCH02 audit and eight original annual archives. Pending runner generation, hash recovery and visual review; not active in index. Fixed proportional dispatch, 40 panels/8 modules/12 kW DC/12 kVA inverter, 5 kVA transformer; reference PF .98 route factor 1, severe .95/1.6. No new AC/LP. Figures show voltage lower tail, main limits, loss decomposition, matched event chronology and modeled annual import/equipment cost differences (infrastructure excluded). No islanding/field certification. See signed architecture conclusions.
+
+First figure job 18646078531 failed at Figure 95 after source checks and figures 93–94 were generated. Incorrect plotting field names corrected to annual_feeder_loss_kwh and annual_transformer_loss_kwh. Preflight now validates all summary/contrast/event fields before plotting. Failed job artifacts retained; no activation until complete corrected generation and visual/hash review. No numerical results changed.
