@@ -1,10 +1,10 @@
-# ARCH02 eight matched annual fixed-dispatch cases. No LP.
+# Stored evidence audit and read-only source recovery, zero solves.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [annual]
+stages: [audit]
 .figure_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '4715000591e7a6f59611b2479f5786a004f2a4ad'
+      $source = 'b6a896b6b0a242741df5055be281a8a6bd2d289f'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,146 +38,48 @@ stages: [annual]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-arch02_mst_severe_c:
+
+arch02_independent_audit:
   extends: .figure_common
-  stage: annual
+  stage: audit
   dependencies: []
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_SEVERE_C --option MST_SEVERE_C
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_independent_audit_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_independent_audit_v1 --out remote-research/arch02-independent
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
   artifacts:
     when: always
-    paths: [remote-research/arch02-MST_SEVERE_C/]
+    paths: [remote-research/arch02-independent/]
     expire_in: 90 days
 
-arch02_mst_severe_k:
+c1_reference_recovery:
   extends: .figure_common
-  stage: annual
+  stage: audit
   dependencies: []
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_SEVERE_K --option MST_SEVERE_K
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1_reference_artifact_recovery_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1_reference_artifact_recovery_v1
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
   artifacts:
     when: always
-    paths: [remote-research/arch02-MST_SEVERE_K/]
+    paths: [remote-research/c1-reference-recovery/]
     expire_in: 90 days
 
-arch02_mst_severe_ha:
+wp3_rsun_inventory:
   extends: .figure_common
-  stage: annual
+  stage: audit
   dependencies: []
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_SEVERE_HA --option MST_SEVERE_HA
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/wp3_rsun_inventory_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.wp3_rsun_inventory_v1
+      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
   artifacts:
     when: always
-    paths: [remote-research/arch02-MST_SEVERE_HA/]
-    expire_in: 90 days
-
-arch02_mst_severe_hb:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_SEVERE_HB --option MST_SEVERE_HB
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/arch02-MST_SEVERE_HB/]
-    expire_in: 90 days
-
-arch02_mst_reference_c:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_REFERENCE_C --option MST_REFERENCE_C
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/arch02-MST_REFERENCE_C/]
-    expire_in: 90 days
-
-arch02_mst_reference_k:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-MST_REFERENCE_K --option MST_REFERENCE_K
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/arch02-MST_REFERENCE_K/]
-    expire_in: 90 days
-
-arch02_star_severe_c:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-STAR_SEVERE_C --option STAR_SEVERE_C
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/arch02-STAR_SEVERE_C/]
-    expire_in: 90 days
-
-arch02_star_severe_k:
-  extends: .figure_common
-  stage: annual
-  dependencies: []
-  script:
-    - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_matched_annual_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_matched_annual_v1 --b1 remote-research/integration-b1 --out remote-research/arch02-STAR_SEVERE_K --option STAR_SEVERE_K
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH02 annual replay failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/arch02-STAR_SEVERE_K/]
+    paths: [remote-research/wp3-rsun-inventory/]
     expire_in: 90 days
