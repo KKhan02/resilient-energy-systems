@@ -1,0 +1,1118 @@
+{
+  "status": "WP3_READ_ONLY_INSPECTION_COMPLETE",
+  "source_ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "source_sha256": "19ef7e0c9c43b0e95003ebb1900cbbeb0b318222f742b001a77a56b4a87e37fb",
+  "source_blob": "ed6a534b8840c7e6aae76ad5e302ff50dbab6e4f",
+  "new_AC": 0,
+  "new_LP": 0,
+  "limitations": [
+    "Read-only evidence checks; no validation of atmospheric inputs, land rights, surveyed cable routes, phase or construction feasibility. Do not equate irradiation to PV yield."
+  ],
+  "raster": {
+    "annual": {
+      "shape": [
+        1000,
+        1000
+      ],
+      "crs": "EPSG:32618",
+      "transform": [
+        30,
+        0,
+        484466,
+        0,
+        -30,
+        705183,
+        0,
+        0,
+        1
+      ],
+      "nodata": -9999,
+      "valid": 1000000,
+      "min": 2293.2841796875,
+      "max": 2996.570556640625,
+      "mean": 2851.611355182861,
+      "units": [
+        null
+      ],
+      "bounds": [
+        484466,
+        675183,
+        514466,
+        705183
+      ],
+      "resolution": [
+        30,
+        30
+      ]
+    },
+    "daily": [
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6214.0986328125,
+        "max": 8434.5849609375,
+        "mean": 7948.788848349609,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day021.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6490.92529296875,
+        "max": 8725.87109375,
+        "mean": 8284.44196801709,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day052.tif",
+        "hypothesis_month_days": 28
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6648.2080078125,
+        "max": 8680.5078125,
+        "mean": 8290.346326348144,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day080.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6446.03564453125,
+        "max": 8225.802734375,
+        "mean": 7874.057238589356,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day111.tif",
+        "hypothesis_month_days": 30
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 5863.36083984375,
+        "max": 7663.88330078125,
+        "mean": 7340.15366720752,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day141.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 5781.10205078125,
+        "max": 7376.037109375,
+        "mean": 7064.967867885254,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day172.tif",
+        "hypothesis_month_days": 30
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 5801.3203125,
+        "max": 7581.07958984375,
+        "mean": 7260.985622165527,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day202.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6349.8154296875,
+        "max": 8101.68505859375,
+        "mean": 7755.706767483399,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day233.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6544.01318359375,
+        "max": 8542.6240234375,
+        "mean": 8160.347349464356,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day264.tif",
+        "hypothesis_month_days": 30
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6410.88330078125,
+        "max": 8618.3828125,
+        "mean": 8182.0691413945315,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day294.tif",
+        "hypothesis_month_days": 31
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 6172.27685546875,
+        "max": 8377.8330078125,
+        "mean": 7895.56343462207,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day325.tif",
+        "hypothesis_month_days": 30
+      },
+      {
+        "shape": [
+          1000,
+          1000
+        ],
+        "crs": "EPSG:32618",
+        "transform": [
+          30,
+          0,
+          484466,
+          0,
+          -30,
+          705183,
+          0,
+          0,
+          1
+        ],
+        "nodata": null,
+        "valid": 1000000,
+        "min": 5657.0185546875,
+        "max": 8232.7041015625,
+        "mean": 7731.5916676625975,
+        "units": [
+          null
+        ],
+        "bounds": [
+          484466,
+          675183,
+          514466,
+          705183
+        ],
+        "resolution": [
+          30,
+          30
+        ],
+        "name": "results/rsun_days/glob_rad_day355.tif",
+        "hypothesis_month_days": 31
+      }
+    ],
+    "monthly_weight_hypothesis": {
+      "aligned": true,
+      "formula": "sum daily Wh/m2 times 2025 month days / 1000; hypothesis, not source convention",
+      "valid_cells": 1000000,
+      "mean_difference": -1.0260058605581435e-7,
+      "max_abs_difference": 0.0001220703134094947,
+      "rmse": 0.00007043936834778144
+    },
+    "site_readback": [
+      {
+        "network": "94022",
+        "row": 486,
+        "col": 495,
+        "reported": 2863.9,
+        "raster_value": 2863.87890625,
+        "difference": -0.02109375000009095
+      },
+      {
+        "network": "113699",
+        "row": 503,
+        "col": 489,
+        "reported": 2868.5,
+        "raster_value": 2868.50048828125,
+        "difference": 0.00048828125
+      },
+      {
+        "network": "106039",
+        "row": 508,
+        "col": 502,
+        "reported": 2869,
+        "raster_value": 2868.97802734375,
+        "difference": -0.02197265625
+      },
+      {
+        "network": "85398",
+        "row": 525,
+        "col": 503,
+        "reported": 2853.3,
+        "raster_value": 2853.3310546875,
+        "difference": 0.0310546874998181
+      },
+      {
+        "network": "113306",
+        "row": 488,
+        "col": 524,
+        "reported": 2857.2,
+        "raster_value": 2857.2373046875,
+        "difference": 0.0373046875001819
+      }
+    ],
+    "results/panel_slope_10.tif": {
+      "shape": [
+        1000,
+        1000
+      ],
+      "crs": "EPSG:32618",
+      "transform": [
+        30,
+        0,
+        484466,
+        0,
+        -30,
+        705183,
+        0,
+        0,
+        1
+      ],
+      "nodata": null,
+      "valid": 1000000,
+      "min": 10,
+      "max": 10,
+      "mean": 10,
+      "units": [
+        null
+      ],
+      "bounds": [
+        484466,
+        675183,
+        514466,
+        705183
+      ],
+      "resolution": [
+        30,
+        30
+      ]
+    },
+    "results/panel_aspect_270.tif": {
+      "shape": [
+        1000,
+        1000
+      ],
+      "crs": "EPSG:32618",
+      "transform": [
+        30,
+        0,
+        484466,
+        0,
+        -30,
+        705183,
+        0,
+        0,
+        1
+      ],
+      "nodata": null,
+      "valid": 1000000,
+      "min": 270,
+      "max": 270,
+      "mean": 270,
+      "units": [
+        null
+      ],
+      "bounds": [
+        484466,
+        675183,
+        514466,
+        705183
+      ],
+      "resolution": [
+        30,
+        30
+      ]
+    },
+    "dem_copernicus30_utm18n_30km.tif": {
+      "shape": [
+        1000,
+        1000
+      ],
+      "crs": "EPSG:32618",
+      "transform": [
+        30,
+        0,
+        484466,
+        0,
+        -30,
+        705183,
+        0,
+        0,
+        1
+      ],
+      "nodata": -9999,
+      "valid": 1000000,
+      "min": 580.6438598632812,
+      "max": 2465.907470703125,
+      "mean": 1344.0641180067748,
+      "units": [
+        null
+      ],
+      "bounds": [
+        484466,
+        675183,
+        514466,
+        705183
+      ],
+      "resolution": [
+        30,
+        30
+      ]
+    },
+    "landcover_esa2021_utm18n_5km.tif": {
+      "shape": [
+        500,
+        500
+      ],
+      "crs": "EPSG:32618",
+      "transform": [
+        10,
+        0,
+        496966,
+        0,
+        -10,
+        692683,
+        0,
+        0,
+        1
+      ],
+      "nodata": 0,
+      "valid": 250000,
+      "min": 10,
+      "max": 50,
+      "mean": 14.52616,
+      "units": [
+        null
+      ],
+      "bounds": [
+        496966,
+        687683,
+        501966,
+        692683
+      ],
+      "resolution": [
+        10,
+        10
+      ]
+    }
+  },
+  "vector": {
+    "layers": [
+      {
+        "table": "houses",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom",
+          "house",
+          "transformer",
+          "new_lv_m",
+          "name"
+        ],
+        "count": 35,
+        "transformer_counts": [
+          [
+            "106039",
+            10
+          ],
+          [
+            "113306",
+            4
+          ],
+          [
+            "113699",
+            7
+          ],
+          [
+            "85398",
+            6
+          ],
+          [
+            "94022",
+            8
+          ]
+        ]
+      },
+      {
+        "table": "transformers",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom",
+          "transformer",
+          "kva"
+        ],
+        "count": 5,
+        "transformer_counts": [
+          [
+            "106039",
+            1
+          ],
+          [
+            "113306",
+            1
+          ],
+          [
+            "113699",
+            1
+          ],
+          [
+            "85398",
+            1
+          ],
+          [
+            "94022",
+            1
+          ]
+        ]
+      },
+      {
+        "table": "lv_lines_5_networks",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom",
+          "transformer",
+          "status",
+          "label",
+          "length_m"
+        ],
+        "count": 55,
+        "status_counts": [
+          [
+            "existing",
+            29
+          ],
+          [
+            "new (assumed)",
+            26
+          ]
+        ],
+        "transformer_counts": [
+          [
+            "106039",
+            21
+          ],
+          [
+            "113306",
+            5
+          ],
+          [
+            "113699",
+            10
+          ],
+          [
+            "85398",
+            6
+          ],
+          [
+            "94022",
+            13
+          ]
+        ]
+      },
+      {
+        "table": "lv_lines_other_epm",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom",
+          "transformer",
+          "status",
+          "label"
+        ],
+        "count": 107,
+        "status_counts": [
+          [
+            "existing",
+            81
+          ],
+          [
+            "new (assumed)",
+            26
+          ]
+        ],
+        "transformer_counts": [
+          [
+            null,
+            107
+          ]
+        ]
+      },
+      {
+        "table": "service_drops",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom",
+          "label"
+        ],
+        "count": 35
+      },
+      {
+        "table": "study_area_5km",
+        "kind": "features",
+        "srs": 32618,
+        "columns": [
+          "fid",
+          "geom"
+        ],
+        "count": 1
+      }
+    ],
+    "nearest_line_comparison": [
+      {
+        "network": "94022",
+        "reported_m": 30.9,
+        "nearest": {
+          "any_selected_network": {
+            "distance_m": 30.861002826394905,
+            "status": "new (assumed)",
+            "metadata": {
+              "transformer": "94022",
+              "status": "new (assumed)"
+            }
+          },
+          "existing_selected_network": {
+            "distance_m": 100.7687659360142,
+            "status": "existing",
+            "metadata": {
+              "transformer": "94022",
+              "status": "existing"
+            }
+          },
+          "new_selected_network": null
+        }
+      },
+      {
+        "network": "113699",
+        "reported_m": 34.4,
+        "nearest": {
+          "any_selected_network": {
+            "distance_m": 34.37607227322604,
+            "status": "new (assumed)",
+            "metadata": {
+              "transformer": "113699",
+              "status": "new (assumed)"
+            }
+          },
+          "existing_selected_network": {
+            "distance_m": 60.75203098036812,
+            "status": "existing",
+            "metadata": {
+              "transformer": "113699",
+              "status": "existing"
+            }
+          },
+          "new_selected_network": null
+        }
+      },
+      {
+        "network": "106039",
+        "reported_m": 43.5,
+        "nearest": {
+          "any_selected_network": {
+            "distance_m": 43.42795393027943,
+            "status": "existing",
+            "metadata": {
+              "transformer": "106039",
+              "status": "existing"
+            }
+          },
+          "existing_selected_network": {
+            "distance_m": 43.42795393027943,
+            "status": "existing",
+            "metadata": {
+              "transformer": "106039",
+              "status": "existing"
+            }
+          },
+          "new_selected_network": null
+        }
+      },
+      {
+        "network": "85398",
+        "reported_m": 12,
+        "nearest": {
+          "any_selected_network": {
+            "distance_m": 12.01133679943591,
+            "status": "new (assumed)",
+            "metadata": {
+              "transformer": "85398",
+              "status": "new (assumed)"
+            }
+          },
+          "existing_selected_network": {
+            "distance_m": 134.52705227320328,
+            "status": "existing",
+            "metadata": {
+              "transformer": "85398",
+              "status": "existing"
+            }
+          },
+          "new_selected_network": null
+        }
+      },
+      {
+        "network": "113306",
+        "reported_m": 33,
+        "nearest": {
+          "any_selected_network": {
+            "distance_m": 32.934993718816855,
+            "status": "new (assumed)",
+            "metadata": {
+              "transformer": "113306",
+              "status": "new (assumed)"
+            }
+          },
+          "existing_selected_network": {
+            "distance_m": 265.3112378452179,
+            "status": "existing",
+            "metadata": {
+              "transformer": "113306",
+              "status": "existing"
+            }
+          },
+          "new_selected_network": null
+        }
+      }
+    ]
+  },
+  "script_sha256": "6843c7272e484e8030645918eafa820231a60d01e98ecca005a0b31e6e12482b",
+  "script_ast_functions": [
+    "log",
+    "day_file",
+    "run_rsun",
+    "read",
+    "on_grid",
+    "write",
+    "seg_distance",
+    "read_layer",
+    "analyse",
+    "load_into_qgis"
+  ],
+  "script_relevant_lines": [
+    "9: 3. Click \"Run Script\" (green triangle). QGIS will look frozen while r.sun",
+    "14: plus \"candidates\" (all buildable cells near each network) for checking.",
+    "17: A. Sunlight: GRASS r.sun for the 21st of each month (12 days), with terrain",
+    "20: r.sun uses clear sky; fine for ranking spots, use PVGIS for real yield.",
+    "21: B. Buildable: ground slope < 15 deg, mostly open land (ESA land cover:",
+    "27: Re-running: r.sun results are kept in results/rsun_days, so a second run only",
+    "38: LANDCOVER = os.path.join(FOLDER, \"landcover_esa2021_utm18n_5km.tif\")",
+    "43: PANEL_ASPECT_GRASS = 270  # GRASS counts counter-clockwise from east: 270 = south",
+    "44: LINKE = 3.5              # haze (Linke turbidity), typical humid mountain value",
+    "45: ALBEDO = 0.2",
+    "48: MAX_SLOPE = 15           # degrees, ground slope of the plot (was 20)",
+    "49: HOUSE_BUFFER = 20        # metres from any house",
+    "76: return os.path.join(OUT, \"rsun_days\", \"glob_rad_day%03d.tif\" % d)",
+    "79: # ------------------------------------------------------ A. r.sun (12 days)",
+    "83: log(\"A. r.sun results already there, skipping.\")",
+    "89: for aid in (\"grass7:r.sun.insoltime\", \"grass:r.sun.insoltime\",",
+    "90: \"grass7:r.sun\", \"grass:r.sun\"):",
+    "95: raise RuntimeError(\"GRASS r.sun not found. Enable the GRASS provider \"",
+    "104: # QGIS's r.sun needs aspect and slope as rasters: make constant ones",
+    "106: aspect_r = os.path.join(OUT, \"panel_aspect_270.tif\")",
+    "107: slope_r = os.path.join(OUT, \"panel_slope_%d.tif\" % PANEL_TILT)",
+    "108: for path, val in ((aspect_r, PANEL_ASPECT_GRASS), (slope_r, PANEL_TILT)):",
+    "120: \"aspect\": aspect_r,",
+    "121: \"slope\": slope_r,",
+    "122: \"aspect_value\": PANEL_ASPECT_GRASS,",
+    "123: \"slope_value\": PANEL_TILT,",
+    "124: \"linke_value\": LINKE,",
+    "125: \"albedo_value\": ALBEDO,",
+    "130: for must in (\"elevation\", \"day\", \"glob_rad\"):",
+    "137: params[\"glob_rad\"] = day_file(d)",
+    "146: nd = ds.GetRasterBand(1).GetNoDataValue()",
+    "168: nd = mem.GetRasterBand(1).GetNoDataValue()",
+    "174: def write(path, arr, gt, proj, nodata=-9999):",
+    "181: b.SetNoDataValue(nodata)",
+    "182: b.WriteArray(np.where(np.isnan(arr), nodata, arr))",
+    "186: def seg_distance(px, py, segs):",
+    "187: \"\"\"Min distance from points (px, py) to a list of segments (x1,y1,x2,y2).\"\"\"",
+    "225: slope = np.degrees(np.arctan(np.hypot(gx, gy)))",
+    "227: lc, lgt, _ = read(LANDCOVER)",
+    "254: S = slope[r_in, c_in]",
+    "256: buildable = (S < MAX_SLOPE) & (open_n >= MIN_OPEN_SUBPIXELS) & (~block) \\",
+    "257: & (d_house >= HOUSE_BUFFER) & np.isfinite(SUN)",
+    "278: dist = seg_distance(X, Y, segs)",
+    "294: ground_slope_deg=round(float(S[pick]), 1),",
+    "296: n_candidates=int(ok.sum())))",
+    "302: ground_slope_deg=round(float(S[i]), 1)))",
+    "304: log(\"   %s: %.6f, %.6f  sun %.0f kWh/m2/yr (%.1f%% of best), %.0f m to LV, slope %.1f deg\"",
+    "306: r[\"dist_to_lv_m\"], r[\"ground_slope_deg\"]))",
+    "312: for lname, rows_ in ((\"best_sites\", results), (\"candidates\", cand_rows)):",
+    "317: ogr.OFTInteger if k == \"n_candidates\" else ogr.OFTReal)",
+    "322: f.SetField(k, row[k] if k == \"network\" else float(row[k]) if k != \"n_candidates\" else int(row[k]))",
+    "345: for lname in (\"candidates\", \"best_sites\"):"
+  ],
+  "readme": "El Arenal - solar unit siting data for QGIS\nAll layers are in EPSG:32618 (WGS 84 / UTM zone 18N), metres.\n\nel_arenal_solar_siting.gpkg\n  houses               35 houses, field \"transformer\" = network each house is on\n  transformers         5 EPM transformers (94022, 113699, 106039, 85398, 113306)\n  lv_lines_5_networks  LV lines of the 5 networks; status = existing (EPM) or new (assumed)\n  lv_lines_other_epm   other EPM LV lines, for context only\n  service_drops        house connections (max 30 m)\n  study_area_5km       5 x 5 km box covered by the land cover raster\n\ndem_copernicus30_utm18n_30km.tif\n  Copernicus GLO-30 elevation, 30 m cells, 30 x 30 km around the village\n  (large so distant ridges are included in r.sun shading)\n\nlandcover_esa2021_utm18n_5km.tif\n  ESA WorldCover 2021, 10 m cells, 5 x 5 km\n  10 trees, 20 shrubland, 30 grassland, 40 cropland, 50 built-up,\n  60 bare, 80 water, 90 wetland\n",
+  "sites": [
+    {
+      "network": "94022",
+      "lat": "6.247718",
+      "lon": "-75.006048",
+      "sun_kwh_m2_yr": "2863.9",
+      "pct_of_best": "100.0",
+      "best_sun_in_area": "2863.9",
+      "dist_to_lv_m": "30.9",
+      "ground_slope_deg": "12.7",
+      "elevation_m": "1149.0",
+      "n_candidates": "2"
+    },
+    {
+      "network": "113699",
+      "lat": "6.243105",
+      "lon": "-75.007675",
+      "sun_kwh_m2_yr": "2868.5",
+      "pct_of_best": "99.7",
+      "best_sun_in_area": "2876.5",
+      "dist_to_lv_m": "34.4",
+      "ground_slope_deg": "12.6",
+      "elevation_m": "1156.0",
+      "n_candidates": "23"
+    },
+    {
+      "network": "106039",
+      "lat": "6.241748",
+      "lon": "-75.004149",
+      "sun_kwh_m2_yr": "2869.0",
+      "pct_of_best": "99.7",
+      "best_sun_in_area": "2876.5",
+      "dist_to_lv_m": "43.5",
+      "ground_slope_deg": "13.3",
+      "elevation_m": "1175.0",
+      "n_candidates": "18"
+    },
+    {
+      "network": "85398",
+      "lat": "6.237134",
+      "lon": "-75.003878",
+      "sun_kwh_m2_yr": "2853.3",
+      "pct_of_best": "99.4",
+      "best_sun_in_area": "2870.3",
+      "dist_to_lv_m": "12.0",
+      "ground_slope_deg": "12.9",
+      "elevation_m": "1266.0",
+      "n_candidates": "38"
+    },
+    {
+      "network": "113306",
+      "lat": "6.247175",
+      "lon": "-74.998183",
+      "sun_kwh_m2_yr": "2857.2",
+      "pct_of_best": "98.6",
+      "best_sun_in_area": "2896.8",
+      "dist_to_lv_m": "33.0",
+      "ground_slope_deg": "15.0",
+      "elevation_m": "1229.0",
+      "n_candidates": "7"
+    }
+  ]
+}

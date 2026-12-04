@@ -71,7 +71,7 @@ def main():
                     point=Point(*tr.transform(float(site["lon"]),float(site["lat"])))
                     net=site["network"];relevant=[(m,g) for m,g in lines if str(m.get("network",m.get("transformer",net)))==net]
                     same={}
-                    for label,items in [("any_selected_network",relevant),("existing_selected_network",[(m,g) for m,g in relevant if str(m["status"]).lower()=="existing"]),("new_selected_network",[(m,g) for m,g in relevant if str(m["status"]).lower()=="new"])]:
+                    for label,items in [("any_selected_network",relevant),("existing_selected_network",[(m,g) for m,g in relevant if str(m["status"]).lower()=="existing"]),("new_selected_network",[(m,g) for m,g in relevant if str(m["status"]).strip().lower() in ("new","new (assumed)")])]:
                         if items:
                             m,g=min(items,key=lambda q:point.distance(q[1]))
                             same[label]=dict(distance_m=point.distance(g),status=m["status"],metadata=m)
