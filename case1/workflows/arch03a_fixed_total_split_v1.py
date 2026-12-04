@@ -107,7 +107,14 @@ def run(b1,out):
             continue
         # Include endpoints of both envelopes, equal split, and eleven evenly spaced
         # inverter-bounded points. No inference between finite tested points.
-        xs=sorted(set(float(x) for x in [*np.linspace(lo,hi,11),p/2,max(lo,min(hi,elo)),max(lo,min(hi,ehi))]))
+        candidates=[float(x) for x in [*np.linspace(lo,hi,11),max(lo,min(hi,elo)),max(lo,min(hi,ehi))]]
+        # Include the signed midpoint exactly once, even when floating-point
+        # grid arithmetic returns a nearly identical value.
+        xs=[p/2]
+        for x in sorted(candidates):
+            x=max(lo,min(hi,x))
+            if all(abs(x-y)>1e-12 for y in xs):xs.append(x)
+        xs.sort()
         check(len(xs)<=14 and lo-TOL<=xs[0]<=xs[-1]<=hi+TOL,"probe cap")
         local=[]
         for p1 in xs:
