@@ -57,7 +57,7 @@ def run(out,pin):
         v,iterations=cyclic(load,pv,level)
         st,en,direct,ch,dis,p,imp,spill,proxy,severe=v.T
         floor=(level-.2)*40.96
-        ac=p+imp-load;dc=pv+dis-direct-dis-ch-spill
+        ac=p+imp-load;dc=pv+dis-ch-p/a.ETA-spill
         sb=en-st-a.EB*ch+dis/a.EB
         check(np.isfinite(v).all() and max(abs(ac).max(),abs(dc).max(),abs(sb).max(),abs(en[-1]-st[0]))<TOL,"normal balance")
         check(np.max(np.abs(en[:-1]-st[1:]))<TOL,"chronology")
