@@ -1,4 +1,4 @@
-# Stored evidence audit and read-only source recovery, zero solves.
+# Signed ARCH02 figures and read-only WP3 spatial qualification, zero solves.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [audit]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'b6a896b6b0a242741df5055be281a8a6bd2d289f'
+      $source = 'eea6742f3050ee3bf88ea64441b9c95dd424f3b2'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -34,52 +34,37 @@ stages: [audit]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $walk = 'case1/professor_walkthrough/26_StudyB_Annual_Validation'
+      $walk = 'case1/professor_walkthrough/28_Architecture_Annual_Comparison'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
 
-arch02_independent_audit:
+arch02_figures_93_97:
   extends: .figure_common
   stage: audit
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch02_independent_audit_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch02_independent_audit_v1 --out remote-research/arch02-independent
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
+      & $conda run --no-capture-output -n research python -m py_compile "$walk/generate_arch02_figures.py"
+      if ($LASTEXITCODE -ne 0) { throw 'Figure syntax failed' }
+      & $conda run --no-capture-output -n research python "$walk/generate_arch02_figures.py" --repo-root . --out remote-research/arch02-figures
+      if ($LASTEXITCODE -ne 0) { throw 'Figure generation failed; inspect receipt' }
   artifacts:
     when: always
-    paths: [remote-research/arch02-independent/]
+    paths: [remote-research/arch02-figures/]
     expire_in: 90 days
 
-c1_reference_recovery:
+wp3_rsun_spatial_qualification:
   extends: .figure_common
   stage: audit
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1_reference_artifact_recovery_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1_reference_artifact_recovery_v1
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/wp3_rsun_qualification_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP3 syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.wp3_rsun_qualification_v1
+      if ($LASTEXITCODE -ne 0) { throw 'WP3 inspection failed; inspect receipt' }
   artifacts:
     when: always
-    paths: [remote-research/c1-reference-recovery/]
-    expire_in: 90 days
-
-wp3_rsun_inventory:
-  extends: .figure_common
-  stage: audit
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/wp3_rsun_inventory_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.wp3_rsun_inventory_v1
-      if ($LASTEXITCODE -ne 0) { throw 'Evidence workflow failed; inspect receipt' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp3-rsun-inventory/]
+    paths: [remote-research/wp3-rsun-qualification/]
     expire_in: 90 days
