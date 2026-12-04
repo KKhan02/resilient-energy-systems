@@ -1,0 +1,70 @@
+{
+  "status": "ARCH04A_INDEPENDENT_STORED_EVENT_AUDIT_PASS",
+  "source_sha256": "c57b0f72a09cc6f56b152a21bf37cc265e47d9712ab9058d34c544aad0d61f5d",
+  "matched_rows": 8737,
+  "conditional_events": 26211,
+  "no_islanding_reference_events": 8737,
+  "independent_scalar_replays": 204,
+  "max_replay_delta": 4.9764636855798017e-11,
+  "summary": [
+    {
+      "case": "original",
+      "events": 8737,
+      "mean_ens_kwh": 12.984658349930193,
+      "p95_ens_kwh": 32.1497424788,
+      "max_ens_kwh": 45.8025026924,
+      "mean_nens_pct": 19.825959570653094,
+      "p95_nens_pct": 47.211934208439985,
+      "max_nens_pct": 65.1712925101,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.41503670290011,
+      "mean_performance_loss_h": 5.494918624669429,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    },
+    {
+      "case": "first_reserve",
+      "events": 8737,
+      "mean_ens_kwh": 12.970663443162927,
+      "p95_ens_kwh": 32.0028614926,
+      "max_ens_kwh": 44.4436524947,
+      "mean_nens_pct": 19.806007334831417,
+      "p95_nens_pct": 47.014656888699996,
+      "max_nens_pct": 65.1712925101,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.448750803046075,
+      "mean_performance_loss_h": 5.491596216122101,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    },
+    {
+      "case": "final_reserve",
+      "events": 8737,
+      "mean_ens_kwh": 12.966007087633514,
+      "p95_ens_kwh": 32.0028614925,
+      "max_ens_kwh": 44.4436524947,
+      "mean_nens_pct": 19.799077052506124,
+      "p95_nens_pct": 46.97810356283996,
+      "max_nens_pct": 65.1712925101,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.4635104001611,
+      "mean_performance_loss_h": 5.490367906450189,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    }
+  ],
+  "final_vs_original": {
+    "improved": 167,
+    "worsened": 41,
+    "unchanged": 8529,
+    "mean_delta_ens_kwh": -0.01865126229668078,
+    "max_increase_kwh": 3.2422726098000005,
+    "max_reduction_kwh": 3.770485002400001
+  },
+  "new_LP": 0,
+  "new_AC": 0,
+  "output_sha256": {
+    "qualified_summary.csv": "84565c9fc2752fccf91df0b744caf474d2f22f48cda99fb4796f55d840a0f03d"
+  },
+  "limitation": "Conditional common AC pool, identical resource, equal local bank split and unity-PF inverter energy boundary; no intentional islanding verified. Lossless aggregate energy only, no AC island voltage/current/protection/black start. Signed normal SOC perfect foresight, not a causal preparedness policy. Event-only equally weighted starts, not expected annual ENS, outage probabilities or restoration metrics."
+}
