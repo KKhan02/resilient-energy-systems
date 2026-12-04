@@ -1,0 +1,33 @@
+{
+  "status": "ARCH03A_FIXED_TOTAL_SPLIT_DIAGNOSTIC_COMPLETE",
+  "source_annual_sha256": "123d518c6554aad560973d577793bc980031c3644d363c07d405c07a94380482",
+  "source_audit_sha256": "8e8fd14eb717841bfd68e9f86dac63cb176be1fc9309b6b760f295dfdb4cdde2",
+  "events": 81,
+  "zero_total_p_events": 50,
+  "positive_total_p_events": 31,
+  "ac_feasible_sampled_events": 3,
+  "instant_energy_and_ac_feasible_sampled_events": 0,
+  "events_at_start_floor": 46,
+  "events_without_pv": 81,
+  "new_AC": 403,
+  "new_LP": 0,
+  "annual_AC": 0,
+  "baseline_regressions": 37,
+  "max_regression_delta": 1.4210854715202004e-14,
+  "probe_rows": 397,
+  "max_probe_cap": 1140,
+  "source_core": {
+    "case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "case1/core/b_adapter.py": "be6dc7dd95bf53f8ab0b7abeb0cc0074886ecacccbe6e2ea11e72271992dfb53"
+  },
+  "limitation": "Finite fixed-total active-power screen, equal frozen initial SOC, instantaneous upper envelope only; no chronological schedule, no proof of infeasibility between probes, no outages.",
+  "output_sha256": {
+    "preflight.json": "9de35e109ac4df1de52351ae5ad4ba55e280d8a4c00b13a7d0f9140d08c21587",
+    "failure_events.csv": "3b97736179698b5b4ba33e0b1f31202503edb95cb6c2b6e7828edfbf0de760d2",
+    "split_probes.csv": "67d2334d88b27c22c52856a7d78186e2f605a7e9a7993bbe3d5f7029599ee245",
+    "baseline_regressions.csv": "5f7387342d1e80f7057066cd36342736b2204de662976b7bb4a1929078e8cc08"
+  }
+}
