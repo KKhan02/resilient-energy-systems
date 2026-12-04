@@ -1,0 +1,40 @@
+{
+  "status": "ARCH03C_INDEPENDENT_STORED_ENERGY_AUDIT_PASS",
+  "source_sha256": "0194a40848a0257dc058997be7105d7323e58f140fff10bbb659aa3affed1af4",
+  "targets": 81,
+  "hours": 8760,
+  "changed_inverter_hours": 290,
+  "baseline": {
+    "import_kwh": 4737.683354335701,
+    "energy_only_self_sufficiency_pct": 79.19879103294828,
+    "curtailment_dc_kwh": 1653.9698593549,
+    "physical_window_efc": 289.9205973546834,
+    "charge_dc_kwh": 9746.9155478563,
+    "discharge_dc_kwh": 9259.5697704641,
+    "min_physical_soc_pct": 20,
+    "max_pcc_kva_proxy": 4.500000000043255
+  },
+  "corrected": {
+    "import_kwh": 4737.6833543351995,
+    "energy_only_self_sufficiency_pct": 79.19879103295048,
+    "curtailment_dc_kwh": 1653.9698593548,
+    "physical_window_efc": 289.92059735468655,
+    "charge_dc_kwh": 9746.915547856599,
+    "discharge_dc_kwh": 9259.5697704642,
+    "min_physical_soc_pct": 20,
+    "max_pcc_kva_proxy": 4.500000000047333
+  },
+  "baseline_residuals": {
+    "ac": 9.609890661010922e-11,
+    "dc": 1.4736878384269403e-10,
+    "soc": 1.4554313310100042e-10
+  },
+  "corrected_residuals": {
+    "ac": 9.485567886713397e-11,
+    "dc": 1.4736878384269403e-10,
+    "soc": 1.4554313310100042e-10
+  },
+  "new_LP": 0,
+  "new_AC": 0,
+  "limitation": "Stored energy and target audit, not a new optimizer solve or AC validation."
+}
