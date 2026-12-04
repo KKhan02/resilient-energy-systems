@@ -1,4 +1,4 @@
-# Independent ARCH03b audit then one fixed-hardware chronological LP; zero AC.
+# Independent ARCH03c stored energy audit then one matched annual AC validation; zero LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '8b1098d312cb0991ff33c605064ddae1b8f59dfe'
+      $source = '54e0eb20ac1a8beab6e782d7ee8ec060d11fe099'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,20 +39,20 @@ stages: [diagnostic]
 
 
 
-arch03c_equal_reserve_lp:
+arch03d_annual_ac:
   extends: .figure_common
   stage: diagnostic
   dependencies: []
   script:
     - |
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch03c_equal_reserve_lp_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH03c syntax failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch03d_annual_ac_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH03d syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch03c_equal_reserve_lp_v1 --b1 remote-research/integration-b1 --audit-out remote-research/arch03b-independent --out remote-research/arch03c
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH03b audit or ARCH03c LP failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch03d_annual_ac_v1 --b1 remote-research/integration-b1 --audit-out remote-research/arch03c-independent --out remote-research/arch03d
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH03c audit or ARCH03d annual AC failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch03b-independent/, remote-research/arch03c/]
+    paths: [remote-research/arch03c-independent/, remote-research/arch03d/]
     expire_in: 90 days
