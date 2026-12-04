@@ -1,0 +1,55 @@
+{
+  "status": "ARCH03E_INDEPENDENT_STORED_ENERGY_AUDIT_PASS",
+  "source_sha256": "f631a43a018d47d0f9ea5e24e8a92364166ac55082cb1df5e129128860448bdd",
+  "hours": 8760,
+  "targets": 93,
+  "changed_vs_prior_hours": 182,
+  "kpis": {
+    "baseline": {
+      "import_kwh": 4737.683354335701,
+      "self_sufficiency_pct": 79.19879103294828,
+      "curtailment_dc_kwh": 1653.9698593549,
+      "physical_window_efc": 289.9205973546834,
+      "charge_dc_kwh": 9746.9155478563,
+      "discharge_dc_kwh": 9259.5697704641,
+      "min_physical_soc_pct": 20
+    },
+    "prior": {
+      "import_kwh": 4737.6833543351995,
+      "self_sufficiency_pct": 79.19879103295048,
+      "curtailment_dc_kwh": 1653.9698593548,
+      "physical_window_efc": 289.92059735468655,
+      "charge_dc_kwh": 9746.915547856599,
+      "discharge_dc_kwh": 9259.5697704642,
+      "min_physical_soc_pct": 20
+    },
+    "corrected": {
+      "import_kwh": 4737.6833543348,
+      "self_sufficiency_pct": 79.19879103295223,
+      "curtailment_dc_kwh": 1653.9698593548,
+      "physical_window_efc": 289.92059735469604,
+      "charge_dc_kwh": 9746.915547857301,
+      "discharge_dc_kwh": 9259.569770464503,
+      "min_physical_soc_pct": 20
+    }
+  },
+  "residuals": {
+    "baseline": {
+      "ac": 9.609890661010922e-11,
+      "dc": 1.4736878384269403e-10,
+      "soc": 1.4554313310100042e-10
+    },
+    "prior": {
+      "ac": 9.485567886713397e-11,
+      "dc": 1.4736878384269403e-10,
+      "soc": 1.4554313310100042e-10
+    },
+    "corrected": {
+      "ac": 9.485567886713397e-11,
+      "dc": 1.4736878384269403e-10,
+      "soc": 1.4554313310100042e-10
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 0
+}
