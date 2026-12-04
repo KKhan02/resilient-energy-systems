@@ -1,0 +1,46 @@
+{
+  "status": "ARCH03E_EXACT_TARGET_LP_OPTIMAL",
+  "hours": 8760,
+  "target_hours": 93,
+  "baseline": {
+    "import_kwh": 4737.683354335701,
+    "self_sufficiency_pct": 79.19879103294828,
+    "curtailment_dc_kwh": 1653.9698593549,
+    "physical_window_efc": 289.9205973546834,
+    "charge_dc_kwh": 9746.9155478563,
+    "discharge_dc_kwh": 9259.5697704641,
+    "min_physical_soc_pct": 20
+  },
+  "prior": {
+    "import_kwh": 4737.6833543351995,
+    "self_sufficiency_pct": 79.19879103295048,
+    "curtailment_dc_kwh": 1653.9698593548,
+    "physical_window_efc": 289.92059735468655,
+    "charge_dc_kwh": 9746.915547856599,
+    "discharge_dc_kwh": 9259.5697704642,
+    "min_physical_soc_pct": 20
+  },
+  "corrected": {
+    "import_kwh": 4737.683354335232,
+    "self_sufficiency_pct": 79.19879103295034,
+    "curtailment_dc_kwh": 1653.9698593548644,
+    "physical_window_efc": 289.92059735469303,
+    "charge_dc_kwh": 9746.915547857274,
+    "discharge_dc_kwh": 9259.569770464408,
+    "min_physical_soc_pct": 20
+  },
+  "annual_energy_import_cost_delta_usd": -1.3583303370978683e-10,
+  "changed_vs_prior_hours": 182,
+  "max_target_delta_kw": 2.220446049250313e-16,
+  "max_site_dc_residual_kw": 8.881784197001252e-16,
+  "max_site_soc_residual_kwh": 1.7763568394002505e-15,
+  "new_LP": 1,
+  "new_AC": 0,
+  "limitation": "Perfect foresight; no annual AC or causal claim. One bounded follow-up; no automatic iteration.",
+  "output_sha256": {
+    "exact_targets.csv": "3df689390311a1065086ebe0eeeef628c77c6610f635e1f354892f59b457f257",
+    "configuration.json": "15d941eaaf02382b47b788e16f302abd8eece6f93ba798894b41e0afbbbf833e",
+    "energy_hourly.csv": "d42143ddf0b500d93fa934b61e83a58a0c00439c1e35902d459c104e5184362b",
+    "target_checks.csv": "fa567b1643ca1b8167bb04081674158b1571f2ed5473e3b664e8bf07cb3ff0b9"
+  }
+}
