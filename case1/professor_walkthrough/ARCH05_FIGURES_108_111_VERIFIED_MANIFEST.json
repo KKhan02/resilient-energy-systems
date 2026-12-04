@@ -1,0 +1,62 @@
+{
+  "status": "VERIFIED_PUBLISHED",
+  "pipeline": 3155468351,
+  "job": 18664735108,
+  "source_commit": "bca3303e633686719f8fbdd22c69b73ebe16d490",
+  "audit_archive_sha256": "2bc56c5a8623d8b203852473546bea9a61b24200bbee296c806ec5e4f55b597e",
+  "source_manifest": {
+    "status": "PLOT_GENERATION_ONLY_PENDING_VISUAL_REVIEW",
+    "source_sha256": {
+      "ARCH05B_TIMING_SENSITIVITY": "b0244abc19d8c74982d643652daa38a002fa9e89318b1e28fd394729e1dea147",
+      "ARCH05A_INDEPENDENT_AUDIT": "cc8e2601c503987afd47475e141a83603798f5e8ade9a841532c374d7a4627f1",
+      "ARCH05A_INVERTER_LOSS": "e8ac56173675b357d98e262a2490c2094dac30063bd9a3508b2da32f5804d0ed",
+      "ARCH04C_TARGETED_AC": "f6611076acbe32b6b9d47d5b6bb4c9f331bbb32cc1d0b3f82d016c6e7adc865c",
+      "ARCH04C_INDEPENDENT_AUDIT": "84b59384c74242b4ec778b957d906abff92502204a7a1b92b07d1724e42e9413"
+    },
+    "audit_output_sha256": {
+      "qualified_summary.csv": "1ba62b5daf9980a353392db7ae3ffad09cf62a2fa227b42c7200127c600caaf1",
+      "qualified_site_contrasts.csv": "f364817cae204c923e3ed8cd0ca71b87413109c2f696e927c5b21cc3bbd53bbe",
+      "minimum_voltage_house_counts.csv": "407d1bb049abf55be995a1765fbb7f76b5a6e403b2eccf08f0d5c4419dd4f423"
+    },
+    "script_sha256": "c55d7c579a0c4b81547133c63539138f1a3043b1db5414a7d731848353381f74",
+    "new_AC": 0,
+    "new_LP": 0,
+    "output_sha256": {
+      "108_inverter_loss_window_counts.png": "ddb49ff7c428324b98f9ec4983f197bd6d9a9b4bc095be21360001b123f13e02",
+      "108_inverter_loss_window_counts.svg": "2f315ef04e3f46669bc197aabe3b21caff3c2c3f51d1813ef4397a561ba4741d",
+      "109_inverter_site_loss_asymmetry.png": "0a8271f4329b27ee16595c74c8fdc105117a27a23586721f95a64f300b9335f7",
+      "109_inverter_site_loss_asymmetry.svg": "4ff131173d14623aa4603ec5e0a0a28613792c6fec582a23a7c9e48fb5d39dd8",
+      "110_inverter_loss_electrical_tails.png": "c4cc43e2638cbbfd2bc24dc7bb3565d6fcbe191ff4ee88e4c996d7bb9ca797c8",
+      "110_inverter_loss_electrical_tails.svg": "0538d9d5de578c1e7048644832ae748e73245e2ba02a2a68ee972ac7502b3b8f",
+      "111_inverter_loss_energy_impact.png": "788a2aaf517420278f19e8b302555806f2b04aa03946165180e5588956b35edf",
+      "111_inverter_loss_energy_impact.svg": "4c237ba136ff6516ceb6befc705311658e360c87a6aedfe354db6979a1a86160"
+    }
+  },
+  "archives": [
+    {
+      "stem": "108_inverter_loss_window_counts",
+      "sha256": "7fdcc82fddaacf8d83216d487b88f60d3d71647ff490d4e8f1038278993a5c52",
+      "bytes": 51006
+    },
+    {
+      "stem": "109_inverter_site_loss_asymmetry",
+      "sha256": "e5c9028a327d8bfb183c2434fbbbd86bdd415c9144cbdbcaa3153cfa8def6bec",
+      "bytes": 34939
+    },
+    {
+      "stem": "110_inverter_loss_electrical_tails",
+      "sha256": "edb39f125ab689ec1227c8164f9ef44d8679d23475e2942827039d002efc9bef",
+      "bytes": 128275
+    },
+    {
+      "stem": "111_inverter_loss_energy_impact",
+      "sha256": "90542c3df1e79c9d0bf8a8c1065f5268321c31bd3ce815bd6653b0f29f44737a",
+      "bytes": 42127
+    }
+  ],
+  "readback_hash_checks": 12,
+  "zip_crc_members": 8,
+  "visual_review": "All four PNGs inspected. Fig109 two-window segments are deliberately not labeled; exact counts in qualification table. Fig110 central/both-loss curves coincide by exact parity; single-loss loading tails nearly overlap. All figures readable without clipping. No rerun.",
+  "new_AC": 0,
+  "new_LP": 0
+}
