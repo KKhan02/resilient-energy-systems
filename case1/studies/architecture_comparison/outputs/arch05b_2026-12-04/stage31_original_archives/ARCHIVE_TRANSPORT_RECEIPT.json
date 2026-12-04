@@ -1,0 +1,38 @@
+{
+  "job": 18664735108,
+  "pipeline": 3155468351,
+  "source": "bca3303e633686719f8fbdd22c69b73ebe16d490",
+  "archives": [
+    {
+      "name": "ARCH05B_INDEPENDENT_AUDIT",
+      "sha": "2bc56c5a8623d8b203852473546bea9a61b24200bbee296c806ec5e4f55b597e",
+      "size": 2630,
+      "chunks": 1
+    },
+    {
+      "name": "108_inverter_loss_window_counts",
+      "sha": "7fdcc82fddaacf8d83216d487b88f60d3d71647ff490d4e8f1038278993a5c52",
+      "size": 51006,
+      "chunks": 18
+    },
+    {
+      "name": "109_inverter_site_loss_asymmetry",
+      "sha": "e5c9028a327d8bfb183c2434fbbbd86bdd415c9144cbdbcaa3153cfa8def6bec",
+      "size": 34939,
+      "chunks": 12
+    },
+    {
+      "name": "110_inverter_loss_electrical_tails",
+      "sha": "edb39f125ab689ec1227c8164f9ef44d8679d23475e2942827039d002efc9bef",
+      "size": 128275,
+      "chunks": 43
+    },
+    {
+      "name": "111_inverter_loss_energy_impact",
+      "sha": "90542c3df1e79c9d0bf8a8c1065f5268321c31bd3ce815bd6653b0f29f44737a",
+      "size": 42127,
+      "chunks": 15
+    }
+  ],
+  "status": "ZIP_TRANSPORT_VERIFIED; extracted file and visual review pending"
+}
