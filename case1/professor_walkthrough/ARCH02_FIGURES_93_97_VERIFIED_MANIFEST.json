@@ -1,0 +1,68 @@
+{
+  "status": "VERIFIED_PUBLISHED",
+  "pipeline": 3153450867,
+  "job": 18648080432,
+  "source_commit": "4a7a6044d4970f838876b529e0bac17beef7263c",
+  "archive_recovery_commit": "ac00d9990c3eef8f1d2d622061da0b1b58e2359c",
+  "source_manifest": {
+    "status": "PLOT_GENERATION_ONLY_PENDING_VISUAL_REVIEW",
+    "new_AC": 0,
+    "new_LP": 0,
+    "source_sha256": {
+      "ARCH02_INDEPENDENT.zip": "8e8fd14eb717841bfd68e9f86dac63cb176be1fc9309b6b760f295dfdb4cdde2",
+      "MST_SEVERE_C": "dca2c0d5a80dcf273ea5e833b86582455f57d8f42cd28581060ea0ccbb420774",
+      "MST_SEVERE_K": "123d518c6554aad560973d577793bc980031c3644d363c07d405c07a94380482",
+      "MST_SEVERE_HA": "da42d587909d936dc92c68d8efe1f401ea0b32f22db25cc2ba1d7d83db078148",
+      "MST_SEVERE_HB": "cdaf7c0a679c7b9caf7093d7488d06c76f9582d44cbb787341846c636791e93b",
+      "MST_REFERENCE_C": "1a5b40fb3693a81585d582147ef6fc282f35aaef62ac7357b249a44ad3216cb6",
+      "MST_REFERENCE_K": "9b0926532cfd507b9aa85a1a4c52f2ebc9d7361ef67c8244bd8fb5f8250e55f8",
+      "STAR_SEVERE_C": "f634842b725338ef042d524cb4d092e62d11f82a3e5edf6f8323a774ba3bd15f",
+      "STAR_SEVERE_K": "070e029f35a4ad31e83389b083b08cb51bd5fbc5736d42bbdf5f0153ff636c81"
+    },
+    "script_sha256": "352245cdf03cd78e46a7941f2253d6da9c58bf1509efc2829251c8c0317cde7c",
+    "output_sha256": {
+      "93_architecture_voltage_lower_tail.png": "8e8d4485b81921412f29ee767cb72b0084e162bc4aa95c0a52e2734b43c64cfe",
+      "93_architecture_voltage_lower_tail.svg": "0df70336e16679be5b89f1df2962ee3f823c4dfdb70b0671899a1d2300c52a6d",
+      "94_architecture_electrical_limits.png": "dfe1a3ebcc3080ec355b5a97e30299512fd4543efcab06a9c832ba23fdf7610f",
+      "94_architecture_electrical_limits.svg": "f7d1f1c88ddd80abd3abcd581025a76f93dd18691f0e24102c325f7f933b1fe5",
+      "95_architecture_loss_components.png": "13e6b065366fffcddf2250a28bd5023fa0f0adcce8c27f3ad567e5243d35aaca",
+      "95_architecture_loss_components.svg": "c890bde262773b0287711c1672815587164251a53449477e1de8f84dd6b1a32a",
+      "96_architecture_matched_event_chronology.png": "3964f976b9eb94c758658804f4177a2c53e65b3345cdd815fbb23fc0feaa5a80",
+      "96_architecture_matched_event_chronology.svg": "1fea0c1b887b2aee08081a99038a73949b949c2fda8ff7734704cca281453b24",
+      "97_architecture_operating_cost_contrasts.png": "56ab280c7b6ac5136ab6f64001fa7631cf592e242ddf78f0d2c9d0b9b36d2d4e",
+      "97_architecture_operating_cost_contrasts.svg": "81567f8de528d459ca1b99a44d25226aa81c5804128f320440c7170648ab40b0"
+    }
+  },
+  "archives": [
+    {
+      "stem": "93_architecture_voltage_lower_tail",
+      "sha256": "6eef838bc8aa47e3ee6ff0c46c9d813ae9926249f1071507a645cd4095b38cb2",
+      "bytes": 115498
+    },
+    {
+      "stem": "94_architecture_electrical_limits",
+      "sha256": "1ab295aa787172ecfeedce383754fefefa03ae70c02d25cbe0aa10af1b801a2c",
+      "bytes": 66538
+    },
+    {
+      "stem": "95_architecture_loss_components",
+      "sha256": "8327073e5a4ff091e02b8dbb2c0c45ec66e4ed5c90d09c5c7d4ac0f61afd3dee",
+      "bytes": 62094
+    },
+    {
+      "stem": "96_architecture_matched_event_chronology",
+      "sha256": "7383bbbf08755e79e2ab107dae20e3a31cebf2e374c9022ec82132fb3a8ba188",
+      "bytes": 53132
+    },
+    {
+      "stem": "97_architecture_operating_cost_contrasts",
+      "sha256": "d5a3f49d21d2c82a1332ca111fe94fc6cfc2909758df1d60a85b8692917261fd",
+      "bytes": 43245
+    }
+  ],
+  "readback_hash_checks": 15,
+  "zip_crc_members": 10,
+  "visual_review": "Five PNGs inspected, readable; dense event marks overlap at annual scale in Figure 96, not suitable for counting individual hours; use matched event table. STAR voltage curves overlap in Figure 93, as expected. No layout rerun needed.",
+  "new_AC": 0,
+  "new_LP": 0
+}
