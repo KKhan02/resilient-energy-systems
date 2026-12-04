@@ -8,3 +8,6 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 4 Dec Shehan five additional main commits through91765f5c, DOCX and 87,648-hour CSV read, [solar resource review](../studies/architecture_comparison/team_evidence/wp3_2026-12-03/WP3_SOLAR_RESOURCE_REVIEW_2026-12-04.md): three verified U1 mean yields PVGIS1515.03/NSRDB1464.86/NASA1398.78 kWh/kWp, 2022 minimum all eight PV series, 3155 NASA DHI>GHI. AC-equivalent yield vs DC model boundary and local chronology require qualification; Atlas reported only; frozen 2025 unchanged. QGIS ZIP too large direct connector; read-only pinned git object inventory job pipeline3151848444, no main merge/execution. Prior spatial membership/route gates unchanged.
+
+
+4 Dec WP3 r.sun ZIP inventory PASS job18636404329, 52 members CRC, 51,478,584 bytes, receipt and review in wp3_2026-12-03. Five sites; 94022 distinct from prior Site A, two candidate cells, 30.9m LV distance not approved route; mixed existing/proposed GIS. 12 representative days, 10-degree slope/270 aspect, reported irradiation not electrical yield. Read-only deeper validation pending. Existing Andrés review reread; separate attachment search empty. Main untouched.

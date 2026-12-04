@@ -1,0 +1,629 @@
+{
+  "status": "WP3_RSUN_ORIGINAL_ZIP_INVENTORY_PASS",
+  "source_ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "source_path": "Research Data/Shehan/Reference_Release_v2/data/PV_siting_rsun_qgis/results.zip",
+  "git_blob": "ed6a534b8840c7e6aae76ad5e302ff50dbab6e4f",
+  "sha256": "19ef7e0c9c43b0e95003ebb1900cbbeb0b318222f742b001a77a56b4a87e37fb",
+  "bytes": 51478584,
+  "uncompressed_bytes": 54203337,
+  "members": 52,
+  "inventory": [
+    {
+      "name": "results/",
+      "bytes": 0,
+      "compressed": 0,
+      "crc32": "0x0"
+    },
+    {
+      "name": "results/annual_sunlight_kwh_m2.tif",
+      "bytes": 3171571,
+      "compressed": 3170163,
+      "crc32": "0x9270a387"
+    },
+    {
+      "name": "results/best_sites.csv",
+      "bytes": 447,
+      "compressed": 270,
+      "crc32": "0x3c8e97ec"
+    },
+    {
+      "name": "results/best_sites.gpkg",
+      "bytes": 126976,
+      "compressed": 8815,
+      "crc32": "0xf7cb4318"
+    },
+    {
+      "name": "results/panel_aspect_270.tif",
+      "bytes": 21372,
+      "compressed": 1183,
+      "crc32": "0x44f95d67"
+    },
+    {
+      "name": "results/panel_aspect_270.tif.aux.xml",
+      "bytes": 384,
+      "compressed": 159,
+      "crc32": "0x5523314b"
+    },
+    {
+      "name": "results/panel_slope_10.tif",
+      "bytes": 21872,
+      "compressed": 1225,
+      "crc32": "0xde848281"
+    },
+    {
+      "name": "results/panel_slope_10.tif.aux.xml",
+      "bytes": 381,
+      "compressed": 155,
+      "crc32": "0x3b8c4b33"
+    },
+    {
+      "name": "results/rsun_days/",
+      "bytes": 0,
+      "compressed": 0,
+      "crc32": "0x0"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day021.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day021.tif",
+      "bytes": 3965820,
+      "compressed": 3812066,
+      "crc32": "0x21083810"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day021.tif.aux.xml",
+      "bytes": 55537,
+      "compressed": 6988,
+      "crc32": "0x506db1f9"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day052.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day052.tif",
+      "bytes": 3811254,
+      "compressed": 3665203,
+      "crc32": "0xed786bc8"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day052.tif.aux.xml",
+      "bytes": 55600,
+      "compressed": 7173,
+      "crc32": "0x4c09ab74"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day080.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day080.tif",
+      "bytes": 3758357,
+      "compressed": 3617359,
+      "crc32": "0x12148bd7"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day080.tif.aux.xml",
+      "bytes": 55570,
+      "compressed": 7000,
+      "crc32": "0x62211e6"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day111.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day111.tif",
+      "bytes": 3873261,
+      "compressed": 3728891,
+      "crc32": "0x775e51ee"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day111.tif.aux.xml",
+      "bytes": 55597,
+      "compressed": 7068,
+      "crc32": "0xaed51f51"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day141.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day141.tif",
+      "bytes": 3856840,
+      "compressed": 3713332,
+      "crc32": "0x71ad99aa"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day141.tif.aux.xml",
+      "bytes": 55555,
+      "compressed": 7001,
+      "crc32": "0xe89e66f2"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day172.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day172.tif",
+      "bytes": 3848283,
+      "compressed": 3703683,
+      "crc32": "0x39577baf"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day172.tif.aux.xml",
+      "bytes": 55611,
+      "compressed": 7124,
+      "crc32": "0x58422e9"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day202.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day202.tif",
+      "bytes": 3854015,
+      "compressed": 3710429,
+      "crc32": "0x42c3debb"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day202.tif.aux.xml",
+      "bytes": 55599,
+      "compressed": 7094,
+      "crc32": "0x55d5371f"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day233.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day233.tif",
+      "bytes": 3870474,
+      "compressed": 3726800,
+      "crc32": "0x4a0cc35d"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day233.tif.aux.xml",
+      "bytes": 55606,
+      "compressed": 7151,
+      "crc32": "0xd58b032e"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day264.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day264.tif",
+      "bytes": 3847794,
+      "compressed": 3697850,
+      "crc32": "0x3223e23d"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day264.tif.aux.xml",
+      "bytes": 55608,
+      "compressed": 7115,
+      "crc32": "0x44ab9812"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day294.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day294.tif",
+      "bytes": 3862142,
+      "compressed": 3711923,
+      "crc32": "0x6d8e6b64"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day294.tif.aux.xml",
+      "bytes": 55617,
+      "compressed": 7137,
+      "crc32": "0x99ae3c7f"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day325.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day325.tif",
+      "bytes": 3965614,
+      "compressed": 3812195,
+      "crc32": "0x545e702a"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day325.tif.aux.xml",
+      "bytes": 55606,
+      "compressed": 7153,
+      "crc32": "0xd21c6ae4"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day355.tfw",
+      "bytes": 91,
+      "compressed": 30,
+      "crc32": "0xfd7adfff"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day355.tif",
+      "bytes": 3978124,
+      "compressed": 3826779,
+      "crc32": "0x51b1a4f6"
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day355.tif.aux.xml",
+      "bytes": 55551,
+      "compressed": 6960,
+      "crc32": "0x58f951a0"
+    },
+    {
+      "name": "dem_copernicus30_utm18n_30km.tif",
+      "bytes": 3416581,
+      "compressed": 3412090,
+      "crc32": "0x85e05d71"
+    },
+    {
+      "name": "dem_copernicus30_utm18n_30km.tif.aux.xml",
+      "bytes": 433,
+      "compressed": 208,
+      "crc32": "0xf72bb0b7"
+    },
+    {
+      "name": "el_arenal_solar_siting.gpkg",
+      "bytes": 229376,
+      "compressed": 21881,
+      "crc32": "0xaf19ab47"
+    },
+    {
+      "name": "find_best_solar_sites.py",
+      "bytes": 14534,
+      "compressed": 5547,
+      "crc32": "0x51f45e55"
+    },
+    {
+      "name": "landcover_esa2021_utm18n_5km.tif",
+      "bytes": 19229,
+      "compressed": 14592,
+      "crc32": "0xb8d1c995"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 911,
+      "compressed": 539,
+      "crc32": "0xbb4f119e"
+    },
+    {
+      "name": "sitting.qgz",
+      "bytes": 19143,
+      "compressed": 18571,
+      "crc32": "0x3ce685ce"
+    }
+  ],
+  "text_previews": [
+    {
+      "name": "results/best_sites.csv",
+      "first_lines": [
+        "network,lat,lon,sun_kwh_m2_yr,pct_of_best,best_sun_in_area,dist_to_lv_m,ground_slope_deg,elevation_m,n_candidates",
+        "94022,6.247718,-75.006048,2863.9,100.0,2863.9,30.9,12.7,1149.0,2",
+        "113699,6.243105,-75.007675,2868.5,99.7,2876.5,34.4,12.6,1156.0,23",
+        "106039,6.241748,-75.004149,2869.0,99.7,2876.5,43.5,13.3,1175.0,18",
+        "85398,6.237134,-75.003878,2853.3,99.4,2870.3,12.0,12.9,1266.0,38",
+        "113306,6.247175,-74.998183,2857.2,98.6,2896.8,33.0,15.0,1229.0,7"
+      ],
+      "characters": 447
+    },
+    {
+      "name": "results/panel_aspect_270.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <Metadata>",
+        "      <MDI key=\"STATISTICS_APPROXIMATE\">YES</MDI>",
+        "      <MDI key=\"STATISTICS_MAXIMUM\">270</MDI>",
+        "      <MDI key=\"STATISTICS_MEAN\">270</MDI>",
+        "      <MDI key=\"STATISTICS_MINIMUM\">270</MDI>",
+        "      <MDI key=\"STATISTICS_STDDEV\">0</MDI>",
+        "      <MDI key=\"STATISTICS_VALID_PERCENT\">100</MDI>",
+        "    </Metadata>",
+        "  </PAMRasterBand>",
+        "</PAMDataset>"
+      ],
+      "characters": 384
+    },
+    {
+      "name": "results/panel_slope_10.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <Metadata>",
+        "      <MDI key=\"STATISTICS_APPROXIMATE\">YES</MDI>",
+        "      <MDI key=\"STATISTICS_MAXIMUM\">10</MDI>",
+        "      <MDI key=\"STATISTICS_MEAN\">10</MDI>",
+        "      <MDI key=\"STATISTICS_MINIMUM\">10</MDI>",
+        "      <MDI key=\"STATISTICS_STDDEV\">0</MDI>",
+        "      <MDI key=\"STATISTICS_VALID_PERCENT\">100</MDI>",
+        "    </Metadata>",
+        "  </PAMRasterBand>",
+        "</PAMDataset>"
+      ],
+      "characters": 381
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day021.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55537
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day052.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55600
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day080.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55570
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day111.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55597
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day141.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55555
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day172.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55611
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day202.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55599
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day233.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55606
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day264.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55608
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day294.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55617
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day325.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55606
+    },
+    {
+      "name": "results/rsun_days/glob_rad_day355.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <GDALRasterAttributeTable tableType=\"thematic\">",
+        "      <FieldDefn index=\"0\">",
+        "        <Name>min</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>3</Usage>",
+        "      </FieldDefn>",
+        "      <FieldDefn index=\"1\">",
+        "        <Name>max</Name>",
+        "        <Type>1</Type>",
+        "        <Usage>4</Usage>"
+      ],
+      "characters": 55551
+    },
+    {
+      "name": "dem_copernicus30_utm18n_30km.tif.aux.xml",
+      "first_lines": [
+        "<PAMDataset>",
+        "  <PAMRasterBand band=\"1\">",
+        "    <Metadata>",
+        "      <MDI key=\"STATISTICS_APPROXIMATE\">YES</MDI>",
+        "      <MDI key=\"STATISTICS_MAXIMUM\">2430.7912597656</MDI>",
+        "      <MDI key=\"STATISTICS_MEAN\">1343.5138351931</MDI>",
+        "      <MDI key=\"STATISTICS_MINIMUM\">589.56341552734</MDI>",
+        "      <MDI key=\"STATISTICS_STDDEV\">372.1089355701</MDI>",
+        "      <MDI key=\"STATISTICS_VALID_PERCENT\">100</MDI>",
+        "    </Metadata>",
+        "  </PAMRasterBand>",
+        "</PAMDataset>"
+      ],
+      "characters": 433
+    },
+    {
+      "name": "README.txt",
+      "first_lines": [
+        "El Arenal - solar unit siting data for QGIS",
+        "All layers are in EPSG:32618 (WGS 84 / UTM zone 18N), metres.",
+        "",
+        "el_arenal_solar_siting.gpkg",
+        "  houses               35 houses, field \"transformer\" = network each house is on",
+        "  transformers         5 EPM transformers (94022, 113699, 106039, 85398, 113306)",
+        "  lv_lines_5_networks  LV lines of the 5 networks; status = existing (EPM) or new (assumed)",
+        "  lv_lines_other_epm   other EPM LV lines, for context only",
+        "  service_drops        house connections (max 30 m)",
+        "  study_area_5km       5 x 5 km box covered by the land cover raster",
+        "",
+        "dem_copernicus30_utm18n_30km.tif"
+      ],
+      "characters": 911
+    }
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "limitation": "Inventory and CRC only; no raster validation, route approval or executable content run."
+}
