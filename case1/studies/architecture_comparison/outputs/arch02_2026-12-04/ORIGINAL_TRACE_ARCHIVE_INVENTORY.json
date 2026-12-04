@@ -1,0 +1,59 @@
+{
+  "status": "SEVEN_OF_EIGHT_PRESERVED_RETRY_PENDING",
+  "pipeline": 3150529153,
+  "source_sha": "4715000591e7a6f59611b2479f5786a004f2a4ad",
+  "execution_sha": "9990b96997666947a6325c0a2d342ab17276b221",
+  "failed_original_job": 18626113417,
+  "retry_job": 18636262481,
+  "archives": [
+    {
+      "option": "MST_SEVERE_C",
+      "job_id": 18626113412,
+      "sha256": "dca2c0d5a80dcf273ea5e833b86582455f57d8f42cd28581060ea0ccbb420774",
+      "bytes": 1108453,
+      "chunks": 370
+    },
+    {
+      "option": "MST_SEVERE_K",
+      "job_id": 18626113413,
+      "sha256": "123d518c6554aad560973d577793bc980031c3644d363c07d405c07a94380482",
+      "bytes": 1205832,
+      "chunks": 402
+    },
+    {
+      "option": "MST_SEVERE_HA",
+      "job_id": 18626113414,
+      "sha256": "da42d587909d936dc92c68d8efe1f401ea0b32f22db25cc2ba1d7d83db078148",
+      "bytes": 1207525,
+      "chunks": 403
+    },
+    {
+      "option": "MST_SEVERE_HB",
+      "job_id": 18626113415,
+      "sha256": "cdaf7c0a679c7b9caf7093d7488d06c76f9582d44cbb787341846c636791e93b",
+      "bytes": 1200545,
+      "chunks": 401
+    },
+    {
+      "option": "MST_REFERENCE_C",
+      "job_id": 18626113416,
+      "sha256": "1a5b40fb3693a81585d582147ef6fc282f35aaef62ac7357b249a44ad3216cb6",
+      "bytes": 1107079,
+      "chunks": 370
+    },
+    {
+      "option": "STAR_SEVERE_C",
+      "job_id": 18626113418,
+      "sha256": "f634842b725338ef042d524cb4d092e62d11f82a3e5edf6f8323a774ba3bd15f",
+      "bytes": 1102504,
+      "chunks": 368
+    },
+    {
+      "option": "STAR_SEVERE_K",
+      "job_id": 18626113419,
+      "sha256": "070e029f35a4ad31e83389b083b08cb51bd5fbc5736d42bbdf5f0153ff636c81",
+      "bytes": 1197872,
+      "chunks": 400
+    }
+  ]
+}
