@@ -1,0 +1,151 @@
+{
+  "status": "ARCH03F_INDEPENDENT_STORED_AC_AUDIT_PASS",
+  "source_sha256": "d9b9aed28512faa8a35f3484ca52b84650c187b6fb428a5567fd5eb970ee7531",
+  "annual_rows": 8760,
+  "comparison_rows": 35040,
+  "unchanged_regressions": {
+    "baseline": {
+      "rows": 8469,
+      "max_delta": 9.949450291424355e-11
+    },
+    "prior": {
+      "rows": 8578,
+      "max_delta": 9.949450291424355e-11
+    }
+  },
+  "target_regressions": 93,
+  "max_target_delta": 9.833911462919787e-10,
+  "max_balance_residual_kw": 0.000025455283246711424,
+  "max_loss_reconciliation_kw": 2.0816681711721685e-16,
+  "vs_baseline": {
+    "resolved": 81,
+    "new_failures": 2,
+    "both_fail": 0,
+    "both_pass": 8677
+  },
+  "vs_prior": {
+    "resolved": 12,
+    "new_failures": 2,
+    "both_fail": 0,
+    "both_pass": 8746
+  },
+  "residual_events": [
+    {
+      "hour_index": 2252,
+      "timestamp": "2025-04-04 20:00:00",
+      "min_house": "H25",
+      "min_v_pu": 0.9490058838284728,
+      "shortfall_pu": 0.0009941161715271152,
+      "baseline_p_kw": 1.5547076549,
+      "prior_p_kw": 1.5547076549,
+      "final_p_kw": 0,
+      "pv_available_kw": 0,
+      "final_start_reserve_each_kwh": 0.8395244198499996
+    },
+    {
+      "hour_index": 2900,
+      "timestamp": "2025-05-01 20:00:00",
+      "min_house": "H25",
+      "min_v_pu": 0.9497817063147111,
+      "shortfall_pu": 0.00021829368528880622,
+      "baseline_p_kw": 3.9806723173,
+      "prior_p_kw": 2.74583841,
+      "final_p_kw": 0,
+      "pv_available_kw": 0,
+      "final_start_reserve_each_kwh": 1.4827214562999997
+    }
+  ],
+  "cases": [
+    {
+      "case": "central",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 115,
+      "under_voltage_hours": 115,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 2,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 2371,
+      "min_voltage_pu": 0.9264983808318886,
+      "max_voltage_pu": 0.9978971389057142,
+      "peak_trafo_pct": 100.63898667957793,
+      "peak_line_pct": 7.784524798082313,
+      "annual_loss_kwh": 637.2440001321135,
+      "annual_feeder_loss_kwh": 304.9616554114898,
+      "annual_transformer_loss_kwh": 332.2823447206232,
+      "annual_pcc_import_kwh": 5374.907355014406,
+      "annual_equipment_plus_actual_import_usd": 5042.404670272265
+    },
+    {
+      "case": "baseline",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 81,
+      "under_voltage_hours": 81,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 1,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 794,
+      "min_voltage_pu": 0.9305901303326134,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 100.01541501155688,
+      "peak_line_pct": 6.79738202002085,
+      "annual_loss_kwh": 493.28558407254036,
+      "annual_feeder_loss_kwh": 161.3154484695292,
+      "annual_transformer_loss_kwh": 331.9701356030107,
+      "annual_pcc_import_kwh": 5230.9427630724485,
+      "annual_equipment_plus_actual_import_usd": 5000.654938609098
+    },
+    {
+      "case": "prior",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 12,
+      "under_voltage_hours": 12,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 810,
+      "min_voltage_pu": 0.9370173170682796,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 98.6957294098326,
+      "peak_line_pct": 6.950679424536254,
+      "annual_loss_kwh": 491.28530458019134,
+      "annual_feeder_loss_kwh": 160.2245884332882,
+      "annual_transformer_loss_kwh": 331.06071614690273,
+      "annual_pcc_import_kwh": 5228.942556540539,
+      "annual_equipment_plus_actual_import_usd": 5000.074878714844
+    },
+    {
+      "case": "final",
+      "hours": 8760,
+      "converged_hours": 8760,
+      "failed_hours": 2,
+      "under_voltage_hours": 2,
+      "over_voltage_hours": 0,
+      "trafo_overload_hours": 0,
+      "line_overload_hours": 0,
+      "reverse_export_hours": 0,
+      "optional_under_097_hours": 811,
+      "min_voltage_pu": 0.9490058838284728,
+      "max_voltage_pu": 1.0075943547683204,
+      "peak_trafo_pct": 98.2395406655023,
+      "peak_line_pct": 5.909493662295625,
+      "annual_loss_kwh": 490.67831915281465,
+      "annual_feeder_loss_kwh": 159.88129510835645,
+      "annual_transformer_loss_kwh": 330.79702404445777,
+      "annual_pcc_import_kwh": 5228.335693842828,
+      "annual_equipment_plus_actual_import_usd": 4999.898888532508
+    }
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "annual_summary.csv": "370012b27e544cd23e60423710b1beea347a4ac663e07117d9ef84aea56a4b83",
+    "residual_events.csv": "44c5dacec287c9e0a7d443957b9a288798cf112f2996569f94c02a086161632d",
+    "matched_failure_events.csv": "c63c7c64957e8035aa155c0d4c874bfd0109594d8bed40a85928abe1383b2ea6"
+  }
+}
