@@ -1,4 +1,4 @@
-# Independent ARCH04c audit then deduplicated full annual causal AC comparison; no LP.
+# Independent ARCH04d stored reconstruction audit and Stage30 figures; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '7dffcaf3af5e7cc7fa8f0485dae30201003dcaf7'
+      $source = '10abfae4262d21d050a7a8386de0d138a9721cb7'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,20 +39,17 @@ stages: [diagnostic]
 
 
 
-arch04d_annual_causal_ac:
+arch04d_independent_audit_and_figures:
   extends: .figure_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch04d_annual_causal_ac_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH04d syntax failed' }
-      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
-      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch04d_annual_causal_ac_v1 --b1 remote-research/integration-b1 --audit-out remote-research/arch04c-independent --out remote-research/arch04d
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH04c audit or ARCH04d annual comparison failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch04d_independent_audit_and_figures_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04d audit syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch04d_independent_audit_and_figures_v1 --out remote-research/arch04d-independent --figures remote-research/arch04d-figures
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04d audit or figures failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch04c-independent/, remote-research/arch04d/]
+    paths: [remote-research/arch04d-independent/, remote-research/arch04d-figures/]
     expire_in: 90 days
