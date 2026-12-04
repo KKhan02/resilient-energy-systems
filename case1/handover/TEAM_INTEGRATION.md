@@ -5,3 +5,6 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 3 Dec Shehan main e59faf5b, patch ca019774 same original KML preserved on research branch at 53425df3. [Full review](../studies/architecture_comparison/team_evidence/wp3_2026-12-03/WP3_KML_REVIEW_2026-12-03.md). Five sites/35 houses; U1 matches A1 cohort and Site A location but 133m reaches proposed H01 extension279m. H08 inclusion, H11 reassignment, 113306 vs92395 need reconciliation. Keep frozen A0/A1, requested deduplicated machine-readable nodes/edges, source evidence, controlled STAR/MST and site suitability. No automatic import/merge; main changed by Shehan, assistant main untouched.
+
+
+4 Dec Shehan five additional main commits through91765f5c, DOCX and 87,648-hour CSV read, [solar resource review](../studies/architecture_comparison/team_evidence/wp3_2026-12-03/WP3_SOLAR_RESOURCE_REVIEW_2026-12-04.md): three verified U1 mean yields PVGIS1515.03/NSRDB1464.86/NASA1398.78 kWh/kWp, 2022 minimum all eight PV series, 3155 NASA DHI>GHI. AC-equivalent yield vs DC model boundary and local chronology require qualification; Atlas reported only; frozen 2025 unchanged. QGIS ZIP too large direct connector; read-only pinned git object inventory job pipeline3151848444, no main merge/execution. Prior spatial membership/route gates unchanged.
