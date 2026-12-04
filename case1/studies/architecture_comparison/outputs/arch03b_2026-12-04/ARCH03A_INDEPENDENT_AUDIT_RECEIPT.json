@@ -1,0 +1,18 @@
+{
+  "status": "ARCH03A_INDEPENDENT_STORED_AUDIT_PASS",
+  "source_sha256": "791067bb76b6a4ce929427999272c415c6b49b3e506e24b7b7b6385621d2bb83",
+  "events": 81,
+  "zero_total_p_events": 50,
+  "positive_total_p_events": 31,
+  "ac_feasible_sampled_events": 3,
+  "instant_energy_and_ac_feasible_sampled_events": 0,
+  "events_at_start_floor": 46,
+  "events_without_pv": 81,
+  "probe_rows": 397,
+  "regression_rows": 37,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "audited_events.csv": "3abd0056708d4229b2b19f36981fa2267e0b787e695824b4edc43490b65af515"
+  }
+}

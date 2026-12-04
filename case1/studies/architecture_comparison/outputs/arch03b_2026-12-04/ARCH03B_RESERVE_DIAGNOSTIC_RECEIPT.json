@@ -1,0 +1,23 @@
+{
+  "status": "ARCH03B_NIGHTTIME_RESERVE_DIAGNOSTIC_COMPLETE",
+  "source_arch03a_sha256": "791067bb76b6a4ce929427999272c415c6b49b3e506e24b7b7b6385621d2bb83",
+  "events": 81,
+  "any_sampled_feasible": 81,
+  "equal_sampled_feasible": 81,
+  "frozen_start_sampled_feasible": 2,
+  "independent_only_sampled_feasible": 0,
+  "site_cap_kw": 5.555672776541109,
+  "physical_window_each_kwh": 16.384,
+  "baseline_regressions": 81,
+  "max_regression_delta": 1.4210854715202004e-14,
+  "new_AC": 3445,
+  "probe_rows": 3445,
+  "new_LP": 0,
+  "annual_AC": 0,
+  "limit": "Finite grid, no chronological reserve schedule, no proof of continuous optimality/infeasibility. Extra starting energy is a per-event requirement, not additive annual storage size or energy.",
+  "output_sha256": {
+    "reserve_probes.csv": "78387e14d0a57ff5ccecf11380d128ed55045777a383297e8fb985996c9f8fba",
+    "reserve_requirements.csv": "2e8d80b511435567ae7e1cf14f3542414a026f35a1c8d83e9b949951e13d04af",
+    "baseline_regressions.csv": "f4789b35cfe67fc3c2a306142206eddd495fc3a23f6704c5f4b5c2527fe50c9f"
+  }
+}
