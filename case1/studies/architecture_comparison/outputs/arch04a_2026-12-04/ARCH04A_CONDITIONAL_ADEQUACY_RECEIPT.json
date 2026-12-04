@@ -1,0 +1,80 @@
+{
+  "status": "ARCH04A_CONDITIONAL_24H_ADEQUACY_COMPLETE",
+  "duration_h": 24,
+  "matched_start_hours": 8737,
+  "conditional_backup_events": 26211,
+  "no_islanding_reference_events": 8737,
+  "source_audit_sha256": "476f10df8e0623e183bcba1433290102ab596f781ae4bc8c7841ac7846a29a64",
+  "source_prior_energy_sha256": "0194a40848a0257dc058997be7105d7323e58f140fff10bbb659aa3affed1af4",
+  "source_final_energy_sha256": "f631a43a018d47d0f9ea5e24e8a92364166ac55082cb1df5e129128860448bdd",
+  "storage_window_kwh": 32.768,
+  "store_floor_kwh": 1.8320000000000007,
+  "battery_input_port_kw": 12,
+  "battery_dc_output_cap_kw": 11.696153213770756,
+  "inverter_ac_kw": 12,
+  "scalar_vector_checks": 45,
+  "max_scalar_delta": 0,
+  "max_hourly_balance": 3.552713678800501e-15,
+  "summary": [
+    {
+      "case": "original",
+      "events": 8737,
+      "mean_ens_kwh": 12.984658349930474,
+      "p95_ens_kwh": 32.14974247880288,
+      "max_ens_kwh": 45.802502692420255,
+      "mean_nens_pct": 19.825959570652767,
+      "p95_nens_pct": 47.21193420845236,
+      "max_nens_pct": 65.17129251009341,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.41503670290011,
+      "mean_performance_loss_h": 5.494918624669938,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    },
+    {
+      "case": "first_reserve",
+      "events": 8737,
+      "mean_ens_kwh": 12.970663443163211,
+      "p95_ens_kwh": 32.002861492594214,
+      "max_ens_kwh": 44.44365249467114,
+      "mean_nens_pct": 19.806007334831026,
+      "p95_nens_pct": 47.01465688873462,
+      "max_nens_pct": 65.17129251009341,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.448750803046075,
+      "mean_performance_loss_h": 5.49159621612261,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    },
+    {
+      "case": "final_reserve",
+      "events": 8737,
+      "mean_ens_kwh": 12.966007087633812,
+      "p95_ens_kwh": 32.002861492518825,
+      "max_ens_kwh": 44.44365249467114,
+      "mean_nens_pct": 19.799077052505794,
+      "p95_nens_pct": 46.978103562833354,
+      "max_nens_pct": 65.17129251009341,
+      "events_with_ens": 7632,
+      "full_service_events": 1105,
+      "mean_initial_physical_soc_pct": 43.4635104001611,
+      "mean_performance_loss_h": 5.490367906450684,
+      "worst_nens_start": "2025-02-11 07:00:00"
+    }
+  ],
+  "final_vs_original": {
+    "improved": 167,
+    "worsened": 41,
+    "unchanged": 8529,
+    "mean_delta_ens_kwh": -0.01865126229666338,
+    "max_increase_kwh": 3.2422726097869052,
+    "max_reduction_kwh": 3.7704850024008394
+  },
+  "new_LP": 0,
+  "new_AC": 0,
+  "limitation": "Conditional common AC pool, identical resource, equal local bank split and unity-PF inverter energy boundary; no intentional islanding verified. Lossless aggregate energy only, no AC island voltage/current/protection/black start. Signed normal SOC perfect foresight, not a causal preparedness policy. Event-only equally weighted starts, not expected annual ENS, outage probabilities or restoration metrics.",
+  "output_sha256": {
+    "matched_24h_events.csv": "df96e5b2d7c1172e44aeb89476e141bcc9565e135b22822d9cd13443377ef930",
+    "summary.csv": "aed3fe6bcbb15c5a0b1cb7e05ad017690d44f196f77d2f139b58635abe56b721"
+  }
+}
