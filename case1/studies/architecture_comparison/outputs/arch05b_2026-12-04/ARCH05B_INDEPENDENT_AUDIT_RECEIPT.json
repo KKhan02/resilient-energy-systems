@@ -1,0 +1,246 @@
+{
+  "status": "ARCH05B_INDEPENDENT_STORED_AUDIT_PASS",
+  "source_sha256": "b0244abc19d8c74982d643652daa38a002fa9e89318b1e28fd394729e1dea147",
+  "matched_starts": 128,
+  "unique_hours": 210,
+  "hourly_records": 1680,
+  "event_windows": 1024,
+  "source_counts": {
+    "NEW": 816,
+    "PILOT": 16,
+    "ZERO_P_PARENT": 848
+  },
+  "max_balance_residual_kw": 0.00002887383475769223,
+  "max_loss_reconciliation_kw": 2.1510571102112408e-16,
+  "max_reuse_metric_delta": 8.881784197001252e-16,
+  "max_full_loss_placement_delta": 0,
+  "summary": [
+    {
+      "condition": "REFERENCE",
+      "scenario": "C_INVERTER_LOSS",
+      "windows": 128,
+      "windows_with_failure": 23,
+      "windows_with_new_failure": 21,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9441814875511424,
+      "peak_trafo_pct": 121.16837644969448,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.296019772188899,
+      "baseline_all_pass_windows": 125,
+      "baseline_all_pass_to_failed_windows": 20
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H04_LOSS",
+      "windows": 128,
+      "windows_with_failure": 5,
+      "windows_with_new_failure": 5,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.947608709957898,
+      "peak_trafo_pct": 102.40951063303862,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.1501364248992008,
+      "baseline_all_pass_windows": 128,
+      "baseline_all_pass_to_failed_windows": 5
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H28_LOSS",
+      "windows": 128,
+      "windows_with_failure": 3,
+      "windows_with_new_failure": 3,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.950610187064262,
+      "peak_trafo_pct": 102.2741911178399,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.14594928915003,
+      "baseline_all_pass_windows": 128,
+      "baseline_all_pass_to_failed_windows": 3
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "windows": 128,
+      "windows_with_failure": 23,
+      "windows_with_new_failure": 23,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9441814875511424,
+      "peak_trafo_pct": 121.16837644969448,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.313175979515027,
+      "baseline_all_pass_windows": 128,
+      "baseline_all_pass_to_failed_windows": 23
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "C_INVERTER_LOSS",
+      "windows": 128,
+      "windows_with_failure": 107,
+      "windows_with_new_failure": 23,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9216696110772846,
+      "peak_trafo_pct": 127.0327081836168,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.2977151180279223,
+      "baseline_all_pass_windows": 39,
+      "baseline_all_pass_to_failed_windows": 18
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H04_LOSS",
+      "windows": 128,
+      "windows_with_failure": 100,
+      "windows_with_new_failure": 20,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.925054004740312,
+      "peak_trafo_pct": 107.73683949915876,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.1579426649335949,
+      "baseline_all_pass_windows": 44,
+      "baseline_all_pass_to_failed_windows": 16
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H28_LOSS",
+      "windows": 128,
+      "windows_with_failure": 89,
+      "windows_with_new_failure": 8,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9297034270453888,
+      "peak_trafo_pct": 107.51399683948348,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.150731850153919,
+      "baseline_all_pass_windows": 44,
+      "baseline_all_pass_to_failed_windows": 5
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "windows": 128,
+      "windows_with_failure": 107,
+      "windows_with_new_failure": 27,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9216696110772846,
+      "peak_trafo_pct": 127.0327081836168,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.326272991456217,
+      "baseline_all_pass_windows": 44,
+      "baseline_all_pass_to_failed_windows": 23
+    }
+  ],
+  "site_loss_contrasts": [
+    {
+      "condition": "REFERENCE",
+      "h04_loss_only_failed": 2,
+      "h28_loss_only_failed": 0,
+      "both_single_loss_failed": 3,
+      "both_single_loss_passed": 123
+    },
+    {
+      "condition": "SEVERE",
+      "h04_loss_only_failed": 13,
+      "h28_loss_only_failed": 2,
+      "both_single_loss_failed": 87,
+      "both_single_loss_passed": 26
+    }
+  ],
+  "minimum_voltage_house_counts": [
+    {
+      "condition": "REFERENCE",
+      "scenario": "C_INVERTER_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 20
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "C_INVERTER_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 2
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H04_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 4
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H28_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 2
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H28_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 1
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 20
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 2
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "C_INVERTER_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 106
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "C_INVERTER_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 7
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H04_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 97
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H04_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 4
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H28_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 76
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H28_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 11
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "min_voltage_house": "H25",
+      "failed_unique_hours": 106
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "min_voltage_house": "H29",
+      "failed_unique_hours": 7
+    }
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "qualified_summary.csv": "1ba62b5daf9980a353392db7ae3ffad09cf62a2fa227b42c7200127c600caaf1",
+    "qualified_site_contrasts.csv": "f364817cae204c923e3ed8cd0ca71b87413109c2f696e927c5b21cc3bbd53bbe",
+    "minimum_voltage_house_counts.csv": "407d1bb049abf55be995a1765fbb7f76b5a6e403b2eccf08f0d5c4419dd4f423"
+  }
+}
