@@ -1,0 +1,141 @@
+{
+  "status": "ARCH04B_CAUSAL_RESERVE_ENERGY_SCREEN_COMPLETE",
+  "source_independent_audit_sha256": "1429356c273782a6cdad62ef99dee6d73cdddfc049876019edd039b735044482",
+  "source_wp1_notebook_sha256": "761090e8b938159f87ef15bb9eb759f684a8dbd6a80ed9224ff58abb5f633c2b",
+  "normal_hours": 26280,
+  "matched_outage_starts": 8737,
+  "conditional_events": 26211,
+  "annual": [
+    {
+      "case": "R20",
+      "physical_reserve_pct": 20,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 4737.683354331277,
+      "energy_only_self_sufficiency_pct": 79.1987910329699,
+      "annual_curtailment_dc_kwh": 1653.9698593497171,
+      "physical_window_efc": 289.92059735482655,
+      "minimum_physical_soc_pct": 20,
+      "mean_start_physical_soc_pct": 45.911875706589385,
+      "reference_proxy_above_4_5_hours": 25,
+      "reference_proxy_above_5_hours": 3,
+      "severe_proxy_above_5_hours": 5,
+      "max_reference_proxy_kva": 5.24899406622449,
+      "max_severe_proxy_kva": 5.414751773578947,
+      "equipment_plus_energy_import_usd": 4857.609710074158,
+      "max_balance": 3.552713678800501e-15
+    },
+    {
+      "case": "R40",
+      "physical_reserve_pct": 40,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 6161.372898776208,
+      "energy_only_self_sufficiency_pct": 72.94795882167388,
+      "annual_curtailment_dc_kwh": 3231.465199454905,
+      "physical_window_efc": 242.9982259562068,
+      "minimum_physical_soc_pct": 40,
+      "mean_start_physical_soc_pct": 59.98531512849014,
+      "reference_proxy_above_4_5_hours": 25,
+      "reference_proxy_above_5_hours": 3,
+      "severe_proxy_above_5_hours": 5,
+      "max_reference_proxy_kva": 5.24899406622449,
+      "max_severe_proxy_kva": 5.414751773578947,
+      "equipment_plus_energy_import_usd": 5270.479677963188,
+      "max_balance": 3.552713678800501e-15
+    },
+    {
+      "case": "R60",
+      "physical_reserve_pct": 60,
+      "cyclic_iterations": 2,
+      "annual_import_kwh": 8225.156620158776,
+      "energy_only_self_sufficiency_pct": 63.88673770566427,
+      "annual_curtailment_dc_kwh": 5518.206164975755,
+      "physical_window_efc": 174.9794457109016,
+      "minimum_physical_soc_pct": 60.00000000000001,
+      "mean_start_physical_soc_pct": 73.69605334098748,
+      "reference_proxy_above_4_5_hours": 38,
+      "reference_proxy_above_5_hours": 4,
+      "severe_proxy_above_5_hours": 7,
+      "max_reference_proxy_kva": 5.283161143571428,
+      "max_severe_proxy_kva": 5.449997811263158,
+      "equipment_plus_energy_import_usd": 5868.976957164133,
+      "max_balance": 3.552713678800501e-15
+    }
+  ],
+  "events": [
+    {
+      "case": "R20",
+      "events": 8737,
+      "mean_ens_kwh": 12.992894453731605,
+      "p95_ens_kwh": 32.14974247883475,
+      "max_ens_kwh": 45.802502692420255,
+      "mean_nens_pct": 19.83875471571417,
+      "p95_nens_pct": 47.22774222916649,
+      "full_service_events": 1104,
+      "mean_performance_loss_h": 5.498062233923549,
+      "mean_initial_physical_soc_pct": 45.89337667992764,
+      "max_event_balance": 3.552713678800501e-15
+    },
+    {
+      "case": "R40",
+      "events": 8737,
+      "mean_ens_kwh": 9.031896085177321,
+      "p95_ens_kwh": 24.97184352879038,
+      "max_ens_kwh": 38.29277205251613,
+      "mean_nens_pct": 13.63912763880841,
+      "p95_nens_pct": 35.96112024648229,
+      "full_service_events": 1435,
+      "mean_performance_loss_h": 3.8138621588433583,
+      "mean_initial_physical_soc_pct": 59.97547791918615,
+      "max_event_balance": 3.552713678800501e-15
+    },
+    {
+      "case": "R60",
+      "events": 8737,
+      "mean_ens_kwh": 6.323817283064857,
+      "p95_ens_kwh": 17.96089165145947,
+      "max_ens_kwh": 30.707426821611996,
+      "mean_nens_pct": 9.445699148832075,
+      "p95_nens_pct": 25.63317955934461,
+      "full_service_events": 2138,
+      "mean_performance_loss_h": 2.6566728796075685,
+      "mean_initial_physical_soc_pct": 73.69199870770503,
+      "max_event_balance": 3.552713678800501e-15
+    }
+  ],
+  "paired_tradeoff": [
+    {
+      "case": "R20",
+      "additional_annual_energy_cost_usd": 0,
+      "mean_avoided_conditional_ens_kwh": 0,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 8737
+    },
+    {
+      "case": "R40",
+      "additional_annual_energy_cost_usd": 412.8699678890298,
+      "mean_avoided_conditional_ens_kwh": 3.960998368554284,
+      "improved": 5817,
+      "worsened": 0,
+      "unchanged": 2920
+    },
+    {
+      "case": "R60",
+      "additional_annual_energy_cost_usd": 1011.3672470899746,
+      "mean_avoided_conditional_ens_kwh": 6.669077170666748,
+      "improved": 6118,
+      "worsened": 0,
+      "unchanged": 2619
+    }
+  ],
+  "new_LP": 0,
+  "new_AC": 0,
+  "limitation": "Causal hourly PV-first reserve policy; repeated-year cyclic initialization is a periodic benchmark, not an actual 2025 initial measurement. Grid import unlimited for energy-only reference; historical proxy exceedances explicitly reported, not ENS or AC compliance. All three are matched causal policies, distinct from signed perfect foresight. Conditional backup only; no outage probability, cost monetization or physical islanding proof.",
+  "output_sha256": {
+    "normal_hourly.csv": "3410c6caf4a70edd39a5ede8d55e3aab96d9ebdf4c4f8aaffaa226eb962c5feb",
+    "matched_24h_events.csv": "261b45e2282f5cd395a8719e2c1228f8f3fde39652c594b7e0eb67b248eed20b",
+    "annual_summary.csv": "89b096a9b18dfdd649e34db2e65c3afbd0db6909336db8051364418f625535e7",
+    "event_summary.csv": "bd7fe59bf9ce48ca7d70ba01b194a8003522ca24853e0ae65c3a9a2571a208d3",
+    "paired_tradeoff.csv": "791b484ebdaa69d4734fc1ae496884d49f8fcae8dd52db87075d93f0a5ba0549"
+  }
+}
