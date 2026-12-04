@@ -1,4 +1,4 @@
-# Signed ARCH02 figures and read-only WP3 spatial qualification, zero solves.
+# Corrected ARCH02 figure-only recovery, zero solves; WP3 remains on original pipeline.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [audit]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'eea6742f3050ee3bf88ea64441b9c95dd424f3b2'
+      $source = '4a7a6044d4970f838876b529e0bac17beef7263c'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -52,19 +52,4 @@ arch02_figures_93_97:
   artifacts:
     when: always
     paths: [remote-research/arch02-figures/]
-    expire_in: 90 days
-
-wp3_rsun_spatial_qualification:
-  extends: .figure_common
-  stage: audit
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/wp3_rsun_qualification_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP3 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.wp3_rsun_qualification_v1
-      if ($LASTEXITCODE -ne 0) { throw 'WP3 inspection failed; inspect receipt' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp3-rsun-qualification/]
     expire_in: 90 days
