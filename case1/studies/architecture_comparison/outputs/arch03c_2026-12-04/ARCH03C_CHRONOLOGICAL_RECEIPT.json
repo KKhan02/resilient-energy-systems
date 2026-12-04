@@ -1,0 +1,41 @@
+{
+  "status": "ARCH03C_EQUAL_EXACT_TARGET_LP_OPTIMAL",
+  "hours": 8760,
+  "target_hours": 81,
+  "new_LP": 1,
+  "new_AC": 0,
+  "annual_AC": 0,
+  "baseline": {
+    "import_kwh": 4737.683354335701,
+    "energy_only_self_sufficiency_pct": 79.19879103294828,
+    "curtailment_dc_kwh": 1653.9698593549,
+    "physical_window_efc": 289.9205973546834,
+    "charge_dc_kwh": 9746.9155478563,
+    "discharge_dc_kwh": 9259.5697704641,
+    "min_physical_soc_pct": 20,
+    "max_pcc_kva_proxy": 4.5
+  },
+  "corrected": {
+    "import_kwh": 4737.683354335232,
+    "energy_only_self_sufficiency_pct": 79.19879103295034,
+    "curtailment_dc_kwh": 1653.9698593548642,
+    "physical_window_efc": 289.92059735469303,
+    "charge_dc_kwh": 9746.915547857274,
+    "discharge_dc_kwh": 9259.569770464408,
+    "min_physical_soc_pct": 20,
+    "max_pcc_kva_proxy": 4.5
+  },
+  "energy_only_annual_import_cost_delta_usd": -1.3583303370978683e-10,
+  "annual_equipment_usd": 3483.681537318088,
+  "changed_inverter_hours": 290,
+  "max_target_delta_kw": 2.220446049250313e-16,
+  "max_site_dc_residual_kw": 8.881784197001252e-16,
+  "max_site_soc_residual_kwh": 1.7763568394002505e-15,
+  "limitation": "Energy-only chronological perfect foresight, not annual AC qualification or causal policy. Equal split of two identical independent local DC trajectories; physical site costs excluded.",
+  "output_sha256": {
+    "exact_targets.csv": "6e70d4bcba6968b9a0bc6614944852a34c39b080444db793d36af480a22a8679",
+    "configuration.json": "8a94f9fa4b6143db7a80abeefe1ae7ab3c0ee4577ce2a188980829eaf245def8",
+    "energy_hourly.csv": "35b9c2112de0ff4cb27dedea94d454c6ea402be98849c46f50b7dc88ed933c3b",
+    "target_checks.csv": "df31a9f888f8230f4b4901729ec5aee53ad65bbaa0fe083e17b6b7ee0060656e"
+  }
+}

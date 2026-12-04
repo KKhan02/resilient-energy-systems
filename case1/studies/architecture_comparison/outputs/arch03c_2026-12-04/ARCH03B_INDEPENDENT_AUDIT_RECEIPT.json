@@ -1,0 +1,23 @@
+{
+  "status": "ARCH03B_INDEPENDENT_STORED_AUDIT_PASS",
+  "source_sha256": "82eea5dcdd22d662c8460bfdf285f26ff48c0b99ae6d865cd76ffcad64207700",
+  "events": 81,
+  "probe_rows": 3445,
+  "converged_probes": 3445,
+  "baseline_regressions": 81,
+  "max_balance_residual_kw": 0.0000245610499091109,
+  "equal_sampled_feasible": 81,
+  "frozen_start_sampled_feasible": 2,
+  "additional_equal_injection_at_targets_kwh": 63.758279850425005,
+  "max_additional_equal_injection_kw": 1.6493307033,
+  "max_equal_total_injection_kw": 2.4083310529625,
+  "max_equal_reserve_each_kwh": 1.3004713289441945,
+  "max_equal_extra_start_kwh": 1.778833542809645,
+  "equal_minus_independent_selected_injection_kwh": 16.067677064912502,
+  "events_independent_lower_total": 31,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "verified_targets.csv": "6e70d4bcba6968b9a0bc6614944852a34c39b080444db793d36af480a22a8679"
+  }
+}
