@@ -1,6 +1,8 @@
 # SEEDExchange | Research walkthrough
 
-**Latest checkpoint: 4 December 2026. 97 active figures.** [Stage 28](28_Architecture_Annual_Comparison/) publishes the qualified ARCH02 architecture comparison, figures 93–97. [Verified manifest](ARCH02_FIGURES_93_97_VERIFIED_MANIFEST.json).
+**Latest checkpoint: 4 December 2026. 102 active figures.** [Stage 29](29_Chronological_Reserve/) publishes independently qualified ARCH03, figures 98–102. [Verified manifest](ARCH03_FIGURES_98_102_VERIFIED_MANIFEST.json). [Selected conclusions](ARCH03_SELECTED_CONCLUSIONS_2026-12-04.md).
+
+**Previous checkpoint: 4 December 2026. 97 active figures.** [Stage 28](28_Architecture_Annual_Comparison/) publishes the qualified ARCH02 architecture comparison, figures 93–97. [Verified manifest](ARCH02_FIGURES_93_97_VERIFIED_MANIFEST.json).
 
 **Previous checkpoint: 3 December 2026. 92 active figures.** [Stage 27](27_StudyB_Closure/) completes the selected Study B numerical publication. [Verified manifest](STUDY_B_FIGURES_85_92_VERIFIED_MANIFEST.json). [Selected conclusions](STUDY_B_SELECTED_CONCLUSIONS_2026-12-03.md). [Stage 26](26_StudyB_Annual_Validation/) includes annual validation and corrective diagnostics. [Verified manifest](STUDY_B_FIGURES_76_84_VERIFIED_MANIFEST.json). Historical checkpoints follow.
 

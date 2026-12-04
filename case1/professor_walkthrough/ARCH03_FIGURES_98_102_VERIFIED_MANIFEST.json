@@ -1,0 +1,76 @@
+{
+  "status": "VERIFIED_PUBLISHED",
+  "pipeline": 3154805972,
+  "job": 18659487259,
+  "source_commit": "570ef21ac49574b931aa0abc6f960166f3740ca7",
+  "audit_archive_sha256": "476f10df8e0623e183bcba1433290102ab596f781ae4bc8c7841ac7846a29a64",
+  "source_manifest": {
+    "status": "PLOT_GENERATION_ONLY_PENDING_VISUAL_REVIEW",
+    "new_AC": 0,
+    "new_LP": 0,
+    "source_sha256": {
+      "ARCH03F_ANNUAL_AC": "d9b9aed28512faa8a35f3484ca52b84650c187b6fb428a5567fd5eb970ee7531",
+      "ARCH03E_INDEPENDENT_AUDIT": "b779fc4d9508058dd752d871af8a1736285483d1421826d0cb3f13775bdcbcd4",
+      "ARCH02_CENTRAL": "dca2c0d5a80dcf273ea5e833b86582455f57d8f42cd28581060ea0ccbb420774",
+      "ARCH02_CLUSTERED": "123d518c6554aad560973d577793bc980031c3644d363c07d405c07a94380482",
+      "ARCH03D_ANNUAL_AC": "5c8a2316c0f83080d430d06b1b7fd47844d101aa65db353ccc8438d0dfa06664",
+      "ARCH03E_BOUNDED_FOLLOWUP": "f631a43a018d47d0f9ea5e24e8a92364166ac55082cb1df5e129128860448bdd",
+      "ARCH03C_CHRONOLOGICAL": "0194a40848a0257dc058997be7105d7323e58f140fff10bbb659aa3affed1af4"
+    },
+    "audit_output_sha256": {
+      "annual_summary.csv": "370012b27e544cd23e60423710b1beea347a4ac663e07117d9ef84aea56a4b83",
+      "residual_events.csv": "44c5dacec287c9e0a7d443957b9a288798cf112f2996569f94c02a086161632d",
+      "matched_failure_events.csv": "c63c7c64957e8035aa155c0d4c874bfd0109594d8bed40a85928abe1383b2ea6"
+    },
+    "script_sha256": "48e473b5351c88829a9555a2f37859261535aff63397b8b8e4a088088c7e67d8",
+    "output_sha256": {
+      "98_reserve_electrical_progression.png": "39e4a82dd2977bd6a6c2213bed7db05eca886c1ded409126707c92166a51ccf7",
+      "98_reserve_electrical_progression.svg": "a7a9adc6139ae8a6ae2df375d9ca5afcff047a1d80ae558b43c5e852da1d4093",
+      "99_reserve_voltage_lower_tail.png": "79b02f4eed8f0487dd7171d8627e024f103b354b8670fa6df908b9889f512908",
+      "99_reserve_voltage_lower_tail.svg": "f67f70d69984c750cb280c486537b9a1970cd59d9699f64d3600bff25f357658",
+      "100_reserve_event_windows.png": "c5a349f5b44dbfd18e6f4bfe4f166c5e1b84e47d4dee4add0875d0fe6cee0aaa",
+      "100_reserve_event_windows.svg": "76dd287326fc752924881a5139e83a62bdcf99a3a969dda3065528e8d73f9387",
+      "101_reserve_failure_chronology.png": "3171c7029c13b1a8170f918977acd0c8fbc861458879d76753a8e3cbc4f32e3e",
+      "101_reserve_failure_chronology.svg": "06b94a6ebf592855ca9d0098760cc2e9e45b5d60646eb4a006ebaf2db07195d5",
+      "102_reserve_energy_economics.png": "bd0c2338c6c9fed2bb8aa200b774d0d679b7e3481feee166394b7a2b5d23212d",
+      "102_reserve_energy_economics.svg": "238d3fe72627b3597f10db96769725f750943b0c9f530ce6393d68fa923fe44f"
+    }
+  },
+  "archives": [
+    {
+      "stem": "98_reserve_electrical_progression",
+      "sha256": "eaaecf6df24bfade7c76535fb648106be517129910061cf222400ef010ba5595",
+      "bytes": 54534,
+      "commit": "b825b5b8"
+    },
+    {
+      "stem": "99_reserve_voltage_lower_tail",
+      "sha256": "06641ab4783e3fbfe9d179ec0aa2d1c20b09b65010f568cc7eddbd54712bdc21",
+      "bytes": 119611,
+      "commit": "614f1df1"
+    },
+    {
+      "stem": "100_reserve_event_windows",
+      "sha256": "09072d23877384dc9af074d213567693b55891b62be4de71e7764c251b7d3095",
+      "bytes": 237780,
+      "commit": "30efc278"
+    },
+    {
+      "stem": "101_reserve_failure_chronology",
+      "sha256": "223fc31ea977d1e9b5c6d73105042bfc497bc46d6275153e0f78256b6def97da",
+      "bytes": 42919,
+      "commit": "8fb12025"
+    },
+    {
+      "stem": "102_reserve_energy_economics",
+      "sha256": "64d036f78db6dd517a983942dbabf826577c61b55a25aa8d1e8035e7bb23d7b7",
+      "bytes": 93809,
+      "commit": "83a358e2"
+    }
+  ],
+  "readback_hash_checks": 15,
+  "zip_crc_members": 10,
+  "visual_review": "Five PNGs inspected. Curves overlap at identical dispatch; 99 panels have separate y scales; 101 adjacent marks can overlap, use annotated counts and exact event table. 100 shows two distinct selected windows with independently scaled y axes; 102 energy KPIs equal to plotted precision. Readable, no clipping. No rerun.",
+  "new_AC": 0,
+  "new_LP": 0
+}
