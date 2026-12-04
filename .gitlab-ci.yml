@@ -1,4 +1,4 @@
-# WP1-aligned ARCH05a two-hour matched inverter AC injection-loss pilot; no LP.
+# Independent ARCH05a audit and bounded matched timing sensitivity; no LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '73a921e4b69a1c5334fe06720a262115aec9d576'
+      $source = '4aad0a247124e0fba5bba221eecfebd1bfae05c9'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,20 +39,20 @@ stages: [diagnostic]
 
 
 
-arch05a_inverter_loss:
+arch05b_inverter_timing:
   extends: .figure_common
   stage: diagnostic
   dependencies: []
   script:
     - |
       $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch05a_inverter_loss_pilot_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH05a syntax failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch05b_inverter_timing_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH05b syntax failed' }
       & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
       if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch05a_inverter_loss_pilot_v1 --b1 remote-research/integration-b1 --out remote-research/arch05a
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH05a pilot failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch05b_inverter_timing_v1 --b1 remote-research/integration-b1 --audit-out remote-research/arch05a-independent --out remote-research/arch05b
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH05a audit or ARCH05b timing screen failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch05a/]
+    paths: [remote-research/arch05a-independent/, remote-research/arch05b/]
     expire_in: 90 days
