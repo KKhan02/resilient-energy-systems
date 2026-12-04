@@ -1,0 +1,151 @@
+{
+  "status": "ARCH05B_MATCHED_TIMING_SENSITIVITY_COMPLETE",
+  "source_pilot_sha256": "e8ac56173675b357d98e262a2490c2094dac30063bd9a3508b2da32f5804d0ed",
+  "source_stress_sha256": "f6611076acbe32b6b9d47d5b6bb4c9f331bbb32cc1d0b3f82d016c6e7adc865c",
+  "source_stress_audit_sha256": "84b59384c74242b4ec778b957d906abff92502204a7a1b92b07d1724e42e9413",
+  "audit_output_sha256": {
+    "qualified_event_summary.csv": "34483b8cb2fd775b02910b4da6801442224e816c392a88049df6f84296aab84b"
+  },
+  "core_sources": {
+    "case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "case1/core/b_adapter.py": "be6dc7dd95bf53f8ab0b7abeb0cc0074886ecacccbe6e2ea11e72271992dfb53"
+  },
+  "matched_starts": 128,
+  "unique_hours": 210,
+  "event_windows": 1024,
+  "hourly_records": 1680,
+  "source_counts": {
+    "NEW": 816,
+    "PILOT": 16,
+    "ZERO_P_PARENT": 848
+  },
+  "new_AC": 824,
+  "preflight_regressions": 8,
+  "max_preflight_delta": 3.552713678800501e-15,
+  "new_LP": 0,
+  "summary": [
+    {
+      "condition": "REFERENCE",
+      "scenario": "C_INVERTER_LOSS",
+      "windows": 128,
+      "windows_with_failure": 23,
+      "windows_with_new_failure": 21,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9441814875511424,
+      "peak_trafo_pct": 121.16837644969448,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.296019772188899
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H04_LOSS",
+      "windows": 128,
+      "windows_with_failure": 5,
+      "windows_with_new_failure": 5,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.947608709957898,
+      "peak_trafo_pct": 102.40951063303862,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.1501364248992008
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_H28_LOSS",
+      "windows": 128,
+      "windows_with_failure": 3,
+      "windows_with_new_failure": 3,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.950610187064262,
+      "peak_trafo_pct": 102.2741911178399,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.14594928915003
+    },
+    {
+      "condition": "REFERENCE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "windows": 128,
+      "windows_with_failure": 23,
+      "windows_with_new_failure": 23,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9441814875511424,
+      "peak_trafo_pct": 121.16837644969448,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.3131759795150275
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "C_INVERTER_LOSS",
+      "windows": 128,
+      "windows_with_failure": 107,
+      "windows_with_new_failure": 23,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9216696110772846,
+      "peak_trafo_pct": 127.0327081836168,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.2977151180279223
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H04_LOSS",
+      "windows": 128,
+      "windows_with_failure": 100,
+      "windows_with_new_failure": 20,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9250540047403119,
+      "peak_trafo_pct": 107.73683949915875,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.1579426649335949
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_H28_LOSS",
+      "windows": 128,
+      "windows_with_failure": 89,
+      "windows_with_new_failure": 8,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9297034270453888,
+      "peak_trafo_pct": 107.51399683948347,
+      "mean_lost_local_energy_kwh": 1.1282687005652343,
+      "mean_extra_pcc_import_kwh": 1.1507318501539192
+    },
+    {
+      "condition": "SEVERE",
+      "scenario": "K_COMMON_MODE_LOSS",
+      "windows": 128,
+      "windows_with_failure": 107,
+      "windows_with_new_failure": 27,
+      "windows_with_nonconvergence": 0,
+      "min_voltage_pu": 0.9216696110772846,
+      "peak_trafo_pct": 127.0327081836168,
+      "mean_lost_local_energy_kwh": 2.2565374011304686,
+      "mean_extra_pcc_import_kwh": 2.326272991456217
+    }
+  ],
+  "site_loss_contrasts": [
+    {
+      "condition": "REFERENCE",
+      "h04_loss_only_failed": 2,
+      "h28_loss_only_failed": 0,
+      "both_single_loss_failed": 3,
+      "both_single_loss_passed": 123
+    },
+    {
+      "condition": "SEVERE",
+      "h04_loss_only_failed": 13,
+      "h28_loss_only_failed": 2,
+      "both_single_loss_failed": 87,
+      "both_single_loss_passed": 26
+    }
+  ],
+  "limitation": "Selected stress windows, overlapping starts, no annual failure frequency or independent event probability; fixed surviving signed injection, no DC or chronological recovery, no actual ENS or protection proof.",
+  "output_sha256": {
+    "selected_starts.csv": "b0330379e5548287b18ada27feb94c2fffca5aebdb81c1242fb95683dba05342",
+    "unique_hourly_ac.csv": "9037be55d911478a2d21d6b4a91cbb74bf29015201ab47d4bb0f5d38c82b1247",
+    "matched_event_windows.csv": "e7c8392ea1f3bce7a2571c3e6fe8e9fb034cca7e236a1a78234a69aef15d8da2",
+    "summary.csv": "37a1ce76e3d6c382d9c039b9f2cb6543cc8f28e6ff2ee5275984781b5aff259c",
+    "site_loss_contrasts.csv": "f364817cae204c923e3ed8cd0ca71b87413109c2f696e927c5b21cc3bbd53bbe"
+  }
+}
