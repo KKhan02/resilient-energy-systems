@@ -1,4 +1,4 @@
-# Final independent ARCH03f audit and Stage29 figures; zero AC/LP.
+# ARCH04a matched conditional event adequacy and independent WP2 workbook evidence inspection; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '570ef21ac49574b931aa0abc6f960166f3740ca7'
+      $source = 'ee5e7f142353370b27083669226dbeb83ee8e2d4'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -39,17 +39,34 @@ stages: [diagnostic]
 
 
 
-arch03f_independent_audit_and_figures:
+arch04a_conditional_adequacy:
   extends: .figure_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch03f_independent_audit_and_figures_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH03f audit syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch03f_independent_audit_and_figures_v1 --out remote-research/arch03f-independent --figures remote-research/arch03f-figures
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH03f audit or figures failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch04a_conditional_adequacy_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04a syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.arch04a_conditional_adequacy_v1 --out remote-research/arch04a
+      if ($LASTEXITCODE -ne 0) { throw 'ARCH04a conditional event screen failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch03f-independent/, remote-research/arch03f-figures/]
+    paths: [remote-research/arch04a/]
+    expire_in: 90 days
+
+wp2_creg_workbook_evidence:
+  extends: .figure_common
+  stage: diagnostic
+  dependencies: []
+  script:
+    - |
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned WP2 source fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/wp2_creg_workbook_evidence_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 inspection syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.wp2_creg_workbook_evidence_v1 --out remote-research/wp2-evidence
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 source inspection failed; inspect evidence' }
+  artifacts:
+    when: always
+    paths: [remote-research/wp2-evidence/]
     expire_in: 90 days
