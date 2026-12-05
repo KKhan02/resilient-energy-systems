@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "pipeline": 3157629085,
+  "job": 18677580554,
+  "archive_sha256": "34a923a44176bb45b62e0e94da3bb70a205d9c391a2b1e82bc8c4300a2b33afc",
+  "archive_bytes": 56954,
+  "ordered_chunks": 19,
+  "crc_pass": 5,
+  "signed_members": 4,
+  "events": 10,
+  "distinct_timestamps": 8,
+  "probes": 230,
+  "converged": 230,
+  "grid_probes": 220,
+  "grid_feasible": 99,
+  "legacy_rescued": 10,
+  "site_aware_rescued": 10,
+  "replay_rows": 10,
+  "max_reported_replay_delta": 1.7763568394002505e-15,
+  "p_delta": 4.440892098500626e-16,
+  "q_delta": 2.220446049250313e-16,
+  "totals_case_hours": {
+    "baseline": 1.7736910396564498,
+    "legacy": 3.0126746481680198,
+    "nearest": 1.9128000080286556,
+    "minloss": 1.9128000080286556,
+    "legacy_abs_q": 18.796289544611945,
+    "nearest_abs_q": 4.199999999999999
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "annual_claim": false
+}
