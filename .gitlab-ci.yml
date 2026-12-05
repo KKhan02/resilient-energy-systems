@@ -1,4 +1,4 @@
-# C1.2 signed original-head baseline preflight; no LP or Site A branch.
+# C1a approved matched Site A diagnostic; no LP or annual campaign.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -10,7 +10,7 @@ stages: [diagnostic]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 45m
+  timeout: 90m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '26cf4c89b79ee8fad8499093bea31ea254739fb2'
+      $source = '39386ed6498fcfde1209782ab0a9abbf9c75acf1'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,17 +36,17 @@ stages: [diagnostic]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-c1_head_baseline_preflight:
+c1a_matched_site_screen:
   extends: .c1_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1_head_baseline_preflight_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_matched_site_screen_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'C1 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1_head_baseline_preflight_v1
-      if ($LASTEXITCODE -ne 0) { throw 'C1 baseline failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_matched_site_screen_v1
+      if ($LASTEXITCODE -ne 0) { throw 'C1a screen failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1-head-preflight/]
+    paths: [remote-research/c1a-matched-screen/]
     expire_in: 90 days
