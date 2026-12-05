@@ -1,0 +1,108 @@
+{
+  "status": "COMPACT_PASS_RAW_PENDING",
+  "pipeline": 3157669855,
+  "events": 883,
+  "reported_probes": 24015,
+  "new_AC": 0,
+  "new_LP": 0,
+  "reports": [
+    {
+      "label": "PF98_L10",
+      "job": 18677784588,
+      "raw_artifact_size": 3393732,
+      "compact_sha256": "cbb93ad644f7972297f173f70bfe42288573441f9b64f44904b9532f65a88235",
+      "compact_bytes": 75538,
+      "ordered_chunks": 26,
+      "crc_pass": 4,
+      "signed_compact_members": 3,
+      "events": 518,
+      "probes": 13824,
+      "groups": {
+        "1.3": {
+          "n": 66,
+          "probes": 1767,
+          "zero_feasible": 64,
+          "ceiling_feasible": 0,
+          "lower_min": 0,
+          "lower_max": 0.1829682848394827,
+          "upper_min": 3.021434699239073,
+          "upper_max": 3.475424176392514,
+          "adjustment_sum": 7.787348474561359,
+          "adjustment_max": 0.3860004430074859,
+          "selected_loss": 13.028477806767173,
+          "original_loss": 13.801533057580723,
+          "selected_vmax": 1.050000826529642,
+          "max_bracket": 0.0009860381881958702
+        },
+        "1.6": {
+          "n": 452,
+          "probes": 12057,
+          "zero_feasible": 450,
+          "ceiling_feasible": 0,
+          "lower_min": 0,
+          "lower_max": 0.1829682848394827,
+          "upper_min": 2.486616849813182,
+          "upper_max": 3.091969366675726,
+          "adjustment_sum": 83.31973195873175,
+          "adjustment_max": 0.7694552527242742,
+          "selected_loss": 77.89385106908878,
+          "original_loss": 86.36423119615982,
+          "selected_vmax": 1.0500009758311044,
+          "max_bracket": 0.00099860545311925
+        }
+      },
+      "raw_probe_sha256": "d898b7b2418e0d4bc35aca2d1ee908b9336c99ba0490641d49d4661387a44260",
+      "raw_replay_sha256": "38b53dd3649c860d531f1f9f384a2adfaa12847013687830d331dc4fc48d5f24",
+      "raw_independent_audit": false
+    },
+    {
+      "label": "PF95_L16",
+      "job": 18677784589,
+      "raw_artifact_size": 2501895,
+      "compact_sha256": "4ec632318d1fe4b3999b2f3471b578272f649be7224107ff85184ecb44de98b4",
+      "compact_bytes": 55068,
+      "ordered_chunks": 19,
+      "crc_pass": 4,
+      "signed_compact_members": 3,
+      "events": 365,
+      "probes": 10191,
+      "groups": {
+        "1.3": {
+          "n": 33,
+          "probes": 1031,
+          "zero_feasible": 17,
+          "ceiling_feasible": 0,
+          "lower_min": 0,
+          "lower_max": 1.0919702956909552,
+          "upper_min": 3.1437591342460305,
+          "upper_max": 3.5872469022808824,
+          "adjustment_sum": 3.120872823435989,
+          "adjustment_max": 0.27417771711911776,
+          "selected_loss": 7.582880844705787,
+          "original_loss": 7.902484698539955,
+          "selected_vmax": 1.0500008784422665,
+          "max_bracket": 0.0009732355576570484
+        },
+        "1.6": {
+          "n": 332,
+          "probes": 9160,
+          "zero_feasible": 306,
+          "ceiling_feasible": 0,
+          "lower_min": 0,
+          "lower_max": 1.0968364734792393,
+          "upper_min": 2.601388410547248,
+          "upper_max": 3.192212629114379,
+          "adjustment_sum": 54.7893949971157,
+          "adjustment_max": 0.6692119902856213,
+          "selected_loss": 64.716528675197,
+          "original_loss": 70.4388911870776,
+          "selected_vmax": 1.0500008608473768,
+          "max_bracket": 0.0009940961081973398
+        }
+      },
+      "raw_probe_sha256": "25fc454ee1071e8a2ef877126bc6b844db721dfb294384aa7042eab538588e86",
+      "raw_replay_sha256": "9d6b9a82a79cfe60b22e2b67e8b7ed4c44db54d66ff83a1639974fcd36b30253",
+      "raw_independent_audit": false
+    }
+  ]
+}
