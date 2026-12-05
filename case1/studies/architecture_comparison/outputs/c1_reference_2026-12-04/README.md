@@ -6,3 +6,5 @@ Original artifact authenticated in conversation sandbox; connector has no local-
 
 ## C1 remaining gate
 Authenticated 27-panel/5-module A1 corrected head trajectory; reference/severe 8760/8760 converge and pass; Vmin .958266/.950039, peak transformer76.6248/79.6989%, losses397.2245/437.0348kWh. Annual imports3275.146kWh, curtailment1409.043kWh, zero export/ENS. Exact hourly P and source import match; Q-off night. Preserve stored reference P/Q separately from local control. Next runtime graph identity and matched baseline preflight; new C1 branch conductor/route needs review before solve. C1a original endpoint separate from C1b proposed extension; C2 conditional. No main/frozen inputs changed.
+
+5 Dec publication closed: [original ZIP commit](https://gitlab.com/KKhan02/resilient-energy-systems/-/commit/0baacd6e5ddfe2e692d240c185bf2356f82460fe), exact repository SHA and length verified via GitLab metadata. The older binary-pending status is superseded. No need for further local commands.
