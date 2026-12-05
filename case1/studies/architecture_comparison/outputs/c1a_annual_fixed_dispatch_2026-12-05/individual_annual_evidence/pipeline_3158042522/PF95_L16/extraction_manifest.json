@@ -1,0 +1,24 @@
+{
+  "files": {
+    "AAC_1_0_R16_8760.csv": {
+      "bytes": 5575177,
+      "sha256": "5cb9532221a70cbae2c99e5ffdc3db6504d1d05bfc5901094cb96a9567ab7a27"
+    },
+    "AAC_2_R16_8760.csv": {
+      "bytes": 5570256,
+      "sha256": "81b7e5f56a621b341c72a340144f199e994d1783a7271be039b9c0f47437d604"
+    },
+    "receipt.json": {
+      "bytes": 2014,
+      "sha256": "f09b72950c403de68d10c5dcf37befe66a649ad25be00db2b6932e2263a9f93b"
+    }
+  },
+  "label": "PF95_L16",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3158042522",
+  "schema": "signed_archive_extraction_v1",
+  "source_archive_path": "case1/studies/architecture_comparison/outputs/c1a_annual_fixed_dispatch_2026-12-05/PF95_L16/ORIGINAL_JOB_18676015840_ARTIFACTS.zip",
+  "source_archive_sha256": "f61b7edda333edb47213a9fd0cd8ff491a53fd2005ec475631f6973bbc66c3b3",
+  "source_job_id": 18676015840
+}

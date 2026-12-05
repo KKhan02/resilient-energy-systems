@@ -1,0 +1,38 @@
+{
+  "status": "C1A3_ANNUAL_FIXED_DISPATCH_COMPLETE",
+  "label": "PF95_L16",
+  "configurations": 7,
+  "annual_case_hours": 61320,
+  "converged": 61320,
+  "full_lv_pass": 60953,
+  "source_regressions": 70,
+  "new_LP": 0,
+  "mode": "FIXED_HEAD_Q",
+  "source_sha256": "61d19e24c582cacceb0defe8fff31024811ce4733de6a16b311bbc015e26b7d8",
+  "preflight_sha256": "8acc4bda895777a1ac542238b196e0bb255391c46f9787e763bbf83882b4c781",
+  "sample_sha256": "b03e253a29800cb23529efafaeda09d16201fc7deb40c232057b1e66e0980bc7",
+  "diagnosis_sha256": "e5f32c0d1485eba39bf83fae6d19d60eb74d73213d7ce5c505ae21de10edce17",
+  "output_sha256": {
+    "AAC_1_0_R10_8760.csv": "4067c75312ac00be693e079b83b1596e0379cbe48c7de993e0fa30e3a8366781",
+    "AAC_1_0_R16_8760.csv": "5cb9532221a70cbae2c99e5ffdc3db6504d1d05bfc5901094cb96a9567ab7a27",
+    "AAC_2_R10_8760.csv": "50d78d10a6a378c64921bfe3667f0d704090579204e604f3665ef61d82713e7a",
+    "AAC_2_R16_8760.csv": "81b7e5f56a621b341c72a340144f199e994d1783a7271be039b9c0f47437d604",
+    "AAC_4_R10_8760.csv": "796bbbcbddd360dbb25ca3c3ebfcb0020ae52ab95faccadd957d1d479cd20ddb",
+    "AAC_4_R13_8760.csv": "8e0cf0a8fae5d4d4eed6dc0652211043f5579260752490f67a7afa68625ecc67",
+    "AAC_4_R16_8760.csv": "4c1ddfc70d056fdf4852e650c42e1b2e9ec27b447d88ea48c5d415daf471c634",
+    "extrema_failure_examples.csv": "aef0fb520cc3468fb7602b19b9efc0acf7c028e4b89be96bc6d2d59b553bc886",
+    "sample_regressions.csv": "6049eb908f83484af9eb97cdd33622df659d3b43b91733fee1a79c62d42a8654",
+    "source_signatures.json": "9a91496ec932a329e27ca30671fb7ed12f0c59cd01cd9dc03ef5fa300790687a",
+    "summary.csv": "40488583a2341acc02a22ebd10edd824f84e933364b02695a54248395958fd74"
+  },
+  "annual_files": [
+    "AAC_1_0_R10_8760.csv",
+    "AAC_1_0_R16_8760.csv",
+    "AAC_2_R10_8760.csv",
+    "AAC_2_R16_8760.csv",
+    "AAC_4_R10_8760.csv",
+    "AAC_4_R13_8760.csv",
+    "AAC_4_R16_8760.csv"
+  ],
+  "note": "full annual CSV artifacts retained; compact trace ZIP excludes large annual CSVs"
+}
