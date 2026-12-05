@@ -1,0 +1,181 @@
+{
+  "status": "C1A3_RAW_ANNUAL_AUDIT_PASS",
+  "annual_rows": 122640,
+  "failed_rows": 893,
+  "jobs": [
+    {
+      "job_id": 18676015839,
+      "label": "PF98_L10",
+      "artifact_bytes": 14670761,
+      "artifact_sha256": "052f573d96b440aedeb70cf51bc0f464c56da7f1f98354816ef4227c5a90e053",
+      "signed_members": 11,
+      "annual_rows": 61320,
+      "configurations": [
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 1/0",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 1/0",
+          "new_route_factor": 1.6,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 2",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 2",
+          "new_route_factor": 1.6,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.3,
+          "failures": 66,
+          "night": 66,
+          "day": 0,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF98_L10",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.6,
+          "failures": 460,
+          "night": 452,
+          "day": 8,
+          "max_balance_kw": 1.81197784132614e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        }
+      ]
+    },
+    {
+      "job_id": 18676015840,
+      "label": "PF95_L16",
+      "artifact_bytes": 14681565,
+      "artifact_sha256": "f61b7edda333edb47213a9fd0cd8ff491a53fd2005ec475631f6973bbc66c3b3",
+      "signed_members": 11,
+      "annual_rows": 61320,
+      "configurations": [
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 1/0",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 1/0",
+          "new_route_factor": 1.6,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 2",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 2",
+          "new_route_factor": 1.6,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.0,
+          "failures": 0,
+          "night": 0,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.3,
+          "failures": 33,
+          "night": 33,
+          "day": 0,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        },
+        {
+          "label": "PF95_L16",
+          "conductor": "AAC 4",
+          "new_route_factor": 1.6,
+          "failures": 334,
+          "night": 332,
+          "day": 2,
+          "max_balance_kw": 1.9687536512158488e-05,
+          "max_frozen_source_delta": 4.999822778017915e-11,
+          "max_sample_delta": 0.0
+        }
+      ]
+    }
+  ]
+}
