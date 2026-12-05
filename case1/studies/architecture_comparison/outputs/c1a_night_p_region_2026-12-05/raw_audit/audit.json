@@ -1,0 +1,39 @@
+{
+  "status": "C1A5_RAW_AUDIT_PASS",
+  "events": 883,
+  "probes": 24015,
+  "replays": 883,
+  "zero_output_infeasible": 46,
+  "new_AC": 0,
+  "new_LP": 0,
+  "jobs": [
+    {
+      "label": "PF98_L10",
+      "job_id": 18677784588,
+      "artifact_bytes": 3393732,
+      "artifact_sha256": "67c5fbbf8b26c1853d07e262e27cad1624cd8540b3606346f679e5dacb594edd",
+      "signed_members": 5,
+      "events": 518,
+      "probes": 13824,
+      "replays": 518,
+      "zero_output_infeasible": 4,
+      "max_replay_delta": 0.0,
+      "max_active_balance_kw": 1.6932619135268112e-05,
+      "max_bracket_kw": 0.00099860545311925
+    },
+    {
+      "label": "PF95_L16",
+      "job_id": 18677784589,
+      "artifact_bytes": 2501895,
+      "artifact_sha256": "6c934549a1dc5da2f986b8e79ab716a33950598b09801e9eb570c636064e6e38",
+      "signed_members": 5,
+      "events": 365,
+      "probes": 10191,
+      "replays": 365,
+      "zero_output_infeasible": 42,
+      "max_replay_delta": 0.0,
+      "max_active_balance_kw": 1.0357469623301085e-05,
+      "max_bracket_kw": 0.0009940961081973398
+    }
+  ]
+}
