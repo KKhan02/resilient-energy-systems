@@ -1,4 +1,4 @@
-# Synthetic same-pipeline publication qualification; no research computation.
+# Signed historical annual CSV publication qualification; no new AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -10,7 +10,7 @@ stages: [produce, publish]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 15m
+  timeout: 30m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '06e2ce172900c8e70e6ec1f57a37e97df609c440'
+      $source = 'a20ae5a47913fa02e2d56242a7fa0ce50b835ddf'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,39 +37,41 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-publication_probe_reference:
+publication_annual_reference:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_publication_probe_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Publication probe syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 reference
-      if ($LASTEXITCODE -ne 0) { throw 'Reference producer failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Signed publication syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 extract --label PF98_L10
+      if ($LASTEXITCODE -ne 0) { throw 'Signed original extraction failed' }
   artifacts:
     when: always
-    paths: [remote-research/publication-probe/reference/]
+    paths: [remote-research/publication-annual-archive/PF98_L10/]
     expire_in: 90 days
 
-publication_probe_severe:
+publication_annual_severe:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 severe
-      if ($LASTEXITCODE -ne 0) { throw 'Severe producer failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Signed publication syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 extract --label PF95_L16
+      if ($LASTEXITCODE -ne 0) { throw 'Signed original extraction failed' }
   artifacts:
     when: always
-    paths: [remote-research/publication-probe/severe/]
+    paths: [remote-research/publication-annual-archive/PF95_L16/]
     expire_in: 90 days
 
-publication_probe_commit:
+publication_annual_commit:
   extends: .c1_common
   stage: publish
-  dependencies: [publication_probe_reference, publication_probe_severe]
+  dependencies: [publication_annual_reference, publication_annual_severe]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 publish
-      if ($LASTEXITCODE -ne 0) { throw 'Repository publication failed; do not retry unchanged' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-archive
+      if ($LASTEXITCODE -ne 0) { throw 'Signed result publication failed; inspect evidence' }
