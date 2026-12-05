@@ -1,0 +1,17 @@
+{
+  "files": {
+    "ac.csv": {
+      "bytes": 30,
+      "sha256": "6f231fd52c99b7803dc198496b66bcf22aa4557f796979c2c1ddd170fea8c3a3"
+    },
+    "receipt.json": {
+      "bytes": 52,
+      "sha256": "57742313d94e59aef151067c0de6745fc469a86a648e7a1a1c073f5df805a478"
+    }
+  },
+  "label": "severe",
+  "pipeline_id": "3157996712",
+  "project_id": "88036556",
+  "schema": "publication_probe_v1",
+  "source_commit": "3b96ac41e141b9095fe33ad8221e2e45124fc562"
+}

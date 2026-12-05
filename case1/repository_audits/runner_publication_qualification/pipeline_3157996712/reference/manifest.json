@@ -1,0 +1,17 @@
+{
+  "files": {
+    "energy.csv": {
+      "bytes": 33,
+      "sha256": "0f6036346ba202d384913aee00c9b2c311bd49aee6ffb8334426634366d1e6f5"
+    },
+    "receipt.json": {
+      "bytes": 55,
+      "sha256": "0ecfe73484b2a6d2260309aadff92157bb1bb72b3514df982d6d5aed855f734b"
+    }
+  },
+  "label": "reference",
+  "pipeline_id": "3157996712",
+  "project_id": "88036556",
+  "schema": "publication_probe_v1",
+  "source_commit": "3b96ac41e141b9095fe33ad8221e2e45124fc562"
+}
