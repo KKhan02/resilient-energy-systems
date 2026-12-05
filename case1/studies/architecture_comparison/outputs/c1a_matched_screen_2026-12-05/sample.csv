@@ -1,0 +1,11 @@
+timestamp,reasons
+2025-01-01 00:00:00,PF98_L10:night_control;PF95_L16:night_control;PF98_L10:min_Q;PF95_L16:min_Q
+2025-01-01 06:00:00,PF98_L10:day_control;PF95_L16:day_control
+2025-08-16 03:00:00,min_demand
+2025-08-16 08:00:00,PF98_L10:max_v_pu_idxmax;PF95_L16:max_v_pu_idxmax
+2025-09-04 12:00:00,peak_PV
+2025-09-24 20:00:00,PF98_L10:max_line_pct_idxmax;peak_load;peak_inverter;PF95_L16:max_line_pct_idxmax;peak_load;peak_inverter;peak_night_P;peak_demand
+2025-10-08 19:00:00,PF98_L10:min_v_pu_idxmin;max_trafo_pct_idxmax;loss_kw_idxmax;PF95_L16:max_trafo_pct_idxmax;loss_kw_idxmax
+2025-11-16 20:00:00,PF95_L16:min_v_pu_idxmin
+2025-11-18 17:00:00,peak_day_P
+2025-11-27 17:00:00,PF98_L10:peak_abs_Q;PF95_L16:peak_abs_Q;PF98_L10:max_Q;PF95_L16:max_Q
