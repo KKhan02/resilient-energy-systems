@@ -1,0 +1,212 @@
+"""Registered signed-result publication, preserving exact repository blob bytes.
+Archive mode qualifies realistic full-year files without new power-flow or LP solves.
+C1a.6 mode accepts same-pipeline producer files only; not a legacy artifact downloader.
+"""
+from __future__ import annotations
+import argparse, base64, csv, datetime as dt, io, json, os, re, subprocess, tempfile, zipfile
+from pathlib import Path
+from case1.workflows.runner_publication_probe_v1 import ROOT, PROJECT, RUNNER, EXECUTION, DESTINATION, URL, MAX_FILE_BYTES, MAX_BATCH_BYTES, require, sha, canonical, gate
+LABELS = ("PF98_L10", "PF95_L16")
+BASE = "case1/studies/architecture_comparison/outputs/"
+ANNUAL = BASE + "c1a_annual_fixed_dispatch_2026-12-05/"
+ARCHIVES = {
+    "PF98_L10": (18676015839, "052f573d96b440aedeb70cf51bc0f464c56da7f1f98354816ef4227c5a90e053"),
+    "PF95_L16": (18676015840, "f61b7edda333edb47213a9fd0cd8ff491a53fd2005ec475631f6973bbc66c3b3"),
+}
+SELECTED = ("AAC_1_0_R16_8760.csv", "AAC_2_R16_8760.csv")
+C1A6_NAMES = tuple(sorted(("summary.csv", "summary.json", "source_signatures.json") + tuple(
+    "AAC_4_R" + r + "_" + suffix + ".csv"
+    for r in ("13", "16") for suffix in ("energy", "ac", "targets", "failures"))))
+CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
+
+def destination(mode, pipeline):
+    require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+    if mode == "archive":
+        return ANNUAL + "individual_annual_evidence/pipeline_" + pipeline + "/"
+    require(mode == "c1a6", "Unknown publication mode")
+    return BASE + "c1a_chronological_redispatch_2026-12-05/individual_results/pipeline_" + pipeline + "/"
+
+def folder_for(mode, label):
+    require(label in LABELS, "Unknown label")
+    if mode == "archive":
+        return ROOT / "remote-research" / "publication-annual-archive" / label
+    require(mode == "c1a6", "Unknown mode")
+    return ROOT / "remote-research" / ("c1a-redispatch-" + label)
+
+def allowed_paths(mode, prefix):
+    names = SELECTED + ("receipt.json", "extraction_manifest.json") if mode == "archive" else C1A6_NAMES + ("receipt.json",)
+    return {prefix + label + "/" + name for label in LABELS for name in names} | {prefix + "publication_manifest.json"}
+
+def git_blob(path):
+    return subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT, stderr=subprocess.DEVNULL)
+
+def exact_year(data, field):
+    rr = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""))
+    require(rr.fieldnames is not None and field in rr.fieldnames, "Chronology field")
+    require([r[field] for r in rr] == CLOCK, "Annual chronology")
+
+def read_archive(label):
+    job, digest = ARCHIVES[label]
+    path = ANNUAL + label + "/ORIGINAL_JOB_" + str(job) + "_ARTIFACTS.zip"
+    data = git_blob(path)
+    require(sha(data) == digest, "Historical archive SHA")
+    pre = "remote-research/c1a-annual-" + label + "/"
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = [k for k in z.namelist() if not k.endswith("/")]
+        require(len(names) == len(set(names)) and z.testzip() is None, "Original archive CRC/members")
+        rb = z.read(pre + "receipt.json")
+        rec = json.loads(rb)
+        require(rec["label"] == label and rec["annual_case_hours"] == rec["converged"] == 61320, "Historical receipt")
+        require(set(names) == {pre + n for n in set(rec["output_sha256"]) | {"receipt.json"}}, "Signed archive membership")
+        for name, digest0 in rec["output_sha256"].items():
+            require(sha(z.read(pre + name)) == digest0, "Historical signed member " + name)
+        files = {name: z.read(pre + name) for name in SELECTED}
+        for data0 in files.values():
+            exact_year(data0, "timestamp")
+        files["receipt.json"] = rb
+    files["extraction_manifest.json"] = canonical({
+        "schema": "signed_archive_extraction_v1", "source_job_id": job, "source_archive_sha256": digest,
+        "source_archive_path": path, "label": label, "pipeline_id": gate(),
+        "files": {name: {"bytes": len(data0), "sha256": sha(data0)} for name,data0 in sorted(files.items())},
+        "new_AC": 0, "new_LP": 0})
+    return files
+
+def produce_archive(label):
+    files = read_archive(label)
+    folder = folder_for("archive", label)
+    folder.mkdir(parents=True, exist_ok=False)
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+    print("ANNUAL_EXTRACTION_PASS " + label + " " + json.dumps({n:{"bytes":len(b),"sha256":sha(b)} for n,b in files.items()}),flush=True)
+
+def read_folder(folder, names):
+    require(folder.is_dir() and not folder.is_symlink(), "Invalid producer folder")
+    require({p.name for p in folder.iterdir()} == set(names), "Exact producer membership")
+    files = {}
+    for name in sorted(names):
+        p = folder / name
+        require(p.is_file() and not p.is_symlink() and p.stat().st_size <= MAX_FILE_BYTES, "Invalid producer path/size")
+        files[name] = p.read_bytes()
+    return files
+
+def collect(mode, pipeline):
+    prefix = destination(mode,pipeline)
+    result = {}
+    for label in LABELS:
+        if mode == "archive":
+            expected = read_archive(label)
+            files = read_folder(folder_for(mode,label),expected)
+            require(files == expected, "Artifact transfer byte mismatch")
+        else:
+            files = read_folder(folder_for(mode,label),C1A6_NAMES+("receipt.json",))
+            rec = json.loads(files["receipt.json"])
+            require(rec["label"] == label and rec["status"] == "C1A6_CHRONOLOGICAL_COMPLETE" and rec["configurations"] == 2, "Producer receipt")
+            require(set(rec["output_sha256"]) == set(C1A6_NAMES), "Signed member coverage")
+            for n,d in rec["output_sha256"].items():
+                require(sha(files[n]) == d, "Signed output " + n)
+            for n in C1A6_NAMES:
+                if n.endswith("_energy.csv"):
+                    exact_year(files[n],"timestamp_lst")
+                if n.endswith("_ac.csv"):
+                    exact_year(files[n],"timestamp")
+            require(rec["new_AC"] == 17520 and rec["new_LP"] == 2, "Expected producer scope")
+            # Electrical failures are retained, not used as a publication rejection criterion.
+        result.update({prefix + label + "/" + name:data for name,data in files.items()})
+    result[prefix+"publication_manifest.json"] = canonical({
+        "schema":"registered_signed_publication_v1", "mode":mode, "pipeline_id":pipeline,
+        "execution_commit":os.environ["CI_COMMIT_SHA"], "destination":DESTINATION,
+        "new_AC":0,"new_LP":0,
+        "files":{name:{"bytes":len(data),"sha256":sha(data)} for name,data in sorted(result.items())}})
+    return prefix,result
+
+def publish_exact(mode, prefix, files, pipeline):
+    require(pipeline == gate(), "Pipeline identity")
+    expected = destination(mode, pipeline)
+    require(prefix == expected, "Unapproved publication root")
+    require(set(files) == allowed_paths(mode, prefix), "Exact registered file set")
+    for name, data in files.items():
+        require(name.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9_./-]+", name) is not None
+                and all(part not in ("", ".", "..") for part in name.split("/")), "Unsafe path")
+        require(len(data) <= MAX_FILE_BYTES, "File size limit")
+    require(sum(map(len, files.values())) <= MAX_BATCH_BYTES, "Batch size limit")
+    token = os.environ.get("CI_JOB_TOKEN", "")
+    require(bool(token), "CI_JOB_TOKEN unavailable")
+    auth = base64.b64encode(("gitlab-ci-token:" + token).encode()).decode("ascii")
+    env = os.environ.copy()
+    # Do not expose authentication on a command line, in a remote URL, or in a trace.
+    for key in list(env):
+        if key.startswith(("GIT_TRACE", "GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")) or key in (
+            "GIT_CURL_VERBOSE", "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS", "GIT_INDEX_FILE",
+            "GIT_ASKPASS", "SSH_ASKPASS"):
+            env.pop(key, None)
+    env.update({"GIT_CONFIG_COUNT": "4",
+                "GIT_CONFIG_KEY_0": "http.https://gitlab.com/.extraHeader",
+                "GIT_CONFIG_VALUE_0": "Authorization: Basic " + auth,
+                "GIT_CONFIG_KEY_1": "credential.helper", "GIT_CONFIG_VALUE_1": "",
+                "GIT_CONFIG_KEY_2": "http.followRedirects", "GIT_CONFIG_VALUE_2": "false",
+                "GIT_CONFIG_KEY_3": "core.longpaths", "GIT_CONFIG_VALUE_3": "true",
+                "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never",
+                "GIT_AUTHOR_NAME": "SEEDExchange Research Runner",
+                "GIT_AUTHOR_EMAIL": "research-runner@users.noreply.gitlab.com",
+                "GIT_COMMITTER_NAME": "SEEDExchange Research Runner",
+                "GIT_COMMITTER_EMAIL": "research-runner@users.noreply.gitlab.com"})
+    def git(args, data=None, index=None, acceptable=(0,)):
+        current = env.copy()
+        if index is not None:
+            current["GIT_INDEX_FILE"] = str(index)
+        p = subprocess.run(["git", *args], cwd=ROOT, env=current, input=data,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if p.returncode not in acceptable:
+            # Do not print raw Git stderr; even exceptional credential messages stay private.
+            print("GIT_OPERATION_FAILED " + args[0] + " exit=" + str(p.returncode), flush=True)
+            raise RuntimeError("Git operation failed: " + args[0])
+        return p.stdout, p.returncode
+
+    git(["fetch", "--no-tags", "--depth=1", URL, DESTINATION])
+    parent = git(["rev-parse", "FETCH_HEAD"])[0].decode().strip()
+    require(re.fullmatch(r"[0-9a-f]{40,64}", parent) is not None, "Invalid destination commit")
+    # The target branch must already exist and must be unchanged at push time.
+    require(git(["ls-remote", "--refs", URL, DESTINATION])[0].decode().strip().split("\t") == [parent, DESTINATION],
+            "Destination changed during fetch")
+    with tempfile.TemporaryDirectory(prefix="seed-publish-") as td:
+        index = Path(td) / "index"
+        git(["read-tree", parent], index=index)
+        for path, data in sorted(files.items()):
+            # Never overwrite previously published evidence, even if a rerun is attempted.
+            require(git(["ls-tree", "-z", parent, "--", path])[0] == b"", "Destination already exists: " + path)
+            oid = git(["hash-object", "-w", "--stdin", "--no-filters"], data=data)[0].decode().strip()
+            require(re.fullmatch(r"[0-9a-f]{40,64}", oid) is not None, "Invalid blob ID")
+            git(["update-index", "--add", "--cacheinfo", "100644," + oid + "," + path], index=index)
+            require(git(["show", ":" + path], index=index)[0] == data, "Staged byte mismatch")
+        tree = git(["write-tree"], index=index)[0].decode().strip()
+        commit = git(["commit-tree", tree, "-p", parent, "-m",
+                      "[ci skip] Publish signed " + mode + " pipeline " + pipeline])[0].decode().strip()
+        changed = git(["diff-tree", "--no-commit-id", "--name-only", "-r", "-z", parent, commit])[0]
+        require(set(changed.decode().rstrip("\0").split("\0")) == set(files), "Commit path scope")
+        for path, data in files.items():
+            require(git(["show", commit + ":" + path])[0] == data, "Commit blob mismatch")
+        git(["push", URL, commit + ":" + DESTINATION])
+        actual = git(["ls-remote", "--refs", URL, DESTINATION])[0].decode().strip().split("\t")
+        require(actual == [commit, DESTINATION], "Remote commit readback mismatch")
+    print("PUBLICATION_PASS " + json.dumps({"pipeline_id": pipeline, "parent": parent,
+          "commit": commit, "destination": DESTINATION, "files": len(files),
+          "bytes": sum(map(len, files.values())), "manifest_sha256": sha(files[prefix + "publication_manifest.json"]),
+          "new_AC": 0, "new_LP": 0}, sort_keys=True), flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6"])
+    parser.add_argument("--label",choices=LABELS)
+    args=parser.parse_args()
+    pipeline=gate()
+    if args.command=="extract":
+        require(args.label in LABELS,"Extraction label")
+        produce_archive(args.label)
+    else:
+        require(args.label is None,"Unexpected label")
+        mode="archive" if args.command=="publish-archive" else "c1a6"
+        prefix,files=collect(mode,pipeline)
+        publish_exact(mode,prefix,files,pipeline)
+if __name__=="__main__":
+    main()
