@@ -1,0 +1,54 @@
+{
+  "status": "UPLOAD_RAW_NUMERICAL_PASS_REPOSITORY_ANNUAL_SOURCE_REPLAY_PENDING",
+  "reports": [
+    {
+      "label": "PF98_L10",
+      "artifact_sha256": "67c5fbbf8b26c1853d07e262e27cad1624cd8540b3606346f679e5dacb594edd",
+      "artifact_bytes": 3393732,
+      "signed_members": 5,
+      "events": 518,
+      "probes": 13824,
+      "replays": 518,
+      "feasible_probes": 5554,
+      "zero_output_infeasible": 4,
+      "zero_failure_types": {
+        "undervoltage": 4,
+        "thermal": 0,
+        "export": 0,
+        "overvoltage": 0
+      },
+      "selected_above_nominal_105": 22,
+      "max_active_balance_kw": 0.000016932619135268112,
+      "max_bracket_kw": 0.00099860545311925,
+      "max_reported_source_replay_delta": 3.552713678800501e-15,
+      "max_p_command_delta_kw": 4.440892098500626e-16,
+      "max_q_command_delta_kvar": 0
+    },
+    {
+      "label": "PF95_L16",
+      "artifact_sha256": "6c934549a1dc5da2f986b8e79ab716a33950598b09801e9eb570c636064e6e38",
+      "artifact_bytes": 2501895,
+      "signed_members": 5,
+      "events": 365,
+      "probes": 10191,
+      "replays": 365,
+      "feasible_probes": 4287,
+      "zero_output_infeasible": 42,
+      "zero_failure_types": {
+        "undervoltage": 42,
+        "thermal": 0,
+        "export": 0,
+        "overvoltage": 0
+      },
+      "selected_above_nominal_105": 18,
+      "max_active_balance_kw": 0.000010357469623301085,
+      "max_bracket_kw": 0.0009940961081973398,
+      "max_reported_source_replay_delta": 3.552713678800501e-15,
+      "max_p_command_delta_kw": 4.440892098500626e-16,
+      "max_q_command_delta_kvar": 0
+    }
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "limitation": "Direct signed annual source comparison and exact repository publication remain pending; compact evidence and queue previously independently verified."
+}
