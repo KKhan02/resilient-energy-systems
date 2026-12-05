@@ -1,11 +1,11 @@
-# Independent ARCH05b stored audit and Stage31 figure generation; zero AC/LP.
+# C1.2 signed original-head baseline preflight; no LP or Site A branch.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [diagnostic]
-.figure_common:
+.c1_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
   interruptible: false
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'bca3303e633686719f8fbdd22c69b73ebe16d490'
+      $source = '26cf4c89b79ee8fad8499093bea31ea254739fb2'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -34,22 +34,19 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      $walk = 'case1/professor_walkthrough/28_Architecture_Annual_Comparison'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-
-
-arch05b_independent_audit_and_figures:
-  extends: .figure_common
+c1_head_baseline_preflight:
+  extends: .c1_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/arch05b_independent_audit_and_figures_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH05b audit syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.arch05b_independent_audit_and_figures_v1 --out remote-research/arch05b-independent --figures remote-research/arch05b-figures
-      if ($LASTEXITCODE -ne 0) { throw 'ARCH05b audit or figures failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1_head_baseline_preflight_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1 syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1_head_baseline_preflight_v1
+      if ($LASTEXITCODE -ne 0) { throw 'C1 baseline failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/arch05b-independent/, remote-research/arch05b-figures/]
+    paths: [remote-research/c1-head-preflight/]
     expire_in: 90 days
