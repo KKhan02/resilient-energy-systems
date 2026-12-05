@@ -1,4 +1,4 @@
-# C1a.4 exact annual daytime failures, full-LV Q grid; no LP.
+# C1a.5 signed annual nighttime failures, sampled full-LV P regions; no LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '1677d8411bfbf4e230bf8534a5b1a8be26714853'
+      $source = '16be0d706082a51066662f1175c32e9a14f0f267'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,17 +36,34 @@ stages: [diagnostic]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-c1a_day_q_correction:
+
+c1a_night_pf98_l10:
   extends: .c1_common
   stage: diagnostic
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_day_q_correction_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.4 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_day_q_correction_v1
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.4 diagnosis failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_night_p_region_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1a.5 syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_night_p_region_v1 --label PF98_L10
+      if ($LASTEXITCODE -ne 0) { throw 'C1a.5 diagnosis failed; inspect evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1a-day-q/]
+    paths: [remote-research/c1a-night-p-PF98_L10/]
+    expire_in: 90 days
+
+
+c1a_night_pf95_l16:
+  extends: .c1_common
+  stage: diagnostic
+  dependencies: []
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_night_p_region_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1a.5 syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_night_p_region_v1 --label PF95_L16
+      if ($LASTEXITCODE -ne 0) { throw 'C1a.5 diagnosis failed; inspect evidence' }
+  artifacts:
+    when: always
+    paths: [remote-research/c1a-night-p-PF95_L16/]
     expire_in: 90 days
