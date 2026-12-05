@@ -35,10 +35,11 @@ def main():
     import pandapower as pp
     sys.path.insert(0,str(ROOT/"case1/studies/SEEDExchange_StudyA_PVBESS_v1"))
     import study_a_pvbess as st
+    # Initialize the signed legacy module context before importing its network helpers.
+    m,v6,mapping,profiles=st.secure_context(ROOT,ROOT/st.MANIFEST_REL)
     from run_epm_validation import build_net,LV_V_KV
     from epm_topology import conductor_params
     from hil_voltvar import HILParams,capability_kvar
-    m,v6,mapping,profiles=st.secure_context(ROOT,ROOT/st.MANIFEST_REL)
     ids,trace=st.source_trace(m,mapping,profiles,"A1","94022")
     c.require(ids==c.HOUSES and abs(float(trace.sum().sum())-15184)<1e-5,"Cohort")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
