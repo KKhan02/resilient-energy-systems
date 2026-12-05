@@ -1,0 +1,21 @@
+{
+  "status": "C1A2_DIAGNOSIS_COMPLETE",
+  "events": 6,
+  "night_events": 4,
+  "day_events": 2,
+  "replay_case_hours": 12,
+  "probe_case_hours": 160,
+  "converged_probes": 160,
+  "feasible_probes": 78,
+  "new_LP": 0,
+  "annual_claim": false,
+  "sample_sha256": "b03e253a29800cb23529efafaeda09d16201fc7deb40c232057b1e66e0980bc7",
+  "source_sha256": "61d19e24c582cacceb0defe8fff31024811ce4733de6a16b311bbc015e26b7d8",
+  "preflight_sha256": "8acc4bda895777a1ac542238b196e0bb255391c46f9787e763bbf83882b4c781",
+  "output_sha256": {
+    "events.csv": "957452de3fc05eda7e4cf9584e3b8b170d2e76d0482ed155485da087e1d331c5",
+    "probes.csv": "19924deea274d4533dc0868b3abd99c12283c019413a3a3ebda8117b18d31feb",
+    "replays.csv": "b89f22b7c721c9ac96fe2512f158b3c048e77b43106f5cf835f60dbb1cbeb353",
+    "source_signatures.json": "9a91496ec932a329e27ca30671fb7ed12f0c59cd01cd9dc03ef5fa300790687a"
+  }
+}
