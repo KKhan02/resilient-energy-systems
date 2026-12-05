@@ -1,0 +1,17 @@
+item_id,cost_boundary,unit,quantity_c1a,quantity_c1b,price_source,status
+DER_BRANCH,installed complete line,route_m,191.851312 or 306.962099,133.278,supplier/EPM quote pending,geometry only
+H02_EXTENSION,installed complete line,route_m,not part of C1a DER spur,74.104,supplier/EPM quote pending,proposed baseline replacement unresolved
+H01_EXTENSION,installed complete line,route_m,not part of C1a DER spur,278.631,supplier/EPM quote pending,proposed baseline replacement unresolved
+H01_SERVICE,installed service drop,route_m,existing model provisional,29.969,supplier/EPM quote pending,do not double count
+H02_SERVICE,installed service drop,route_m,existing model provisional,29.486,supplier/EPM quote pending,do not double count
+POLES,installed poles and supports,count,unknown,source 2+6 proposed excluding spur,CREG historical only,current survey and quote needed
+FITTINGS,terminations and suspension hardware,lot,unknown,unknown,quote pending,exclude items already in installed line rate
+CIVIL,land access and construction,lot,unknown,unknown,quote pending,not zero
+PROTECTION,isolators breaker earthing protection,lot,unknown,unknown,quote pending,WP4 and EPM
+METER_HARDWARE,meters and installation,count,unknown,unknown,quote pending,WP2 confirm frontier
+INSPECTION,legalization service,count,unknown,unknown,EPM 2026 charges ledger,not adopted
+CALIBRATION,meter verification,count,unknown,unknown,EPM 2026 charges ledger,not adopted
+PROGRAMMING,meter setup,count,unknown,unknown,EPM 2026 charges ledger,not adopted
+CONNECTION_STUDY,review if required,count,unknown,unknown,EPM 2026 charges ledger,not adopted
+MAINTENANCE,incremental O&M,COP/year,unknown,unknown,quote pending,not zero
+REPLACEMENT,incremental replacements,COP/year of event,unknown,unknown,quote pending,not zero

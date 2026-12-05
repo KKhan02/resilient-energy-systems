@@ -1,0 +1,8 @@
+id,category,description,price_COP_ex_VAT,source_date,source_page,adopted,applicability
+INSPECT_DIRECT,inspection,direct,156556,2026-04-09,1,false,confirm with EPM and WP2
+INSPECT_LV_INDIRECT,inspection,LV indirect,291021,2026-04-09,1,false,confirm with EPM and WP2
+COMPLEX_REVIEW,connection study,particularly complex first review,350181,2026-04-09,1,false,confirm with EPM and WP2
+CAL_NEW_1PH,calibration,single phase direct new,17094,2026-04-09,1,false,confirm with EPM and WP2
+CAL_NEW_2PH,calibration,two phase direct new,21672,2026-04-09,1,false,confirm with EPM and WP2
+CAL_NEW_3PH,calibration,three phase direct new,24528,2026-04-09,1,false,confirm with EPM and WP2
+PROGRAM_METER,meter programming,password configuration and programming,26421,2026-04-09,1,false,confirm with EPM and WP2

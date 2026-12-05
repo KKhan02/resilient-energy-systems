@@ -1,0 +1,8 @@
+edge_id,status,from_candidate,to_candidate,from_lon,from_lat,to_lon,to_lat,tangent_chord_m,reported_poles,qualification
+H02_EXTENSION,proposed_assumed,SOURCE_END_FID_47053143,J_H02,-75.0081695,6.2468016,-75.0086662,6.246354,74.104098153,2,WP3 labeled new poles
+H01_A,proposed_assumed,J_H02,J_H02_SERVICE,-75.0086662,6.246354,-75.00870452149532,6.246383272192847,5.341992540,,split of H01 extension; 6 poles across full line
+H01_B,proposed_assumed,J_H02_SERVICE,J_U1_TAP,-75.00870452149532,6.246383272192847,-75.0100694891259,6.247425914067148,190.275636114,,same original H01 extension
+H01_C,proposed_assumed,J_U1_TAP,J_H01,-75.0100694891259,6.247425914067148,-75.010665,6.2478808,83.013844318,,same original H01 extension
+U1_SPUR,proposed_connection,J_U1_TAP,U1,-75.0100694891259,6.247425914067148,-75.009341,6.248381,133.276280789,,projected tap offset; no source pole count
+H01_DROP,proposed_service,J_H01,H01,-75.010665,6.2478808,-75.01088,6.248045,29.968864738,,baseline replacement unresolved
+H02_DROP,proposed_service,J_H02_SERVICE,H02,-75.00870452149532,6.246383272192847,-75.008867,6.246173,29.482590938,,projected interior tap; baseline replacement unresolved
