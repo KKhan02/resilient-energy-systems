@@ -1,16 +1,16 @@
-# C1a.6 chronological fixed-hardware redispatch and annual nonlinear AC.
+# Synthetic same-pipeline publication qualification; no research computation.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [diagnostic]
+stages: [produce, publish]
 .c1_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 45m
+  timeout: 15m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -25,7 +25,7 @@ stages: [diagnostic]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'b656f59ccb401e44ee87ec11212575cb60e3889c'
+      $source = '06e2ce172900c8e70e6ec1f57a37e97df609c440'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,33 +37,39 @@ stages: [diagnostic]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-c1a_redispatch_pf98_l10:
+publication_probe_reference:
   extends: .c1_common
-  stage: diagnostic
+  stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_chronological_redispatch_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.6 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_chronological_redispatch_v1 --label PF98_L10
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.6 chronological redispatch failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_publication_probe_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Publication probe syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 reference
+      if ($LASTEXITCODE -ne 0) { throw 'Reference producer failed' }
   artifacts:
     when: always
-    paths: [remote-research/c1a-redispatch-PF98_L10/]
+    paths: [remote-research/publication-probe/reference/]
     expire_in: 90 days
 
-
-c1a_redispatch_pf95_l16:
+publication_probe_severe:
   extends: .c1_common
-  stage: diagnostic
+  stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1a_chronological_redispatch_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.6 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1a_chronological_redispatch_v1 --label PF95_L16
-      if ($LASTEXITCODE -ne 0) { throw 'C1a.6 chronological redispatch failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 severe
+      if ($LASTEXITCODE -ne 0) { throw 'Severe producer failed' }
   artifacts:
     when: always
-    paths: [remote-research/c1a-redispatch-PF95_L16/]
+    paths: [remote-research/publication-probe/severe/]
     expire_in: 90 days
+
+publication_probe_commit:
+  extends: .c1_common
+  stage: publish
+  dependencies: [publication_probe_reference, publication_probe_severe]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_publication_probe_v1 publish
+      if ($LASTEXITCODE -ne 0) { throw 'Repository publication failed; do not retry unchanged' }
