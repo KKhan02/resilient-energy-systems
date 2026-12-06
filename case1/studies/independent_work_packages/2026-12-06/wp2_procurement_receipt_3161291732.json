@@ -1,0 +1,42 @@
+{
+  "provenance": "Parsed runner trace; not original artifact bytes",
+  "pipeline": 3161291732,
+  "job": 18697663209,
+  "receipt": {
+    "column_errors": {
+      "annual_equal_fee_ceiling_cop": 0,
+      "conditional_initial_capex_ceiling_cop": 2.980232238769531e-7,
+      "full_lifecycle_ceiling_cop_npv": 2.980232238769531e-7,
+      "historical_noninitial_cost_cop_npv": 0,
+      "illustrative_fx_cop_per_usd": 0
+    },
+    "limitation": "Commercial source assertions transcribed; audit verifies arithmetic, not supplier quote authenticity or suitability.",
+    "market_records": 7,
+    "max_abs_error_cop": 2.980232238769531e-7,
+    "new_AC": 0,
+    "new_LP": 0,
+    "numeric_comparisons": 3000,
+    "paired_battery_costs": [
+      {
+        "increment_cop": 9618680,
+        "increment_cop_per_nominal_kwh": 939324.21875,
+        "pair": "EM_5_2"
+      },
+      {
+        "increment_cop": 9766240,
+        "increment_cop_per_nominal_kwh": 953734.375,
+        "pair": "EM_625_2"
+      }
+    ],
+    "scenarios": 600,
+    "scope_items": 23,
+    "status": "PASS",
+    "table_sha256": {
+      "wp2_colombian_market_evidence.csv": "ef68dbfccedce3cbde494421a41826d684c3927284763e877519ae65d181ec87",
+      "wp2_historical_cost_reconciliation.csv": "69416e0270622dfd8062788440cf2300b1443762f682cb8417d58b0d3098be03",
+      "wp2_household_ownership_screen.csv": "4719c3f0f5f38236cd7916a124850094d6873b84181d028b6f93d71ad2830204",
+      "wp2_installed_cost_scope.csv": "36e5efcb757c356bb29ade49425b8943e36f73b1f67d021d4e170eeaf43cf9d9",
+      "wp2_procurement_ceiling_cop.csv": "1642d9e7e2ecf3eb0f5ba84f527ef2dc763a6bbac7852820053efaef50c22ab7"
+    }
+  }
+}
