@@ -1,0 +1,6 @@
+field,illustrative_limit_kw,max_kw,max_timestamp,above_limit_hours,excess_kwh
+pv_dc_generated_kw,10.4,10.9376446527,2025-09-04 12:00:00,1,0.5376446526999992
+pv_dc_available_kw,10.4,10.9978864516,2025-09-04 12:00:00,1,0.5978864515999991
+battery_charge_dc_kw,8.512,8.6103836662,2025-09-04 12:00:00,1,0.09838366620000016
+battery_discharge_dc_kw,8.512,4.0646574941,2025-09-24 20:00:00,0,0
+inverter_ac_kw,8,3.8614246194,2025-09-24 20:00:00,0,0

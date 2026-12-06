@@ -1,0 +1,39 @@
+{
+  "status": "DIRECT_SOURCE_POSTPROCESSING_PENDING_PYTHON_REPRODUCTION",
+  "source_pins": {
+    "monthly": {
+      "ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+      "path": "Research Data/Francisco/Reference_Release_v2/data/monthly_reference_energy.csv",
+      "sha": "cc94c231a1dbded5a3bc744664cbecad85bda495d94b58f88c6d3ebd288524cf"
+    },
+    "catalog": {
+      "ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+      "path": "Research Data/Francisco/Reference_Release_v2/data/reference_case_catalog.csv",
+      "sha": "7d742718edca4bbc88735ff474e38785a10918dc571d50401f0e76bd6c9eb4ec"
+    },
+    "resource": {
+      "ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+      "path": "Research Data/Shehan/Reference_Release_v2/data/pv_data/PV_sources_hourly_2014_2023.csv",
+      "sha": "254d5b925e1b58823d363fa921ef484ea071fe599aaa7ca8869ec4f18f2387a8"
+    },
+    "energy": {
+      "ref": "fa0ca7e40c7ff50ca0ff24229e199cebf0a2b78c",
+      "path": "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/energy_8760.csv",
+      "sha": "f8ada8475951c33038b6af4eb16e7ec09dc24bb5167436303fa3d0c44527ca93"
+    },
+    "reserve": {
+      "ref": "fa0ca7e40c7ff50ca0ff24229e199cebf0a2b78c",
+      "path": "case1/professor_walkthrough/ARCH04_SELECTED_CONCLUSIONS_2026-12-04.md",
+      "sha": "2d18b7f8b994485b11245f3a9b2cfcc43166c9d3d427a93d04d8c9906199406c"
+    }
+  },
+  "source_metadata_match": true,
+  "source_byte_hash_recomputed": false,
+  "new_AC": 0,
+  "new_LP": 0,
+  "monthly_rows": 120,
+  "billing_cases": 80,
+  "resource_hours": 78888,
+  "resource_days": 3287,
+  "energy_rows": 8760
+}

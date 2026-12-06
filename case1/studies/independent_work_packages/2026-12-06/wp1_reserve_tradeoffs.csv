@@ -1,0 +1,4 @@
+from,to,mean_conditional_ens_avoided_kwh_event,additional_annual_cost_usd,break_even_event_frequency_times_voll,additional_annual_failed_hours
+R20,R40,3.960998,417.97,105.52138627689285,2
+R20,R60,6.669077,1027.1,154.009317931102,65
+R40,R60,2.7080789999999997,609.1299999999999,224.93066118085918,63
