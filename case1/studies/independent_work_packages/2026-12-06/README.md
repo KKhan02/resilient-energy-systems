@@ -19,3 +19,10 @@ Separate technical feasibility, commercial feasibility, energy adequacy and depl
 Python verification `reproduce.py` prepared: exact five pinned source blob hashes, independent recalculation and numerical/text parity of 129 total rows across six tables; runtime pending. Source chronology and 24 unique hours/day additionally checked. Figures 112/113 layout-only repair bundled with the audit to avoid redundant runner jobs. No new engineering assumptions.
 
 6 Dec: [pipeline3160618744](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3160618744) submitted; source ee11558929c1ffd76296226fcc5e2053ca85bd8b, execution9fc93440d154e7a572b94f0382018debd1a6705e. Jobs [{"id":18693571955,"name":"c1_layout_publish","status":"created"},{"id":18693571954,"name":"c1_layout_and_wp_audit","status":"pending"}]. Only 112/113 layout and Python verification of 129 rows/6 tables/5 pinned source hashes; 114/115 unchanged. Zero AC/LP. On success check original and revised signed metadata, visual readback, WP audit receipt and activate 115 figures. On failure inspect trace and preserve partial evidence, no blind retry. Main91765f5c untouched. No new assumptions. No edits while publisher pushing.
+
+
+### Stage33 verification closed
+Pipeline3160618744 PASS2/2, publication d47ca03b, exact GitLab metadata 7/7; signed [receipt](../../../professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/wp_reproduction_receipt.json) confirms five original source SHA256s, six tables/129 rows, maximum numeric delta 4.656612873077393e-10. No AC/LP. Both revised PNGs visually pass; active figures115. Original files retained.
+
+### WP1/WP3 common weather stress, separate extension
+See [method and results](weather_agreement.md) and [CSV](weather_agreement.csv). Direct source read and JavaScript calculation on 78,888 complete hours. New Python check `verify_weather_agreement.py` is prepared, not executed; no new model input or baseline change.

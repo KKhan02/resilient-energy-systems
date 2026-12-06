@@ -1,5 +1,7 @@
 # SEEDExchange | Research walkthrough
 
+**Latest checkpoint: 6 December 2026. 115 active figures.** [Stage 32](32_StudyC_SiteA_Integration/) figures112–115: two layout revisions visually verified, all signed publication metadata matched; originals retained. C1 selected comparison numerically qualified, installed-cost and field gates open. [Revised signed manifest](32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/publication_manifest.json).
+
 **Latest checkpoint: 4 December 2026. 111 active figures.** [Stage 31](31_Equipment_Redundancy/) publishes independently qualified ARCH05, figures 108–111. [Verified manifest](ARCH05_FIGURES_108_111_VERIFIED_MANIFEST.json). [Selected conclusions](ARCH05_SELECTED_CONCLUSIONS_2026-12-04.md). ARCH05 closed; C1 recovery and installed economics remain priorities.
 
 **Previous checkpoint: 4 December 2026. 107 active figures.** [Stage 30](30_Causal_Reserve_and_Resilience/) publishes independently qualified ARCH04, figures 103–107. [Verified manifest](ARCH04_FIGURES_103_107_VERIFIED_MANIFEST.json). [Selected conclusions](ARCH04_SELECTED_CONCLUSIONS_2026-12-04.md).

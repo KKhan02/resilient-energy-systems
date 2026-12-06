@@ -1,5 +1,5 @@
 # Stage 32 | Site A integration and decision boundary
-6 December 2026. Figures 112–115 planned, pending generation, exact-byte publication and visual review. Existing 111 active figures remain unchanged.
+6 December 2026. Figures 112–115 active; exact-byte publication and visual review complete. 115 active figures total.
 
 ## Research question
 Can Site A supply the same eight A1 homes through existing transformer 94022, and does replacing two proposed household service paths with a shared LV extension improve the decision? Compare C1a direct spur against C1b proposed extension and U1 spur with the same 27 panels, five battery modules, 8 kVA inverter, 15,184 kWh/year frozen load and AAC 1/0. Both relative route factors are sensitivities, not surveyed lengths.
@@ -17,3 +17,6 @@ Current decision: retain C1a and C1b as conditional alternatives, no routine sol
 
 ## Publication and review
 Pipeline3160595258 PASS2/2, publisher fa0ca7e4. All 9 signed files metadata SHA/size match; four PNG visual readback. 114/115 pass; 112 legend covers bottom voltage ranges,113 legend covers import bars. Original files remain immutable; repair only two layouts before activating index. No new AC/LP.
+
+
+Pipeline3160618744 PASS2/2, publication d47ca03b, seven SHA/size metadata matches and both revised PNGs visually inspected (legend above data, no overlap). Active 112/113 in `layout_v2/pipeline_3160618744`; 114/115 remain original runner images. Both original and revised versions retained. [Publication manifest](layout_v2/pipeline_3160618744/publication_manifest.json). WP Python reproduction 129/129 rows, zero AC/LP. Stage32 qualified for selected modeled comparison only.
