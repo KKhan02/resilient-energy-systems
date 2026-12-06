@@ -18,6 +18,7 @@ C1A6_NAMES = tuple(sorted(("summary.csv", "summary.json", "source_signatures.jso
     "AAC_4_R" + r + "_" + suffix + ".csv"
     for r in ("13", "16") for suffix in ("energy", "ac", "targets", "failures"))))
 C1B_NAMES = ("hourly.csv","lines.csv","nodes.csv","head_regressions.csv","configurations.csv","summary.csv","source_signatures.json","receipt.json")
+C1B_ROUTE_NAMES = tuple(n for n in C1B_NAMES if n!="head_regressions.csv")
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
@@ -26,6 +27,8 @@ def destination(mode, pipeline):
         return ANNUAL + "individual_annual_evidence/pipeline_" + pipeline + "/"
     if mode == "c1b":
         return BASE + "c1b_matched_screen_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-route":
+        return BASE + "c1b_route_stress_2026-12-06/pipeline_" + pipeline + "/"
     require(mode == "c1a6", "Unknown publication mode")
     return BASE + "c1a_chronological_redispatch_2026-12-05/individual_results/pipeline_" + pipeline + "/"
 
@@ -37,6 +40,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "c1b-route":
+        return {prefix+n for n in C1B_ROUTE_NAMES+("publication_manifest.json",)}
     if mode == "c1b":
         return {prefix+n for n in C1B_NAMES+("publication_manifest.json",)}
     names = SELECTED + ("receipt.json", "extraction_manifest.json") if mode == "archive" else C1A6_NAMES + ("receipt.json",)
@@ -97,6 +102,19 @@ def read_folder(folder, names):
 def collect(mode, pipeline):
     prefix = destination(mode,pipeline)
     result = {}
+    if mode == "c1b-route":
+        files = read_folder(ROOT/"remote-research/c1b-route-stress", C1B_ROUTE_NAMES)
+        rec = json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B_ROUTE_STRESS_COMPLETE" and rec["new_AC"]==120 and rec["new_LP"]==0 and rec["new_route_factor"]==1.6 and rec["head_regressions"]==rec["original_load_only"]==0,"C1b route scope")
+        require(rec["nominal_manifest_sha256"]=="5968f2da1242440838a314214e02aac39df068c074a21e0e9f6b73309cf55f40","Nominal evidence pin")
+        require(set(rec["output_sha256"])==set(C1B_ROUTE_NAMES)-{"receipt.json"},"Route receipt coverage")
+        for n,d in rec["output_sha256"].items():
+            require(sha(files[n])==d,"Route signed member "+n)
+        for n,k in (("hourly.csv",120),("configurations.csv",12),("summary.csv",12)):
+            require(len(list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline=""))))==k,"Route row count "+n)
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
     if mode == "c1b":
         files = read_folder(ROOT/"remote-research/c1b-matched-screen", C1B_NAMES)
         rec = json.loads(files["receipt.json"])
@@ -213,7 +231,7 @@ def publish_exact(mode, prefix, files, pipeline):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b"])
+    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b","publish-c1b-route"])
     parser.add_argument("--label",choices=LABELS)
     args=parser.parse_args()
     pipeline=gate()
@@ -222,7 +240,7 @@ def main():
         produce_archive(args.label)
     else:
         require(args.label is None,"Unexpected label")
-        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b"}[args.command]
+        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b","publish-c1b-route":"c1b-route"}[args.command]
         prefix,files=collect(mode,pipeline)
         publish_exact(mode,prefix,files,pipeline)
 if __name__=="__main__":
