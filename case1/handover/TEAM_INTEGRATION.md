@@ -31,3 +31,6 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 6 Dec Stage33 verification pipeline3160618744 PASS2/2, publisher d47ca03b, exact metadata7/7 and PNG112/113 visual2/2; 129 records across six tables reproduced, max absolute delta4.656612873077393e-10, five pinned source hashes. Stage32 active115 figures. Further independent WP1/WP3 cross-source adverse weather screening read 78888 hours, no AC/LP; 27/3281 seven-day windows jointly below source-specific p05, robust minimax median-normalized period 28May–3Jun2020. New CSV and Python reproduction source, runtime parity pending. No adopted outage probability, DC conversion, resource or scope change. Main91765f5c unchanged.
+
+
+6 Dec independent continuation: WP2 600 matched household/ownership billing scenarios, WP4 candidate string screen; both separate from team evidence. Weather audit3160755422 submitted on c6d88cc9. New WP2 direct calculations pending independent Python verification. See [independent WP checkpoint](../studies/independent_work_packages/2026-12-06/README.md). No new assumptions, AC/LP or main changes.
