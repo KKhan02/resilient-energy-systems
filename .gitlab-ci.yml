@@ -1,4 +1,4 @@
-# C1b.7 bounded nighttime P diagnostic; no chronological schedule changes.
+# C1b.8 minimum-change SOC closure; zero new AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '2f5d906c3ac0b38c2418fd6c0a7f45ba9d21b57c'
+      $source = 'c29a252240237c24de3f43ba624ce4606da3cbe0'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,26 +37,26 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-c1b_night_p:
+c1b_chronology:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_night_p_v1.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.7 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_night_p_v1
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.7 diagnostic failed; preserve evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_chronology_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_chronology_v1
+      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 diagnostic failed; preserve evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1b-night-p/]
+    paths: [remote-research/c1b-chronology/]
     expire_in: 90 days
 
-c1b_night_publish:
+c1b_chronologyublish:
   extends: .c1_common
   stage: publish
-  dependencies: [c1b_night_p]
+  dependencies: [c1b_chronology]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-night-p
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.7 signed publication failed; preserve producer artifacts' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-chronology
+      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 signed publication failed; preserve producer artifacts' }
