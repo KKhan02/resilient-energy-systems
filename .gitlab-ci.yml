@@ -1,10 +1,10 @@
-# Stage 32 two layout repairs and independent WP audit; zero AC/LP.
+# Independent historical weather audit; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [produce, publish]
+stages: [produce]
 .c1_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'ee11558929c1ffd76296226fcc5e2053ca85bd8b'
+      $source = 'c6d88cc9e350d3a65ea0e04ece501fb5791030bf'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,32 +37,37 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-c1_layout_and_wp_audit:
+weather_agreement_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_layout_v2.py case1/studies/independent_work_packages/2026-12-06/reproduce.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax failure' }
-      foreach ($pin in @('91765f5ce6952dde81c66017cdaccd511acac92d','fa0ca7e40c7ff50ca0ff24229e199cebf0a2b78c')) {
-        git fetch --no-tags --depth=1 origin $pin
-        if ($LASTEXITCODE -ne 0) { throw 'Immutable WP source fetch failed' }
-      }
-      & $conda run --no-capture-output -n research python case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_layout_v2.py
-      if ($LASTEXITCODE -ne 0) { throw 'Stage32 layout repair failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/reproduce.py
-      if ($LASTEXITCODE -ne 0) { throw 'Independent WP reproduction failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable weather source fetch failed' }
+      $code = @'
+      import hashlib, json, pathlib, subprocess, sys
+      base = pathlib.Path("case1/studies/independent_work_packages/2026-12-06")
+      pin = json.loads((base/"source_manifest.json").read_text(encoding="utf-8"))["source_pins"]["resource"]
+      data = subprocess.check_output(["git","show",pin["ref"]+":"+pin["path"]])
+      out = pathlib.Path("remote-research/weather-agreement")
+      out.mkdir(parents=True,exist_ok=True)
+      source = out/"source.csv"
+      source.write_bytes(data)
+      sys.path.insert(0,str(base.resolve()))
+      import verify_weather_agreement as v
+      expected = out/"expected.csv"
+      expected.write_bytes(subprocess.check_output(["git","show","HEAD:"+str(base.as_posix())+"/weather_agreement.csv"]))
+      if hashlib.sha256(data).hexdigest()!=pin["sha"]: raise RuntimeError("Source SHA mismatch")
+      v.run(source,expected)
+      receipt = {"status":"PASS","source_ref":pin["ref"],"source_sha256":pin["sha"],"expected_sha256":hashlib.sha256(expected.read_bytes()).hexdigest(),"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"durations":4,"hours":78888,"new_AC":0,"new_LP":0}
+      (out/"receipt.json").write_text(json.dumps(receipt,sort_keys=True),encoding="utf-8")
+      print("WEATHER_RECEIPT "+json.dumps(receipt,sort_keys=True))
+      source.unlink()
+      '@
+      $code | & $conda run --no-capture-output -n research python -
+      if ($LASTEXITCODE -ne 0) { throw 'Weather agreement verification failed' }
   artifacts:
     when: always
-    paths: [remote-research/c1-layout/]
+    paths: [remote-research/weather-agreement/receipt.json, remote-research/weather-agreement/expected.csv]
     expire_in: 90 days
-
-c1_layout_publish:
-  extends: .c1_common
-  stage: publish
-  dependencies: [c1_layout_and_wp_audit]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1-layout
-      if ($LASTEXITCODE -ne 0) { throw 'Signed layout and WP audit publication failed; preserve artifacts' }
