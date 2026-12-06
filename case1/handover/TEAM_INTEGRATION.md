@@ -37,3 +37,5 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 6 Dec weather verification PASS1/1 pipeline3160755422, 4 durations/78888 hours, source SHA and expected table SHA exact, no new AC/LP; receipt and next WP2 verifier recorded in independent checkpoint.
+
+6 Dec WP2 audit PASS pipeline3160765949; see [WP2 finance](WP2_FINANCE.md) and [WP4 hardware](WP4_HARDWARE.md). Independent derived affordability and alternative hardware screening separate from team, no new assumptions or solves.

@@ -1,0 +1,15 @@
+{
+  "expected_sha256": "4719c3f0f5f38236cd7916a124850094d6873b84181d028b6f93d71ad2830204",
+  "max_allocation_delta": 1.1368683772161603e-13,
+  "max_monthly_demand_delta": 1.2972805052413605e-9,
+  "max_numeric_delta": 1.1175870895385742e-8,
+  "new_AC": 0,
+  "new_LP": 0,
+  "records": 600,
+  "source_hashes": {
+    "household_demand_2025.csv": "7b589c6531014b83a825417a751fe7d81ba668303345f0e52d4899732e95da1a",
+    "monthly_reference_energy.csv": "cc94c231a1dbded5a3bc744664cbecad85bda495d94b58f88c6d3ebd288524cf",
+    "reference_case_catalog.csv": "7d742718edca4bbc88735ff474e38785a10918dc571d50401f0e76bd6c9eb4ec"
+  },
+  "status": "PASS"
+}
