@@ -7,7 +7,7 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[4]; sys.path.insert(0,str(ROOT))
 from case1.workflows.runner_publication_probe_v1 import gate,require,sha,canonical
 from case1.workflows.runner_signed_publication_v1 import destination,publish_exact
-from wp2_retained_dispatch import CASES,MAIN,reference,metrics,load_existing_pypsa_model,validate_models
+from wp2_retained_dispatch import CASES,MAIN,reference,metrics,load_existing_pypsa_model,validate_models,CLOCK,TIMESTAMPS,PREFIX
 BASE="case1/studies/independent_work_packages/2026-12-06/"
 PUB="1f557d7536521af56a89d5a6f4e04e69691a65ea"
 SRC=BASE+"retained_dispatch/pipeline_3161375179/"
@@ -31,8 +31,9 @@ def original_bytes(ref,path,digest):
 def worktree(path,expected):
     require((ROOT/path).read_bytes().replace(b"\r\n",b"\n")==expected.replace(b"\r\n",b"\n"),"Worktree differs "+path)
 def read_frame(b):
-    f=pd.read_csv(io.BytesIO(b),parse_dates=["timestamp_lst"]).set_index("timestamp_lst")
-    require(len(f)==8760 and f.index.equals(pd.date_range("2025-01-01",periods=8760,freq="h")),"Clock")
+    f=pd.read_csv(io.BytesIO(b),float_precision="round_trip")
+    require(len(f)==8760 and f.timestamp_lst.tolist()==TIMESTAMPS,"Clock")
+    f=f.drop(columns="timestamp_lst"); f.index=CLOCK; f.index.name="timestamp_lst"
     return f
 def select(frames):
     union=set()
@@ -51,7 +52,10 @@ def prepare():
     for p,s in manifest["files"].items(): require(len(signed(PUB,p,s["sha256"]))==s["bytes"],"Publication bytes")
     validate_models(); model=load_existing_pypsa_model(ROOT); frames={}; hws={}; signatures={}
     for g,(cid,n,esh,msh) in CASES.items():
-        f,hw=reference(g); frames[g,100]=f; hws[g]=hw; signatures[g,100]=esh
+        original,hw=reference(g)
+        f=read_frame(signed(MAIN,PREFIX+cid+"/energy_hourly_2025.csv",esh))
+        require(np.max(np.abs(f.to_numpy()-original.to_numpy()))<1e-9,"Reference parse parity")
+        frames[g,100]=f; hws[g]=hw; signatures[g,100]=esh
         sr=pd.read_csv(io.BytesIO(raw(PUB,SRC+g+"/summary.csv"))).set_index("retention_fraction")
         require(len(sr)==4,"Summary rows")
         base,_=metrics(f,g,1.,hw,model,"REUSED_ORIGINAL_ENERGY_ONLY",0)
@@ -76,6 +80,8 @@ def prepare():
     require(groups==m["groups"] and mapping==m["mapping"],"Signed membership")
     ids=groups["A0"]["94022"]; require(ids==["H01","H02","H03","H06","H26","H27","H28","H29","H34","H35"],"Exact ten-house cohort")
     trace=pd.DataFrame({h:profiles[mapping[h]].to_numpy(float) for h in ids},index=profiles.index)
+    require(trace.index.strftime("%Y-%m-%d %H:%M:%S").tolist()==TIMESTAMPS,"Household chronology")
+    trace.index=CLOCK
     for f in frames.values(): require(trace.index.equals(f.index) and np.max(np.abs(trace.sum(axis=1)-f.demand_kw))<1e-6,"Individual loads vs signed demand")
     am=json.loads(signed(PUB,ARCH+"RUN_MANIFEST.json","3c499138bc6f1b1857638b8e7a915d860907b53a597034bf2766749ad4008879"))
     require(am["status"]=="COMPLETE_SIZING_AC_SAMPLE_NOT_ANNUAL" and am["groups"]["constraint"]["timestamps"]==plan["archived_hours"],"Archive manifest")
