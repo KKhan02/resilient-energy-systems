@@ -1,0 +1,91 @@
+{
+  "historical": [
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/input_manifest_v6_2.json",
+      "expected": "2ff7eb9c1f28f12efc11aca9b366e5277da72a62f6d7709f47dc3841b6e71d69",
+      "blob_mode": "LF_TO_CRLF",
+      "checkout_mode": "EXACT"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py",
+      "expected": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py",
+      "expected": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/pypsa_joint_optimization_v1/model.py",
+      "expected": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/run_epm_validation.py",
+      "expected": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/epm_topology.py",
+      "expected": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/hil_voltvar.py",
+      "expected": "9a63bd182b7c1ac29e15afdfbe7fe6f67d5402a9ad655b6dcd8a4bddefe70b5c",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/coordinated_q_control.py",
+      "expected": "10560af0fedfa9a92f72621ac775273be59eca0493fdf2eed4b4ec8d26504325",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv",
+      "expected": "6a158461213a834247eaf9fc351a41708cd883e981536a71f997c3707d1363ac",
+      "blob_mode": "LF_TO_CRLF",
+      "checkout_mode": "EXACT"
+    },
+    {
+      "path": "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/household_profiles_2025_excel_35.csv",
+      "expected": "0c55b8dbe534c083d1ffeb39d41c52dd95a2c1f8013d72eb284e5ffa91ccbfd3",
+      "blob_mode": "LF_TO_CRLF",
+      "checkout_mode": "EXACT"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/data/epm_network_relevant_sanitized.geojson",
+      "expected": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab",
+      "blob_mode": "EXACT",
+      "checkout_mode": "EXACT"
+    },
+    {
+      "path": "case1/studies/epm_gis_pandapower_v1/data/houses_candidate_associations.csv",
+      "expected": "ad830d00739180d41755605b79d3091abbd9d4e3804779d526f8b33012cf50b9",
+      "blob_mode": "EXACT",
+      "checkout_mode": "CRLF_TO_LF"
+    }
+  ],
+  "extra": {
+    "case1/studies/architecture_comparison/c1b_geometry_cost_gate_2026-12-05/c1b_candidate_geometry.csv": "49f5befc419af09ea93544dec8e3383d69a1ccde80e8b3c7059d26cfcff6e79c",
+    "case1/studies/architecture_comparison/c1b_geometry_cost_gate_2026-12-05/c1b2_edge_replacement_ledger.csv": "119deac48bfef57477eb9c5e70bacdc4fb0978c6d0eca67afdbf4c2ff19950e8",
+    "case1/studies/architecture_comparison/outputs/c1a_matched_screen_2026-12-05/sample.csv": "075fe5b7f6256256a0e2b0b22a438e968f90ad389eb38e2bb0425944dba1d410",
+    "case1/studies/architecture_comparison/outputs/c1a_matched_screen_2026-12-05/site_hourly.csv": "931ca6dbe5801271b3a9d88e51e449b22e08b4cf753acacbc6174524acf0b70e",
+    "case1/workflows/c1a_matched_site_screen_v1.py": "4fb57bd588b594daeaba89e3a2ba6252cd0288f02da8fe980e6e230a8b0d33ce"
+  },
+  "workflows": {
+    "case1/workflows/c1b_matched_screen_v1.py": "563c328a4cae078903c916105432616d6a0b7b7d88a821671f11302fa47f2836",
+    "case1/workflows/c1b_route_stress_v1.py": "d15bb75d8aab1c0fb359faab600510ece35b466093e699554b138d3055d12a6c"
+  },
+  "screens": {
+    "1.0": "5968f2da1242440838a314214e02aac39df068c074a21e0e9f6b73309cf55f40",
+    "1.6": "03b42eeac7f50673ec710f27e5618bcbb5486af4847c183ca18085b66bd7779a"
+  }
+}

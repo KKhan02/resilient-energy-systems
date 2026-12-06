@@ -1,0 +1,25 @@
+{
+  "status": "C1B_SELECTED_ANNUAL_COMPLETE",
+  "label": "PF95_L16",
+  "configurations": 4,
+  "annual_case_hours": 35040,
+  "new_AC": 35000,
+  "reused_sample_rows": 40,
+  "new_LP": 0,
+  "converged": 35040,
+  "passed": 35040,
+  "source_archive_sha256": "61d19e24c582cacceb0defe8fff31024811ce4733de6a16b311bbc015e26b7d8",
+  "preflight_sha256": "8acc4bda895777a1ac542238b196e0bb255391c46f9787e763bbf83882b4c781",
+  "screens": {
+    "1.0": "5968f2da1242440838a314214e02aac39df068c074a21e0e9f6b73309cf55f40",
+    "1.6": "03b42eeac7f50673ec710f27e5618bcbb5486af4847c183ca18085b66bd7779a"
+  },
+  "output_sha256": {
+    "FIXED_PQ_R10_8760.csv": "6d7401f357ad63ccaa8aa40d2d98729e222e715b54183c3a2a778eb25dabce1f",
+    "FIXED_PQ_R16_8760.csv": "fcf5375eca8290df3ba5f513e0764b183fc78d5020e208a937a5b990f5053cab",
+    "LOAD_ONLY_R10_8760.csv": "0dcc3d6dc717a278f7235902f6168f0b53a3863532c8c2903d805d6df238d56f",
+    "LOAD_ONLY_R16_8760.csv": "a61bb099aaefbb7a29e7c1b378a03d520f9015d0517e8df5cc769a8095b74fd0",
+    "source_signatures.json": "dfed7c8732d07b090510c94871cd9ddd5acbde1f060871bdea7dee05b49492cf",
+    "summary.csv": "5fbc78ec8fa26aee7bf47524b0df9229aad20f61fe8472ba65ea137defee5fcc"
+  }
+}
