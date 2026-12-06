@@ -1,0 +1,10 @@
+metric,reference_m,severe_m,scope
+original_two_service_edges,430.3832158568119,688.613145370899,signed model lengths
+C1b_shared_extensions,352.735571125,,nominal proposed geometry
+C1b_two_service_drops,59.451455676,,nominal proposed geometry
+C1b_household_replacement_total,412.187026801,,nominal proposed geometry
+C1b_DER_spur,133.276280789,,nominal proposed geometry
+C1b_all_replacement_and_DER_edges,545.46330759,,nominal proposed geometry
+C1b_H01_path_from_anchor,382.70443586299996,,shared branch path not additive quantity
+C1b_H02_path_from_anchor,108.928681631,,shared branch path not additive quantity
+C1b_U1_path_from_anchor,402.998007596,,shared branch path not additive quantity

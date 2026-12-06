@@ -1,0 +1,10 @@
+action,edge_id,from_node,to_node,source_fid,reference_m,severe_m,conductor_status
+REMOVE_ASSUMED_SERVICE,HOUSE_H01_OLD,HOUSE_H01,T_47053144_0,47053144,326.55273416436705,522.4843746629873,original assumed AAC4
+REMOVE_ASSUMED_SERVICE,HOUSE_H02_OLD,HOUSE_H02,T_47053143_0,47053143,103.83048169244482,166.1287707079117,original assumed AAC4
+ADD_CANDIDATE,H02_EXTENSION,N91732714,J_H02,47053143 anchor only,74.104098153,,unapproved; no electrical assignment
+ADD_CANDIDATE,H01_A,J_H02,J_H02_SERVICE,,5.34199254,,unapproved; no electrical assignment
+ADD_CANDIDATE,H01_B,J_H02_SERVICE,J_U1_TAP,,190.275636114,,unapproved; no electrical assignment
+ADD_CANDIDATE,H01_C,J_U1_TAP,J_H01,,83.013844318,,unapproved; no electrical assignment
+ADD_CANDIDATE,U1_SPUR,J_U1_TAP,U1,,133.276280789,,unapproved; no electrical assignment
+ADD_CANDIDATE,H01_DROP,J_H01,HOUSE_H01,,29.968864738,,unapproved; no electrical assignment
+ADD_CANDIDATE,H02_DROP,J_H02_SERVICE,HOUSE_H02,,29.482590938,,unapproved; no electrical assignment
