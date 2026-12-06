@@ -1,4 +1,4 @@
-# Approved C1b joint R1.6 route sensitivity; signed publication on success.
+# Selected C1b.6 annual paired validation; reuse signed sampled rows.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -10,7 +10,7 @@ stages: [produce, publish]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 30m
+  timeout: 60m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'b8f91e229fa976646f6b05a015568845aefc3bc7'
+      $source = '061845f19853fd58fc95135423e3b1cf54fdec9a'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,26 +36,43 @@ stages: [produce, publish]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-c1b_route_stress:
+
+c1b_annual_reference:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_route_stress_v1.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1b syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_route_stress_v1
-      if ($LASTEXITCODE -ne 0) { throw 'C1b preflight or campaign failed; preserve evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_annual_selected_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1b annual syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_annual_selected_v1 --factor PF98_L10
+      if ($LASTEXITCODE -ne 0) { throw 'C1b annual preflight or campaign failed; preserve evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1b-route-stress/]
+    paths: [remote-research/c1b-annual-PF98_L10/]
     expire_in: 90 days
 
-c1b_publish:
+
+c1b_annual_severe:
   extends: .c1_common
-  stage: publish
-  dependencies: [c1b_route_stress]
+  stage: produce
+  dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-route
-      if ($LASTEXITCODE -ne 0) { throw 'C1b signed publication failed; preserve producer artifacts' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_annual_selected_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1b annual syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_annual_selected_v1 --factor PF95_L16
+      if ($LASTEXITCODE -ne 0) { throw 'C1b annual preflight or campaign failed; preserve evidence' }
+  artifacts:
+    when: always
+    paths: [remote-research/c1b-annual-PF95_L16/]
+    expire_in: 90 days
+
+c1b_annual_publish:
+  extends: .c1_common
+  stage: publish
+  dependencies: [c1b_annual_reference, c1b_annual_severe]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-annual
+      if ($LASTEXITCODE -ne 0) { throw 'C1b annual signed publication failed; preserve producer artifacts' }
