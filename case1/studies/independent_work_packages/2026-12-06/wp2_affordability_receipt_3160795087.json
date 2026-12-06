@@ -1,0 +1,37 @@
+{
+  "provenance": "Parsed original runner trace receipt, not original artifact bytes",
+  "pipeline": 3160795087,
+  "job": 18694577105,
+  "receipt": {
+    "annuity_factor": 12.7833561582684,
+    "equal_fee_pass_at_illustrative_fx": {
+      "E1": 0,
+      "E2": 0,
+      "E3": 48,
+      "E4": 56,
+      "E5_E6": 120
+    },
+    "headroom_sha256": "de2935ca798b70ef78a587030c369da691416bf3ada714ff9c64fd5038b27c1b",
+    "max_abs_error": {
+      "annual_community_headroom_usd": 0,
+      "annual_equal_fee_headroom_usd": 0,
+      "annual_equipment_usd": 0,
+      "collective_break_even_fx": 0,
+      "equal_fee_break_even_fx": 0,
+      "illustrative_fx_cop_per_usd": 0,
+      "max_equal_monthly_fee_cop": 0,
+      "min_annual_saving_cop": 0,
+      "minimum_equipment_support_fraction": 2.0816681711721685e-16,
+      "pv_equal_fee_headroom_usd": 2.546585164964199e-11,
+      "threshold_reduction_pct": 5.551115123125783e-15
+    },
+    "new_AC": 0,
+    "new_LP": 0,
+    "records": 600,
+    "source_hashes": {
+      "wp2_affordability_boundaries.csv": "3e045a669202a81166a92a41a8a614b8880f931b398c2a73f11504a48fee13ad",
+      "wp2_household_ownership_screen.csv": "4719c3f0f5f38236cd7916a124850094d6873b84181d028b6f93d71ad2830204"
+    },
+    "status": "PASS"
+  }
+}
