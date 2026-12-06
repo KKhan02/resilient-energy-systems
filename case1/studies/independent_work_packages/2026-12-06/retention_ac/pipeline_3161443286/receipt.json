@@ -1,0 +1,18 @@
+{
+  "annual_AC_verified": false,
+  "common_hours": 40,
+  "new_AC_case_hours": 864,
+  "new_LP": 0,
+  "output_sha256": {
+    "sample.csv": "a776796a5c2e81d9de5ab1f41896f77a277ef57bea6ab1a5991ec74855acc910",
+    "summary.csv": "5884e44390741398fc4ffe76ff52c0bdb0bece31cd0361350bd0e1658e3dd7d0",
+    "target_hours.csv": "458d38467d52a6b4c21b950ad9da84eacbffcb5a9eba6fbc831d8e5958ba8b56"
+  },
+  "pipeline_id": "3161443286",
+  "regression_checks": 6,
+  "reused_baseline_rows": 102,
+  "sample_rows": 960,
+  "source_commit": "1f557d7536521af56a89d5a6f4e04e69691a65ea",
+  "source_manifest_sha256": "d9b0deb12d664eae6d77618772a0824d229bef972b9dfed4a2ac3a3b200567fc",
+  "status": "WP2_RETENTION_AC_SAMPLE_COMPLETE"
+}
