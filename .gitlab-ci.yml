@@ -1,4 +1,4 @@
-# Signed historical annual CSV publication qualification; no new AC/LP.
+# Approved C1b bounded matched screen; signed publication on success.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'a20ae5a47913fa02e2d56242a7fa0ce50b835ddf'
+      $source = 'b3e9cf115471ba3ed13ced8a1499c767db26390b'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,42 +36,26 @@ stages: [produce, publish]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-
-publication_annual_reference:
+c1b_matched_screen:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Signed publication syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 extract --label PF98_L10
-      if ($LASTEXITCODE -ne 0) { throw 'Signed original extraction failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_matched_screen_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'C1b syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_matched_screen_v1
+      if ($LASTEXITCODE -ne 0) { throw 'C1b preflight or campaign failed; preserve evidence' }
   artifacts:
     when: always
-    paths: [remote-research/publication-annual-archive/PF98_L10/]
+    paths: [remote-research/c1b-matched-screen/]
     expire_in: 90 days
 
-publication_annual_severe:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Signed publication syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 extract --label PF95_L16
-      if ($LASTEXITCODE -ne 0) { throw 'Signed original extraction failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/publication-annual-archive/PF95_L16/]
-    expire_in: 90 days
-
-publication_annual_commit:
+c1b_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [publication_annual_reference, publication_annual_severe]
+  dependencies: [c1b_matched_screen]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-archive
-      if ($LASTEXITCODE -ne 0) { throw 'Signed result publication failed; inspect evidence' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b
+      if ($LASTEXITCODE -ne 0) { throw 'C1b signed publication failed; preserve producer artifacts' }
