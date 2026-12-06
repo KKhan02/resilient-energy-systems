@@ -1,4 +1,4 @@
-# Approved C1b bounded matched screen; signed publication on success.
+# Approved C1b joint R1.6 route sensitivity; signed publication on success.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '4d443dbb1404b0fb942e0680ec84abddc0b87137'
+      $source = 'b8f91e229fa976646f6b05a015568845aefc3bc7'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -36,26 +36,26 @@ stages: [produce, publish]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-c1b_matched_screen:
+c1b_route_stress:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_matched_screen_v1.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_route_stress_v1.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'C1b syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_matched_screen_v1
+      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_route_stress_v1
       if ($LASTEXITCODE -ne 0) { throw 'C1b preflight or campaign failed; preserve evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1b-matched-screen/]
+    paths: [remote-research/c1b-route-stress/]
     expire_in: 90 days
 
 c1b_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [c1b_matched_screen]
+  dependencies: [c1b_route_stress]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-route
       if ($LASTEXITCODE -ne 0) { throw 'C1b signed publication failed; preserve producer artifacts' }
