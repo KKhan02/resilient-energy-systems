@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "pipeline_id": 3160755422,
+  "job_id": 18694342997,
+  "execution_sha": "d17cafab9e06187ab1dd21af0a20815c5c901b02",
+  "source_commit": "c6d88cc9e350d3a65ea0e04ece501fb5791030bf",
+  "source_ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "source_sha256": "254d5b925e1b58823d363fa921ef484ea071fe599aaa7ca8869ec4f18f2387a8",
+  "expected_sha256": "623c332ea7c6582e1922c2e71f20df5fb12b69433f7115b7c4cd6087d9b82fc3",
+  "hours": 78888,
+  "durations": 4,
+  "new_AC": 0,
+  "new_LP": 0,
+  "expected_repository_metadata_sha_match": true,
+  "finished_utc": "2026-12-06T15:33:12.681Z",
+  "duration_seconds": 195,
+  "provenance": "Parsed terminal runner trace plus independent GitLab metadata readback; not original artifact bytes."
+}

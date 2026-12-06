@@ -34,3 +34,6 @@ Actual [Andres WP1 review](../studies/SEEDExchange_StudyB_Integration_v1/WP1_AND
 
 
 6 Dec independent continuation: WP2 600 matched household/ownership billing scenarios, WP4 candidate string screen; both separate from team evidence. Weather audit3160755422 submitted on c6d88cc9. New WP2 direct calculations pending independent Python verification. See [independent WP checkpoint](../studies/independent_work_packages/2026-12-06/README.md). No new assumptions, AC/LP or main changes.
+
+
+6 Dec weather verification PASS1/1 pipeline3160755422, 4 durations/78888 hours, source SHA and expected table SHA exact, no new AC/LP; receipt and next WP2 verifier recorded in independent checkpoint.
