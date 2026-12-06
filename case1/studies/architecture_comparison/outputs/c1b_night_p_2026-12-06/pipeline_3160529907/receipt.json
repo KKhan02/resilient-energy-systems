@@ -1,0 +1,13 @@
+{
+  "status": "C1B7_DIAGNOSTIC_COMPLETE",
+  "events": 2,
+  "new_AC": 58,
+  "new_LP": 0,
+  "parent_manifest_sha256": "707100c6d0d86cfbb9317c22c9b55696b691bb7db06b560e49b1dc08adf5bf97",
+  "converged": 58,
+  "output_sha256": {
+    "probes.csv": "07043823a8acfbee5cddefa352f32fc430e5e8706270066885c8b3ca4c52599a",
+    "source_signatures.json": "de7a2f6263f2ef4257b56569b6ef3d331ead2c6a232fddb0501df04bf828bb59",
+    "summary.csv": "a2da17512bc045c2bba316b95ae41be91ce9b0c2cdae179237be92bda75e225d"
+  }
+}
