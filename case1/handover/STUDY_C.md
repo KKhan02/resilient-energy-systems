@@ -6,7 +6,7 @@ C1a and C1b compare Site A connection to existing 94022 for eight A1 homes H01 H
 - [C1a history and open raw gate](STUDY_C_C1A.md): 14 original annual trajectories, ten passes; AAC1/0 and AAC2 passing alternatives; C1a.6 chronological corrections introduce new failures, full originals still pending.
 - [C1b history](STUDY_C_C1B.md): signed graph, nominal/stress samples, selected annual. Pipeline3160388033 PASS 3/3, original publication10afcace, 70080 converged/70078 pass, seven of eight trajectories pass. All load-only pass. Two nighttime U1 highs PF98_L10 R1.6.
 - [Annual readback](../studies/architecture_comparison/outputs/c1b_selected_annual_2026-12-06/pipeline_3160388033/C1B_ANNUAL_INDEPENDENT_READBACK.md).
-- [C1b.7 diagnostic](STUDY_C_C1B7.md): [pipeline3160529907](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3160529907) submitted; two timestamps, 42–66 AC, zero LP, no annual dispatch change.
+- [C1b.7 diagnostic](STUDY_C_C1B7.md): [pipeline3160529907](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3160529907) PASS; 58/58 converged, two feasible witnesses, no dispatch change.
 
-Next: exact independent diagnostic readback, then chronology/SOC decision. Installed costs, field evidence and earlier C1a.6 raw recovery open. No routine annual reruns or automatic C2 expansion.
+Next: [C1b.8 minimal-change chronological closure](STUDY_C_C1B8.md) prepared; zero new AC/LP. Installed costs, field evidence and earlier C1a.6 raw recovery open. No routine annual reruns or automatic C2 expansion.
 Original full pre-split document preserved at [33c288de](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/33c288de/case1/handover/STUDY_C.md).

@@ -31,6 +31,8 @@ def destination(mode, pipeline):
         return BASE + "c1b_matched_screen_2026-12-06/pipeline_" + pipeline + "/"
     if mode == "c1b-route":
         return BASE + "c1b_route_stress_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-chronology":
+        return BASE + "c1b_chronology_2026-12-06/pipeline_" + pipeline + "/"
     if mode == "c1b-night-p":
         return BASE + "c1b_night_p_2026-12-06/pipeline_" + pipeline + "/"
     if mode == "c1b-annual":
@@ -46,6 +48,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "c1b-chronology":
+        return {prefix+n for n in ("energy_8760.csv","ac_8760.csv","change_ledger.csv","summary.json","receipt.json")+("publication_manifest.json",)}
     if mode == "c1b-night-p":
         return {prefix+n for n in ("probes.csv","summary.csv","source_signatures.json","receipt.json")+("publication_manifest.json",)}
     if mode == "c1b-annual":
@@ -112,6 +116,20 @@ def read_folder(folder, names):
 def collect(mode, pipeline):
     prefix = destination(mode,pipeline)
     result = {}
+    if mode == "c1b-chronology":
+        files=read_folder(ROOT/"remote-research/c1b-chronology",("energy_8760.csv","ac_8760.csv","change_ledger.csv","summary.json","receipt.json"))
+        rec=json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B8_CHRONOLOGY_COMPLETE" and rec["annual_hours"]==8760 and rec["reused_annual"]==8758 and rec["reused_witness"]==2 and rec["new_AC"]==rec["new_LP"]==0,"Chronology scope")
+        require(rec["parent_manifest_sha256"]=="707100c6d0d86cfbb9317c22c9b55696b691bb7db06b560e49b1dc08adf5bf97" and rec["diagnostic_manifest_sha256"]=="d918f73b0973dc086b31866c034cd54b00a495a50dad07e03a6df05fb4bf956d","Parent pins")
+        require(set(rec["output_sha256"])==set(files)-{"receipt.json"},"Chronology signed coverage")
+        for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Chronology signed member "+n)
+        exact_year(files["energy_8760.csv"],"timestamp_lst")
+        exact_year(files["ac_8760.csv"],"timestamp")
+        rr=list(csv.DictReader(io.StringIO(files["ac_8760.csv"].decode("utf-8-sig"),newline="")))
+        require(sum(x["evidence_kind"]=="SIGNED_C1B6_ANNUAL" for x in rr)==8758 and sum(x["evidence_kind"]=="SIGNED_C1B7_WITNESS" for x in rr)==2 and all(x["full_lv_feasible"]=="True" and x["status"]=="CONVERGED" for x in rr),"Exact reuse and feasibility")
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
     if mode == "c1b-night-p":
         files=read_folder(ROOT/"remote-research/c1b-night-p",("probes.csv","summary.csv","source_signatures.json","receipt.json"))
         rec=json.loads(files["receipt.json"])
@@ -269,7 +287,7 @@ def publish_exact(mode, prefix, files, pipeline):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b","publish-c1b-route","publish-c1b-annual","publish-c1b-night-p"])
+    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b","publish-c1b-route","publish-c1b-annual","publish-c1b-night-p","publish-c1b-chronology"])
     parser.add_argument("--label",choices=LABELS)
     args=parser.parse_args()
     pipeline=gate()
@@ -278,7 +296,7 @@ def main():
         produce_archive(args.label)
     else:
         require(args.label is None,"Unexpected label")
-        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b","publish-c1b-route":"c1b-route","publish-c1b-annual":"c1b-annual","publish-c1b-night-p":"c1b-night-p"}[args.command]
+        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b","publish-c1b-route":"c1b-route","publish-c1b-annual":"c1b-annual","publish-c1b-night-p":"c1b-night-p","publish-c1b-chronology":"c1b-chronology"}[args.command]
         prefix,files=collect(mode,pipeline)
         publish_exact(mode,prefix,files,pipeline)
 if __name__=="__main__":
