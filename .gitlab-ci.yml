@@ -52,7 +52,7 @@ c1b_chronology:
     paths: [remote-research/c1b-chronology/]
     expire_in: 90 days
 
-c1b_chronologyublish:
+c1b_chronology_publish:
   extends: .c1_common
   stage: publish
   dependencies: [c1b_chronology]
