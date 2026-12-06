@@ -1,0 +1,28 @@
+{
+  "provenance": "Parsed original runner trace; not original artifact bytes",
+  "pipeline": 3161335608,
+  "job": 18697927064,
+  "receipt": {
+    "cases": 10,
+    "exact_schedule_passes": 10,
+    "hourly_rows": 87600,
+    "max_delta": 2.5923707624997405e-14,
+    "max_store_residual_kwh": 1.4564882633294474e-10,
+    "new_AC": 0,
+    "new_LP": 0,
+    "numeric_comparisons": 570,
+    "retention_rows": 50,
+    "status": "PASS",
+    "table_sha256": {
+      "wp2_fixed_dispatch_retention.csv": "4c0b7ea7330442b5aedcdacf04ec80d2b80da8f1045645a2c66a261d98c791a5",
+      "wp2_soc_exposure.csv": "4bd1ed0e181a55647813be88a3d9fd46715d35f4643c74a19066e261902ffe66"
+    },
+    "unshifted_upper_counts": {
+      "1": 0,
+      "0.7": 11702,
+      "0.8": 6091,
+      "0.9": 2667,
+      "0.95": 1454
+    }
+  }
+}
