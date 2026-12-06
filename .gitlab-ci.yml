@@ -1,4 +1,4 @@
-# Historical component lifecycle audit; zero AC/LP.
+# Procurement boundary audit; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'e6f6d8f3baca030a810cb33b902dc875620dbd6c'
+      $source = 'd15c8f0dff58426daf479dfa6d6bc48726073aa1'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,19 +37,17 @@ stages: [produce]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_historical_cost_audit:
+wp2_procurement_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable catalog source fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_historical_costs.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_procurement.py
       if ($LASTEXITCODE -ne 0) { throw 'WP2 verifier syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_historical_costs.py
-      if ($LASTEXITCODE -ne 0) { throw 'Independent historical cost verification failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_procurement.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent procurement verification failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-historical-cost/receipt.json]
+    paths: [remote-research/wp2-procurement/receipt.json]
     expire_in: 90 days
