@@ -1,0 +1,23 @@
+{
+  "provenance": "Parsed original runner trace receipt, not original artifact bytes",
+  "pipeline": 3161267075,
+  "job": 18697521213,
+  "receipt": {
+    "cases": 10,
+    "component_rows": 30,
+    "dated_cashflows": 260,
+    "max_annual_catalog_delta": 2.2737367544323206e-12,
+    "max_capex_catalog_delta": 3.637978807091713e-12,
+    "max_delta": 1.0913936421275139e-11,
+    "new_AC": 0,
+    "new_LP": 0,
+    "numeric_comparisons": 1860,
+    "status": "PASS",
+    "summary_rows": 10,
+    "table_sha256": {
+      "wp2_historical_cashflows.csv": "4debe9fd75795492aaddd3d41b5bafb731ba3ee71d24a016bcc5047d441e91e6",
+      "wp2_historical_component_costs.csv": "9f527668caa0cbfbf780f4d59ec4c26bb0d3479fa5fe92dd920a7bfade6bb01a",
+      "wp2_historical_cost_reconciliation.csv": "69416e0270622dfd8062788440cf2300b1443762f682cb8417d58b0d3098be03"
+    }
+  }
+}

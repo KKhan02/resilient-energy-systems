@@ -1,0 +1,24 @@
+item,historical_quote_scope,historical_model_treatment,reconciliation_rule,required_evidence,study_boundary
+PV_MODULES,included 12 LONGi 435W,allocated bundled capital,replace with itemized supply and warranty,module exact SKU / delivered COP / VAT,ALL
+INVERTER,included Deye Hybrid 5K 3P; no full SKU,allocated bundled capital,replace not add,phase voltage current compatibility and quote,ALL
+BATTERY,included four Deye 5.12kWh,allocated bundled capital,replace not add,BMS pairing actual voltage usable capacity and delivered quote,ALL
+MOUNTING,galvanized steel included,embedded unspecified share,do not add generic full mounting twice,site-specific design and incremental scope vs new quote,ALL
+DER_INTERNAL_WIRING,electrical equipment general included,embedded unspecified share,split internal cabling from LV feeder,DC/AC cables fittings trenches and actual quantities,ALL
+DER_PROTECTION_EARTHING,electrical equipment general; exact items unknown,unknown bundled share,itemize no presumed complete inclusion,protection design breakers SPD earthing isolators,ALL
+DER_INSTALLATION,included installation and commissioning,embedded unspecified share,replace with itemized local installation,labor travel tools tests commissioning exclusions,ALL
+UTILITY_PAPERWORK,CFE paperwork included not EPM,embedded unspecified share,replace with EPM applicable scope,AGRC frontier approved interconnection inspection,ALL
+METER_HARDWARE,receipt mentioned; supplied hardware not itemized,unknown,keep conditional until scope confirmed,EPM approved meter count ownership and device price,ALL
+METER_SERVICES,not itemized,unknown,incremental if not included in quote,EPM calibration programming inspection applicability,ALL
+DEDICATED_DER_SPUR,not separately specified,unpriced,separate unless explicitly included in revised quote,survey route conductor arrangement line installation,C1
+SHARED_LV_EXTENSION,not specified,unpriced,full community boundary; DER exclusion only evidenced funding,separate extension BOM ownership and documented counterfactual,C1b/B
+HOUSEHOLD_SERVICE_DROPS,not specified,unpriced,include affected service work once,field route phases quantities existing vs replacement,A/B/C
+POLES_FITTINGS,not specified for LV network,unpriced,exclude duplicates in complete line rate,structure and line specification and installed unit rate,A/B/C
+TRANSFORMER,not specified,unpriced,only where approved scenario requires additional supply or upgrade,nameplate field confirmation EPM design and price,A/B/C
+CIVIL_LAND_ACCESS,not separately specified,unpriced,separate unless specified in full EPC scope,land agreement terrain civil survey transport,ALL
+BATTERY_POWER_ELECTRONICS,not separately specified,coded zero due to missing price,unknown not free; determine whether included in inverter,device architecture exact power stages accessories,ALL
+ANNUAL_DER_OM,not priced in quote,2% of modeled initial CAPEX per year,replace allowance with evidenced actual costs not add same scope,service agreement spare parts maintenance scope,ALL
+DER_REPLACEMENT,warranties PV15y inverter10y installation3y; battery warranty not stated,battery year20 inverter year15; no salvage,historical convention not warranty; replace dated cost if supported,warranty cycle/float life replacement labor transport disposal,ALL
+NETWORK_OM_REPLACEMENT,not specified,unpriced,incremental by ownership responsibility,EPM/community O&M schedule and replacement responsibility,A/B/C
+FINANCE_ADMIN_INSURANCE,50/40/10 payment terms only,not modeled,separate capital financing and annual governance,actual terms organization tax and fees,ALL
+VAT_INCENTIVES,19% line; Mexican language,excluded from historical model CAPEX,current Colombia certification scope item-level tax,UPME 563/2026 and DIAN applicable evidence,ALL
+RESIDUAL_DECOMMISSION,not specified,not included,retain historical zero salvage convention only for reconstruction,actual residual and removal costs,ALL
