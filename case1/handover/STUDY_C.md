@@ -10,3 +10,5 @@ C1a and C1b compare Site A connection to existing 94022 for eight A1 homes H01 H
 
 Next: [C1b.8 minimal-change chronological closure](STUDY_C_C1B8.md) [pipeline3160554848](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3160554848) PASS; 8760/8760, exact 8758+2 rows, zero new AC/LP. [Final comparison and cost gate](../studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/README.md). Selected C1b numerical campaign closed; next figures and installed evidence. Installed costs, field evidence and earlier C1a.6 raw recovery open. No routine annual reruns or automatic C2 expansion.
 Original full pre-split document preserved at [33c288de](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/33c288de/case1/handover/STUDY_C.md).
+
+6 Dec: [Stage32 walkthrough](../professor_walkthrough/32_StudyC_SiteA_Integration/README.md) and four Python figure specifications 112–115 prepared, source-pinned matched comparison/route ledger/change ledger/summary. Generation, exact publication and independent visual review pending. Active index remains111. Zero new AC/LP; no new engineering assumptions.
