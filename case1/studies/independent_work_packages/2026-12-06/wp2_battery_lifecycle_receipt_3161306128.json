@@ -1,0 +1,21 @@
+{
+  "provenance": "Parsed runner trace; not original artifact bytes",
+  "pipeline": 3161306128,
+  "job": 18697754104,
+  "receipt": {
+    "cases": 10,
+    "hourly_rows": 87600,
+    "interval_rows": 30,
+    "max_delta": 2.7284841053187847e-11,
+    "max_store_residual_kwh": 1.4564882633294474e-10,
+    "new_AC": 0,
+    "new_LP": 0,
+    "numeric_comparisons": 240,
+    "shorter_than_20_years": 1,
+    "status": "PASS",
+    "table_sha256": {
+      "wp2_battery_replacement_sensitivity.csv": "c329e5a9de93e0ff1d74fbd6d56afb36f6eda9e72dcbed785a44d6687b044e16",
+      "wp2_battery_throughput_lifecycle.csv": "2370242144e40d31592da206ec7e96f8102deedfa8f59b816c747c769c4f1ea3"
+    }
+  }
+}
