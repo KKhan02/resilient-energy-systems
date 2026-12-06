@@ -17,12 +17,15 @@ SELECTED = ("AAC_1_0_R16_8760.csv", "AAC_2_R16_8760.csv")
 C1A6_NAMES = tuple(sorted(("summary.csv", "summary.json", "source_signatures.json") + tuple(
     "AAC_4_R" + r + "_" + suffix + ".csv"
     for r in ("13", "16") for suffix in ("energy", "ac", "targets", "failures"))))
+C1B_NAMES = ("hourly.csv","lines.csv","nodes.csv","head_regressions.csv","configurations.csv","summary.csv","source_signatures.json","receipt.json")
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
     require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
     if mode == "archive":
         return ANNUAL + "individual_annual_evidence/pipeline_" + pipeline + "/"
+    if mode == "c1b":
+        return BASE + "c1b_matched_screen_2026-12-06/pipeline_" + pipeline + "/"
     require(mode == "c1a6", "Unknown publication mode")
     return BASE + "c1a_chronological_redispatch_2026-12-05/individual_results/pipeline_" + pipeline + "/"
 
@@ -34,6 +37,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "c1b":
+        return {prefix+n for n in C1B_NAMES+("publication_manifest.json",)}
     names = SELECTED + ("receipt.json", "extraction_manifest.json") if mode == "archive" else C1A6_NAMES + ("receipt.json",)
     return {prefix + label + "/" + name for label in LABELS for name in names} | {prefix + "publication_manifest.json"}
 
@@ -92,6 +97,18 @@ def read_folder(folder, names):
 def collect(mode, pipeline):
     prefix = destination(mode,pipeline)
     result = {}
+    if mode == "c1b":
+        files = read_folder(ROOT/"remote-research/c1b-matched-screen", C1B_NAMES)
+        rec = json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B_MATCHED_SCREEN_COMPLETE" and rec["new_AC"]==153 and rec["new_LP"]==0,"C1b scope")
+        require(set(rec["output_sha256"])==set(C1B_NAMES)-{"receipt.json"},"C1b receipt coverage")
+        for n,d in rec["output_sha256"].items():
+            require(sha(files[n])==d,"C1b signed member "+n)
+        for n,k in (("hourly.csv",140),("head_regressions.csv",13),("configurations.csv",12),("summary.csv",14)):
+            require(len(list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline=""))))==k,"C1b row count "+n)
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
     for label in LABELS:
         if mode == "archive":
             expected = read_archive(label)
@@ -196,7 +213,7 @@ def publish_exact(mode, prefix, files, pipeline):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6"])
+    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b"])
     parser.add_argument("--label",choices=LABELS)
     args=parser.parse_args()
     pipeline=gate()
@@ -205,7 +222,7 @@ def main():
         produce_archive(args.label)
     else:
         require(args.label is None,"Unexpected label")
-        mode="archive" if args.command=="publish-archive" else "c1a6"
+        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b"}[args.command]
         prefix,files=collect(mode,pipeline)
         publish_exact(mode,prefix,files,pipeline)
 if __name__=="__main__":
