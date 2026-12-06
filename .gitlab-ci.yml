@@ -1,4 +1,4 @@
-# Independent historical weather audit; zero AC/LP.
+# Independent household billing audit; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'c6d88cc9e350d3a65ea0e04ece501fb5791030bf'
+      $source = '5191e708436ec39721b31f066a410ae881b39101'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,37 +37,19 @@ stages: [produce]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-weather_agreement_audit:
+wp2_household_ownership_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
       git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable weather source fetch failed' }
-      $code = @'
-      import hashlib, json, pathlib, subprocess, sys
-      base = pathlib.Path("case1/studies/independent_work_packages/2026-12-06")
-      pin = json.loads((base/"source_manifest.json").read_text(encoding="utf-8"))["source_pins"]["resource"]
-      data = subprocess.check_output(["git","show",pin["ref"]+":"+pin["path"]])
-      out = pathlib.Path("remote-research/weather-agreement")
-      out.mkdir(parents=True,exist_ok=True)
-      source = out/"source.csv"
-      source.write_bytes(data)
-      sys.path.insert(0,str(base.resolve()))
-      import verify_weather_agreement as v
-      expected = out/"expected.csv"
-      expected.write_bytes(subprocess.check_output(["git","show","HEAD:"+str(base.as_posix())+"/weather_agreement.csv"]))
-      if hashlib.sha256(data).hexdigest()!=pin["sha"]: raise RuntimeError("Source SHA mismatch")
-      v.run(source,expected)
-      receipt = {"status":"PASS","source_ref":pin["ref"],"source_sha256":pin["sha"],"expected_sha256":hashlib.sha256(expected.read_bytes()).hexdigest(),"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"durations":4,"hours":78888,"new_AC":0,"new_LP":0}
-      (out/"receipt.json").write_text(json.dumps(receipt,sort_keys=True),encoding="utf-8")
-      print("WEATHER_RECEIPT "+json.dumps(receipt,sort_keys=True))
-      source.unlink()
-      '@
-      $code | & $conda run --no-capture-output -n research python -
-      if ($LASTEXITCODE -ne 0) { throw 'Weather agreement verification failed' }
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable WP2 source fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_household_ownership.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 verifier syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_household_ownership.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent household allocation verification failed' }
   artifacts:
     when: always
-    paths: [remote-research/weather-agreement/receipt.json, remote-research/weather-agreement/expected.csv]
+    paths: [remote-research/wp2-household-ownership/receipt.json]
     expire_in: 90 days
