@@ -1,0 +1,16 @@
+{
+  "status": "C1B8_CHRONOLOGY_COMPLETE",
+  "annual_hours": 8760,
+  "reused_annual": 8758,
+  "reused_witness": 2,
+  "new_AC": 0,
+  "new_LP": 0,
+  "parent_manifest_sha256": "707100c6d0d86cfbb9317c22c9b55696b691bb7db06b560e49b1dc08adf5bf97",
+  "diagnostic_manifest_sha256": "d918f73b0973dc086b31866c034cd54b00a495a50dad07e03a6df05fb4bf956d",
+  "output_sha256": {
+    "ac_8760.csv": "921d5fee0851c46524b4bc87a2275f81c6df81c7c00d35ab7f771eafbc6f21cf",
+    "change_ledger.csv": "71ab18f9cd78b5b47cbdb26e44289c94fc4fe0b52d359a8a6498647df38f55a4",
+    "energy_8760.csv": "f8ada8475951c33038b6af4eb16e7ec09dc24bb5167436303fa3d0c44527ca93",
+    "summary.json": "7f79e5afc4c78e9b1e372abeec9285fa2fd237da46f45e8825284e2f7ea17d5f"
+  }
+}

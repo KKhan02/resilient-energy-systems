@@ -1,0 +1,31 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "f73066eaac2eb9c9d82a81443425f69529ec724d",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/ac_8760.csv": {
+      "bytes": 4519208,
+      "sha256": "921d5fee0851c46524b4bc87a2275f81c6df81c7c00d35ab7f771eafbc6f21cf"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/change_ledger.csv": {
+      "bytes": 550,
+      "sha256": "71ab18f9cd78b5b47cbdb26e44289c94fc4fe0b52d359a8a6498647df38f55a4"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/energy_8760.csv": {
+      "bytes": 1259961,
+      "sha256": "f8ada8475951c33038b6af4eb16e7ec09dc24bb5167436303fa3d0c44527ca93"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/receipt.json": {
+      "bytes": 739,
+      "sha256": "c5503c6b42110ac14bf0aa1ed78c8f92c7627333d8e49c096c219321e87fd885"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/summary.json": {
+      "bytes": 2208,
+      "sha256": "7f79e5afc4c78e9b1e372abeec9285fa2fd237da46f45e8825284e2f7ea17d5f"
+    }
+  },
+  "mode": "c1b-chronology",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3160554848",
+  "schema": "registered_signed_publication_v1"
+}
