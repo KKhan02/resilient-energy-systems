@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '14522438ade904adee1492f76587b8db15bb3714'
+      $source = '0060d37ab276e811ead4d8ea3705629969d3201e'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retained_b5:
+wp2_retention_ac_sample:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -45,54 +45,22 @@ wp2_retained_b5:
     - |
       git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
       if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py produce --group B5
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch producer failure' }
+      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
+      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC sample syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retained-dispatch/B5/]
+    paths: [remote-research/wp2-retention-ac/]
     expire_in: 90 days
 
-wp2_retained_b6:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py produce --group B6
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch producer failure' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp2-retained-dispatch/B6/]
-    expire_in: 90 days
-
-wp2_retained_b7:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py produce --group B7
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch producer failure' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp2-retained-dispatch/B7/]
-    expire_in: 90 days
-
-wp2_retained_publish:
+wp2_retention_ac_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retained_b5, wp2_retained_b6, wp2_retained_b7]
+  dependencies: [wp2_retention_ac_sample]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retained_dispatch.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 retained dispatch signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC sample signed publication failed' }
