@@ -1,4 +1,4 @@
-# C1b.8 minimum-change SOC closure; zero new AC/LP.
+# Stage 32 source-pinned figure generation only; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'c29a252240237c24de3f43ba624ce4606da3cbe0'
+      $source = '118a8d2f7d0108ac431a174fa52612d3f6742bd9'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,26 +37,26 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-c1b_chronology:
+c1_figures:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/c1b_chronology_v1.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.c1b_chronology_v1
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 diagnostic failed; preserve evidence' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_figures.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Stage32 syntax failed' }
+      & $conda run --no-capture-output -n research python case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_figures.py
+      if ($LASTEXITCODE -ne 0) { throw 'Stage32 figure generation failed; preserve evidence' }
   artifacts:
     when: always
-    paths: [remote-research/c1b-chronology/]
+    paths: [remote-research/c1-figures/]
     expire_in: 90 days
 
-c1b_chronology_publish:
+c1_figures_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [c1b_chronology]
+  dependencies: [c1_figures]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1b-chronology
-      if ($LASTEXITCODE -ne 0) { throw 'C1b.8 signed publication failed; preserve producer artifacts' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.runner_signed_publication_v1 publish-c1-figures
+      if ($LASTEXITCODE -ne 0) { throw 'Stage32 signed publication failed; preserve producer artifacts' }
