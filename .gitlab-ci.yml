@@ -1,4 +1,4 @@
-# Procurement boundary audit; zero AC/LP.
+# Battery lifecycle audit; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'd15c8f0dff58426daf479dfa6d6bc48726073aa1'
+      $source = '70236a2d860b7dc3ca177aa4df2edce685295e3e'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,17 +37,19 @@ stages: [produce]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_procurement_audit:
+wp2_battery_lifecycle_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_procurement.py
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable catalog source fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_battery_lifecycle.py
       if ($LASTEXITCODE -ne 0) { throw 'WP2 verifier syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_procurement.py
-      if ($LASTEXITCODE -ne 0) { throw 'Independent procurement verification failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_battery_lifecycle.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent battery lifecycle verification failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-procurement/receipt.json]
+    paths: [remote-research/wp2-battery-lifecycle/receipt.json]
     expire_in: 90 days
