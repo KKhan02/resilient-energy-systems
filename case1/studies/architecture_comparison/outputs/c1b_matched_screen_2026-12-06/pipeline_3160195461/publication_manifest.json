@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "e8dbed757eae9dadeb335e02af91c7d49027e688",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/configurations.csv": {
+      "bytes": 467,
+      "sha256": "305d3bd6898048c572a16325ef40bd188ecb2f0d595cb7f7c7d77f88bf77f318"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/head_regressions.csv": {
+      "bytes": 710,
+      "sha256": "df5c73dba7742309aec62b1d28cf229cda830ce2ca28ef28715cf0f2bd6f61a1"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/hourly.csv": {
+      "bytes": 77537,
+      "sha256": "5ceff0199a0807ec5180c190c69e80a07a83dfee5cdc8fa418ee6ed6a7cdf65b"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/lines.csv": {
+      "bytes": 612389,
+      "sha256": "fa9b41370ae225746f01cde60ba609885bfd6f888175d7d9f1d9210d4209998d"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/nodes.csv": {
+      "bytes": 304369,
+      "sha256": "be031260a7962026616a38721a3e83b8f5f8c1aa669254a9791a3f0179b1b450"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/receipt.json": {
+      "bytes": 1084,
+      "sha256": "66a1386d1f051b6e34c5e353da29812ee53af534b82ae634db16e3600342ea6d"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/source_signatures.json": {
+      "bytes": 3924,
+      "sha256": "ac0d406bfcb4606081294a364c1392579e87631f98661ac3cfd4b1a1e8bf144f"
+    },
+    "case1/studies/architecture_comparison/outputs/c1b_matched_screen_2026-12-06/pipeline_3160195461/summary.csv": {
+      "bytes": 2236,
+      "sha256": "7b1bfe45bb5a23269f478f7564c32e1ca621dbbc5a4221622abf0cd7d266b598"
+    }
+  },
+  "mode": "c1b",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3160195461",
+  "schema": "registered_signed_publication_v1"
+}
