@@ -1,0 +1,30 @@
+{
+  "max_absolute_numeric_delta": 4.656612873077393e-10,
+  "new_AC": 0,
+  "new_LP": 0,
+  "rows": {
+    "wp1_reserve_tradeoffs.csv": 3,
+    "wp2_marginal_battery.csv": 2,
+    "wp2_tariff_sensitivity.csv": 80,
+    "wp3_annual_yield.csv": 27,
+    "wp3_rolling_yield.csv": 12,
+    "wp4_c1_device_envelope.csv": 5
+  },
+  "script_sha256": "278ec1b120a06997977d9d87c618a9884db739960cbce819f21bae463adb593d",
+  "source_sha256": {
+    "catalog": "7d742718edca4bbc88735ff474e38785a10918dc571d50401f0e76bd6c9eb4ec",
+    "energy": "f8ada8475951c33038b6af4eb16e7ec09dc24bb5167436303fa3d0c44527ca93",
+    "monthly": "cc94c231a1dbded5a3bc744664cbecad85bda495d94b58f88c6d3ebd288524cf",
+    "reserve": "2d18b7f8b994485b11245f3a9b2cfcc43166c9d3d427a93d04d8c9906199406c",
+    "resource": "254d5b925e1b58823d363fa921ef484ea071fe599aaa7ca8869ec4f18f2387a8"
+  },
+  "status": "INDEPENDENT_WP_REPRODUCTION_PASS",
+  "table_sha256": {
+    "case1/studies/independent_work_packages/2026-12-06/wp1_reserve_tradeoffs.csv": "e3977b04f5a479ced16a682b75340a04d73f58c12d7c15722725c8681af0edc2",
+    "case1/studies/independent_work_packages/2026-12-06/wp2_marginal_battery.csv": "38260a6d380bf96192b490b12f7bf63cf118426cf110e70d5e739bb8cbe8d041",
+    "case1/studies/independent_work_packages/2026-12-06/wp2_tariff_sensitivity.csv": "be217f224870774435d3a796f2a1bc20a826b88d6eca1c1259532649835e95eb",
+    "case1/studies/independent_work_packages/2026-12-06/wp3_annual_yield.csv": "271f001373d7933296fe906f4688823c1ee03577e749af3c9eeebd02472be92b",
+    "case1/studies/independent_work_packages/2026-12-06/wp3_rolling_yield.csv": "9c2946b7d30113ece991fa248a60599a1d0838ca53c56ac40e618ea4193e5473",
+    "case1/studies/independent_work_packages/2026-12-06/wp4_c1_device_envelope.csv": "961fd115a303309c2877bd8633a90fcb667883525b487aa9501306a503fb1b20"
+  }
+}

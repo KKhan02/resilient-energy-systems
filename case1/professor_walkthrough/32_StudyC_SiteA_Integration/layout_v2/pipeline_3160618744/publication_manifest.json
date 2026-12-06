@@ -1,0 +1,35 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fc93440d154e7a572b94f0382018debd1a6705e",
+  "files": {
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/112_matched_voltage_envelopes.png": {
+      "bytes": 94102,
+      "sha256": "14d4d000425e753867a5248a143cf0bb4c8cc9f849974b06d27af840a13410f9"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/112_matched_voltage_envelopes.svg": {
+      "bytes": 26682,
+      "sha256": "1a2cda0c7ebcefee1ae7b1a9a240fd73b991490f053beefad6478574f839b4c2"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/113_matched_energy_impacts.png": {
+      "bytes": 90784,
+      "sha256": "99b03572500566e99e26e40621ccbd997d7af4c929bdcb54544fcc38197a9398"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/113_matched_energy_impacts.svg": {
+      "bytes": 32954,
+      "sha256": "e280f2b3367440ebd98624e893a8762e0aa7b793eac511070e435da4cd7c4458"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/figure_manifest.json": {
+      "bytes": 1391,
+      "sha256": "c362ee3f815140b24365dca98160451cadb49202e1de55f5c57fb8c6e372e940"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_3160618744/wp_reproduction_receipt.json": {
+      "bytes": 1848,
+      "sha256": "fc1ed94982c3827594abec0b52dd6aa8df061632ae06c50fe4def39ae9e7a991"
+    }
+  },
+  "mode": "c1-layout",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3160618744",
+  "schema": "registered_signed_publication_v1"
+}

@@ -1,0 +1,18 @@
+{
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "112_matched_voltage_envelopes.png": "14d4d000425e753867a5248a143cf0bb4c8cc9f849974b06d27af840a13410f9",
+    "112_matched_voltage_envelopes.svg": "1a2cda0c7ebcefee1ae7b1a9a240fd73b991490f053beefad6478574f839b4c2",
+    "113_matched_energy_impacts.png": "99b03572500566e99e26e40621ccbd997d7af4c929bdcb54544fcc38197a9398",
+    "113_matched_energy_impacts.svg": "e280f2b3367440ebd98624e893a8762e0aa7b793eac511070e435da4cd7c4458"
+  },
+  "script_sha256": "76c88475f93e5a819ce02aed0cbbe9b1ee5f08181ed29f93b5adf53842eda4e0",
+  "source_sha256": {
+    "case1/studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/matched_final_comparison.csv": "948173aa67c678e0d1144cf745ff773411a66bbbfeabb8a2b2e03acec098c185",
+    "case1/studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/route_quantity_comparison.csv": "08a058142a736f661b4704aacbfa569f808778974ae99c46c87267b5036f2498",
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/change_ledger.csv": "71ab18f9cd78b5b47cbdb26e44289c94fc4fe0b52d359a8a6498647df38f55a4",
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/summary.json": "7f79e5afc4c78e9b1e372abeec9285fa2fd237da46f45e8825284e2f7ea17d5f"
+  },
+  "status": "C1_LAYOUT_GENERATED_PENDING_VISUAL_REVIEW"
+}
