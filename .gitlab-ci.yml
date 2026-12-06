@@ -1,4 +1,4 @@
-# Independent household billing audit; zero AC/LP.
+# Independent affordability/lifecycle boundary audit; zero AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '5191e708436ec39721b31f066a410ae881b39101'
+      $source = '1951eeb86ebc5d6b615d57502d332a8f3a22eb77'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,19 +37,17 @@ stages: [produce]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_household_ownership_audit:
+wp2_affordability_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable WP2 source fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_household_ownership.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/verify_affordability.py
       if ($LASTEXITCODE -ne 0) { throw 'WP2 verifier syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_household_ownership.py
-      if ($LASTEXITCODE -ne 0) { throw 'Independent household allocation verification failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/verify_affordability.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent affordability verification failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-household-ownership/receipt.json]
+    paths: [remote-research/wp2-affordability/receipt.json]
     expire_in: 90 days
