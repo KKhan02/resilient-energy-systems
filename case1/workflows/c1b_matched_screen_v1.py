@@ -17,7 +17,7 @@ OLD=(("HOUSE_H01","T_47053144_0"),("HOUSE_H02","T_47053143_0"))
 IDS=("H02_EXTENSION","H01_A","H01_B","H01_C","U1_SPUR","H01_DROP","H02_DROP")
 ANCHOR="N91732714"
 CS=("2","1/0")
-def blob(rel):
+def signed_blob(rel):
     data=subprocess.check_output(["git","show","HEAD:"+rel],cwd=ROOT)
     require(sha(data)==EXTRA[rel],"Exact source "+rel)
     return data
@@ -55,8 +55,8 @@ def main():
     signatures=[]
     for rel,expected in PINS.items():
         path=ROOT/rel
-        blob=subprocess.check_output(["git","show","HEAD:"+rel],cwd=ROOT)
-        _,blob_mode=normalized(blob,expected)
+        source_bytes=subprocess.check_output(["git","show","HEAD:"+rel],cwd=ROOT)
+        _,blob_mode=normalized(source_bytes,expected)
         before=path.read_bytes()
         exact,mode=normalized(before,expected)
         if before!=exact: path.write_bytes(exact)
@@ -87,14 +87,41 @@ def main():
         graphs={label:z.read("graph_"+label+".json") for pf,lf,label in FACTORS}
 
     from epm_topology import TO_M
-    geometry=pd.read_csv(io.BytesIO(blob(GEOM)))
-    ledger=pd.read_csv(io.BytesIO(blob(LEDGER)))
+    geometry=pd.read_csv(io.BytesIO(signed_blob(GEOM)))
+    ledger=pd.read_csv(io.BytesIO(signed_blob(LEDGER)))
     require(tuple(geometry.edge_id)==IDS and len(ledger)==9,"Ledger coverage")
-    sample=pd.read_csv(io.BytesIO(blob(SAMPLE)),parse_dates=["timestamp"])
+    sample=pd.read_csv(io.BytesIO(signed_blob(SAMPLE)),parse_dates=["timestamp"])
     times=sorted(sample.timestamp)
     require(len(times)==len(set(times))==10,"Exact sample scope")
-    prior=pd.read_csv(io.BytesIO(blob(C1A)),parse_dates=["timestamp"])
+    prior=pd.read_csv(io.BytesIO(signed_blob(C1A)),parse_dates=["timestamp"])
     require(len(prior)==360,"C1a source size")
+    # Complete structural and signed input preflight before any AC calculation.
+    require(sha(signed_blob("case1/workflows/c1a_matched_site_screen_v1.py"))==EXTRA["case1/workflows/c1a_matched_site_screen_v1.py"],"Shared solver source")
+    prepared={}
+    for pf,lf,label in FACTORS:
+        terr=v6.new_territory(ROOT,"A1","94022",ids,lf)
+        payload=graph_payload(terr);payload["factor"]=lf
+        require(json.dumps(payload,sort_keys=True,allow_nan=False).encode()==graphs[label],"Exact qualified graph fingerprint")
+        a=source[label]
+        require(a.index.equals(e.index) and a.status.eq("CONVERGED").all() and a.load_pf.eq(pf).all() and a.length_factor.eq(lf).all(),"Signed annual AC")
+        require(set(times).issubset(e.index),"Sample chronology")
+        for t in times:
+            p=float(e.at[t,"inverter_ac_kw"]);q=float(a.at[t,"q_selected_kvar"])
+            checks(p,q,float(e.at[t,"pv_dc_available_kw"]))
+            match=prior[(prior.label==label)&(prior.timestamp==t)&(prior["mode"]=="FIXED_HEAD_Q")]
+            require(len(match)==9 and np.allclose(match.scheduled_p_kw,p,atol=TOL,rtol=0) and np.allclose(match.archived_q_kvar,q,atol=TOL,rtol=0),"C1a fixed source parity")
+        for trunk in CS:
+            for spur in (None,*CS):
+                t0=candidate(terr,geometry,ledger,trunk,spur,nx,TO_M,lf)
+                n,m0=build_net(t0,"head")
+                require(not m0["fallback_conductors"] and set(m0["loads"])==set(HOUSES),"Conductor/house coverage")
+                require(len(n.line)==(26 if spur is None else 27) and len(n.sgen)==1 and len(n.trafo)==1,"Electrical element coverage")
+                if spur is not None:
+                    n.sgen.at[m0["inv"],"bus"]=m0["buses"]["U1"]
+                    m0["inv_bus"]=m0["buses"]["U1"];m0["node"]="U1"
+                prepared[label,trunk,spur]=(t0,n,m0)
+    require(len(prepared)==12,"All candidate models prepared")
+    print("C1B_PREFLIGHT_PASS: signed inputs, 12 candidate models, 20 matched timestamps; zero AC",flush=True)
     rows=[];lines=[];nodes=[];reg=[];config=[]
     def solve(net,meta,label,pf,lf,t,mode,trunk,spur,p,q):
         key=dict(label=label,timestamp=str(t),mode=mode,trunk=trunk,spur=spur)
@@ -132,23 +159,17 @@ def main():
             solve(net,meta,label,pf,lf,t,"ORIGINAL_LOAD_ONLY","NONE","NONE",0.,0.)
         for trunk in CS:
             for spur in (None,*CS):
-                t0=candidate(terr,geometry,ledger,trunk,spur,nx,TO_M,lf)
-                n,m0=build_net(t0,"head")
-                require(not m0["fallback_conductors"] and set(m0["loads"])==set(HOUSES),"Conductor/house coverage")
-                if spur is not None:
-                    n.sgen.at[m0["inv"],"bus"]=m0["buses"]["U1"]
-                    m0["inv_bus"]=m0["buses"]["U1"];m0["node"]="U1"
+                t0,n,m0=prepared[label,trunk,spur]
                 mode="C1B_LOAD_ONLY" if spur is None else "C1B_FIXED_PQ"
                 config.append(dict(label=label,mode=mode,trunk=trunk,spur=spur or "NONE",nodes=len(t0.graph),edges=t0.graph.number_of_edges()))
                 for t in times:
                     p=0. if spur is None else float(e.at[t,"inverter_ac_kw"])
                     q=0. if spur is None else float(a.at[t,"q_selected_kvar"])
                     checks(p,q,float(e.at[t,"pv_dc_available_kw"]))
-                    if spur is not None:
-                        match=prior[(prior.label==label)&(prior.timestamp==t)&(prior["mode"]=="FIXED_HEAD_Q")]
-                        require(len(match)==9 and np.allclose(match.scheduled_p_kw,p,atol=TOL,rtol=0) and np.allclose(match.archived_q_kvar,q,atol=TOL,rtol=0),"C1a fixed source parity")
                     solve(n,m0,label,pf,lf,t,mode,trunk,spur or "NONE",p,q)
-                pd.DataFrame(rows).to_csv(OUT/"hourly.csv",index=False)
+                for name,data in (("hourly",rows),("lines",lines),("nodes",nodes),("head_regressions",reg),("configurations",config)):
+                    pd.DataFrame(data).to_csv(OUT/(name+".csv"),index=False)
+                print("C1B_GROUP_COMPLETE",label,mode,trunk,spur,"rows",len(rows),flush=True)
     df=pd.DataFrame(rows);require(len(df)==140 and len(reg)==13 and len(config)==12,"Complete scope")
     require(not df.duplicated(["label","timestamp","mode","trunk","spur"]).any(),"Duplicate row")
     summary=[]
