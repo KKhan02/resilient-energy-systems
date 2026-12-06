@@ -1,0 +1,12 @@
+item,quantity_basis,required_evidence,owner,adopted_price,status
+C1a DER spur,191.851/306.962 route m,Survey route and installed quote incl conductor configuration and scope,WP3/WP4,,OPEN
+C1b DER spur,133.276/213.242 route m,Survey route and incremental installed quote,WP3/WP4,,OPEN
+C1b shared extension,352.736/564.377 route m,Independent funding and complete extension BOM or project-funded scope,WP3/WP2/WP4,,OPEN
+C1b household drops,59.451 route m,Actual H01/H02 service replacement and phase-neutral specification,WP3/WP4,,OPEN
+Poles and supports,Unknown count; source labels not verified,Field survey and structure selection and installed price,WP3/WP4,,OPEN
+Protection and metering,Unknown count and design,Connection/frontier approval and equipment quotes,WP2/WP4,,OPEN
+Civil access and land,Unknown,Route permissions and dated quotation,WP3,,OPEN
+Inspection calibration programming,Conditional service counts,EPM current applicable charges and taxes,WP2,,OPEN
+Maintenance replacement,Unknown,Asset life and annual/event cost by ownership,WP2/WP4/WP5,,OPEN
+Tariff and financing,Historical sensitivity only,Current applicable tariff and consistent monetary basis,WP2/WP5,,OPEN
+Service improvement value,Unpriced,Measured voltage/service evidence and agreed valuation method,WP3/WP5,,OPEN
