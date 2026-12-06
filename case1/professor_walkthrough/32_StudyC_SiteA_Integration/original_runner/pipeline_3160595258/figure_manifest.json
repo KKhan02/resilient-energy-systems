@@ -1,0 +1,22 @@
+{
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "112_matched_voltage_envelopes.png": "f82f8ac82a9d73e37265c39a2088e60b7355ae1bb6524451050bd5feb9d95476",
+    "112_matched_voltage_envelopes.svg": "2f7ccc5294001eda882027e46c4ff10cf808facb743e8c1a0467a31a476eef49",
+    "113_matched_energy_impacts.png": "ac4badd37d6c11729d753f69df0ac809853899e5d6b0a86421161b6c7cdda314",
+    "113_matched_energy_impacts.svg": "b298d16f5a21986ce871a94cfc7fa3fcd2f9b4f739141dd9ad5a11bdd2e4d0db",
+    "114_chronological_correction.png": "957d98b08d71d4c3a6cb56729d48aadec012b10b50102e3b6b36d156a782f73f",
+    "114_chronological_correction.svg": "9db04bced134e23c01961fe56b9af901f1a723e7828bb24db43e7b74162420d7",
+    "115_infrastructure_cost_boundaries.png": "1703eae3d9fa7ef5066b4501c98f0fe463eb5bd992d7537a259ee76a4f4e6882",
+    "115_infrastructure_cost_boundaries.svg": "47f2e90a9300834b5b32080fd49cdfe055c251bdcaa8e62bf77e82c0c2216e93"
+  },
+  "script_sha256": "740fe7bfc4d60a9c8d18f9fc6544b91aa59793c85781a378200af081b33c003b",
+  "source_sha256": {
+    "case1/studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/matched_final_comparison.csv": "948173aa67c678e0d1144cf745ff773411a66bbbfeabb8a2b2e03acec098c185",
+    "case1/studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/route_quantity_comparison.csv": "08a058142a736f661b4704aacbfa569f808778974ae99c46c87267b5036f2498",
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/change_ledger.csv": "71ab18f9cd78b5b47cbdb26e44289c94fc4fe0b52d359a8a6498647df38f55a4",
+    "case1/studies/architecture_comparison/outputs/c1b_chronology_2026-12-06/pipeline_3160554848/summary.json": "7f79e5afc4c78e9b1e372abeec9285fa2fd237da46f45e8825284e2f7ea17d5f"
+  },
+  "status": "C1_FIGURES_GENERATED_PENDING_VISUAL_REVIEW"
+}

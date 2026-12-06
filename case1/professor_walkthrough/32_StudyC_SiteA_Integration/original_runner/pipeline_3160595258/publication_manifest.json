@@ -1,0 +1,47 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b5ef3f1c129c20a4471fc3deccf9e716ddbebaa9",
+  "files": {
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/112_matched_voltage_envelopes.png": {
+      "bytes": 96994,
+      "sha256": "f82f8ac82a9d73e37265c39a2088e60b7355ae1bb6524451050bd5feb9d95476"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/112_matched_voltage_envelopes.svg": {
+      "bytes": 27128,
+      "sha256": "2f7ccc5294001eda882027e46c4ff10cf808facb743e8c1a0467a31a476eef49"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/113_matched_energy_impacts.png": {
+      "bytes": 96793,
+      "sha256": "ac4badd37d6c11729d753f69df0ac809853899e5d6b0a86421161b6c7cdda314"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/113_matched_energy_impacts.svg": {
+      "bytes": 36483,
+      "sha256": "b298d16f5a21986ce871a94cfc7fa3fcd2f9b4f739141dd9ad5a11bdd2e4d0db"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/114_chronological_correction.png": {
+      "bytes": 81368,
+      "sha256": "957d98b08d71d4c3a6cb56729d48aadec012b10b50102e3b6b36d156a782f73f"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/114_chronological_correction.svg": {
+      "bytes": 27612,
+      "sha256": "9db04bced134e23c01961fe56b9af901f1a723e7828bb24db43e7b74162420d7"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/115_infrastructure_cost_boundaries.png": {
+      "bytes": 93672,
+      "sha256": "1703eae3d9fa7ef5066b4501c98f0fe463eb5bd992d7537a259ee76a4f4e6882"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/115_infrastructure_cost_boundaries.svg": {
+      "bytes": 27662,
+      "sha256": "47f2e90a9300834b5b32080fd49cdfe055c251bdcaa8e62bf77e82c0c2216e93"
+    },
+    "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_3160595258/figure_manifest.json": {
+      "bytes": 1840,
+      "sha256": "784b95d203644a85caf69e259a867c4705f8b1fcaf45a456cff421d98c0bc3b7"
+    }
+  },
+  "mode": "c1-figures",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3160595258",
+  "schema": "registered_signed_publication_v1"
+}
