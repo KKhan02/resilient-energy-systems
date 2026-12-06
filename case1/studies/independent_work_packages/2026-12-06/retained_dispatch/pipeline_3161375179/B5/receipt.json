@@ -1,0 +1,40 @@
+{
+  "baseline_reused": 1,
+  "group": "B5",
+  "metadata_sha256": "534fd1a6b1b82a7d687034bc47e20d7c79092a4fef239e6d7ea06b53efa77984",
+  "model_pins": {
+    "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
+    "case1/studies/pypsa_joint_optimization_v1/model.py": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab"
+  },
+  "new_AC": 0,
+  "new_LP": 3,
+  "original_energy_sha256": "66b3af49a0ec2a00b81872140c42e19a592e694c2bd66053228b45c38ea8056b",
+  "original_ref": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "outcomes": {
+    "70": {
+      "solver": "ok/optimal",
+      "status": "OPTIMAL_ENERGY_ONLY_NO_AC_VALIDATION",
+      "trajectory_hours": 8760
+    },
+    "80": {
+      "solver": "ok/optimal",
+      "status": "OPTIMAL_ENERGY_ONLY_NO_AC_VALIDATION",
+      "trajectory_hours": 8760
+    },
+    "90": {
+      "solver": "ok/optimal",
+      "status": "OPTIMAL_ENERGY_ONLY_NO_AC_VALIDATION",
+      "trajectory_hours": 8760
+    }
+  },
+  "output_sha256": {
+    "R70_hourly.csv": "6c6cdb40d271d6707806bd6567030f8428c814eb862d524c0a44a172993bfa4f",
+    "R80_hourly.csv": "408febde488bea8e9ef532cd2b0762629aff7791404db6e0fc2ee32e7df09c27",
+    "R90_hourly.csv": "9a7f45062b0fc9334ffb6282c38edc84390d9a39fc5dc5128a51aa4027da519e",
+    "summary.csv": "b76d3f17e3d7cc091d9072996f640b435456ec35c6bd77863da27e431d2fb7d5"
+  },
+  "pipeline_id": "3161375179",
+  "source_case": "A1_94022_min_cost_to_A0",
+  "source_commit": "14522438ade904adee1492f76587b8db15bb3714",
+  "status": "WP2_RETAINED_DISPATCH_COMPLETE"
+}
