@@ -1,0 +1,21 @@
+{
+  "archive_reused": 15,
+  "donor_commit": "457e653bce186610bae854aca883dbf152ea01cc",
+  "hours": 2160,
+  "new_AC": 2336,
+  "new_LP": 0,
+  "output_sha256": {
+    "B5_R70_repaired.csv": "5af993b42e588a7a1c558d4d2e8517b247dbb55c4de41ce2ded57d1400d764d6",
+    "energy_summary.csv": "01281c64fcd424e14daf74785e61fffe6f5227e0f6c14305590e8cddb8156f6f",
+    "paired_Q1.csv": "f72e4682064eef39ca6da1b9f53d3671160bcfd9003f318b9e763dd8bb224fb2",
+    "repair_ledger.csv": "b25095b855af36d395be444b5e48ddb9ea3371a7fa1fed8a12dbd0aa030f2f64"
+  },
+  "pipeline_id": "3163412385",
+  "quarter": "Q1",
+  "regression_checks": 3,
+  "rows": 12960,
+  "shared_reused": 10609,
+  "source_commit": "fc1fec7fe245106d3890d8e04996139e96b7f1bc",
+  "source_manifest_sha256": "3e7d278c746c2222efd5874f50c9cac6ff57c92670aaf18a7712360d023825c6",
+  "status": "WP2_RETENTION_ANNUAL_QUARTER_COMPLETE"
+}

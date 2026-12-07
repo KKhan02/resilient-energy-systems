@@ -1,0 +1,18 @@
+{
+  "archive_reused": 31,
+  "donor_commit": "457e653bce186610bae854aca883dbf152ea01cc",
+  "hours": 2208,
+  "new_AC": 2558,
+  "new_LP": 0,
+  "output_sha256": {
+    "paired_Q3.csv": "5256c505e977927af1e0f77a726258298d67ce4295e564cd361cd2b750b349b6"
+  },
+  "pipeline_id": "3163412385",
+  "quarter": "Q3",
+  "regression_checks": 3,
+  "rows": 13248,
+  "shared_reused": 10659,
+  "source_commit": "fc1fec7fe245106d3890d8e04996139e96b7f1bc",
+  "source_manifest_sha256": "3e7d278c746c2222efd5874f50c9cac6ff57c92670aaf18a7712360d023825c6",
+  "status": "WP2_RETENTION_ANNUAL_QUARTER_COMPLETE"
+}
