@@ -1,0 +1,17 @@
+{
+  "status": "CR04A_SAMPLED_AC_COMPLETE",
+  "eligible_energy_cases": 41,
+  "geometry_cases": 48,
+  "points_per_geometry": 24,
+  "policy_case_summaries": 96,
+  "point_policy_rows": 2304,
+  "new_AC": 1309,
+  "new_LP": 0,
+  "full_year_AC_runs": 0,
+  "source_files": 41,
+  "output_sha256": {
+    "sample_summary.csv": "a3e212b5f5d42b8226ee999fd2ca791d86971568da92264fb7c89e3b23ae8f39",
+    "sample_points.csv": "7bb285fb4adbf1755f832911c73d3138cea5d1f2a2940f2dff2422ec5a6ecd1a"
+  },
+  "limitation": "Balanced three-phase equivalent, assumed 106039 5kVA, 92395 STAR/MST hypothetical, no Q benefit presumed; loss-adjusted signed PCC measured, no actual regulatory authorization. Sampled screen is not annual feasibility; failures retained."
+}
