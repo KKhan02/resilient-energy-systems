@@ -29,19 +29,21 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr00b_regression:
+course_cr01a_coverage:
   extends: .course_cr00
   stage: qualify
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/regression_cr00b.py course_project/workflows/publish_cr00b.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR00B syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/regression_cr00b.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR00B bounded regression failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr00b.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR00B exact publication failed' }
+      git fetch --no-tags --depth=1 origin 70d2f4504249e525d9bb898a4c8872b806b82480
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable archive source fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/coverage_cr01a.py course_project/workflows/publish_cr01a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR01A syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/coverage_cr01a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR01A coverage gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr01a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR01A publication failed' }
   artifacts:
     when: always
-    paths: [course_project/results/cr00b_job_*/]
+    paths: [course_project/results/cr01a_job_*/]
     expire_in: 90 days
