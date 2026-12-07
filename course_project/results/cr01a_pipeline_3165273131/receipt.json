@@ -1,0 +1,281 @@
+{
+  "status": "CR01A_ARCHIVE_COVERAGE_PASS",
+  "source_commit": "70d2f4504249e525d9bb898a4c8872b806b82480",
+  "selected_rows": 53,
+  "selected_fixed_pv_matches": 0,
+  "native_energy_manifests": 22,
+  "native_fixed_pv_matches": 0,
+  "unique_battery_audits": 42,
+  "native_policy_fields": {
+    "energy_A0_106039_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_106039_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_113699_min_cost_four": [
+      "model_summary"
+    ],
+    "energy_A0_113699_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_113699_ss90_four": [
+      "model_summary"
+    ],
+    "energy_A0_113699_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_85398_min_cost_four": [
+      "model_summary"
+    ],
+    "energy_A0_85398_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_85398_ss90_four": [
+      "model_summary"
+    ],
+    "energy_A0_85398_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_92395_min_cost_four": [
+      "model_summary"
+    ],
+    "energy_A0_92395_ss90_four": [
+      "model_summary"
+    ],
+    "energy_A0_94022_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A0_94022_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_106039_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_106039_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_113699_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_113699_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_85398_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_85398_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_94022_min_cost_ref": [
+      "assumptions",
+      "source_model_summary"
+    ],
+    "energy_A1_94022_ss90_ref": [
+      "assumptions",
+      "source_model_summary"
+    ]
+  },
+  "historical_tasks": 6840,
+  "historical_fixed_12panel_5kva_rows": 12,
+  "gross_baselines": 10,
+  "source_pins": {
+    "case1/studies/SEEDExchange_StudyA_Synthesis_2026-11-22/MIXED_PORTFOLIO_QUANTITATIVE_CANDIDATES_2026-11-27_v4.csv": {
+      "sha256": "7ff8bdab32009d56892b5f0b849e611696da79a20b88a13b487ab23f94601570",
+      "bytes": 47239,
+      "blob": "3efd1e4b10d254b42ff27b600e71f7ae50ab873e"
+    },
+    "case1/studies/SEEDExchange_StudyA_Battery_Closure_2026-11-24/BATTERY_COVERAGE_42_UNIQUE_AUDIT_2026-11-25.csv": {
+      "sha256": "93cbd0b4d992f7e1e11943b72cb8858fd97a1eb733bc2be400128526c891c731",
+      "bytes": 9695,
+      "blob": "fb85cb4a439eedb2859f72e11ed16dfd22168091"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_manifest.json": {
+      "sha256": "3b0cbf34e1b997d13a8c70856fbb79d452d9de0f168df8bb8f29b9954766c43d",
+      "bytes": 3344,
+      "blob": "f0e66720b8e670e07448d14011750a204542c139"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_ss90_ref/energy_manifest.json": {
+      "sha256": "d80e497d8ee59a83666c1e04b001615a2f559253e54629ea8cf08679f770a166",
+      "bytes": 3448,
+      "blob": "f310b6accc45b31efdf0c1084b83c2b262a5ef9d"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_113699_min_cost_four/energy_manifest.json": {
+      "sha256": "895fcb05ee77a59f6908e3fa1dd1fbefb4199be18449362bdb32dcf1bb7997ef",
+      "bytes": 3614,
+      "blob": "f13df80e6a82db8bef618ab2263efcdfe474a6f0"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_113699_min_cost_ref/energy_manifest.json": {
+      "sha256": "be8fed5c021dff180094cf3f8ff54082747c323637d3fb6e86f24040501c109e",
+      "bytes": 3353,
+      "blob": "8531d2188e63b17fd3ddf68b68f360e6e0086d99"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_113699_ss90_four/energy_manifest.json": {
+      "sha256": "d50db5244a8bb29e4e4ac130c1eae814679f4d29e0a62f2fcf99fda027bb598f",
+      "bytes": 3579,
+      "blob": "9d3adef60b64048913adbeb02f0ffdd9547237b7"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_113699_ss90_ref/energy_manifest.json": {
+      "sha256": "707dec9f98fd969faa292c6caa40c694e32f6e48c71b5cda4a09a984090c609b",
+      "bytes": 3390,
+      "blob": "68fa807913c41f7e5b62961dd985c4d9ee647c62"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_85398_min_cost_four/energy_manifest.json": {
+      "sha256": "e92a875d9fb59c306cf067febe9072befed4cbaa091252f959ca37318f6cb08f",
+      "bytes": 3565,
+      "blob": "86201de6d11a7c65bbe2b8ebc0371c4f2b3cc168"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_85398_min_cost_ref/energy_manifest.json": {
+      "sha256": "eb7eb2624ce60647c1736243d9f5e1d6068b78387203c7f92e50d6002cd6beaf",
+      "bytes": 3344,
+      "blob": "9b7c6f8cbd5f9b65cb8903b53bca2aeadc8eaf0c"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_85398_ss90_four/energy_manifest.json": {
+      "sha256": "dc31bd2fc661dd695eb7f78e701e19b8b9c34079257e942e277b0b30cf0de544",
+      "bytes": 3589,
+      "blob": "49c3efe005af3a7a1cc4736bee0f7015d1cc9ce4"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_85398_ss90_ref/energy_manifest.json": {
+      "sha256": "10ddb2dfa5ef47cd1f3703cb510fb8023aa7b5b52274079a087efb418f7de6d2",
+      "bytes": 3387,
+      "blob": "9f775404b097658cf9f2a0261e8f5dd322def4d3"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_92395_min_cost_four/energy_manifest.json": {
+      "sha256": "50f49372624d70d98ac9a5933bd1157413ab6a06851ed9da5980f8a601a3aae4",
+      "bytes": 3608,
+      "blob": "6fc48a14e32ac3eef2bb7f2301a2afcab4be364b"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_92395_ss90_four/energy_manifest.json": {
+      "sha256": "d96738fe9e26c8b68732d4106f7e33ebff8d318018be8c3f8fad32e38d8e2320",
+      "bytes": 3620,
+      "blob": "0f50a20f53eba890f3a13225462d6c9ba2ee135a"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_94022_min_cost_ref/energy_manifest.json": {
+      "sha256": "df636dcf390b9cebc1e56950a92f0001bc959a448fe0d9d99c71a6fd6505dadf",
+      "bytes": 3406,
+      "blob": "a3e31b2388ca9a0ce1aa0f2b4f9e50fd16048752"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_94022_ss90_ref/energy_manifest.json": {
+      "sha256": "c5749f49da814259d5699975c4df9f1054fb7e1431df9fcbb14f8eb6b5bb8762",
+      "bytes": 3413,
+      "blob": "dcf583463c72efdd8872dd1ec7bdb8a071a442f4"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_106039_min_cost_ref/energy_manifest.json": {
+      "sha256": "fba1c0c0522205a0f09d1aa24737e539a2833ab916cd44a46b1f8b5cd88ce9db",
+      "bytes": 3351,
+      "blob": "2194a467abc056e0b12efa5fad291c19387a0848"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_106039_ss90_ref/energy_manifest.json": {
+      "sha256": "b3e4fb23ded5f7a20fe040154cfc817da28e39a79936717d131f94f3ae1d562e",
+      "bytes": 3421,
+      "blob": "2214cb3a47dd5d7bd2ca556f6195a9d00f3b6bb7"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_113699_min_cost_ref/energy_manifest.json": {
+      "sha256": "e72454f2d4b1eb1ea2d37da7e651ddad0b8ab20d8450fdfaf15637f09c21d5e5",
+      "bytes": 3335,
+      "blob": "95fcf883a70fcff63e0f5c953ebe2e469f556edc"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_113699_ss90_ref/energy_manifest.json": {
+      "sha256": "6016919418a1a49e10b02f6690245d01cb3e5f7a5c3c394b1f1c9cce537260d6",
+      "bytes": 3378,
+      "blob": "7cd4e01a490da2ea657fffa25f6f660309786e0b"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_85398_min_cost_ref/energy_manifest.json": {
+      "sha256": "5f5a76af7682bdde0aeea8b523fe5a3acd4f4ebb78b4a542039475aaae5557f0",
+      "bytes": 3348,
+      "blob": "ba3acdf070e4d7dad50a5a02ff5349932adb1b28"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_85398_ss90_ref/energy_manifest.json": {
+      "sha256": "940581d98dddfc3a6effb540baf05176642bc55b07aa4d37c49bd111da69a260",
+      "bytes": 3362,
+      "blob": "1041afd8c2613f4ecfa51b3400435e343b080350"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_94022_min_cost_ref/energy_manifest.json": {
+      "sha256": "98849ac7eb09a2438e5285ad5d5de52fe2d733f39f2c60fffc678bd0fbe12ddd",
+      "bytes": 3398,
+      "blob": "f64a64845de4b9f5849f7e602d9d78b5d8ac8c0c"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A1_94022_ss90_ref/energy_manifest.json": {
+      "sha256": "c92a13fe68d099cb5967ae1622c5fc5dc131b22bc3ef95bfcb26c9231f492a82",
+      "bytes": 3442,
+      "blob": "de11bdd53700f459f551e8df84947236745718f6"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_94022_annual_8760h/ac_summary_gross_A0_94022_annual_8760h.json": {
+      "sha256": "3aa72c5c58214be1cd3dc10471a44c25ee87267a9bcef0ce377d27794ca01051",
+      "bytes": 1391,
+      "blob": "724bb54a0c632f3ddb9b451a8e4782ea48500690"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json": {
+      "sha256": "efa1087caaa0911721ee0598f8fe06d0aab7d641fff95a3efacbc2a00a86176a",
+      "bytes": 1392,
+      "blob": "e0cdd7efefcb0a52c5a97133d8da43cbdc86f31b"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_113699_annual_8760h/ac_summary_gross_A0_113699_annual_8760h.json": {
+      "sha256": "2400af1ac64d9934072a234f8d370c434ac992cce2c501e4a191afe5cfd6d5fe",
+      "bytes": 1389,
+      "blob": "8524ea8f3da70ca3e5dfa87d624236bbd7bf44c5"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_85398_annual_8760h/ac_summary_gross_A0_85398_annual_8760h.json": {
+      "sha256": "23a503a052f88d41b07ac9505f759b87c741c00f23dc8f8cdd634666e2a5f135",
+      "bytes": 1386,
+      "blob": "f2b7d6b6ba80b98e57d60eda7f62abb1e6d44a9e"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_94022_annual_8760h/ac_summary_gross_A1_94022_annual_8760h.json": {
+      "sha256": "849174ae043a8c1cba34b9ad8b0d47298822f6b8524990cee572afbdfa1d2e25",
+      "bytes": 1387,
+      "blob": "b28461ac573df34419b233860bc770b657195ee5"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A1_106039_annual_8760h/ac_summary_A1.json": {
+      "sha256": "df67e679c88dd047611e3e3d88c1a1edcf01d84eb8eacb25c5e9e9de1847493b",
+      "bytes": 1389,
+      "blob": "f2ad645259c4e1db887174b7fd24bfed04d1e4f4"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_113699_annual_8760h/ac_summary_gross_A1_113699_annual_8760h.json": {
+      "sha256": "410e37d814ed793f0c604e9308093756615810c06e20a35872f602aa3cd73677",
+      "bytes": 1390,
+      "blob": "5db057ae1448abb35a03e69b2d5cde44f98d2a14"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_85398_annual_8760h/ac_summary_gross_A1_85398_annual_8760h.json": {
+      "sha256": "09a51b81a4ee3c9a68fa8c224cd238b89bd0768ea69a0fc084f4c43f0a04dc3f",
+      "bytes": 1389,
+      "blob": "6dbdfa1c27b01175fc14d9daff2cb4df719c7625"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/92395_proposed_STAR_MST_v1/92395_proposed_star_pf098_length10_annual8760/ac_summary.json": {
+      "sha256": "f0f248aa51941c5560b771b8a1f4a561ee9ed32c7aa51afc8df380822b34d6a1",
+      "bytes": 1610,
+      "blob": "45e6091fccd5e2dc1d25fbbfd33f725eed608707"
+    },
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/92395_proposed_STAR_MST_v1/92395_proposed_mst_pf098_length10_annual8760/ac_summary.json": {
+      "sha256": "b860b9bd6081dd04e862ee01bacec4fd8df9cb4be96f2a602026b57e1495c070",
+      "bytes": 1608,
+      "blob": "c5347b27020639993b5045ab75bd6853b1f7b045"
+    },
+    "case1/studies/pypsa_joint_optimization_v1/outputs/full_study/complete_study_results.csv": {
+      "sha256": "6df9b26188aad2189a942689a904cd418ff87046a9764e71d7de7743ffb651c9",
+      "bytes": 4109349,
+      "blob": "b5a3587e240fd4724d267d71773147f60057271c"
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "coverage.csv": "749091e2cec9914499c91bbcb3fe9098920a1e1a7180eb301ae279bfc4fd31ac",
+    "gross_baselines.csv": "4be7f0c24f53ea0fad2587273f4648dcca1db6ae02c4367640e3d01cd7459414",
+    "historical_fixed_pv.csv": "d7710d3be18568f8ac928d78973051fa470b90ee680a12fb5857d96ebfde53b0"
+  },
+  "limitation": "Coverage audit only. Gross summaries reused under exact reference PF/geometry, raw hourly hashes recorded but not yet independently checked here. Historical non-matches not proof of no other archived results."
+}

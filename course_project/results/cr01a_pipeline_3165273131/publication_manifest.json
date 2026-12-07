@@ -1,0 +1,26 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "209e65eed4415451a36777aa1134b9439c3ac81f",
+  "files": {
+    "course_project/results/cr01a_pipeline_3165273131/coverage.csv": {
+      "bytes": 1089,
+      "sha256": "749091e2cec9914499c91bbcb3fe9098920a1e1a7180eb301ae279bfc4fd31ac"
+    },
+    "course_project/results/cr01a_pipeline_3165273131/gross_baselines.csv": {
+      "bytes": 3798,
+      "sha256": "4be7f0c24f53ea0fad2587273f4648dcca1db6ae02c4367640e3d01cd7459414"
+    },
+    "course_project/results/cr01a_pipeline_3165273131/historical_fixed_pv.csv": {
+      "bytes": 2751,
+      "sha256": "d7710d3be18568f8ac928d78973051fa470b90ee680a12fb5857d96ebfde53b0"
+    },
+    "course_project/results/cr01a_pipeline_3165273131/receipt.json": {
+      "bytes": 14026,
+      "sha256": "d97cac4a0ea80c6ade199511022a8464e870578c810d505b9a3736ccd292b61d"
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3165273131",
+  "schema": "course_cr01a_publication_v1"
+}
