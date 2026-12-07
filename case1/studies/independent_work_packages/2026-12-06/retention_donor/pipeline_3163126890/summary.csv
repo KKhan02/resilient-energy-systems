@@ -1,0 +1,3 @@
+candidate,transfer_ac_kwh,reserved_store_kwh,donor_p_kw,target_p_kw,converged,feasible,min_v_pu,max_trafo_pct,event_loss_delta_kwh,annual_import_delta_kwh,annual_throughput_delta_kwh,max_store_residual_kwh,annual_energy_hours,annual_AC_verified
+NEAR_BOUNDARY,2.8892015791078,3.1202718683945743,1.5158255111922,2.9198264664,7,7,0.9500004138062533,80.99534489804428,-0.03992537062609114,0.0,0.0,1.0201084421623818e-10,8760,False
+INTERIOR_WITNESS,3.1774247926077996,3.431546371151856,1.2276022976922003,3.2080496799,7,7,0.9511130494545009,80.99534489804428,-0.03684544502460485,0.0,0.0,1.0201084421623818e-10,8760,False
