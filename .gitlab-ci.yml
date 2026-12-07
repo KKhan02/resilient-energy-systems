@@ -1,4 +1,4 @@
-# WP2 R70 joint chronological correction; fixed hardware and bounded target AC.
+# WP2 R70 joint annual delta replay; fixed hardware and bounded target AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'f2b0095624d5d4f75c2c1cd1e814178ece3c3974'
+      $source = 'f6abac4cf7a811ec4f0efb7d26bab10b7731ee28'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_joint_correction:
+wp2_retention_joint_annual:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -71,20 +71,22 @@ wp2_retention_joint_correction:
       if ($LASTEXITCODE -ne 0) { throw 'Annual cross replay publication fetch failed' }
       git fetch --no-tags --depth=1 origin 7629ebfd5e9be995bd6c37aedbda89a3db982cc5
       if ($LASTEXITCODE -ne 0) { throw 'Factorial publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_correction.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint chronological correction syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_correction.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint chronological correction source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin 019d3dcb89006390f384be80c329800631f90838
+      if ($LASTEXITCODE -ne 0) { throw 'Joint target publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-joint-correction/]
+    paths: [remote-research/wp2-retention-joint-annual/]
     expire_in: 90 days
 
-wp2_retention_joint_correction_publish:
+wp2_retention_joint_annual_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_joint_correction]
+  dependencies: [wp2_retention_joint_annual]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_correction.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint chronological correction signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay signed publication failed' }
