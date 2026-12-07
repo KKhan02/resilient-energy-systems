@@ -1,4 +1,4 @@
-# WP2 R70 constrained dispatch; three annual LP attempts and bounded sample AC.
+# WP2 R70 paired annual AC; four serialized quarters, no LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '59f1a90a49a16950014caca70dec2259918eab92'
+      $source = '18af3aee3a7b252de92af3809ea190cc7ebf0939'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_constrained:
+wp2_retention_annual_Q1:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -53,20 +53,111 @@ wp2_retention_constrained:
       if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
       git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
       if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_constrained.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 constrained dispatch syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_constrained.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 constrained dispatch source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
+      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
+      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py Q1
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-constrained/]
+    paths: [remote-research/wp2-retention-annual/]
     expire_in: 90 days
 
-wp2_retention_constrained_publish:
+wp2_retention_annual_Q2:
   extends: .c1_common
-  stage: publish
-  dependencies: [wp2_retention_constrained]
+  stage: produce
+  dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_constrained.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 constrained dispatch signed publication failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
+      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
+      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
+      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
+      if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
+      if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
+      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
+      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py Q2
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay source or sampling gate failure' }
+  artifacts:
+    when: always
+    paths: [remote-research/wp2-retention-annual/]
+    expire_in: 90 days
+
+wp2_retention_annual_Q3:
+  extends: .c1_common
+  stage: produce
+  dependencies: []
+  script:
+    - |
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
+      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
+      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
+      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
+      if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
+      if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
+      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
+      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py Q3
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay source or sampling gate failure' }
+  artifacts:
+    when: always
+    paths: [remote-research/wp2-retention-annual/]
+    expire_in: 90 days
+
+wp2_retention_annual_Q4:
+  extends: .c1_common
+  stage: produce
+  dependencies: []
+  script:
+    - |
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
+      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
+      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
+      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
+      if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
+      if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
+      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
+      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
+      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
+      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py Q4
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay source or sampling gate failure' }
+  artifacts:
+    when: always
+    paths: [remote-research/wp2-retention-annual/]
+    expire_in: 90 days
+
+wp2_retention_annual_publish:
+  extends: .c1_common
+  stage: publish
+  dependencies: [wp2_retention_annual_Q1, wp2_retention_annual_Q2, wp2_retention_annual_Q3, wp2_retention_annual_Q4]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_annual.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual replay signed publication failed' }
