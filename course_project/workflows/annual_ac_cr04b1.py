@@ -44,8 +44,15 @@ def main():
     sample=pd.read_csv(prior/"sample_points.csv",parse_dates=["timestamp_lst"],keep_default_na=False)
     req(len(sample)==2304,"Prior sample count")
     req(len(plan["cases"])==5 and len({(x["case"],x["geometry"]) for x in plan["cases"]})==5,"Scope")
-    out=COURSE/"results"/(stage+"_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    if second:
+        from publish_cr04b2 import producer_folder
+        out=producer_folder(os.environ["CI_PIPELINE_ID"])
+        req(stage=="cr04b2","Producer stage identity")
+    else:
+        out=COURSE/"results"/("cr04b1_job_"+os.environ["CI_PIPELINE_ID"])
+    out.mkdir(parents=True,exist_ok=False)
     req(out.name==stage+"_job_"+os.environ["CI_PIPELINE_ID"],"Producer path identity")
+    print("ANNUAL_AC_PRODUCER_FOLDER "+out.name,flush=True)
     extra=[];probe_stats={}
     if second:
         from probe_cr04b1 import probe_prior
@@ -124,6 +131,10 @@ def main():
     req(len(summaries)==10 and sum(x["hours"] for x in summaries)==87600 and prior_reused==240 and physical+prior_reused+policy_reused==87600,"Annual scope")
     rec={"status":"CR04B2_ANNUAL_AC_COMPLETE" if second else "CR04B1_ANNUAL_AC_COMPLETE","geometry_cases":5,"policy_cases":10,"annual_policy_rows":87600,"prior_sample_rows_reused":prior_reused,"identical_policy_rows_reused":policy_reused,"new_AC":physical+probe_stats.get("corridor_new_AC",0),"annual_new_AC":physical,"new_LP":0,"source_files":41,"output_sha256":{n:sha((out/n).read_bytes()) for n in ["annual_ac_summary.csv"]+archives+extra},"limitation":plan["limitations"]}
     rec.update(probe_stats)
+    if second:
+        from verify_cr04b2_replay import compare
+        rec["replay_comparison"]=compare(out,COURSE,rec,req)
+        print("CR04B2_REPLAY_COMPARISON_PASS "+json.dumps(rec["replay_comparison"],sort_keys=True),flush=True)
     (out/"receipt.json").write_text(json.dumps(rec,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(stage.upper()+"_PASS "+json.dumps(rec),flush=True)
 if __name__=="__main__":main()

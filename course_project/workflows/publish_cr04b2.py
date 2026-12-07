@@ -1,6 +1,6 @@
 """Course-only exact annual evidence publication."""
 from __future__ import annotations
-import base64, hashlib, json, os, re, subprocess, tempfile
+import base64, hashlib, json, os, re, subprocess, tempfile, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = "88036556"
@@ -32,8 +32,12 @@ def gate():
             == os.environ["CI_COMMIT_SHA"], "Execution checkout mismatch")
     return pipeline
 
+def producer_folder(pipeline):
+    require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline identity")
+    return ROOT/"course_project/results"/("cr04b2_job_"+pipeline)
+
 def collect(pipeline):
-    folder=ROOT/"course_project/results"/("cr04b2_job_"+pipeline)
+    folder=producer_folder(pipeline)
     names=("annual_ac_summary.csv","receipt.json","prior_ac_audit.csv","night_corridors.csv","corridor_samples.csv","A0_113699_B2_mapped.zip","A0_85398_B3_mapped.zip","A1_85398_B3_mapped.zip","SHARED_92395_B3_star.zip","SHARED_92395_B3_mst.zip")
     require(folder.is_dir() and not folder.is_symlink(),"Missing producer folder")
     require({p.name for p in folder.iterdir()}==set(names),"Producer membership")
@@ -44,10 +48,12 @@ def collect(pipeline):
         raw[name]=path.read_bytes()
     receipt=json.loads(raw["receipt.json"])
     require(receipt["status"]=="CR04B2_ANNUAL_AC_COMPLETE" and receipt["geometry_cases"]==5 and receipt["policy_cases"]==10 and receipt["annual_policy_rows"]==87600 and receipt["prior_sample_rows_reused"]==240 and receipt["annual_new_AC"]+receipt["prior_sample_rows_reused"]+receipt["identical_policy_rows_reused"]==87600 and receipt["prior_ac_rows_audited"]==87600 and receipt["failed_night_points"]==135 and receipt["new_AC"]==receipt["annual_new_AC"]+receipt["corridor_new_AC"] and receipt["new_LP"]==0,"Annual diagnostic scope")
+    replay=receipt.get("replay_comparison",{})
+    require(replay.get("replay") is True and replay.get("original_archive_recovery") is False and replay.get("original_pipeline")=="3166173082" and replay.get("trace_summary_checks",0)>0,"Replay evidence gate")
     require(receipt["output_sha256"]=={k:sha(v) for k,v in raw.items() if k!="receipt.json"},"Coverage hashes")
     prefix="course_project/results/cr04b2_pipeline_"+pipeline+"/"
     files={prefix+k:v for k,v in raw.items()}
-    files[prefix+"publication_manifest.json"]=canonical({"schema":"course_cr04b2_publication_v1","pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_LP":receipt["new_LP"],"new_AC":receipt["new_AC"],"files":{k:{"bytes":len(v),"sha256":sha(v)} for k,v in files.items()}})
+    files[prefix+"publication_manifest.json"]=canonical({"schema":"course_cr04b2_publication_v1","pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_LP":receipt["new_LP"],"new_AC":receipt["new_AC"],"original_failed_pipeline":"3166173082","replay":True,"files":{k:{"bytes":len(v),"sha256":sha(v)} for k,v in files.items()}})
     return prefix,files
 
 def publish_exact(prefix, files, pipeline):
@@ -126,5 +132,12 @@ def publish_exact(prefix, files, pipeline):
 
 if __name__=="__main__":
     pipeline=gate()
-    prefix,files=collect(pipeline)
-    publish_exact(prefix,files,pipeline)
+    if sys.argv[1:]==["--preflight"]:
+        folder=producer_folder(pipeline)
+        require(not folder.exists() and folder.parent.is_dir(),"Producer destination preflight")
+        require(not (ROOT/"course_project/results"/("cr04b2_pipeline_"+pipeline)).exists(),"Publication destination preflight")
+        print("CR04B2_PATH_PREFLIGHT_PASS "+folder.name,flush=True)
+    else:
+        require(not sys.argv[1:],"Unexpected publisher arguments")
+        prefix,files=collect(pipeline)
+        publish_exact(prefix,files,pipeline)
