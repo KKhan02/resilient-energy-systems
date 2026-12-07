@@ -1,0 +1,42 @@
+{
+  "stage": "CR04B1",
+  "status": "DIAGNOSTIC_ANNUAL_AC_NOT_CORRECTED",
+  "cases": [
+    {
+      "case": "A0_106039_B1",
+      "geometry": "mapped"
+    },
+    {
+      "case": "A1_106039_B1",
+      "geometry": "mapped"
+    },
+    {
+      "case": "A1_113699_B1",
+      "geometry": "mapped"
+    },
+    {
+      "case": "A0_94022_B2",
+      "geometry": "mapped"
+    },
+    {
+      "case": "A1_94022_B3",
+      "geometry": "mapped"
+    }
+  ],
+  "reason": "All five cohorts with sampled nighttime violations. B1 is smallest tested feasible energy capacity in 106039 and A1 113699; B2/B3 are nearly saturated energy candidates in A0/A1 94022. These are representative schedules, not final battery sizing.",
+  "hours": 8760,
+  "pf": 0.98,
+  "service_factor": 1,
+  "placement": "head",
+  "q_mode": "OFF_ALL_HOURS",
+  "policies": [
+    "SURPLUS_EXPORT",
+    "MATCHED_ZERO_EXPORT"
+  ],
+  "source_receipts": {
+    "cr03a": "bc3910fbcdb68f826d4594df83488cd778bd49134c1c7716ee1ef619068de3c5",
+    "cr03b": "40f1a70923f0ba40c9ab6423414ef3a43425fb84de3716a66e444f66e4fedb5a",
+    "cr04a": "e31a015a0575ca35f2ec263cfc5e101ade42a7abefe3d622e8d02d6dfd5f457b"
+  },
+  "limitations": "Fixed chronological energy schedule, balanced AC proxy, unity PF inverter. Actual upstream losses measured but not yet fed back into scheduling; no claim of corrected AC feasibility. Preserve nonconvergence and violations; no new LP. Full-year checks for remaining five geometry cases follow separately. Identical matched policy operating points reused."
+}
