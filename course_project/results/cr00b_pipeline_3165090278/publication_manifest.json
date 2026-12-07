@@ -1,0 +1,18 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "1d8f2b09749fedbc0d76b27a0d4d38f36d6a89b7",
+  "files": {
+    "course_project/results/cr00b_pipeline_3165090278/ac_comparison.csv": {
+      "bytes": 7388,
+      "sha256": "d614d647b60c27b37efda0cbee8af570dde8e4f4b7788d71636365075aeeca61"
+    },
+    "course_project/results/cr00b_pipeline_3165090278/receipt.json": {
+      "bytes": 1812,
+      "sha256": "f26faa42bf2b5faabddb09cf1efed352fb60f7d26e58bdc142a1e0ee6b228cf1"
+    }
+  },
+  "new_LP": 1,
+  "pipeline_id": "3165090278",
+  "sampled_AC_points": 12,
+  "schema": "course_cr00b_publication_v1"
+}

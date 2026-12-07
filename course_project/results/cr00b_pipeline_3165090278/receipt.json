@@ -1,0 +1,34 @@
+{
+  "status": "CR00B_BOUNDED_LEGACY_REGRESSION_PASS",
+  "source_files": 41,
+  "base_publication_commit": "55e8750d3432f0684cd30aa65f027e0dc5403250",
+  "archived_energy_hours": 8760,
+  "archived_gross_hours": 8760,
+  "energy_metrics": 19,
+  "sampled_AC_points": 12,
+  "AC_metric_comparisons": 72,
+  "sampled_AC_infeasible_points": 2,
+  "new_LP": 1,
+  "LP_smoke_hours": 24,
+  "new_AC_points": 12,
+  "full_year_new_solves": 0,
+  "imports": {
+    "model": "case1/studies/pypsa_joint_optimization_v1/model.py",
+    "fixed_hardware": "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py",
+    "seed_study_a_v6": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py",
+    "epm_topology": "case1/studies/epm_gis_pandapower_v1/epm_topology.py",
+    "run_epm_validation": "case1/studies/epm_gis_pandapower_v1/run_epm_validation.py",
+    "validate_annual_ac": "case1/studies/ac_aware_redispatch_v1/validate_annual_ac.py",
+    "corridors": "case1/studies/ac_aware_redispatch_v1/corridors.py",
+    "run_pilot": "case1/studies/ac_aware_redispatch_v1/run_pilot.py",
+    "scenario_membership": "case1/studies/ac_aware_redispatch_v1/scenario_membership.py",
+    "transformer_q_guard": "case1/studies/epm_gis_pandapower_v1/transformer_q_guard.py",
+    "hil_voltvar": "case1/studies/epm_gis_pandapower_v1/hil_voltvar.py",
+    "coordinated_q_control": "case1/studies/epm_gis_pandapower_v1/coordinated_q_control.py"
+  },
+  "LP_status": "OPTIMAL_ENERGY_ONLY_NO_AC_VALIDATION",
+  "output_sha256": {
+    "ac_comparison.csv": "d614d647b60c27b37efda0cbee8af570dde8e4f4b7788d71636365075aeeca61"
+  },
+  "limitation": "Archived annual accounting plus 12 historical gross AC points and one 24h fixed LP; not course hardware qualification, full annual re-solve or ARCH04 import closure."
+}
