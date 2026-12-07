@@ -1,0 +1,33 @@
+{
+  "annual_AC_verified": false,
+  "annual_energy_rows": 26280,
+  "constraints": 9,
+  "continuous_region_certified": false,
+  "factor": "PF98_L10",
+  "new_AC_case_hours": 32,
+  "new_LP": 3,
+  "new_sample_AC": 29,
+  "optimal_LP": 3,
+  "original_sample_sha256": "a776796a5c2e81d9de5ab1f41896f77a277ef57bea6ab1a5991ec74855acc910",
+  "outcomes": {
+    "B5": "OPTIMAL_CONSTRAINED_ENERGY_SAMPLE_ONLY",
+    "B6": "OPTIMAL_CONSTRAINED_ENERGY_SAMPLE_ONLY",
+    "B7": "OPTIMAL_CONSTRAINED_ENERGY_SAMPLE_ONLY"
+  },
+  "output_sha256": {
+    "B5_R70_hourly.csv": "eab2bc26b5a0e3845fb1509d79e20357ea0eec24e48056cd5a89b4e76a578385",
+    "B6_R70_hourly.csv": "0f77c9ec32a12abe2455e148baf5167c5b18a8e6d8b49fce8fefb438ae4e3458",
+    "B7_R70_hourly.csv": "6101edcaeaabc84cf141f46cde423b371729c650b868afd4b9a86884aaf6ec87",
+    "constraints.csv": "a568075879589922d454f7e61352229547b074a61db202b3bf7a8984a970d196",
+    "sample.csv": "0ed101a2a88de3a9eecd2a65efe5b738bc72ea28864591b94e5e15b356a079a2",
+    "summary.csv": "ba3c33aeaed6da243e131a5b979c4d6a156f745838f7cf32b327f32154e4f0e6"
+  },
+  "pipeline_id": "3163321950",
+  "regression_checks": 3,
+  "retention_pct": 70,
+  "reused_sample_AC": 91,
+  "sample_rows": 120,
+  "source_commit": "fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02",
+  "source_manifest_sha256": "e8b482a523f6f03f89ead9d6d43777aef2c2bc29982d1ec9db6223fd8004f6e1",
+  "status": "WP2_RETENTION_CONSTRAINED_COMPLETE"
+}
