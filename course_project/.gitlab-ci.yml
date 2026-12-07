@@ -29,20 +29,28 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr04b2_annual:
+course_cr04b2_recovery:
   extends: .course_cr00
   stage: qualify
-  timeout: 3h
+  timeout: 15m
   dependencies: []
+  hooks:
+    pre_get_sources_script:
+      - |
+        $ErrorActionPreference = 'Stop'
+        $session = (Get-Process -Id $PID).SessionId
+        if (((whoami) -split '\\')[-1] -ne 'researchrunner' -or $session -ne 0) { throw 'Expected restricted service account and Session 0' }
+        if ($env:CI_RUNNER_ID -ne '60033802' -or $env:CI_PROJECT_ID -ne '88036556' -or $env:CI_COMMIT_REF_PROTECTED -ne 'true' -or $env:CI_COMMIT_BRANCH -ne 'course/transformer-constrained-2026-12-07') { throw 'Recovery identity mismatch' }
+        $old = 'C:\Users\ResearchRunner\GitLab-Runner\builds\miZz7XEkq\0\KKhan02\resilient-energy-systems\course_project\results\cr03b_job_3166173082'
+        if (!(Test-Path -LiteralPath $old -PathType Container)) { throw 'ORIGINAL_WORKSPACE_OUTPUT_NOT_FOUND; no numerical replay authorized in recovery job' }
+        $files = @('receipt.json','annual_ac_summary.csv','A0_113699_B2_mapped.zip','A0_85398_B3_mapped.zip','A1_85398_B3_mapped.zip','SHARED_92395_B3_star.zip','SHARED_92395_B3_mst.zip','prior_ac_audit.csv','night_corridors.csv','corridor_samples.csv')
+        $dest = Join-Path $env:TEMP ('seed-cr04b2-recovery-' + $env:CI_PIPELINE_ID)
+        if (Test-Path -LiteralPath $dest) { throw 'Recovery destination already exists' }
+        foreach ($name in $files) { if (!(Test-Path -LiteralPath (Join-Path $old $name) -PathType Leaf)) { throw ('Original member missing: ' + $name) } }
+        New-Item -ItemType Directory -Path $dest | Out-Null
+        foreach ($name in $files) { Copy-Item -LiteralPath (Join-Path $old $name) -Destination (Join-Path $dest $name) }
+        Write-Output 'CR04B2_ORIGINAL_FILES_COPIED_BEFORE_CHECKOUT'
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/annual_ac_cr04b1.py course_project/workflows/probe_cr04b1.py course_project/workflows/publish_cr04b2.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/annual_ac_cr04b1.py --remaining
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 annual AC failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04b2.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 publication failed' }
-  artifacts:
-    when: always
-    paths: [course_project/results/cr04b2_job_*/]
-    expire_in: 90 days
+      & $conda run --no-capture-output -n research python course_project/workflows/recover_cr04b2.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 recovery publication failed' }

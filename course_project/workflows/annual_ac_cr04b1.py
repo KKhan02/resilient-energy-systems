@@ -29,9 +29,9 @@ def main():
     from run_epm_validation import build_net
     import pandapower as pp
     tables=[]
-    for stage,num in (("cr03a","3165454978"),("cr03b","3165663178")):
-        folder=COURSE/"results"/(stage+"_pipeline_"+num);r=j(folder/"receipt.json")
-        req(sha((folder/"receipt.json").read_bytes())==plan["source_receipts"][stage],"Source receipt "+stage)
+    for source_stage,num in (("cr03a","3165454978"),("cr03b","3165663178")):
+        folder=COURSE/"results"/(source_stage+"_pipeline_"+num);r=j(folder/"receipt.json")
+        req(sha((folder/"receipt.json").read_bytes())==plan["source_receipts"][source_stage],"Source receipt "+source_stage)
         for name,expected in r["output_sha256"].items():req(sha((folder/name).read_bytes())==expected,"Archive file "+name)
         s=pd.read_csv(folder/"annual_summary.csv");s["archive_root"]=str(folder);tables.append(s)
     summary=pd.concat(tables,ignore_index=True);req(len(summary)==44 and summary.case.is_unique,"Annual cases")
@@ -45,6 +45,7 @@ def main():
     req(len(sample)==2304,"Prior sample count")
     req(len(plan["cases"])==5 and len({(x["case"],x["geometry"]) for x in plan["cases"]})==5,"Scope")
     out=COURSE/"results"/(stage+"_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    req(out.name==stage+"_job_"+os.environ["CI_PIPELINE_ID"],"Producer path identity")
     extra=[];probe_stats={}
     if second:
         from probe_cr04b1 import probe_prior

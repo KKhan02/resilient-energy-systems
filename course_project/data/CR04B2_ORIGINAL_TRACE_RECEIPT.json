@@ -1,0 +1,36 @@
+{
+  "original_pipeline": "3166173082",
+  "original_job": "18732799007",
+  "original_execution_commit": "e4ad0d2514c45eb49a383ed62ac3c200e9b9ead3",
+  "original_folder": "course_project/results/cr03b_job_3166173082",
+  "trace_receipt": {
+    "status": "CR04B2_ANNUAL_AC_COMPLETE",
+    "geometry_cases": 5,
+    "policy_cases": 10,
+    "annual_policy_rows": 87600,
+    "prior_sample_rows_reused": 240,
+    "identical_policy_rows_reused": 42949,
+    "new_AC": 46738,
+    "annual_new_AC": 44411,
+    "new_LP": 0,
+    "source_files": 41,
+    "output_sha256": {
+      "annual_ac_summary.csv": "7f186ab168285fb2d318784572de3d8dee3a0aca46a94697fad514b66372c051",
+      "A0_113699_B2_mapped.zip": "3a9a675fb093d519266213bd04320f904057fd2618514ecf5090c94a3c445854",
+      "A0_85398_B3_mapped.zip": "3bdf7954e28cbfd43adcaf7e48cb654997511808e372250be599ab3c559f4f06",
+      "A1_85398_B3_mapped.zip": "30e70305bdce9eed4351f0df916443649d5ca62290cb674a9a936462f5b2f2f1",
+      "SHARED_92395_B3_star.zip": "42b621c8de280eca09ca82a518988277fda5e576ee74de1a63f2241813d01c0e",
+      "SHARED_92395_B3_mst.zip": "f76c786588cbdd467b7db512a99b2dbfabe95bc7bd961524a92a1398549dc1de",
+      "prior_ac_audit.csv": "24633ce9a94dd4b4d6414a1f738eab2fc26886d9b5e5be19a9ab4c65eca4539e",
+      "night_corridors.csv": "536cf206e84b22598d927cd1b641499406e9c7c2ee83e0e72519bd4ac2062cfa",
+      "corridor_samples.csv": "9a8577595131f396474b746648e5efb2c372dea28a454ed0f27349d79e9234ce"
+    },
+    "limitation": "Remaining five representative annual geometry cases; balanced AC proxy, unity PF inverter. Signed PCC losses not yet fed back into scheduling. CR04B1 raw archives independently audited and 135 failed-hour candidate bands probed, no LP and no corrected annual claim. Keep no-band outcomes, SOC shortages and violations. PV-only annual electrical comparators and broader sensitivity remain open.",
+    "prior_ac_rows_audited": 87600,
+    "failed_night_points": 135,
+    "candidate_bands": 135,
+    "corridor_new_AC": 2327,
+    "original_soc_shortfall_points": 39
+  },
+  "reason": "Producer stage shadowed by source archive loop; terminal calculation receipt recovered from trace; artifact upload path did not match."
+}
