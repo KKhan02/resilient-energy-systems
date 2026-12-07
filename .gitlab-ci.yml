@@ -1,4 +1,4 @@
-# Capacity retention audit; zero AC/LP.
+# WP2 retained-capacity active-P feasibility pilot; bounded AC only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '0060d37ab276e811ead4d8ea3705629969d3201e'
+      $source = '7e1c369bbb015fd3af73d2c19c1bc5ab5ff3ebb9'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_ac_sample:
+wp2_retention_p_region:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -47,20 +47,22 @@ wp2_retention_ac_sample:
       if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
       git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
       if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC sample syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
+      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_p_region.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 P region syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_p_region.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 P region source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-ac/]
+    paths: [remote-research/wp2-retention-p-region/]
     expire_in: 90 days
 
-wp2_retention_ac_publish:
+wp2_retention_p_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_ac_sample]
+  dependencies: [wp2_retention_p_region]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_ac.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 AC sample signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_p_region.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 P region signed publication failed' }
