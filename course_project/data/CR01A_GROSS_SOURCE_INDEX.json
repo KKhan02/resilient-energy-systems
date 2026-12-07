@@ -1,0 +1,65 @@
+{
+  "source_commit": "70d2f4504249e525d9bb898a4c8872b806b82480",
+  "baselines": [
+    {
+      "assignment": "A0",
+      "territory": "94022",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_94022_annual_8760h/ac_summary_gross_A0_94022_annual_8760h.json"
+    },
+    {
+      "assignment": "A0",
+      "territory": "106039",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json"
+    },
+    {
+      "assignment": "A0",
+      "territory": "113699",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_113699_annual_8760h/ac_summary_gross_A0_113699_annual_8760h.json"
+    },
+    {
+      "assignment": "A0",
+      "territory": "85398",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A0_85398_annual_8760h/ac_summary_gross_A0_85398_annual_8760h.json"
+    },
+    {
+      "assignment": "A1",
+      "territory": "94022",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_94022_annual_8760h/ac_summary_gross_A1_94022_annual_8760h.json"
+    },
+    {
+      "assignment": "A1",
+      "territory": "106039",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A1_106039_annual_8760h/ac_summary_A1.json"
+    },
+    {
+      "assignment": "A1",
+      "territory": "113699",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_113699_annual_8760h/ac_summary_gross_A1_113699_annual_8760h.json"
+    },
+    {
+      "assignment": "A1",
+      "territory": "85398",
+      "geometry": "mapped",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/batch_remaining_gross_v1/gross_A1_85398_annual_8760h/ac_summary_gross_A1_85398_annual_8760h.json"
+    },
+    {
+      "assignment": "A0_EQUALS_A1",
+      "territory": "92395",
+      "geometry": "star",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/92395_proposed_STAR_MST_v1/92395_proposed_star_pf098_length10_annual8760/ac_summary.json"
+    },
+    {
+      "assignment": "A0_EQUALS_A1",
+      "territory": "92395",
+      "geometry": "mst",
+      "path": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/92395_proposed_STAR_MST_v1/92395_proposed_mst_pf098_length10_annual8760/ac_summary.json"
+    }
+  ]
+}

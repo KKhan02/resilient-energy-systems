@@ -51,16 +51,16 @@ def main():
             native_pv=[x for x in n if x["same_members"] and x["panels"]==tc["panels"]]
             coverage.append({"assignment":a,"territory":t,"households":tc[a],"course_panels":tc["panels"],"course_inverter_limit_kva":tc["inverter_operating_kva"],"selected_records":len(s),"selected_min_panels":int(s.panels.min()),"selected_max_panels":int(s.panels.max()),"selected_fixed_pv_matches":int(exact_pv.sum()),"native_exact_members":sum(x["same_members"] for x in n),"native_fixed_pv_matches":len(native_pv),"existing_battery_sizes":";".join(map(str,sorted(set(s.modules.astype(int))))),"reuse_status":"NO_EXACT_FIXED_PV_RESULT_IN_AUDITED_STUDY_A_SET" if not exact_pv.any() and not native_pv else "REVIEW_MATCH"})
     gross=[]
-    for a in ("A0","A1"):
-        for t in ("94022","106039","113699","85398"):
-            name=f"gross_{a}_{t}_annual_8760h"
-            path=BASE+("" if t=="106039" else "batch_remaining_gross_v1/")+name+"/ac_summary.json"
-            x=record(path);req(x["scenario"]==a and str(x["transformer"])==t,"Gross identity")
-            gross.append((a,t,"mapped",path,x))
-    for topo in ("star","mst"):
-        path=BASE+f"92395_proposed_STAR_MST_v1/92395_proposed_{topo}_pf098_length10_annual8760/ac_summary.json"
-        x=record(path);req(x["scenario"]=="A0_EQUALS_A1" and sorted(x["houses"])==sorted(m["groups"]["A0"]["92395"])==sorted(m["groups"]["A1"]["92395"]),"Proposed topology cohort")
-        gross.append(("A0_EQUALS_A1","92395",topo,path,x))
+    plan=json.loads((COURSE/"data/CR01A_GROSS_SOURCE_INDEX.json").read_bytes())
+    req(plan["source_commit"]==PIN and len(plan["baselines"])==10,"Gross index identity")
+    for item in plan["baselines"]:
+        a,t,topo,path=(item[k] for k in ("assignment","territory","geometry","path"))
+        x=record(path)
+        req(x["scenario"]==a and str(x["transformer"])==t,"Gross identity "+path)
+        if a=="A0_EQUALS_A1":
+            req(sorted(x["houses"])==sorted(m["groups"]["A0"]["92395"])==sorted(m["groups"]["A1"]["92395"]),"Proposed topology cohort")
+        gross.append((a,t,topo,path,x))
+    print("CR01A_GROSS_SUMMARIES "+str(len(gross)),flush=True)
     grossrows=[]
     for a,t,topo,path,x in gross:
         req(x["simulation_hours"]==8760 and x["PF"]==.98 and x["service_length_multiplier"]==1. and x["mode"]=="gross","Gross scope")
