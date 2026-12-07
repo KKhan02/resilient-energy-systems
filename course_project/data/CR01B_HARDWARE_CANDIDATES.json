@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-07",
+  "status": "CONDITIONAL_ENGINEERING_CANDIDATES_NOT_SELECTED_OR_APPROVED",
+  "battery_reference": {
+    "sku": "Deye SE-G5.1",
+    "module_nominal_kwh": 5.12,
+    "legacy_store_kwh": 4.325,
+    "continuous_current_A": 50,
+    "min_voltage_V": 44.8,
+    "module_screen_kw": 2.24,
+    "physical_floor": 0.2,
+    "provenance": "Immutable legacy fixed_hardware.py; cross-brand BMS and battery bank quantity not verified."
+  },
+  "candidates": [
+    {
+      "id": "GROWATT_3",
+      "sku": "SPH3000TL BL-US",
+      "operating_kva": 3,
+      "grid_active_kw": 3,
+      "grid_apparent_kva": 3,
+      "backup_apparent_kva": 3,
+      "backup_voltage_V": 240,
+      "frequency_Hz": 60,
+      "grid_voltage_V": "240/208",
+      "battery_voltage_range_V": [
+        42,
+        59
+      ],
+      "battery_current_A": 75,
+      "battery_continuous_kw": 3,
+      "pv_recommended_max_kwp": 6.6,
+      "mppt_V": [
+        150,
+        550
+      ],
+      "pv_max_V": 550,
+      "mppt_current_A": 13,
+      "price_COP": 8836000,
+      "price_status": "Listed Colombian retail, not quote or stock confirmation",
+      "sources": [
+        "https://cdn.autosolar.co/pdf/3004275-SPH3000-6000TL-BL-US.pdf",
+        "https://artesolutions.com.co/producto/inversor-hibrido-growatt-sph-3000w-48v-220v/"
+      ],
+      "open": [
+        "120V backup neutral/autotransformer and split-phase loads",
+        "SE-G5.1 BMS compatibility and battery quantity",
+        "PV module string voltage/current and temperature",
+        "RETIE/EPM approval",
+        "Firmware/controller and intentional island protections"
+      ]
+    },
+    {
+      "id": "DEYE_5",
+      "sku": "SUN-5K-SG01LP1-US",
+      "operating_kva": 5,
+      "grid_active_kw": 5,
+      "grid_apparent_kva": 5.5,
+      "backup_apparent_kva": null,
+      "frequency_Hz": 60,
+      "grid_voltage_V": "120/240 or 208",
+      "battery_voltage_range_V": [
+        40,
+        60
+      ],
+      "battery_current_A": 120,
+      "battery_continuous_kw": 5.376,
+      "pv_recommended_max_kwp": 6.5,
+      "mppt_V": [
+        150,
+        425
+      ],
+      "pv_max_V": 500,
+      "mppt_current_A": 13,
+      "price_COP": 7990000,
+      "price_status": "Listed Colombian retail, not quote or stock confirmation",
+      "sources": [
+        "https://es.deyeinverter.com/deyeinverter/2025/08/29/%E3%80%90b%E3%80%91datasheet_sun-5-8kk-sg01lp1-us_20250821_es-1.pdf",
+        "https://ineldec.com/producto/inversor-hibrido-5-kw-48v-deye-sun-5k-sg01lp1/"
+      ],
+      "open": [
+        "Battery BMS and continuous capacity in site conditions",
+        "PV string design and exact revision",
+        "backup sustained apparent rating and feeder topology",
+        "RETIE/EPM approval",
+        "Total AC apparent operating cap implementation"
+      ]
+    }
+  ],
+  "policy": {
+    "grid_export_model": "conditional physical sensitivity, no remuneration adopted",
+    "colombia_sources": [
+      "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0174_2021.htm",
+      "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-99_2026.htm",
+      "https://www.epm.com.co/clientesyusuarios/autogeneradores/"
+    ],
+    "notes": "Connection and commercial classification for communal multi-house feeder requires EPM review. No procurement or GFM dynamic claim. 3kVA Deye derated alternative only if total P/Q limiting verified, full 5kW hardware cost. Manufacturer PDF text retrieved; screenshot fetch failed for both; manual/revision confirmation remains open."
+  }
+}
