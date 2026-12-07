@@ -1,0 +1,26 @@
+{
+  "LP_attempts": 3,
+  "LP_optimal": 3,
+  "annual_AC_verified": false,
+  "constrained_regions": 108,
+  "continuous_region_certified": false,
+  "new_AC_case_hours": 22,
+  "new_target_AC": 19,
+  "no_witness_regions": 5,
+  "output_sha256": {
+    "B5_R70_hourly.csv": "5f33b5a4018e6a3b42ce6b10d49e04e4b68a0e48d5d4f335bb9612ab66fa3594",
+    "B6_R70_hourly.csv": "bbe60b0c755b779e0e88f5aa2d9a1e2b88f4167e28a363046948c7910e1c53bd",
+    "B7_R70_hourly.csv": "8601018daf30839d6d54fcee607643fa5dc13840d73a71b2e4f267b0bdbbd43c",
+    "constraints.csv": "66711c7cbee54c260e5b283ebf793259bce4477014d7fd147751d2b6063ee33e",
+    "sample.csv": "189ed9d1136310c2273787660096e55810c798520460746774fcb920bc10c973",
+    "summary.csv": "b321f2232408a04dbb97bcb1367379e3e512edd5e56b2746481fb89ae76e2be2"
+  },
+  "pipeline_id": "3165113280",
+  "regression_AC": 3,
+  "reused_target_AC": 320,
+  "sample_rows": 339,
+  "source_commit": "8251a77a11963c2dc1bdc5f2cc875c72b6e83ef2",
+  "source_manifest_sha256": "517ebd9138d7776e45d3ad67f422d4c419a958c1a9e182f8ad237dc1f3497a32",
+  "status": "WP2_SEVERE_CHRONOLOGY_COMPLETE",
+  "target_regions": 113
+}
