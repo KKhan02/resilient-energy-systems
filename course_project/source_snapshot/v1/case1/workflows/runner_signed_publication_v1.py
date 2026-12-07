@@ -1,0 +1,383 @@
+"""Registered signed-result publication, preserving exact repository blob bytes.
+Archive mode qualifies realistic full-year files without new power-flow or LP solves.
+C1a.6 mode accepts same-pipeline producer files only; not a legacy artifact downloader.
+"""
+from __future__ import annotations
+import argparse, base64, csv, datetime as dt, io, json, os, re, subprocess, tempfile, zipfile
+from pathlib import Path
+from case1.workflows.runner_publication_probe_v1 import ROOT, PROJECT, RUNNER, EXECUTION, DESTINATION, URL, MAX_FILE_BYTES, MAX_BATCH_BYTES, require, sha, canonical, gate
+LABELS = ("PF98_L10", "PF95_L16")
+BASE = "case1/studies/architecture_comparison/outputs/"
+ANNUAL = BASE + "c1a_annual_fixed_dispatch_2026-12-05/"
+ARCHIVES = {
+    "PF98_L10": (18676015839, "052f573d96b440aedeb70cf51bc0f464c56da7f1f98354816ef4227c5a90e053"),
+    "PF95_L16": (18676015840, "f61b7edda333edb47213a9fd0cd8ff491a53fd2005ec475631f6973bbc66c3b3"),
+}
+SELECTED = ("AAC_1_0_R16_8760.csv", "AAC_2_R16_8760.csv")
+C1A6_NAMES = tuple(sorted(("summary.csv", "summary.json", "source_signatures.json") + tuple(
+    "AAC_4_R" + r + "_" + suffix + ".csv"
+    for r in ("13", "16") for suffix in ("energy", "ac", "targets", "failures"))))
+C1B_NAMES = ("hourly.csv","lines.csv","nodes.csv","head_regressions.csv","configurations.csv","summary.csv","source_signatures.json","receipt.json")
+C1B_ROUTE_NAMES = tuple(n for n in C1B_NAMES if n!="head_regressions.csv")
+C1B_ANNUAL_CSVS = tuple(mode+"_R"+r+"_8760.csv" for mode in ("FIXED_PQ","LOAD_ONLY") for r in ("10","16"))
+C1B_ANNUAL_NAMES = C1B_ANNUAL_CSVS+("summary.csv","source_signatures.json","receipt.json")
+C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_envelopes.svg","113_matched_energy_impacts.png","113_matched_energy_impacts.svg","114_chronological_correction.png","114_chronological_correction.svg","115_infrastructure_cost_boundaries.png","115_infrastructure_cost_boundaries.svg")
+CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
+
+def destination(mode, pipeline):
+    require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+    if mode == "wp2-retention-severe-regions":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-severe":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_severe/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-residual":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-annual":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_annual/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-constrained":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_constrained/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-night-regions":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_night_regions/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-donor":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_donor/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-p-region":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_p_region/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-ac":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_ac/pipeline_" + pipeline + "/"
+    if mode == "wp2-retained-dispatch":
+        return "case1/studies/independent_work_packages/2026-12-06/retained_dispatch/pipeline_" + pipeline + "/"
+    if mode == "c1-layout":
+        return "case1/professor_walkthrough/32_StudyC_SiteA_Integration/layout_v2/pipeline_" + pipeline + "/"
+    if mode == "c1-figures":
+        return "case1/professor_walkthrough/32_StudyC_SiteA_Integration/original_runner/pipeline_" + pipeline + "/"
+    if mode == "archive":
+        return ANNUAL + "individual_annual_evidence/pipeline_" + pipeline + "/"
+    if mode == "c1b":
+        return BASE + "c1b_matched_screen_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-route":
+        return BASE + "c1b_route_stress_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-chronology":
+        return BASE + "c1b_chronology_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-night-p":
+        return BASE + "c1b_night_p_2026-12-06/pipeline_" + pipeline + "/"
+    if mode == "c1b-annual":
+        return BASE + "c1b_selected_annual_2026-12-06/pipeline_" + pipeline + "/"
+    require(mode == "c1a6", "Unknown publication mode")
+    return BASE + "c1a_chronological_redispatch_2026-12-05/individual_results/pipeline_" + pipeline + "/"
+
+def folder_for(mode, label):
+    require(label in LABELS, "Unknown label")
+    if mode == "archive":
+        return ROOT / "remote-research" / "publication-annual-archive" / label
+    require(mode == "c1a6", "Unknown mode")
+    return ROOT / "remote-research" / ("c1a-redispatch-" + label)
+
+def allowed_paths(mode, prefix):
+    if mode == "wp2-retention-severe-regions":
+        return {prefix+n for n in ("probes.csv","regions.csv","failure_mapping.csv","summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-severe":
+        return {prefix+n for n in tuple(n for q in ("Q1","Q2","Q3","Q4") for n in ("paired_"+q+".csv","receipt_"+q+".json"))+("annual_summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-residual":
+        return {prefix+n for n in ("B5_R70_hourly.csv","B6_R70_hourly.csv","B7_R70_hourly.csv","probes.csv","regions.csv","constraints.csv","delta_ac.csv","failures.csv","summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-annual":
+        return {prefix+n for n in tuple(n for q in ("Q1","Q2","Q3","Q4") for n in ("paired_"+q+".csv","receipt_"+q+".json"))+("B5_R70_repaired.csv","repair_ledger.csv","energy_summary.csv","annual_summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-constrained":
+        return {prefix+n for n in ("B5_R70_hourly.csv","B6_R70_hourly.csv","B7_R70_hourly.csv","sample.csv","constraints.csv","summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-night-regions":
+        return {prefix+n for n in ("probes.csv","summary.csv","failure_mapping.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-donor":
+        return {prefix+n for n in ("event_ac.csv","energy_changes.csv","summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-p-region":
+        return {prefix+n for n in ("probes.csv","summary.csv","chronology.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retention-ac":
+        return {prefix+n for n in ("sample.csv","summary.csv","target_hours.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp2-retained-dispatch":
+        return {prefix+g+"/"+n for g in ("B5","B6","B7") for n in ("R90_hourly.csv","R80_hourly.csv","R70_hourly.csv","summary.csv","receipt.json")} | {prefix+"publication_manifest.json"}
+    if mode == "c1-layout":
+        return {prefix+n for n in C1_FIGURE_NAMES[:4]+("figure_manifest.json","wp_reproduction_receipt.json","publication_manifest.json")}
+    if mode == "c1-figures":
+        return {prefix+n for n in C1_FIGURE_NAMES+("figure_manifest.json","publication_manifest.json")}
+    if mode == "c1b-chronology":
+        return {prefix+n for n in ("energy_8760.csv","ac_8760.csv","change_ledger.csv","summary.json","receipt.json")+("publication_manifest.json",)}
+    if mode == "c1b-night-p":
+        return {prefix+n for n in ("probes.csv","summary.csv","source_signatures.json","receipt.json")+("publication_manifest.json",)}
+    if mode == "c1b-annual":
+        return {prefix+label+"/"+n for label in LABELS for n in C1B_ANNUAL_NAMES}|{prefix+"publication_manifest.json"}
+    if mode == "c1b-route":
+        return {prefix+n for n in C1B_ROUTE_NAMES+("publication_manifest.json",)}
+    if mode == "c1b":
+        return {prefix+n for n in C1B_NAMES+("publication_manifest.json",)}
+    names = SELECTED + ("receipt.json", "extraction_manifest.json") if mode == "archive" else C1A6_NAMES + ("receipt.json",)
+    return {prefix + label + "/" + name for label in LABELS for name in names} | {prefix + "publication_manifest.json"}
+
+def git_blob(path):
+    return subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT, stderr=subprocess.DEVNULL)
+
+def exact_year(data, field):
+    rr = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""))
+    require(rr.fieldnames is not None and field in rr.fieldnames, "Chronology field")
+    require([r[field] for r in rr] == CLOCK, "Annual chronology")
+
+def read_archive(label):
+    job, digest = ARCHIVES[label]
+    path = ANNUAL + label + "/ORIGINAL_JOB_" + str(job) + "_ARTIFACTS.zip"
+    data = git_blob(path)
+    require(sha(data) == digest, "Historical archive SHA")
+    pre = "remote-research/c1a-annual-" + label + "/"
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = [k for k in z.namelist() if not k.endswith("/")]
+        require(len(names) == len(set(names)) and z.testzip() is None, "Original archive CRC/members")
+        rb = z.read(pre + "receipt.json")
+        rec = json.loads(rb)
+        require(rec["label"] == label and rec["annual_case_hours"] == rec["converged"] == 61320, "Historical receipt")
+        require(set(names) == {pre + n for n in set(rec["output_sha256"]) | {"receipt.json"}}, "Signed archive membership")
+        for name, digest0 in rec["output_sha256"].items():
+            require(sha(z.read(pre + name)) == digest0, "Historical signed member " + name)
+        files = {name: z.read(pre + name) for name in SELECTED}
+        for data0 in files.values():
+            exact_year(data0, "timestamp")
+        files["receipt.json"] = rb
+    files["extraction_manifest.json"] = canonical({
+        "schema": "signed_archive_extraction_v1", "source_job_id": job, "source_archive_sha256": digest,
+        "source_archive_path": path, "label": label, "pipeline_id": gate(),
+        "files": {name: {"bytes": len(data0), "sha256": sha(data0)} for name,data0 in sorted(files.items())},
+        "new_AC": 0, "new_LP": 0})
+    return files
+
+def produce_archive(label):
+    files = read_archive(label)
+    folder = folder_for("archive", label)
+    folder.mkdir(parents=True, exist_ok=False)
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+    print("ANNUAL_EXTRACTION_PASS " + label + " " + json.dumps({n:{"bytes":len(b),"sha256":sha(b)} for n,b in files.items()}),flush=True)
+
+def read_folder(folder, names):
+    require(folder.is_dir() and not folder.is_symlink(), "Invalid producer folder")
+    require({p.name for p in folder.iterdir()} == set(names), "Exact producer membership")
+    files = {}
+    for name in sorted(names):
+        p = folder / name
+        require(p.is_file() and not p.is_symlink() and p.stat().st_size <= MAX_FILE_BYTES, "Invalid producer path/size")
+        files[name] = p.read_bytes()
+    return files
+
+def collect(mode, pipeline):
+    prefix = destination(mode,pipeline)
+    result = {}
+    if mode == "c1-layout":
+        files=read_folder(ROOT/"remote-research/c1-layout",C1_FIGURE_NAMES[:4]+("figure_manifest.json","wp_reproduction_receipt.json"))
+        rec=json.loads(files["figure_manifest.json"])
+        require(rec["status"]=="C1_LAYOUT_GENERATED_PENDING_VISUAL_REVIEW" and rec["new_AC"]==rec["new_LP"]==0,"Layout scope")
+        require(set(rec["output_sha256"])==set(C1_FIGURE_NAMES[:4]),"Layout coverage")
+        for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Layout hash "+n)
+        require(rec["script_sha256"]==sha((ROOT/"case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_layout_v2.py").read_bytes()),"Layout script SHA")
+        for n,d in rec["source_sha256"].items():require(sha(git_blob(n))==d,"Source SHA "+n)
+        require(len(rec["source_sha256"])==4,"Layout source coverage")
+        w=json.loads(files["wp_reproduction_receipt.json"]); wbase="case1/studies/independent_work_packages/2026-12-06/"
+        require(w["status"]=="INDEPENDENT_WP_REPRODUCTION_PASS" and w["new_AC"]==w["new_LP"]==0,"WP audit status")
+        require(w["rows"]=={"wp1_reserve_tradeoffs.csv":3,"wp2_tariff_sensitivity.csv":80,"wp2_marginal_battery.csv":2,"wp3_annual_yield.csv":27,"wp3_rolling_yield.csv":12,"wp4_c1_device_envelope.csv":5},"WP coverage")
+        require(set(w["table_sha256"])=={wbase+n for n in w["rows"]},"WP table scope")
+        for n,d in w["table_sha256"].items():require(sha(git_blob(n))==d,"WP table SHA "+n)
+        require(w["source_sha256"]=={k:p["sha"] for k,p in json.loads(git_blob(wbase+"source_manifest.json"))["source_pins"].items()},"WP source pins")
+        require(w["script_sha256"]==sha((ROOT/wbase/"reproduce.py").read_bytes()),"WP script SHA")
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1-figures":
+        files=read_folder(ROOT/"remote-research/c1-figures",C1_FIGURE_NAMES+("figure_manifest.json",))
+        rec=json.loads(files["figure_manifest.json"])
+        require(rec["status"]=="C1_FIGURES_GENERATED_PENDING_VISUAL_REVIEW" and rec["new_AC"]==rec["new_LP"]==0,"Figure scope")
+        require(set(rec["output_sha256"])==set(C1_FIGURE_NAMES),"Figure coverage")
+        for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Figure hash "+n)
+        require(rec["script_sha256"]==sha((ROOT/"case1/professor_walkthrough/32_StudyC_SiteA_Integration/generate_figures.py").read_bytes()),"Plot script SHA")
+        for n,d in rec["source_sha256"].items():require(sha(git_blob(n))==d,"Source SHA "+n)
+        require(len(rec["source_sha256"])==4,"Source coverage")
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1b-chronology":
+        files=read_folder(ROOT/"remote-research/c1b-chronology",("energy_8760.csv","ac_8760.csv","change_ledger.csv","summary.json","receipt.json"))
+        rec=json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B8_CHRONOLOGY_COMPLETE" and rec["annual_hours"]==8760 and rec["reused_annual"]==8758 and rec["reused_witness"]==2 and rec["new_AC"]==rec["new_LP"]==0,"Chronology scope")
+        require(rec["parent_manifest_sha256"]=="707100c6d0d86cfbb9317c22c9b55696b691bb7db06b560e49b1dc08adf5bf97" and rec["diagnostic_manifest_sha256"]=="d918f73b0973dc086b31866c034cd54b00a495a50dad07e03a6df05fb4bf956d","Parent pins")
+        require(set(rec["output_sha256"])==set(files)-{"receipt.json"},"Chronology signed coverage")
+        for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Chronology signed member "+n)
+        exact_year(files["energy_8760.csv"],"timestamp_lst")
+        exact_year(files["ac_8760.csv"],"timestamp")
+        rr=list(csv.DictReader(io.StringIO(files["ac_8760.csv"].decode("utf-8-sig"),newline="")))
+        require(sum(x["evidence_kind"]=="SIGNED_C1B6_ANNUAL" for x in rr)==8758 and sum(x["evidence_kind"]=="SIGNED_C1B7_WITNESS" for x in rr)==2 and all(x["full_lv_feasible"]=="True" and x["status"]=="CONVERGED" for x in rr),"Exact reuse and feasibility")
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1b-night-p":
+        files=read_folder(ROOT/"remote-research/c1b-night-p",("probes.csv","summary.csv","source_signatures.json","receipt.json"))
+        rec=json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B7_DIAGNOSTIC_COMPLETE" and rec["events"]==2 and 42<=rec["new_AC"]<=66 and rec["new_LP"]==0,"Bounded diagnostic scope")
+        require(rec["parent_manifest_sha256"]=="707100c6d0d86cfbb9317c22c9b55696b691bb7db06b560e49b1dc08adf5bf97","Parent manifest pin")
+        require(set(rec["output_sha256"])==set(files)-{"receipt.json"},"Diagnostic signed coverage")
+        for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Diagnostic signed member "+n)
+        for n,k in (("probes.csv",rec["new_AC"]),("summary.csv",2)):
+            require(len(list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline=""))))==k,"Diagnostic row count "+n)
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1b-annual":
+        for label in LABELS:
+            files=read_folder(ROOT/"remote-research"/("c1b-annual-"+label), C1B_ANNUAL_NAMES)
+            rec=json.loads(files["receipt.json"])
+            require(rec["status"]=="C1B_SELECTED_ANNUAL_COMPLETE" and rec["label"]==label and rec["configurations"]==4 and rec["annual_case_hours"]==35040 and rec["new_AC"]==35000 and rec["reused_sample_rows"]==40 and rec["new_LP"]==0,"C1b annual scope")
+            require(rec["screens"]=={"1.0":"5968f2da1242440838a314214e02aac39df068c074a21e0e9f6b73309cf55f40","1.6":"03b42eeac7f50673ec710f27e5618bcbb5486af4847c183ca18085b66bd7779a"},"Sample pins")
+            require(set(rec["output_sha256"])==set(C1B_ANNUAL_NAMES)-{"receipt.json"},"Annual signed coverage")
+            for n,d in rec["output_sha256"].items():require(sha(files[n])==d,"Annual signed member "+n)
+            for n in C1B_ANNUAL_CSVS:
+                exact_year(files[n],"timestamp")
+                rr=list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline="")))
+                require(sum(x["source_kind"]=="SIGNED_SAMPLE" for x in rr)==10 and sum(x["source_kind"]=="NEW_AC" for x in rr)==8750,"Exact sample reuse")
+            require(len(list(csv.DictReader(io.StringIO(files["summary.csv"].decode("utf-8-sig"),newline=""))))==4,"Summary rows")
+            result.update({prefix+label+"/"+n:b for n,b in files.items()})
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1b-route":
+        files = read_folder(ROOT/"remote-research/c1b-route-stress", C1B_ROUTE_NAMES)
+        rec = json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B_ROUTE_STRESS_COMPLETE" and rec["new_AC"]==120 and rec["new_LP"]==0 and rec["new_route_factor"]==1.6 and rec["head_regressions"]==rec["original_load_only"]==0,"C1b route scope")
+        require(rec["nominal_manifest_sha256"]=="5968f2da1242440838a314214e02aac39df068c074a21e0e9f6b73309cf55f40","Nominal evidence pin")
+        require(set(rec["output_sha256"])==set(C1B_ROUTE_NAMES)-{"receipt.json"},"Route receipt coverage")
+        for n,d in rec["output_sha256"].items():
+            require(sha(files[n])==d,"Route signed member "+n)
+        for n,k in (("hourly.csv",120),("configurations.csv",12),("summary.csv",12)):
+            require(len(list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline=""))))==k,"Route row count "+n)
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    if mode == "c1b":
+        files = read_folder(ROOT/"remote-research/c1b-matched-screen", C1B_NAMES)
+        rec = json.loads(files["receipt.json"])
+        require(rec["status"]=="C1B_MATCHED_SCREEN_COMPLETE" and rec["new_AC"]==153 and rec["new_LP"]==0,"C1b scope")
+        require(set(rec["output_sha256"])==set(C1B_NAMES)-{"receipt.json"},"C1b receipt coverage")
+        for n,d in rec["output_sha256"].items():
+            require(sha(files[n])==d,"C1b signed member "+n)
+        for n,k in (("hourly.csv",140),("head_regressions.csv",13),("configurations.csv",12),("summary.csv",14)):
+            require(len(list(csv.DictReader(io.StringIO(files[n].decode("utf-8-sig"),newline=""))))==k,"C1b row count "+n)
+        result={prefix+n:b for n,b in files.items()}
+        result[prefix+"publication_manifest.json"]=canonical({"schema":"registered_signed_publication_v1","mode":mode,"pipeline_id":pipeline,"execution_commit":os.environ["CI_COMMIT_SHA"],"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{n:{"bytes":len(b),"sha256":sha(b)} for n,b in sorted(result.items())}})
+        return prefix,result
+    for label in LABELS:
+        if mode == "archive":
+            expected = read_archive(label)
+            files = read_folder(folder_for(mode,label),expected)
+            require(files == expected, "Artifact transfer byte mismatch")
+        else:
+            files = read_folder(folder_for(mode,label),C1A6_NAMES+("receipt.json",))
+            rec = json.loads(files["receipt.json"])
+            require(rec["label"] == label and rec["status"] == "C1A6_CHRONOLOGICAL_COMPLETE" and rec["configurations"] == 2, "Producer receipt")
+            require(set(rec["output_sha256"]) == set(C1A6_NAMES), "Signed member coverage")
+            for n,d in rec["output_sha256"].items():
+                require(sha(files[n]) == d, "Signed output " + n)
+            for n in C1A6_NAMES:
+                if n.endswith("_energy.csv"):
+                    exact_year(files[n],"timestamp_lst")
+                if n.endswith("_ac.csv"):
+                    exact_year(files[n],"timestamp")
+            require(rec["new_AC"] == 17520 and rec["new_LP"] == 2, "Expected producer scope")
+            # Electrical failures are retained, not used as a publication rejection criterion.
+        result.update({prefix + label + "/" + name:data for name,data in files.items()})
+    result[prefix+"publication_manifest.json"] = canonical({
+        "schema":"registered_signed_publication_v1", "mode":mode, "pipeline_id":pipeline,
+        "execution_commit":os.environ["CI_COMMIT_SHA"], "destination":DESTINATION,
+        "new_AC":0,"new_LP":0,
+        "files":{name:{"bytes":len(data),"sha256":sha(data)} for name,data in sorted(result.items())}})
+    return prefix,result
+
+def publish_exact(mode, prefix, files, pipeline):
+    require(pipeline == gate(), "Pipeline identity")
+    expected = destination(mode, pipeline)
+    require(prefix == expected, "Unapproved publication root")
+    require(set(files) == allowed_paths(mode, prefix), "Exact registered file set")
+    for name, data in files.items():
+        require(name.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9_./-]+", name) is not None
+                and all(part not in ("", ".", "..") for part in name.split("/")), "Unsafe path")
+        require(len(data) <= MAX_FILE_BYTES, "File size limit")
+    require(sum(map(len, files.values())) <= MAX_BATCH_BYTES, "Batch size limit")
+    token = os.environ.get("CI_JOB_TOKEN", "")
+    require(bool(token), "CI_JOB_TOKEN unavailable")
+    auth = base64.b64encode(("gitlab-ci-token:" + token).encode()).decode("ascii")
+    env = os.environ.copy()
+    # Do not expose authentication on a command line, in a remote URL, or in a trace.
+    for key in list(env):
+        if key.startswith(("GIT_TRACE", "GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")) or key in (
+            "GIT_CURL_VERBOSE", "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS", "GIT_INDEX_FILE",
+            "GIT_ASKPASS", "SSH_ASKPASS"):
+            env.pop(key, None)
+    env.update({"GIT_CONFIG_COUNT": "4",
+                "GIT_CONFIG_KEY_0": "http.https://gitlab.com/.extraHeader",
+                "GIT_CONFIG_VALUE_0": "Authorization: Basic " + auth,
+                "GIT_CONFIG_KEY_1": "credential.helper", "GIT_CONFIG_VALUE_1": "",
+                "GIT_CONFIG_KEY_2": "http.followRedirects", "GIT_CONFIG_VALUE_2": "false",
+                "GIT_CONFIG_KEY_3": "core.longpaths", "GIT_CONFIG_VALUE_3": "true",
+                "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never",
+                "GIT_AUTHOR_NAME": "SEEDExchange Research Runner",
+                "GIT_AUTHOR_EMAIL": "research-runner@users.noreply.gitlab.com",
+                "GIT_COMMITTER_NAME": "SEEDExchange Research Runner",
+                "GIT_COMMITTER_EMAIL": "research-runner@users.noreply.gitlab.com"})
+    def git(args, data=None, index=None, acceptable=(0,)):
+        current = env.copy()
+        if index is not None:
+            current["GIT_INDEX_FILE"] = str(index)
+        p = subprocess.run(["git", *args], cwd=ROOT, env=current, input=data,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if p.returncode not in acceptable:
+            # Do not print raw Git stderr; even exceptional credential messages stay private.
+            print("GIT_OPERATION_FAILED " + args[0] + " exit=" + str(p.returncode), flush=True)
+            raise RuntimeError("Git operation failed: " + args[0])
+        return p.stdout, p.returncode
+
+    git(["fetch", "--no-tags", "--depth=1", URL, DESTINATION])
+    parent = git(["rev-parse", "FETCH_HEAD"])[0].decode().strip()
+    require(re.fullmatch(r"[0-9a-f]{40,64}", parent) is not None, "Invalid destination commit")
+    # The target branch must already exist and must be unchanged at push time.
+    require(git(["ls-remote", "--refs", URL, DESTINATION])[0].decode().strip().split("\t") == [parent, DESTINATION],
+            "Destination changed during fetch")
+    with tempfile.TemporaryDirectory(prefix="seed-publish-") as td:
+        index = Path(td) / "index"
+        git(["read-tree", parent], index=index)
+        for path, data in sorted(files.items()):
+            # Never overwrite previously published evidence, even if a rerun is attempted.
+            require(git(["ls-tree", "-z", parent, "--", path])[0] == b"", "Destination already exists: " + path)
+            oid = git(["hash-object", "-w", "--stdin", "--no-filters"], data=data)[0].decode().strip()
+            require(re.fullmatch(r"[0-9a-f]{40,64}", oid) is not None, "Invalid blob ID")
+            git(["update-index", "--add", "--cacheinfo", "100644," + oid + "," + path], index=index)
+            require(git(["show", ":" + path], index=index)[0] == data, "Staged byte mismatch")
+        tree = git(["write-tree"], index=index)[0].decode().strip()
+        commit = git(["commit-tree", tree, "-p", parent, "-m",
+                      "[ci skip] Publish signed " + mode + " pipeline " + pipeline])[0].decode().strip()
+        changed = git(["diff-tree", "--no-commit-id", "--name-only", "-r", "-z", parent, commit])[0]
+        require(set(changed.decode().rstrip("\0").split("\0")) == set(files), "Commit path scope")
+        for path, data in files.items():
+            require(git(["show", commit + ":" + path])[0] == data, "Commit blob mismatch")
+        git(["push", URL, commit + ":" + DESTINATION])
+        actual = git(["ls-remote", "--refs", URL, DESTINATION])[0].decode().strip().split("\t")
+        require(actual == [commit, DESTINATION], "Remote commit readback mismatch")
+    print("PUBLICATION_PASS " + json.dumps({"pipeline_id": pipeline, "parent": parent,
+          "commit": commit, "destination": DESTINATION, "files": len(files),
+          "bytes": sum(map(len, files.values())), "manifest_sha256": sha(files[prefix + "publication_manifest.json"]),
+          "new_AC": 0, "new_LP": 0}, sort_keys=True), flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command",choices=["extract","publish-archive","publish-c1a6","publish-c1b","publish-c1b-route","publish-c1b-annual","publish-c1b-night-p","publish-c1b-chronology","publish-c1-figures","publish-c1-layout"])
+    parser.add_argument("--label",choices=LABELS)
+    args=parser.parse_args()
+    pipeline=gate()
+    if args.command=="extract":
+        require(args.label in LABELS,"Extraction label")
+        produce_archive(args.label)
+    else:
+        require(args.label is None,"Unexpected label")
+        mode={"publish-archive":"archive","publish-c1a6":"c1a6","publish-c1b":"c1b","publish-c1b-route":"c1b-route","publish-c1b-annual":"c1b-annual","publish-c1b-night-p":"c1b-night-p","publish-c1b-chronology":"c1b-chronology","publish-c1-figures":"c1-figures","publish-c1-layout":"c1-layout"}[args.command]
+        prefix,files=collect(mode,pipeline)
+        publish_exact(mode,prefix,files,pipeline)
+if __name__=="__main__":
+    main()

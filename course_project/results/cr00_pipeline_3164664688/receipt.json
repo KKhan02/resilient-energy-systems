@@ -1,0 +1,327 @@
+{
+  "input_audit": {
+    "historical_identity": {
+      "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv": {
+        "mode": "CRLF",
+        "expected_sha256": "6a158461213a834247eaf9fc351a41708cd883e981536a71f997c3707d1363ac",
+        "git_sha256": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9"
+      },
+      "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/household_profiles_2025_excel_35.csv": {
+        "mode": "CRLF",
+        "expected_sha256": "0c55b8dbe534c083d1ffeb39d41c52dd95a2c1f8013d72eb284e5ffa91ccbfd3",
+        "git_sha256": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c"
+      },
+      "case1/studies/epm_gis_pandapower_v1/data/epm_network_relevant_sanitized.geojson": {
+        "mode": "EXACT",
+        "expected_sha256": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab",
+        "git_sha256": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab"
+      },
+      "case1/studies/epm_gis_pandapower_v1/data/houses_candidate_associations.csv": {
+        "mode": "EXACT",
+        "expected_sha256": "ad830d00739180d41755605b79d3091abbd9d4e3804779d526f8b33012cf50b9",
+        "git_sha256": "ad830d00739180d41755605b79d3091abbd9d4e3804779d526f8b33012cf50b9"
+      },
+      "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py": {
+        "mode": "EXACT",
+        "expected_sha256": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+        "git_sha256": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8"
+      },
+      "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py": {
+        "mode": "EXACT",
+        "expected_sha256": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
+        "git_sha256": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4"
+      },
+      "case1/studies/pypsa_joint_optimization_v1/model.py": {
+        "mode": "EXACT",
+        "expected_sha256": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab",
+        "git_sha256": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab"
+      },
+      "case1/studies/epm_gis_pandapower_v1/run_epm_validation.py": {
+        "mode": "EXACT",
+        "expected_sha256": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e",
+        "git_sha256": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e"
+      },
+      "case1/studies/epm_gis_pandapower_v1/epm_topology.py": {
+        "mode": "EXACT",
+        "expected_sha256": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7",
+        "git_sha256": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7"
+      },
+      "case1/studies/epm_gis_pandapower_v1/hil_voltvar.py": {
+        "mode": "EXACT",
+        "expected_sha256": "9a63bd182b7c1ac29e15afdfbe7fe6f67d5402a9ad655b6dcd8a4bddefe70b5c",
+        "git_sha256": "9a63bd182b7c1ac29e15afdfbe7fe6f67d5402a9ad655b6dcd8a4bddefe70b5c"
+      },
+      "case1/studies/epm_gis_pandapower_v1/coordinated_q_control.py": {
+        "mode": "EXACT",
+        "expected_sha256": "10560af0fedfa9a92f72621ac775273be59eca0493fdf2eed4b4ec8d26504325",
+        "git_sha256": "10560af0fedfa9a92f72621ac775273be59eca0493fdf2eed4b4ec8d26504325"
+      },
+      "Energy Community - San Rafael/pandapower_results_nasa/nasa_hourly_pv_and_load_inputs.csv": {
+        "mode": "CRLF",
+        "expected_sha256": "b03e9274d40fcc486eddc54a2cada013c1493bd5562216f27e984f4d5d5d1e08",
+        "git_sha256": "276d3d782e3610196463704899c1026abc568a35cdbc32117a34367cd0c4b265"
+      },
+      "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_hourly_2025.csv": {
+        "mode": "CRLF",
+        "expected_sha256": "53012c200ee5b34cf0a2a4962dc52e92b492853ae95d702e78897b02796c6b54",
+        "git_sha256": "6fe8599485751b7c600174b84cec81c187ec4e523e46e274305ec78d7df12278"
+      },
+      "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_hourly.csv": {
+        "mode": "CRLF",
+        "expected_sha256": "5f430509e636ca426f9bcf1715a7a2f62a1c9b27fd025459c1fd9061ade582a6",
+        "git_sha256": "432e610e8c3339cae0c0421d4ab5f4493c7008ff93ec3df4bbac5e815cb5753d"
+      }
+    },
+    "hours": 8760,
+    "profile_count": 35,
+    "annual_main_demand_kwh": 64531.999999999985,
+    "pv_pu_max": 0.9363887996223423,
+    "pv_reference_dc_kwh": 6338.705210707929,
+    "python": "3.12.9",
+    "packages": {
+      "numpy": "2.3.4",
+      "pandas": "2.3.3",
+      "pypsa": "1.2.4",
+      "pandapower": "3.4.0",
+      "highspy": "1.14.0"
+    }
+  },
+  "snapshot_root": "course_project/source_snapshot/v1",
+  "status": "SOURCE_COPY_PASS_NOT_NUMERICAL_QUALIFICATION",
+  "source_commit": "70d2f4504249e525d9bb898a4c8872b806b82480",
+  "copies": [
+    {
+      "source": "case1/core/__init__.py",
+      "blob": "7df4bf53c0d999975d8f05aa1b2fa089c1184549",
+      "sha256": "05eeeb2c4cc7ffcba0b9f5e1869858f1e55497dd78d4bf7279fff63317b0f17a",
+      "bytes": 70
+    },
+    {
+      "source": "case1/core/energy_interface.py",
+      "blob": "166ae36c8f4e3812ec5e9915935901c4402c555d",
+      "sha256": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+      "bytes": 5367
+    },
+    {
+      "source": "case1/core/ac_point.py",
+      "blob": "71c4fdd3f1dc077da1a164bc97acca01e7fce3c3",
+      "sha256": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+      "bytes": 6085
+    },
+    {
+      "source": "case1/core/a_adapter.py",
+      "blob": "4da70d59eb04aadcd7904d22ec032098e099a8d0",
+      "sha256": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+      "bytes": 4128
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/epm_topology.py",
+      "blob": "b05c86e598f86bcb7ff4b0ec4d31369c718d7df4",
+      "sha256": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7",
+      "bytes": 9687
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/run_epm_validation.py",
+      "blob": "e6df30022248179b7cf47e1d45ba34c6d2551139",
+      "sha256": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e",
+      "bytes": 21622
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/hil_voltvar.py",
+      "blob": "aa7f3657471488987d04545571a53687343fc378",
+      "sha256": "9a63bd182b7c1ac29e15afdfbe7fe6f67d5402a9ad655b6dcd8a4bddefe70b5c",
+      "bytes": 3414
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/coordinated_q_control.py",
+      "blob": "78ca664553f35c08d835b12cd03653de8f17a2eb",
+      "sha256": "10560af0fedfa9a92f72621ac775273be59eca0493fdf2eed4b4ec8d26504325",
+      "bytes": 5418
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/data/epm_network_relevant_sanitized.geojson",
+      "blob": "6e5b4a87d338237eefad7748acb8dcd67c0bf2fe",
+      "sha256": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab",
+      "bytes": 65766
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py",
+      "blob": "9609bb028f4e055f952e02d1ea7f9585d1e556a0",
+      "sha256": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+      "bytes": 48512
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/input_manifest_v6_2.json",
+      "blob": "df15b523da0c5d211746b62cac25f91751085159",
+      "sha256": "cc7704e1939d4a43d06322ebe14a826f5d09812b0f1b9da35bd8ab93c71ffbf5",
+      "bytes": 22370
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/household_profiles_2025_excel_35.csv",
+      "blob": "917e81e7ad4293bcc247d20f8df11f78aca0fcb4",
+      "sha256": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c",
+      "bytes": 6290061
+    },
+    {
+      "source": "Energy Community - San Rafael/pandapower_results_nasa/nasa_hourly_pv_and_load_inputs.csv",
+      "blob": "ea45053485c7c6a69d135865ffabdbddceee4b10",
+      "sha256": "276d3d782e3610196463704899c1026abc568a35cdbc32117a34367cd0c4b265",
+      "bytes": 8055531
+    },
+    {
+      "source": "case1/data/NASA_POWER_SanRafael_hourly_2025.csv",
+      "blob": "8d7c9ccd38e7ce54ab4c4a172b119447458c7e73",
+      "sha256": "b8555ec0e89c2cff4909c70a0b02d78b9f770e9356e0904dba00599219db9736",
+      "bytes": 455377
+    },
+    {
+      "source": "case1/data/NASA_POWER_SanRafael_hourly_2025_metadata.json",
+      "blob": "be60d49e1189d67e660bacfacfccfe6afa6f0aeb",
+      "sha256": "a53c849ff4e9b789ad11335a7f1f313d6dc79157dba2acab53257867fa560e34",
+      "bytes": 1445
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/validate_annual_ac.py",
+      "blob": "86d05f43e04363698baca479a71ffe10b46e9f5e",
+      "sha256": "03909ae1b9357d1db192cf895a12d4cf8116c4e22437dafee150eb2ed377a7f4",
+      "bytes": 11613
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/corridors.py",
+      "blob": "be64892a8686c7102640838d8eb8fe36daa0db1f",
+      "sha256": "baf75dd3d3f966812f5254780421af87e83d6057c17b92d1f34cc1d1e7d77689",
+      "bytes": 3127
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/run_annual_feedback.py",
+      "blob": "101aad6599e92f292432abfea3ec4372941afa9c",
+      "sha256": "334081961a22d3705c0b7dc3647938901809d8288dc27cf01a0c2cf5e0a3f5fa",
+      "bytes": 15251
+    },
+    {
+      "source": "case1/workflows/integrated_replay.py",
+      "blob": "59e080095e16de9eb9e0ea72b8aac5e0784aa9fe",
+      "sha256": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+      "bytes": 5801
+    },
+    {
+      "source": "case1/studies/architecture_comparison/ARCH04A_CONDITIONAL_ADEQUACY_METHOD_2026-12-04.md",
+      "blob": "b5a76c052d8dc3b9b2130b17604952c133a802be",
+      "sha256": "846c018d2cbd881c61500663efb66124341be1ac9a48e78192f7d7154e3506d8",
+      "bytes": 2583
+    },
+    {
+      "source": "case1/studies/architecture_comparison/ARCH04B_CAUSAL_RESERVE_METHOD_2026-12-04.md",
+      "blob": "98ccac6cd27981c033a949cff69a456a46f91236",
+      "sha256": "0c280226cf42b2cec9d5e74e4cc9fc9952edccbff1b00b187a8f0b51dc432845",
+      "bytes": 3100
+    },
+    {
+      "source": "case1/requirements.txt",
+      "blob": "5c2ec3b142f5b1dbe098235160aaa5308983f6c4",
+      "sha256": "499249ef91490e3b300d43e81547071133292028ff63de68bd53277bce29531f",
+      "bytes": 271
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/data/transformers_evidence.csv",
+      "blob": "23c0ea446a6dc8667b759c0d065c105af098a370",
+      "sha256": "ca65a576a04db1f2e352233a9420ef88311d1cfa1429abf4b7c2d95812634891",
+      "bytes": 717
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/data/houses_candidate_associations.csv",
+      "blob": "110bf829ba8005159ef2eda51f11635c3e44fc82",
+      "sha256": "ad830d00739180d41755605b79d3091abbd9d4e3804779d526f8b33012cf50b9",
+      "bytes": 2200
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/paired_house_transformer_assignments.csv",
+      "blob": "72d985a6ca5c12f5cfe8cd7b60bdfa070da1ddcc",
+      "sha256": "4ecdd9044a6dbc4288b8d4da04cc692505dc9433e4f363b8177c68c57b58edbd",
+      "bytes": 7683
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv",
+      "blob": "8eb82cc4f68db12c243dfa7489a0001c999f63d5",
+      "sha256": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9",
+      "bytes": 3560
+    },
+    {
+      "source": "case1/studies/pypsa_joint_optimization_v1/model.py",
+      "blob": "6b5caa70aefabf5a79721edad6afdfc0c23b7211",
+      "sha256": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab",
+      "bytes": 16713
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py",
+      "blob": "b62883338795aea6008adbce1cd047226c8881d5",
+      "sha256": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
+      "bytes": 7516
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1/run_92395_star_mst.py",
+      "blob": "d53ee1f4573af2e60a8ab8034486ca5235a10927",
+      "sha256": "35d02d139fb6b14893d89c8d231779be4d13a43aa2a9832eb30005cf7609caf1",
+      "bytes": 14901
+    },
+    {
+      "source": "case1/workflows/arch04a_conditional_adequacy_v1.py",
+      "blob": "24c63eebebbaca5f2d2d5e8c42ddb1eec4b70265",
+      "sha256": "fe621223b26752e14aff1cdb277f21f115a2c064ccc0fda238a1fee5caaf8461",
+      "bytes": 8924
+    },
+    {
+      "source": "case1/workflows/arch04b_causal_reserve_v1.py",
+      "blob": "3efdd10ec145c9c2ff3b5b57886ef0c23efea20a",
+      "sha256": "8caa9cd16ce9a0e16d4856fb48582cd3c6a9a3b129717dafadd2888c0c381f96",
+      "bytes": 7402
+    },
+    {
+      "source": "case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv",
+      "blob": "b00e1928f3922501caeef2357c0759bf18e45838",
+      "sha256": "ccd3158bd13ad97a93e7a65d3eaec96f41c2b9af77aa48dd5d83513a94d34f3a",
+      "bytes": 16927
+    },
+    {
+      "source": "case1/workflows/runner_publication_probe_v1.py",
+      "blob": "944e59b39f32fe6d93ea787c1b2008671dee1d50",
+      "sha256": "ec09c7036a38de9ef3b732577e76718266e9960ebc7cb9d563c0ed0b7d9f6550",
+      "bytes": 10220
+    },
+    {
+      "source": "case1/workflows/runner_signed_publication_v1.py",
+      "blob": "1f72a94ddd4d65bc29c827f25414675b3ea29678",
+      "sha256": "a60b417314af1457a3314151e983a4df30053484fed1b71036795d5ffb3d86d7",
+      "bytes": 29739
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_manifest.json",
+      "blob": "f0e66720b8e670e07448d14011750a204542c139",
+      "sha256": "3b0cbf34e1b997d13a8c70856fbb79d452d9de0f168df8bb8f29b9954766c43d",
+      "bytes": 3344
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_hourly_2025.csv",
+      "blob": "29f346a0694824b2848421843341d3a23ae115de",
+      "sha256": "6fe8599485751b7c600174b84cec81c187ec4e523e46e274305ec78d7df12278",
+      "bytes": 1804005
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json",
+      "blob": "e0cdd7efefcb0a52c5a97133d8da43cbdc86f31b",
+      "sha256": "efa1087caaa0911721ee0598f8fe06d0aab7d641fff95a3efacbc2a00a86176a",
+      "bytes": 1392
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_hourly.csv",
+      "blob": "3998d50546e21d2d5b6ec69b64d758109ebd17f5",
+      "sha256": "432e610e8c3339cae0c0421d4ab5f4493c7008ff93ec3df4bbac5e815cb5753d",
+      "bytes": 1796277
+    }
+  ],
+  "committed_copies": 12,
+  "households": 34,
+  "pv_kwp": 23.925,
+  "new_lp": 0,
+  "new_ac": 0
+}
