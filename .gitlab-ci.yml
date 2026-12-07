@@ -1,4 +1,4 @@
-# WP2 R70 joint annual delta replay; fixed hardware and bounded target AC.
+# WP2 R70 bounded local energy transfer; fixed hardware and bounded target AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'f6abac4cf7a811ec4f0efb7d26bab10b7731ee28'
+      $source = '00055ccda5bb4334a5946d8830f94a82f727eb71'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_joint_annual:
+wp2_retention_local_transfer:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -73,20 +73,22 @@ wp2_retention_joint_annual:
       if ($LASTEXITCODE -ne 0) { throw 'Factorial publication fetch failed' }
       git fetch --no-tags --depth=1 origin 019d3dcb89006390f384be80c329800631f90838
       if ($LASTEXITCODE -ne 0) { throw 'Joint target publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin 15b1c3a68f815388ab99c6dc649404a2b4de8fb2
+      if ($LASTEXITCODE -ne 0) { throw 'Joint annual publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_local_transfer.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 bounded local energy transfer syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_local_transfer.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 bounded local energy transfer source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-joint-annual/]
+    paths: [remote-research/wp2-retention-local-transfer/]
     expire_in: 90 days
 
-wp2_retention_joint_annual_publish:
+wp2_retention_local_transfer_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_joint_annual]
+  dependencies: [wp2_retention_local_transfer]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_joint_annual.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 joint annual delta replay signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_local_transfer.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 bounded local energy transfer signed publication failed' }
