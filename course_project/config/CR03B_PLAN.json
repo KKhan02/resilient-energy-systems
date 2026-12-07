@@ -1,0 +1,26 @@
+{
+  "stage": "CR03B",
+  "status": "CONDITIONAL_ENGINEERING_SCREEN",
+  "prior_publication_commit": "1e833ffe3daa5c452834fef6a6266d10cfe9e516",
+  "prior_pipeline": 3165454978,
+  "cases": {
+    "A0_85398": [
+      3,
+      5,
+      6
+    ],
+    "A1_85398": [
+      3
+    ],
+    "A1_94022": [
+      3
+    ],
+    "SHARED_92395": [
+      3,
+      5,
+      6
+    ]
+  },
+  "reason": "B2-to-B4 import improvement 485.69/321.99/27.03/471.14 kWh respectively. B4 surplus 96.59 and 112.91 kWh at A0_85398 and shared92395, so test B5/B6 there. Other B2/B4 nearly saturated (annual energy only). Larger storage for AC/resilience remains separate.",
+  "scope": "Audit all 36 prior classifications and 33 hourly members, no repeated LP; eight new annual configurations, 16 LP calls if optimal. No new AC. Fixed hardware/port/PV/source equations unchanged."
+}

@@ -48,6 +48,9 @@ def comparator(t):
     req(x.curtailed_pv_dc_kw.min()>-1e-5,"Matched spill")
     return x
 def main():
+    refine=sys.argv[1:]==["--refine"]
+    req(refine or not sys.argv[1:],"Unexpected command arguments")
+    stage="cr03b" if refine else "cr03a"
     old=COURSE/"results/cr02_fixture_pipeline_3165405921/receipt.json"
     req(sha(old)=="dd68fe675f32b2fa1c3be2c2efecee8066d1e8e2b18070d1bf704e3af266afd1","CR02 gate")
     ext=j(COURSE/"data/SNAPSHOT_V1_ADDENDUM.json");original=j(COURSE/"results/cr00_pipeline_3164664688/receipt.json")
@@ -56,6 +59,12 @@ def main():
     for x in records:req(sha(SNAP/x["source"])==x["sha256"],"Source identity "+x["source"])
     plan=j(COURSE/"config/CR03A_PLAN.json");cfg=j(COURSE/"config/course.json");hw=j(COURSE/"data/CR01B_HARDWARE_CANDIDATES.json")
     req(plan["modules"]==[0,1,2,4] and len(plan["cohorts"])==9,"Bounded plan")
+    case_plan={c:plan["modules"] for c in plan["cohorts"]}
+    if refine:
+        refinement=j(COURSE/"config/CR03B_PLAN.json")
+        case_plan=refinement["cases"]
+        req(case_plan=={"A0_85398":[3,5,6],"A1_85398":[3],"A1_94022":[3],"SHARED_92395":[3,5,6]},"Refinement scope")
+    expected_cases=sum(map(len,case_plan.values()))
     vdir=SNAP/"case1/studies/SEEDExchange_StudyA_v6_LocalRunner";sys.path.insert(0,str(vdir))
     import seed_study_a_v6 as v
     req(Path(v.__file__).resolve()==(vdir/"seed_study_a_v6.py").resolve(),"Input module")
@@ -74,9 +83,15 @@ def main():
         req(abs(sum(float(profiles[mapping[i]].sum()) for i in all_ids)-64532)<.1,"Annual assignment energy")
     devices={x["operating_kva"]:x for x in hw["candidates"]}
     territories={x["id"]:x for x in cfg["territories"]}
-    out=COURSE/"results"/("cr03a_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    out=COURSE/"results"/(stage+"_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    extra=[]
+    if refine:
+        from audit_cr03a import audit_prior
+        audit,previous=audit_prior(COURSE/"results/cr03a_pipeline_3165454978",groups,mapping,profiles,pv,territories,devices,pv_only,req)
+        audit.to_csv(out/"prior_audit.csv",index=False);extra.append("prior_audit.csv")
+        print("CR03B_PRIOR_AUDIT_PASS "+str(len(audit)),flush=True)
     rows=[];archives=[]
-    for cohort in plan["cohorts"]:
+    for cohort in case_plan:
         a,t=cohort.split("_");a0="A0" if a=="SHARED" else a
         ids=groups[a0][t];d=profiles[[mapping[i] for i in ids]].sum(axis=1)
         c=territories[t];kva=c["inverter_operating_kva"];panels=c["panels"];dev=devices[kva]
@@ -84,9 +99,9 @@ def main():
         archive=cohort+".zip";archives.append(archive)
         cases=[]
         with zipfile.ZipFile(out/archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
-            for b in plan["modules"]:
+            for b in case_plan[cohort]:
                 case=cohort+"_B"+str(b)
-                print("CR03A_BEGIN "+case,flush=True)
+                print(stage.upper()+"_BEGIN "+case,flush=True)
                 if b==0:hourly,r=pv_only(d,pv,panels,kva)
                 else:hourly,r=solve_course(SNAP,d,pv,panels,b,kva,dev["battery_continuous_kw"],True)
                 row={"case":case,"cohort":cohort,"assignment":"A0_EQUALS_A1" if a=="SHARED" else a,
@@ -110,19 +125,26 @@ def main():
                     payload=hourly.to_csv(index=True).encode("utf-8")
                     z.writestr(row["hourly_member"],payload);row["hourly_sha256"]=hashlib.sha256(payload).hexdigest()
                 rows.append(row);cases.append(row)
-                print("CR03A_RESULT "+json.dumps(row,allow_nan=False),flush=True)
+                print(stage.upper()+"_RESULT "+json.dumps(row,allow_nan=False),flush=True)
             z.writestr("case_manifest.json",json.dumps({"cohort":cohort,"cases":cases,"matched_zero_export":"Derive from export schedule by removing PV export and corresponding PV DC output; identical SOC/imports. Not separately tie-break optimized."},indent=2,allow_nan=False)+"\n")
         # Save incremental machine-readable summary even if a later cohort fails.
         pd.DataFrame(rows).to_csv(out/"annual_summary.csv",index=False)
-    req(len(rows)==36 and len({r["case"] for r in rows})==36,"Case count")
+    req(len(rows)==expected_cases and len({r["case"] for r in rows})==expected_cases,"Case count")
     good=[r for r in rows if r["status"]=="OPTIMAL_ENERGY_SCREEN_NOT_AC_VALIDATED"]
     bad=[r for r in rows if r["status"]=="INFEASIBLE_ENERGY_SCREEN"]
-    req(len(good)+len(bad)==36,"Terminal classification")
-    receipt={"status":"CR03A_ANNUAL_SCREEN_COMPLETE","cases":36,"cohorts":9,"analytic_B0_cases":9,
-      "annual_LP_cases":27,"new_LP":sum(r["solver_calls"] for r in rows),"new_AC":0,"optimal_cases":len(good),
+    req(len(good)+len(bad)==expected_cases,"Terminal classification")
+    if refine:
+        req(len(good)==8,"Larger capacity unexpectedly infeasible")
+        combined=pd.concat([previous.reset_index(),pd.DataFrame(rows)],ignore_index=True)
+        for cohort in case_plan:
+            vals=combined[(combined.cohort==cohort)&combined.status.eq("OPTIMAL_ENERGY_SCREEN_NOT_AC_VALIDATED")].sort_values("modules").imports_kwh.to_numpy(float)
+            req((np.diff(vals)<=1e-4).all(),"Nonmonotonic sizing "+cohort)
+    receipt={"status":"CR03B_REFINEMENT_COMPLETE" if refine else "CR03A_ANNUAL_SCREEN_COMPLETE","cases":expected_cases,"cohorts":len(case_plan),"analytic_B0_cases":sum(0 in v for v in case_plan.values()),
+      "annual_LP_cases":expected_cases-sum(0 in v for v in case_plan.values()),"new_LP":sum(r["solver_calls"] for r in rows),"new_AC":0,"optimal_cases":len(good),
       "infeasible_cases":len(bad),"annual_hourly_rows":8760*len(good),"source_files":41,
-      "selected_sku":None,"output_sha256":{n:sha(out/n) for n in ["annual_summary.csv"]+archives},
+      "selected_sku":None,"output_sha256":{n:sha(out/n) for n in ["annual_summary.csv"]+archives+extra},
       "limitation":"Conditional device-port assumptions, scalar lossless PCC proxy, no actual AC feasibility, no GFM claim, no tariff/economic optimization. B0 infeasible requested imports diagnostic only. Matched zero-export schedule not independently secondary-optimized. Initial coarse module set, not final battery sizing."}
+    if refine:receipt.update({"prior_cases_audited":36,"prior_hourly_members_audited":33,"prior_hourly_rows_audited":289080})
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    print("CR03A_PASS "+json.dumps(receipt),flush=True)
+    print(stage.upper()+"_PASS "+json.dumps(receipt),flush=True)
 if __name__=="__main__":main()
