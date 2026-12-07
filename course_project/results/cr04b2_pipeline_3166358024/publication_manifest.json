@@ -1,0 +1,52 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "028a94c07804fc92495fd416a72d21f20d848136",
+  "files": {
+    "course_project/results/cr04b2_pipeline_3166358024/A0_113699_B2_mapped.zip": {
+      "bytes": 1401682,
+      "sha256": "c504c8875e54c2438ec8e617d835291fe23fa9806a0a0177354d2e80177fac4f"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/A0_85398_B3_mapped.zip": {
+      "bytes": 1434611,
+      "sha256": "5ae2aec357f723631c347493ea7a13df6ef38e68d94b17d47b935a904953b70b"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/A1_85398_B3_mapped.zip": {
+      "bytes": 1414747,
+      "sha256": "aec7eb5dc12e288c21e1b9ee9253fb197dc6f7b14280fc05a531e10bc6791bfe"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/SHARED_92395_B3_mst.zip": {
+      "bytes": 1435264,
+      "sha256": "6b653371c213f397a5eda1bc6aa49a22827961214c9f1adef3eb54e2472e03e2"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/SHARED_92395_B3_star.zip": {
+      "bytes": 1431334,
+      "sha256": "1c41d421c5d39be54d2240b965441fd59d800246cb6ee800e3ec123f80be1eda"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/annual_ac_summary.csv": {
+      "bytes": 3553,
+      "sha256": "7f186ab168285fb2d318784572de3d8dee3a0aca46a94697fad514b66372c051"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/corridor_samples.csv": {
+      "bytes": 229071,
+      "sha256": "9a8577595131f396474b746648e5efb2c372dea28a454ed0f27349d79e9234ce"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/night_corridors.csv": {
+      "bytes": 21978,
+      "sha256": "536cf206e84b22598d927cd1b641499406e9c7c2ee83e0e72519bd4ac2062cfa"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/prior_ac_audit.csv": {
+      "bytes": 1143,
+      "sha256": "24633ce9a94dd4b4d6414a1f738eab2fc26886d9b5e5be19a9ab4c65eca4539e"
+    },
+    "course_project/results/cr04b2_pipeline_3166358024/receipt.json": {
+      "bytes": 2816,
+      "sha256": "a720140def6c2f1281612fa64fcb70499d9bd52a9b9c3b2003ae7ac9bf345e82"
+    }
+  },
+  "new_AC": 46738,
+  "new_LP": 0,
+  "original_failed_pipeline": "3166173082",
+  "pipeline_id": "3166358024",
+  "replay": true,
+  "schema": "course_cr04b2_publication_v1"
+}

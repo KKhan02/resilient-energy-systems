@@ -1,0 +1,52 @@
+{
+  "status": "CR04B2_ANNUAL_AC_COMPLETE",
+  "geometry_cases": 5,
+  "policy_cases": 10,
+  "annual_policy_rows": 87600,
+  "prior_sample_rows_reused": 240,
+  "identical_policy_rows_reused": 42949,
+  "new_AC": 46738,
+  "annual_new_AC": 44411,
+  "new_LP": 0,
+  "source_files": 41,
+  "output_sha256": {
+    "annual_ac_summary.csv": "7f186ab168285fb2d318784572de3d8dee3a0aca46a94697fad514b66372c051",
+    "A0_113699_B2_mapped.zip": "c504c8875e54c2438ec8e617d835291fe23fa9806a0a0177354d2e80177fac4f",
+    "A0_85398_B3_mapped.zip": "5ae2aec357f723631c347493ea7a13df6ef38e68d94b17d47b935a904953b70b",
+    "A1_85398_B3_mapped.zip": "aec7eb5dc12e288c21e1b9ee9253fb197dc6f7b14280fc05a531e10bc6791bfe",
+    "SHARED_92395_B3_star.zip": "1c41d421c5d39be54d2240b965441fd59d800246cb6ee800e3ec123f80be1eda",
+    "SHARED_92395_B3_mst.zip": "6b653371c213f397a5eda1bc6aa49a22827961214c9f1adef3eb54e2472e03e2",
+    "prior_ac_audit.csv": "24633ce9a94dd4b4d6414a1f738eab2fc26886d9b5e5be19a9ab4c65eca4539e",
+    "night_corridors.csv": "536cf206e84b22598d927cd1b641499406e9c7c2ee83e0e72519bd4ac2062cfa",
+    "corridor_samples.csv": "9a8577595131f396474b746648e5efb2c372dea28a454ed0f27349d79e9234ce"
+  },
+  "limitation": "Remaining five representative annual geometry cases; balanced AC proxy, unity PF inverter. Signed PCC losses not yet fed back into scheduling. CR04B1 raw archives independently audited and 135 failed-hour candidate bands probed, no LP and no corrected annual claim. Keep no-band outcomes, SOC shortages and violations. PV-only annual electrical comparators and broader sensitivity remain open.",
+  "prior_ac_rows_audited": 87600,
+  "failed_night_points": 135,
+  "candidate_bands": 135,
+  "corridor_new_AC": 2327,
+  "original_soc_shortfall_points": 39,
+  "replay_comparison": {
+    "original_pipeline": "3166173082",
+    "original_job": "18732799007",
+    "original_archive_recovery": false,
+    "replay": true,
+    "trace_count_checks": 14,
+    "trace_summary_checks": 240,
+    "maximum_absolute_summary_delta": 4.547473508864641e-13,
+    "original_output_hash_matches": {
+      "annual_ac_summary.csv": true,
+      "A0_113699_B2_mapped.zip": false,
+      "A0_85398_B3_mapped.zip": false,
+      "A1_85398_B3_mapped.zip": false,
+      "SHARED_92395_B3_star.zip": false,
+      "SHARED_92395_B3_mst.zip": false,
+      "prior_ac_audit.csv": true,
+      "night_corridors.csv": true,
+      "corridor_samples.csv": true
+    },
+    "matching_output_hashes": 4,
+    "original_output_hash_count": 9,
+    "interpretation": "New replay evidence. Original trace aggregate comparison passes. Exact matching CSV hashes, if any, identify byte-identical reproduced content. ZIP hash differences do not demonstrate numerical differences; original inner-member hashes unavailable."
+  }
+}
