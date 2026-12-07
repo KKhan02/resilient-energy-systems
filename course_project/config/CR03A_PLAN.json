@@ -1,0 +1,26 @@
+{
+  "stage": "CR03A",
+  "status": "CONDITIONAL_ENGINEERING_SCREEN",
+  "modules": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "cohorts": [
+    "A0_94022",
+    "A0_106039",
+    "A0_113699",
+    "A0_85398",
+    "A1_94022",
+    "A1_106039",
+    "A1_113699",
+    "A1_85398",
+    "SHARED_92395"
+  ],
+  "export_policy": "PV_SURPLUS_ONLY",
+  "zero_export_comparison": "same optimal primary import-minimizing schedule with exported PV curtailed; no independent secondary throughput optimization",
+  "device_assumptions": "Use CR01B conditional port envelopes; no final SKU or costs. 5.12kWh module/20% floor. Refine beyond 4 modules only after marginal benefit/feasibility review.",
+  "normal_operation": "No ENS or grid charging. Infeasible cases retained. B0 analytic exact within the legacy scalar PCC envelope, independent of solver. Requested uncapped import retained only as diagnostic.",
+  "scope": "36 unique annual cases, 27 battery LP cases, 9 exact algebraic PV-only cases, no new AC. Shared 92395 cohort only once. Nine compressed original trajectory bundles and summary. No historical repeats."
+}

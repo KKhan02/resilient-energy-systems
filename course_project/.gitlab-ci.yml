@@ -29,19 +29,20 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr02_fixture:
+course_cr03a_annual:
   extends: .course_cr00
   stage: qualify
+  timeout: 2h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/course_dispatch.py course_project/workflows/fixture_cr02.py course_project/workflows/publish_cr02.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR02 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/fixture_cr02.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR02 fixture failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr02.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR02 publication failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/annual_cr03a.py course_project/workflows/publish_cr03a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR03A syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/annual_cr03a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR03A annual screen failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr03a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR03A publication failed' }
   artifacts:
     when: always
-    paths: [course_project/results/cr02_fixture_job_*/]
+    paths: [course_project/results/cr03a_job_*/]
     expire_in: 90 days
