@@ -36,7 +36,10 @@ def main():
     native=[]
     for path in paths:
         x=record(path); t=str(x["transformer"]); a=x["scenario"];h=x["hardware"]
-        native.append({"scenario":a,"territory":t,"case":path.split("/")[-2],"panels":h["pv_panels"],"modules":h["battery_modules"],"inverter_kva":h["inverter_kva"],"same_members":sorted(x["selected_house_ids"])==sorted(m["groups"][a][t]),"export_policy":x["assumptions"]["export_policy"],"path":path})
+        policy_fields={k: x[k]["export_policy"] for k in ("assumptions","model_summary","source_model_summary") if isinstance(x.get(k),dict) and "export_policy" in x[k]}
+        req(bool(policy_fields) and len(set(policy_fields.values()))==1,"Missing or inconsistent explicit export policy: "+path)
+        native.append({"scenario":a,"territory":t,"case":path.split("/")[-2],"panels":h["pv_panels"],"modules":h["battery_modules"],"inverter_kva":h["inverter_kva"],"same_members":sorted(x["selected_house_ids"])==sorted(m["groups"][a][t]),"export_policy":next(iter(policy_fields.values())),"policy_fields":list(policy_fields),"path":path})
+    print("CR01A_NATIVE_MANIFESTS "+json.dumps([{"case":x["case"],"policy":x["export_policy"],"fields":x["policy_fields"]} for x in native]),flush=True)
     coverage=[]
     for a in ("A0","A1"):
         for t,tc in target.items():
@@ -73,7 +76,7 @@ def main():
     out=COURSE/"results"/("cr01a_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
     tables={"coverage.csv":pd.DataFrame(coverage),"gross_baselines.csv":pd.DataFrame(grossrows),"historical_fixed_pv.csv":relevant}
     for k,v in tables.items():v.to_csv(out/k,index=False)
-    r={"status":"CR01A_ARCHIVE_COVERAGE_PASS","source_commit":PIN,"selected_rows":len(selected),"selected_fixed_pv_matches":sum(x["selected_fixed_pv_matches"] for x in coverage),"native_energy_manifests":len(native),"native_fixed_pv_matches":sum(x["native_fixed_pv_matches"] for x in coverage),"unique_battery_audits":len(b),"historical_tasks":len(hist),"historical_fixed_12panel_5kva_rows":len(relevant),"gross_baselines":len(grossrows),"source_pins":pins,"new_AC":0,"new_LP":0,"output_sha256":{k:sha((out/k).read_bytes()) for k in tables},"limitation":"Coverage audit only. Gross summaries reused under exact reference PF/geometry, raw hourly hashes recorded but not yet independently checked here. Historical non-matches not proof of no other archived results."}
+    r={"status":"CR01A_ARCHIVE_COVERAGE_PASS","source_commit":PIN,"selected_rows":len(selected),"selected_fixed_pv_matches":sum(x["selected_fixed_pv_matches"] for x in coverage),"native_energy_manifests":len(native),"native_fixed_pv_matches":sum(x["native_fixed_pv_matches"] for x in coverage),"unique_battery_audits":len(b),"native_policy_fields":{x["case"]:x["policy_fields"] for x in native},"historical_tasks":len(hist),"historical_fixed_12panel_5kva_rows":len(relevant),"gross_baselines":len(grossrows),"source_pins":pins,"new_AC":0,"new_LP":0,"output_sha256":{k:sha((out/k).read_bytes()) for k in tables},"limitation":"Coverage audit only. Gross summaries reused under exact reference PF/geometry, raw hourly hashes recorded but not yet independently checked here. Historical non-matches not proof of no other archived results."}
     (out/"receipt.json").write_text(json.dumps(r,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print("CR01A_PASS "+json.dumps({k:v for k,v in r.items() if k!="source_pins"}),flush=True)
 if __name__=="__main__":main()
