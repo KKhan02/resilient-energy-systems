@@ -43,6 +43,48 @@
       "sha256": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
       "git_blob": "b62883338795aea6008adbce1cd047226c8881d5",
       "bytes": 7516
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/epm_topology.py",
+      "destination": "course_project/models/reference/epm_topology.py",
+      "sha256": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7",
+      "git_blob": "b05c86e598f86bcb7ff4b0ec4d31369c718d7df4",
+      "bytes": 9687
+    },
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/run_epm_validation.py",
+      "destination": "course_project/models/reference/run_epm_validation.py",
+      "sha256": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e",
+      "git_blob": "e6df30022248179b7cf47e1d45ba34c6d2551139",
+      "bytes": 21622
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py",
+      "destination": "course_project/models/reference/seed_study_a_v6.py",
+      "sha256": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+      "git_blob": "9609bb028f4e055f952e02d1ea7f9585d1e556a0",
+      "bytes": 48512
+    },
+    {
+      "source": "case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1/run_92395_star_mst.py",
+      "destination": "course_project/models/reference/run_92395_star_mst.py",
+      "sha256": "35d02d139fb6b14893d89c8d231779be4d13a43aa2a9832eb30005cf7609caf1",
+      "git_blob": "d53ee1f4573af2e60a8ab8034486ca5235a10927",
+      "bytes": 14901
+    },
+    {
+      "source": "case1/workflows/arch04a_conditional_adequacy_v1.py",
+      "destination": "course_project/models/reference/arch04a_conditional_adequacy_v1.py",
+      "sha256": "fe621223b26752e14aff1cdb277f21f115a2c064ccc0fda238a1fee5caaf8461",
+      "git_blob": "24c63eebebbaca5f2d2d5e8c42ddb1eec4b70265",
+      "bytes": 8924
+    },
+    {
+      "source": "case1/workflows/arch04b_causal_reserve_v1.py",
+      "destination": "course_project/models/reference/arch04b_causal_reserve_v1.py",
+      "sha256": "8caa9cd16ce9a0e16d4856fb48582cd3c6a9a3b129717dafadd2888c0c381f96",
+      "git_blob": "3efdd10ec145c9c2ff3b5b57886ef0c23efea20a",
+      "bytes": 7402
     }
   ],
   "materialize_preserving_repo_relative_paths": [
@@ -73,7 +115,13 @@
     "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/paired_house_transformer_assignments.csv",
     "case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv",
     "case1/studies/pypsa_joint_optimization_v1/model.py",
-    "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py"
+    "case1/studies/ac_aware_redispatch_v1/fixed_hardware.py",
+    "case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1/run_92395_star_mst.py",
+    "case1/workflows/arch04a_conditional_adequacy_v1.py",
+    "case1/workflows/arch04b_causal_reserve_v1.py",
+    "case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv",
+    "case1/workflows/runner_publication_probe_v1.py",
+    "case1/workflows/runner_signed_publication_v1.py"
   ],
   "status": "bootstrap; dependency closure and original signed receipt parity not yet qualified"
 }
