@@ -1,0 +1,23 @@
+{
+  "annual_redispatch_verified": false,
+  "continuous_region_certified": false,
+  "events": 5,
+  "new_AC_case_hours": 930,
+  "new_LP": 0,
+  "new_probes": 920,
+  "new_regions": 35,
+  "output_sha256": {
+    "factor_summary.csv": "323f98921c6b5ab608f0748c9837465a6fc749b479aef80e8947eddfafcc2ba8",
+    "probes.csv": "2a8b7115cd8d02fa3e303c21137b653221ec9897e33a74fb6d10541b33313088",
+    "regions.csv": "e488be8d5435705b4b1dd666db16c34ec9548596cf057c896ecb1cc44874ebab"
+  },
+  "pipeline_id": "3164703368",
+  "probe_rows": 1146,
+  "regression_checks": 10,
+  "reused_probes": 226,
+  "reused_regions": 10,
+  "source_commit": "8251a77a11963c2dc1bdc5f2cc875c72b6e83ef2",
+  "source_manifest_sha256": "517ebd9138d7776e45d3ad67f422d4c419a958c1a9e182f8ad237dc1f3497a32",
+  "status": "WP2_RETENTION_FACTORIAL_COMPLETE",
+  "unique_regions": 45
+}
