@@ -1,0 +1,26 @@
+{
+  "status": "CR03B_REFINEMENT_COMPLETE",
+  "cases": 8,
+  "cohorts": 4,
+  "analytic_B0_cases": 0,
+  "annual_LP_cases": 8,
+  "new_LP": 16,
+  "new_AC": 0,
+  "optimal_cases": 8,
+  "infeasible_cases": 0,
+  "annual_hourly_rows": 70080,
+  "source_files": 41,
+  "selected_sku": null,
+  "output_sha256": {
+    "annual_summary.csv": "1eee96f8b17148925093c0ae021294bc62fb651bdbfb1e14191a3e015b8b689e",
+    "A0_85398.zip": "76da3881a13a8234e994efdadf595a1e99859f6e3f0d5c9b2ee9b296f7997577",
+    "A1_85398.zip": "e37db0f3a514d22f63ce6f74b76db1078183aa81811e2b6b174e3dc79fc7a612",
+    "A1_94022.zip": "12bdcc8d753aa55598f0ec620e20fa3eac1b3d8e6247448c8b650e539cdb4363",
+    "SHARED_92395.zip": "13b82264ae428eae4ba8037c320a105d818200a6e038520eab89dc9c5e8c878a",
+    "prior_audit.csv": "6ddd1cf11d6d47bd3d9184480a1ac69772da6a560872df160075dde7347b9a61"
+  },
+  "limitation": "Conditional device-port assumptions, scalar lossless PCC proxy, no actual AC feasibility, no GFM claim, no tariff/economic optimization. B0 infeasible requested imports diagnostic only. Matched zero-export schedule not independently secondary-optimized. Initial coarse module set, not final battery sizing.",
+  "prior_cases_audited": 36,
+  "prior_hourly_members_audited": 33,
+  "prior_hourly_rows_audited": 289080
+}

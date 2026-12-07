@@ -1,0 +1,38 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "9e977e2ce97fce651920cb37f7aad9f3493bf9a6",
+  "files": {
+    "course_project/results/cr03b_pipeline_3165663178/A0_85398.zip": {
+      "bytes": 1497332,
+      "sha256": "76da3881a13a8234e994efdadf595a1e99859f6e3f0d5c9b2ee9b296f7997577"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/A1_85398.zip": {
+      "bytes": 498767,
+      "sha256": "e37db0f3a514d22f63ce6f74b76db1078183aa81811e2b6b174e3dc79fc7a612"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/A1_94022.zip": {
+      "bytes": 490320,
+      "sha256": "12bdcc8d753aa55598f0ec620e20fa3eac1b3d8e6247448c8b650e539cdb4363"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/SHARED_92395.zip": {
+      "bytes": 1497839,
+      "sha256": "13b82264ae428eae4ba8037c320a105d818200a6e038520eab89dc9c5e8c878a"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/annual_summary.csv": {
+      "bytes": 5003,
+      "sha256": "1eee96f8b17148925093c0ae021294bc62fb651bdbfb1e14191a3e015b8b689e"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/prior_audit.csv": {
+      "bytes": 6315,
+      "sha256": "6ddd1cf11d6d47bd3d9184480a1ac69772da6a560872df160075dde7347b9a61"
+    },
+    "course_project/results/cr03b_pipeline_3165663178/receipt.json": {
+      "bytes": 1303,
+      "sha256": "40f1a70923f0ba40c9ab6423414ef3a43425fb84de3716a66e444f66e4fedb5a"
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 16,
+  "pipeline_id": "3165663178",
+  "schema": "course_cr03b_publication_v1"
+}
