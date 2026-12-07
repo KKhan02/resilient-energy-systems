@@ -1,5 +1,5 @@
 """CR00 publication qualification candidate, adapted from the qualified research
-publisher at 70d2f4504249e525d9bb898a4c8872b806b82480. Only two new course receipt blobs may be published.
+publisher at 70d2f4504249e525d9bb898a4c8872b806b82480. Only manifest-listed immutable source blobs and two receipt blobs may be published.
 No stored credentials, research branch writes, force push or working tree changes.
 """
 from __future__ import annotations
@@ -48,20 +48,28 @@ def collect(pipeline):
     records=receipt["copies"]
     require(len(records)==len(manifest["materialize_preserving_repo_relative_paths"]), "Materialization count")
     require({r["source"] for r in records}==set(manifest["materialize_preserving_repo_relative_paths"]), "Materialized paths")
+    snapshot=manifest["snapshot_root"]+"/"
+    require(snapshot=="course_project/source_snapshot/v1/", "Snapshot root")
+    require(receipt["snapshot_root"]==manifest["snapshot_root"] and receipt["input_audit"]["hours"]==8760 and receipt["input_audit"]["profile_count"]==35, "Input audit scope")
+    source_files={}
     for record in records:
         b=subprocess.check_output(["git","show",manifest["source_commit"]+":"+record["source"]],cwd=ROOT)
         oid=subprocess.check_output(["git","rev-parse",manifest["source_commit"]+":"+record["source"]],cwd=ROOT).decode().strip()
         require(sha(b)==record["sha256"] and len(b)==record["bytes"] and oid==record["blob"], "Source receipt readback")
+        source_files[snapshot+record["source"]]=b
     prefix="course_project/results/cr00_pipeline_"+pipeline+"/"
-    files={prefix+"receipt.json":raw}
+    files={**source_files,prefix+"receipt.json":raw}
     files[prefix+"publication_manifest.json"]=canonical({"schema":"course_cr00_publication_v1","source_commit":receipt["source_commit"],"execution_commit":os.environ["CI_COMMIT_SHA"],"pipeline_id":pipeline,"destination":DESTINATION,"new_AC":0,"new_LP":0,"files":{k:{"bytes":len(v),"sha256":sha(v)} for k,v in files.items()}})
     return prefix,files
 
 def publish_exact(prefix, files, pipeline):
     require(prefix == "course_project/results/cr00_pipeline_" + pipeline + "/", "Unapproved publication root")
-    require(set(files) == {prefix + "receipt.json", prefix + "publication_manifest.json"}, "Unexpected publication members")
+    manifest=json.loads((ROOT/"course_project/SOURCE_MANIFEST.json").read_bytes())
+    snapshot="course_project/source_snapshot/v1/"
+    allowed={snapshot+p for p in manifest["materialize_preserving_repo_relative_paths"]} | {prefix+"receipt.json",prefix+"publication_manifest.json"}
+    require(set(files)==allowed, "Unexpected publication members")
     for name, data in files.items():
-        require(name.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9_./-]+", name) is not None
+        require(name in allowed and (name.startswith(prefix) or name.startswith(snapshot)) and re.fullmatch(r"[A-Za-z0-9_ ./-]+", name) is not None
                 and all(part not in ("", ".", "..") for part in name.split("/")), "Unsafe path")
         require(len(data) <= MAX_FILE_BYTES, "File size limit")
     require(sum(map(len, files.values())) <= MAX_BATCH_BYTES, "Batch size limit")
@@ -113,7 +121,7 @@ def publish_exact(prefix, files, pipeline):
             require(git(["ls-tree", "-z", parent, "--", path])[0] == b"", "Destination already exists: " + path)
             oid = git(["hash-object", "-w", "--stdin", "--no-filters"], data=data)[0].decode().strip()
             require(re.fullmatch(r"[0-9a-f]{40,64}", oid) is not None, "Invalid blob ID")
-            git(["update-index", "--add", "--cacheinfo", "100644," + oid + "," + path], index=index)
+            git(["update-index", "--add", "--cacheinfo", "100644", oid, path], index=index)
             require(git(["show", ":" + path], index=index)[0] == data, "Staged byte mismatch")
         tree = git(["write-tree"], index=index)[0].decode().strip()
         commit = git(["commit-tree", tree, "-p", parent, "-m",

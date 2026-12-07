@@ -121,7 +121,18 @@
     "case1/workflows/arch04b_causal_reserve_v1.py",
     "case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv",
     "case1/workflows/runner_publication_probe_v1.py",
-    "case1/workflows/runner_signed_publication_v1.py"
+    "case1/workflows/runner_signed_publication_v1.py",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_manifest.json",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_hourly_2025.csv",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_hourly.csv"
   ],
-  "status": "bootstrap; dependency closure and original signed receipt parity not yet qualified"
+  "status": "CR00 one-time snapshot publication candidate; source/data integrity and original receipt parity gate; numerical equivalence not yet qualified",
+  "snapshot_root": "course_project/source_snapshot/v1",
+  "regression_fixtures": [
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_manifest.json",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_hourly_2025.csv",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json",
+    "case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_hourly.csv"
+  ]
 }
