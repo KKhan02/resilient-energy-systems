@@ -1,0 +1,30 @@
+{
+  "execution_commit": "ca8fc3624437a4684aacca28109fe7c0da8a4ecb",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_3165703128/failures.csv": {
+      "bytes": 4140,
+      "sha256": "ef17eca5eacfbdee4fe6dde6095801957b109c4b4053b51817a83248860de54d"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_3165703128/receipt.json": {
+      "bytes": 830,
+      "sha256": "91c2545f4be96316f1cada39a8eca608f81b9efdf4bcdb93e8449dfdc1292e4e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_3165703128/reference_annual.csv": {
+      "bytes": 5236231,
+      "sha256": "ab1ddd07a98696c1e41112a7074e081f5fb93814f04914423c2025ed583e18b7"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_3165703128/severe_annual.csv": {
+      "bytes": 5241916,
+      "sha256": "b2b158d5bf04638cad289a634b71371b748135c24308ffd6e2117566c06c9031"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_3165703128/summary.csv": {
+      "bytes": 1502,
+      "sha256": "165bf0336691beb31d231bdc6f2f8cebdeffb892623585e8be29f91fec9c9197"
+    }
+  },
+  "mode": "wp2-retention-joint-annual",
+  "pipeline_id": "3165703128",
+  "producer_AC_case_hours": 52,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

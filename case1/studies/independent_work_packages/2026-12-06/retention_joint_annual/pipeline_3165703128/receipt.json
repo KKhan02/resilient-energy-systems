@@ -1,0 +1,21 @@
+{
+  "annual_rows": 52560,
+  "changed_rows": 152,
+  "new_AC_case_hours": 52,
+  "new_LP": 0,
+  "new_changed_AC": 48,
+  "output_sha256": {
+    "failures.csv": "ef17eca5eacfbdee4fe6dde6095801957b109c4b4053b51817a83248860de54d",
+    "reference_annual.csv": "ab1ddd07a98696c1e41112a7074e081f5fb93814f04914423c2025ed583e18b7",
+    "severe_annual.csv": "b2b158d5bf04638cad289a634b71371b748135c24308ffd6e2117566c06c9031",
+    "summary.csv": "165bf0336691beb31d231bdc6f2f8cebdeffb892623585e8be29f91fec9c9197"
+  },
+  "pipeline_id": "3165703128",
+  "regression_AC": 4,
+  "reused_changed": 104,
+  "source_commit": "019d3dcb89006390f384be80c329800631f90838",
+  "source_manifest_sha256": "c525f40710162b96a67a98e8b9aaaf86baf0dca9bd853ee7310c9cc1aeb76829",
+  "status": "WP2_JOINT_ANNUAL_COMPLETE",
+  "strict_failures": 18,
+  "unchanged": 52408
+}
