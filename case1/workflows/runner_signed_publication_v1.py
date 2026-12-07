@@ -28,6 +28,8 @@ def destination(mode, pipeline):
     require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
     if mode == "wp2-retention-joint-correction":
         return "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_" + pipeline + "/"
+    if mode == "wp2-retention-joint-annual":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_joint_annual/pipeline_" + pipeline + "/"
     if mode == "wp2-retention-cross-annual":
         return "case1/studies/independent_work_packages/2026-12-06/retention_cross_annual/pipeline_" + pipeline + "/"
     if mode == "wp2-retention-severe-chronology":
@@ -83,7 +85,7 @@ def folder_for(mode, label):
 def allowed_paths(mode, prefix):
     if mode == "wp2-retention-joint-correction":
         return {prefix+n for n in ("B5_R70_hourly.csv","B6_R70_hourly.csv","B7_R70_hourly.csv","joint_probes.csv","constraints.csv","sample.csv","summary.csv","receipt.json","publication_manifest.json")}
-    if mode == "wp2-retention-cross-annual":
+    if mode in ("wp2-retention-cross-annual","wp2-retention-joint-annual"):
         return {prefix+n for n in ("reference_annual.csv","severe_annual.csv","summary.csv","failures.csv","receipt.json","publication_manifest.json")}
     if mode == "wp2-retention-severe-chronology":
         return {prefix+n for n in ("B5_R70_hourly.csv","B6_R70_hourly.csv","B7_R70_hourly.csv","constraints.csv","sample.csv","summary.csv","receipt.json","publication_manifest.json")}
