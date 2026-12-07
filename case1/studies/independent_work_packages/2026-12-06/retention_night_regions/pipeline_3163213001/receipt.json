@@ -1,0 +1,25 @@
+{
+  "annual_AC_verified": false,
+  "continuous_region_certified": false,
+  "new_AC_case_hours": 737,
+  "new_LP": 0,
+  "new_probes": 710,
+  "new_regions": 27,
+  "original_failures": 239,
+  "output_sha256": {
+    "failure_mapping.csv": "5f579ff89534d5575dd37c10acb41a098999e518553e87c2aa15f385f894d0e4",
+    "probes.csv": "440deef4e86378a2fd74508ffcb74945d94970b5bd3b96028084765da58a6ef4",
+    "summary.csv": "b96450f158f8905d89ff69fab3f61c1fed8edb91fc22b2792a6a3a70458491b5"
+  },
+  "pilot_commit": "247e01d19c55bede3557a644a5316b7c1a28b0b8",
+  "pilot_manifest_sha256": "03f0fa831d245d928e04c7b0b26d18aa51267d6581aac1cc45c2152181a4a92a",
+  "pipeline_id": "3163213001",
+  "probe_rows": 776,
+  "regression_checks": 27,
+  "reused_probes": 66,
+  "reused_regions": 3,
+  "source_commit": "6e998062372802b79bcddf275a4037c0c721593b",
+  "source_sample_sha256": "a776796a5c2e81d9de5ab1f41896f77a277ef57bea6ab1a5991ec74855acc910",
+  "status": "WP2_RETENTION_NIGHT_REGIONS_COMPLETE",
+  "unique_regions": 30
+}

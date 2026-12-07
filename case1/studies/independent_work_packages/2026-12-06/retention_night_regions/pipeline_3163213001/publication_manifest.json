@@ -1,0 +1,26 @@
+{
+  "execution_commit": "9f73cd5ff8012c31d02ecf352c3f0553ab48a2d9",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_night_regions/pipeline_3163213001/failure_mapping.csv": {
+      "bytes": 28813,
+      "sha256": "5f579ff89534d5575dd37c10acb41a098999e518553e87c2aa15f385f894d0e4"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_night_regions/pipeline_3163213001/probes.csv": {
+      "bytes": 204169,
+      "sha256": "440deef4e86378a2fd74508ffcb74945d94970b5bd3b96028084765da58a6ef4"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_night_regions/pipeline_3163213001/receipt.json": {
+      "bytes": 995,
+      "sha256": "ea78325bfbcc270a60e4bdfcdde06a4456b1a8f86f59f81fbf8da7ef517b8d51"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_night_regions/pipeline_3163213001/summary.csv": {
+      "bytes": 5139,
+      "sha256": "b96450f158f8905d89ff69fab3f61c1fed8edb91fc22b2792a6a3a70458491b5"
+    }
+  },
+  "mode": "wp2-retention-night-regions",
+  "pipeline_id": "3163213001",
+  "producer_AC_case_hours": 737,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
