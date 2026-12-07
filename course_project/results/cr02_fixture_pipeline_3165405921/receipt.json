@@ -1,0 +1,17 @@
+{
+  "status": "CR02_BOUNDED_DISPATCH_FIXTURE_PASS",
+  "source_files": 41,
+  "optimal_cases": 8,
+  "infeasible_cases": 1,
+  "fixture_hours": 48,
+  "hourly_rows": 384,
+  "new_LP": 17,
+  "new_AC": 0,
+  "full_year_runs": 0,
+  "selected_sku": null,
+  "output_sha256": {
+    "fixture_summary.csv": "e1d8fdbfc42182f2949e9839e782bba5767455e1ccf804a65ccf1f39c4b11420",
+    "fixture_hourly.csv": "0a00b285d110f3306d35fa6085dfd6eea2806dd9192a95bc6c07549853dde372"
+  },
+  "limitation": "Synthetic 48h test only; no annual performance, AC or GFM qualification. Device candidates conditional."
+}
