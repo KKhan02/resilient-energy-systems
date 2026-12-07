@@ -1,0 +1,25 @@
+{
+  "annual_rows": 52560,
+  "annual_trajectories": 6,
+  "archive_reused": 65,
+  "new_AC": 9777,
+  "new_LP": 0,
+  "output_sha256": {
+    "annual_summary.csv": "32f7aac8a5f8abb110585f5815b00b8a25d392cbaf08bb1c7bf7a82d2729a99b",
+    "paired_Q1.csv": "f90a94c5487cbbaad004ee4b4ed91fa2ccfc40b578b9d1bc7d320ed5f35d3902",
+    "paired_Q2.csv": "9807f3e0b7e901c74da830e5865661c8098117c82d0c57b10f6009ae60397861",
+    "paired_Q3.csv": "b6f38b8741075cdbe36b76630688cafe85b60e0f2f9de6991aec0b6a028b2055",
+    "paired_Q4.csv": "023c92f88f6d79ba0e39c2ad8fae9450658c2cd5d34c1e8fdd42afbd26dc4d98",
+    "receipt_Q1.json": "5982cd80ec15d39b1713f41eb2bb84a8423bd0333656f71498bf2c5d198689ff",
+    "receipt_Q2.json": "d75ed8ddf2bf9cb8094bc8ad0e980190edbe7103c63c0e7089c6ab9e2ff3ced2",
+    "receipt_Q3.json": "ce403eccc8b3838d937070d952297f69dc83095dd785a08c91520ebf3fa3e761",
+    "receipt_Q4.json": "b9346b2755823cfd313a512d1e0685dfdafecbad4bd48d2c52d8f9d25dea00c9"
+  },
+  "pipeline_id": "3164268243",
+  "reference_annual_commit": "7f8d41b1b5e3941f894e7a4fc8dfe588a9f90fa5",
+  "regression_checks": 12,
+  "shared_reused": 42718,
+  "source_commit": "8d4f49fdef9aa55a3d7ab63932a7c11a6db849e2",
+  "source_manifest_sha256": "4a72c66a3144337f5a078b5e9896c6c00d4738120e58fe5e528700415bf4104e",
+  "status": "WP2_RETENTION_SEVERE_COMPLETE"
+}
