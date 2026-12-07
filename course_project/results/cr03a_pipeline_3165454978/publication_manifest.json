@@ -1,0 +1,54 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "c88e9aab959cc30feab317023afedf13ce521dec",
+  "files": {
+    "course_project/results/cr03a_pipeline_3165454978/A0_106039.zip": {
+      "bytes": 1450126,
+      "sha256": "dadd5d59c049bc75133d661209b5b61b71d3df8ec885519865feb0003a0a4fa5"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A0_113699.zip": {
+      "bytes": 1942928,
+      "sha256": "ef3905960cca53c8ac5ebd28e4bf7cc91bcc263e5316f9ab9a1550005b00236a"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A0_85398.zip": {
+      "bytes": 1979712,
+      "sha256": "64cc0456a74869523d174e50440d562a0b1cb499b7bd2b6ea7a0fed962707353"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A0_94022.zip": {
+      "bytes": 1927175,
+      "sha256": "5d6473611956df3de923bfc458472d1913980cb75edc6396302826a42043d6dd"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A1_106039.zip": {
+      "bytes": 1455618,
+      "sha256": "1c7ce8895ddd01c1421a6dcfd7f103a2501ac6941b553c23d93df62f3878885c"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A1_113699.zip": {
+      "bytes": 1457195,
+      "sha256": "28a96600441eea2a5a2f098c9b76e615dd9b3ec624cbab4baf2be79296ce450a"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A1_85398.zip": {
+      "bytes": 1967519,
+      "sha256": "09ef678696e81b5f273e1d8ce348f2216342606e219ecbfc70d0e474f0f56239"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/A1_94022.zip": {
+      "bytes": 1941645,
+      "sha256": "eadebf07b6d166f61fa429a2a366583ea2216c79f8409ffb7479274441ae4667"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/SHARED_92395.zip": {
+      "bytes": 1980385,
+      "sha256": "747af42293afaf6de488ff16d08782330105de9d31a399f8934569ce326ccad8"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/annual_summary.csv": {
+      "bytes": 19585,
+      "sha256": "f2be0e2831c024d57956303d2bea73ca5d5033143cc033d52e76adf36f554d85"
+    },
+    "course_project/results/cr03a_pipeline_3165454978/receipt.json": {
+      "bytes": 1558,
+      "sha256": "bc3910fbcdb68f826d4594df83488cd778bd49134c1c7716ee1ef619068de3c5"
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 54,
+  "pipeline_id": "3165454978",
+  "schema": "course_cr03a_publication_v1"
+}

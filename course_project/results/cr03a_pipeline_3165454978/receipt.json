@@ -1,0 +1,27 @@
+{
+  "status": "CR03A_ANNUAL_SCREEN_COMPLETE",
+  "cases": 36,
+  "cohorts": 9,
+  "analytic_B0_cases": 9,
+  "annual_LP_cases": 27,
+  "new_LP": 54,
+  "new_AC": 0,
+  "optimal_cases": 33,
+  "infeasible_cases": 3,
+  "annual_hourly_rows": 289080,
+  "source_files": 41,
+  "selected_sku": null,
+  "output_sha256": {
+    "annual_summary.csv": "f2be0e2831c024d57956303d2bea73ca5d5033143cc033d52e76adf36f554d85",
+    "A0_94022.zip": "5d6473611956df3de923bfc458472d1913980cb75edc6396302826a42043d6dd",
+    "A0_106039.zip": "dadd5d59c049bc75133d661209b5b61b71d3df8ec885519865feb0003a0a4fa5",
+    "A0_113699.zip": "ef3905960cca53c8ac5ebd28e4bf7cc91bcc263e5316f9ab9a1550005b00236a",
+    "A0_85398.zip": "64cc0456a74869523d174e50440d562a0b1cb499b7bd2b6ea7a0fed962707353",
+    "A1_94022.zip": "eadebf07b6d166f61fa429a2a366583ea2216c79f8409ffb7479274441ae4667",
+    "A1_106039.zip": "1c7ce8895ddd01c1421a6dcfd7f103a2501ac6941b553c23d93df62f3878885c",
+    "A1_113699.zip": "28a96600441eea2a5a2f098c9b76e615dd9b3ec624cbab4baf2be79296ce450a",
+    "A1_85398.zip": "09ef678696e81b5f273e1d8ce348f2216342606e219ecbfc70d0e474f0f56239",
+    "SHARED_92395.zip": "747af42293afaf6de488ff16d08782330105de9d31a399f8934569ce326ccad8"
+  },
+  "limitation": "Conditional device-port assumptions, scalar lossless PCC proxy, no actual AC feasibility, no GFM claim, no tariff/economic optimization. B0 infeasible requested imports diagnostic only. Matched zero-export schedule not independently secondary-optimized. Initial coarse module set, not final battery sizing."
+}
