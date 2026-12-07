@@ -1,0 +1,54 @@
+# Course only: no automatic push pipeline, no execution on unprotected refs.
+workflow:
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
+      when: always
+    - when: never
+stages: [qualify, publish]
+.course_cr00:
+  tags: [research-laptop]
+  resource_group: research-laptop-science
+  interruptible: false
+  allow_failure: false
+  timeout: 30m
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "1"
+    PYTHONUNBUFFERED: "1"
+  before_script:
+    - |
+      $ErrorActionPreference = 'Stop'
+      $session = (Get-Process -Id $PID).SessionId
+      if (((whoami) -split '\\')[-1] -ne 'researchrunner' -or $session -ne 0) { throw 'Expected restricted service account and Session 0' }
+      if ($env:CI_RUNNER_ID -ne '60033802' -or $env:CI_PROJECT_ID -ne '88036556' -or $env:CI_COMMIT_REF_PROTECTED -ne 'true' -or $env:CI_COMMIT_BRANCH -ne 'course/transformer-constrained-2026-12-07') { throw 'Runner/project/ref mismatch' }
+      $actual = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
+      $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
+      if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
+      git fetch --no-tags --depth=1 origin 70d2f4504249e525d9bb898a4c8872b806b82480
+      if ($LASTEXITCODE -ne 0) { throw 'Immutable source fetch failed' }
+      $out = "course_project/results/cr00_job_$env:CI_PIPELINE_ID"
+
+course_cr00_sources:
+  extends: .course_cr00
+  stage: qualify
+  dependencies: []
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/preflight.py course_project/workflows/publish_cr00.py
+      if ($LASTEXITCODE -ne 0) { throw 'Course syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/preflight.py --repo-root . --outdir $out
+      if ($LASTEXITCODE -ne 0) { throw 'Course CR00 source preflight failed' }
+  artifacts:
+    when: always
+    paths: [course_project/results/cr00_job_*/receipt.json]
+    expire_in: 90 days
+
+course_cr00_publish:
+  extends: .course_cr00
+  stage: publish
+  dependencies: [course_cr00_sources]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr00.py
+      if ($LASTEXITCODE -ne 0) { throw 'Course CR00 exact receipt publication failed' }
