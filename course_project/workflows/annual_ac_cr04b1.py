@@ -9,7 +9,10 @@ ROOT=Path(__file__).resolve().parents[2];COURSE=ROOT/"course_project";SNAP=COURS
 def sha(b):return hashlib.sha256(b).hexdigest()
 def j(p):return json.loads(p.read_bytes())
 def main():
-    plan=j(COURSE/"config/CR04B1_PLAN.json")
+    second=sys.argv[1:]==["--remaining"]
+    req(second or not sys.argv[1:],"Unexpected arguments")
+    stage="cr04b2" if second else "cr04b1"
+    plan=j(COURSE/"config"/(stage.upper()+"_PLAN.json"))
     ext=j(COURSE/"data/SNAPSHOT_V1_ADDENDUM.json");orig=j(COURSE/"results/cr00_pipeline_3164664688/receipt.json")
     records=orig["copies"]+ext["added_import_dependencies"]
     req(len(records)==41,"Source count")
@@ -40,8 +43,13 @@ def main():
     for n,digest in r["output_sha256"].items():req(sha((prior/n).read_bytes())==digest,"Prior sampled file "+n)
     sample=pd.read_csv(prior/"sample_points.csv",parse_dates=["timestamp_lst"],keep_default_na=False)
     req(len(sample)==2304,"Prior sample count")
-    req(len(plan["cases"])==5 and len({x["case"] for x in plan["cases"]})==5,"Scope")
-    out=COURSE/"results"/("cr04b1_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    req(len(plan["cases"])==5 and len({(x["case"],x["geometry"]) for x in plan["cases"]})==5,"Scope")
+    out=COURSE/"results"/(stage+"_job_"+os.environ["CI_PIPELINE_ID"]);out.mkdir(parents=True,exist_ok=False)
+    extra=[];probe_stats={}
+    if second:
+        from probe_cr04b1 import probe_prior
+        probe_stats=probe_prior(COURSE/"results/cr04b1_pipeline_3165724022",out,SNAP,plan,eligible,groups,mapping,profiles,v,build_net,pp)
+        extra=["prior_ac_audit.csv","night_corridors.csv","corridor_samples.csv"]
     summaries=[];physical=0;prior_reused=0;policy_reused=0;archives=[]
     for item in plan["cases"]:
         selection=eligible[eligible.case.eq(item["case"])]
@@ -63,7 +71,7 @@ def main():
         req(len(prior_rows)==48 and not prior_rows.duplicated(["timestamp_lst","policy"]).any(),"Prior sample membership")
         lookup={(r["timestamp_lst"],r["policy"]):r for r in prior_rows.to_dict("records")}
         batch=[];start=physical
-        print("CR04B1_BEGIN "+s.case,flush=True)
+        print(stage.upper()+"_BEGIN "+s.case,flush=True)
         for i,ts in enumerate(t.index):
             base=None
             for policy,frame in (("SURPLUS_EXPORT",t),("MATCHED_ZERO_EXPORT",matched)):
@@ -93,7 +101,7 @@ def main():
                 rec.pop("reused_physical_point",None)
                 if policy=="SURPLUS_EXPORT":base=rec.copy()
                 batch.append(rec)
-            if (i+1)%1000==0:print("CR04B1_PROGRESS "+s.case+" "+str(i+1)+"/8760",flush=True)
+            if (i+1)%1000==0:print(stage.upper()+"_PROGRESS "+s.case+" "+str(i+1)+"/8760",flush=True)
         frame=pd.DataFrame(batch)
         req(len(frame)==17520 and not frame.duplicated(["timestamp_lst","policy"]).any(),"Annual policy coverage")
         case_summaries=[]
@@ -111,9 +119,10 @@ def main():
             z.writestr("ac_hourly.csv",payload)
             z.writestr("case_manifest.json",json.dumps({"case":s.case,"geometry":geometry,"source_energy_sha256":s.hourly_sha256,"ac_hourly_sha256":sha(payload),"summaries":case_summaries},indent=2,allow_nan=False)+"\n")
         pd.DataFrame(summaries).to_csv(out/"annual_ac_summary.csv",index=False)
-        print("CR04B1_CASE "+json.dumps(case_summaries,allow_nan=False),flush=True)
+        print(stage.upper()+"_CASE "+json.dumps(case_summaries,allow_nan=False),flush=True)
     req(len(summaries)==10 and sum(x["hours"] for x in summaries)==87600 and prior_reused==240 and physical+prior_reused+policy_reused==87600,"Annual scope")
-    rec={"status":"CR04B1_ANNUAL_AC_COMPLETE","geometry_cases":5,"policy_cases":10,"annual_policy_rows":87600,"prior_sample_rows_reused":prior_reused,"identical_policy_rows_reused":policy_reused,"new_AC":physical,"new_LP":0,"source_files":41,"output_sha256":{n:sha((out/n).read_bytes()) for n in ["annual_ac_summary.csv"]+archives},"limitation":plan["limitations"]}
+    rec={"status":"CR04B2_ANNUAL_AC_COMPLETE" if second else "CR04B1_ANNUAL_AC_COMPLETE","geometry_cases":5,"policy_cases":10,"annual_policy_rows":87600,"prior_sample_rows_reused":prior_reused,"identical_policy_rows_reused":policy_reused,"new_AC":physical+probe_stats.get("corridor_new_AC",0),"annual_new_AC":physical,"new_LP":0,"source_files":41,"output_sha256":{n:sha((out/n).read_bytes()) for n in ["annual_ac_summary.csv"]+archives+extra},"limitation":plan["limitations"]}
+    rec.update(probe_stats)
     (out/"receipt.json").write_text(json.dumps(rec,indent=2,allow_nan=False)+"\n",encoding="utf-8")
-    print("CR04B1_PASS "+json.dumps(rec),flush=True)
+    print(stage.upper()+"_PASS "+json.dumps(rec),flush=True)
 if __name__=="__main__":main()
