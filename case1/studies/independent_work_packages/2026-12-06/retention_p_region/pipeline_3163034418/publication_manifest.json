@@ -1,0 +1,26 @@
+{
+  "execution_commit": "edf2ad18b3bb26de68ea9cfa4938431452b67b09",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_p_region/pipeline_3163034418/chronology.csv": {
+      "bytes": 1014,
+      "sha256": "50cb4292979dddb13944332be303426b1e6ac73d3ae1b5daf3d20730884b72fa"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_p_region/pipeline_3163034418/probes.csv": {
+      "bytes": 74838,
+      "sha256": "a698e70bc027aba0f35707dfce1fce7a238f561e078e1fe057b37702e985d9cf"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_p_region/pipeline_3163034418/receipt.json": {
+      "bytes": 729,
+      "sha256": "fa0e06a31a892b68a48c8c6f4bae581bda21b9fef7f078d67ab872dfc5f5bb00"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_p_region/pipeline_3163034418/summary.csv": {
+      "bytes": 2434,
+      "sha256": "8485c2986325f0e42e5a716dd3a8e972d41f0e37c07025da72c2e0b7e8c6f90d"
+    }
+  },
+  "mode": "wp2-retention-p-region",
+  "pipeline_id": "3163034418",
+  "producer_AC_case_hours": 294,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
