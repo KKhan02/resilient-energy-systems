@@ -26,6 +26,8 @@ CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for 
 
 def destination(mode, pipeline):
     require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+    if mode == "wp2-retention-severe-regions":
+        return "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_" + pipeline + "/"
     if mode == "wp2-retention-severe":
         return "case1/studies/independent_work_packages/2026-12-06/retention_severe/pipeline_" + pipeline + "/"
     if mode == "wp2-retention-residual":
@@ -71,6 +73,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "wp2-retention-severe-regions":
+        return {prefix+n for n in ("probes.csv","regions.csv","failure_mapping.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode == "wp2-retention-severe":
         return {prefix+n for n in tuple(n for q in ("Q1","Q2","Q3","Q4") for n in ("paired_"+q+".csv","receipt_"+q+".json"))+("annual_summary.csv","receipt.json","publication_manifest.json")}
     if mode == "wp2-retention-residual":
