@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source_commit": "70d2f4504249e525d9bb898a4c8872b806b82480",
+  "base_publication_commit": "55e8750d3432f0684cd30aa65f027e0dc5403250",
+  "base_receipt_sha256": "bb0d96206d1567779262124a1911cf2b9f972b6d6a337e763874646847c20684",
+  "base_publication_manifest_sha256": "ab4496cee0ffee58c905ed889a6f8ba4f05c394c38ab409a6b156346a2bcd7d6",
+  "added_import_dependencies": [
+    {
+      "source": "case1/studies/epm_gis_pandapower_v1/transformer_q_guard.py",
+      "destination": "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/transformer_q_guard.py",
+      "sha256": "33b0c7c1ecbe8728cccd88ae6edb7673d0657a4b93826b62390ad9896e1dd480",
+      "blob": "588fd6e03e0bfce40a8ea8dc0c9baf28ad06002c",
+      "bytes": 3766
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/run_pilot.py",
+      "destination": "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/run_pilot.py",
+      "sha256": "ab03fe77ba9e63bf5bc700378e1fd3a7d80d213b7ed2e31bc17dfdfe1512e887",
+      "blob": "5c453fafd318fc527f7115261f744cb5bc649bb4",
+      "bytes": 15614
+    },
+    {
+      "source": "case1/studies/ac_aware_redispatch_v1/scenario_membership.py",
+      "destination": "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/scenario_membership.py",
+      "sha256": "106ed922986824a7fd43d2b3368f4b73f7248bb5d2c02b73efd364f2cdef4934",
+      "blob": "ee19eaba4e67c788f53e504e136c61e0af054fcf",
+      "bytes": 3120
+    }
+  ],
+  "scope": "Additive immutable dependency closure for Study A bounded regression only; no base snapshot replacements."
+}

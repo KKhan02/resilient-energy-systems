@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [qualify, publish]
+stages: [qualify]
 .course_cr00:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -28,30 +28,20 @@ stages: [qualify, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      git fetch --no-tags --depth=1 origin 70d2f4504249e525d9bb898a4c8872b806b82480
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable source fetch failed' }
-      $out = "course_project/results/cr00_job_$env:CI_PIPELINE_ID"
 
-course_cr00_sources:
+course_cr00b_regression:
   extends: .course_cr00
   stage: qualify
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/preflight.py course_project/workflows/publish_cr00.py
-      if ($LASTEXITCODE -ne 0) { throw 'Course syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/preflight.py --repo-root . --outdir $out
-      if ($LASTEXITCODE -ne 0) { throw 'Course CR00 source preflight failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/regression_cr00b.py course_project/workflows/publish_cr00b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR00B syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/regression_cr00b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR00B bounded regression failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr00b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR00B exact publication failed' }
   artifacts:
     when: always
-    paths: [course_project/results/cr00_job_*/receipt.json]
+    paths: [course_project/results/cr00b_job_*/]
     expire_in: 90 days
-
-course_cr00_publish:
-  extends: .course_cr00
-  stage: publish
-  dependencies: [course_cr00_sources]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr00.py
-      if ($LASTEXITCODE -ne 0) { throw 'Course CR00 exact receipt publication failed' }
