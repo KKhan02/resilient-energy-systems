@@ -1,4 +1,4 @@
-# WP2 energy-neutral donor-target test; six AC calls, no LP.
+# WP2 deduplicated retained-capacity night regions; bounded AC only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '356da985c260cdbe97a9cfb6ea650e2fe5e84f84'
+      $source = '363069e01996f3223160ac86da232bd3f0bbac1d'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_donor:
+wp2_retention_night_regions:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -51,20 +51,20 @@ wp2_retention_donor:
       if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
       git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
       if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_donor.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 donor-target syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_donor.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 donor-target source or sampling gate failure' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_night_regions.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 night-region syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_night_regions.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 night-region source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-donor/]
+    paths: [remote-research/wp2-retention-night-regions/]
     expire_in: 90 days
 
-wp2_retention_donor_publish:
+wp2_retention_night_regions_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_donor]
+  dependencies: [wp2_retention_night_regions]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_donor.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 donor-target signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_night_regions.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 night-region signed publication failed' }
