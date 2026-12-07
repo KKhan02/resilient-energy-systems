@@ -1,0 +1,33 @@
+{
+  "LP_attempts": 3,
+  "LP_optimal": 3,
+  "annual_AC_verified": false,
+  "constrained_regions": 123,
+  "continuous_region_certified": false,
+  "joint_probe_rows": 526,
+  "new_AC_case_hours": 499,
+  "new_joint_regions": 10,
+  "no_joint_witness": [],
+  "output_sha256": {
+    "B5_R70_hourly.csv": "3a66f49aef8e9b02e4fee7bb825fa6f02a720df9d9212268a00e8823b9c9d84e",
+    "B6_R70_hourly.csv": "6d1c42b535c7a56dadff84b13b992b77a5e707f38c20702d23749afd5c2647e0",
+    "B7_R70_hourly.csv": "5aec1156b4e60e7ee40bd827cbc67c5c720709debb2445c32ce27b4e220f7a25",
+    "constraints.csv": "a93d20472b83daa8d3097aaa18a8272906a11afc7100e6be5c6ceeb05c32f309",
+    "joint_probes.csv": "31ae9e0be44375f4b5a877470c463e7f707f9ad733515e406a25d3f8d9c840f9",
+    "sample.csv": "6a6a6bfb6c7d2b198e4ee5b7f89090935f4b520edb5a2ab1f57bbc030118a0bc",
+    "summary.csv": "6bf575de366d4e9deca8be7133d6095e3820c13894e77175f30838e4337b8131"
+  },
+  "pipeline_id": "3165409291",
+  "prior_severe_corridors": 108,
+  "reference_only_corridors": 5,
+  "regression_AC": 4,
+  "sample_rows": 738,
+  "scan_new": 488,
+  "scan_reuse": 38,
+  "source_commit": "17c7bd4a174329b3a5a65bdcc5e622d66785adaf",
+  "source_manifest_sha256": "4c3ae98a45f575854a6a3f87c1f97f0416c8d5ccfd7b28776a39219f377a2350",
+  "status": "WP2_JOINT_CORRECTION_COMPLETE",
+  "target_new": 7,
+  "target_regions": 123,
+  "target_reuse": 731
+}

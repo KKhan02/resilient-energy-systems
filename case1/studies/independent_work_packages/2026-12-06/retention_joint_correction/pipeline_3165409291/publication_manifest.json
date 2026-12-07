@@ -1,0 +1,42 @@
+{
+  "execution_commit": "5823e29b8494d19abd7fb8a137adce8dbffc8b5e",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/B5_R70_hourly.csv": {
+      "bytes": 1348741,
+      "sha256": "3a66f49aef8e9b02e4fee7bb825fa6f02a720df9d9212268a00e8823b9c9d84e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/B6_R70_hourly.csv": {
+      "bytes": 1364577,
+      "sha256": "6d1c42b535c7a56dadff84b13b992b77a5e707f38c20702d23749afd5c2647e0"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/B7_R70_hourly.csv": {
+      "bytes": 1374409,
+      "sha256": "5aec1156b4e60e7ee40bd827cbc67c5c720709debb2445c32ce27b4e220f7a25"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/constraints.csv": {
+      "bytes": 9915,
+      "sha256": "a93d20472b83daa8d3097aaa18a8272906a11afc7100e6be5c6ceeb05c32f309"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/joint_probes.csv": {
+      "bytes": 98342,
+      "sha256": "31ae9e0be44375f4b5a877470c463e7f707f9ad733515e406a25d3f8d9c840f9"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/receipt.json": {
+      "bytes": 1362,
+      "sha256": "42e7da935de52d3d426f40ed5c16263b51dad10b59244eb775f0931384616e02"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/sample.csv": {
+      "bytes": 162023,
+      "sha256": "6a6a6bfb6c7d2b198e4ee5b7f89090935f4b520edb5a2ab1f57bbc030118a0bc"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_joint_correction/pipeline_3165409291/summary.csv": {
+      "bytes": 1182,
+      "sha256": "6bf575de366d4e9deca8be7133d6095e3820c13894e77175f30838e4337b8131"
+    }
+  },
+  "mode": "wp2-retention-joint-correction",
+  "pipeline_id": "3165409291",
+  "producer_AC_case_hours": 499,
+  "producer_LP_attempts": 3,
+  "schema": "registered_signed_publication_v1"
+}
