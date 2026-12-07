@@ -2,7 +2,7 @@
 One bounded 24-hour legacy LP smoke, no new course science or annual solver repeat.
 """
 from __future__ import annotations
-import csv, hashlib, importlib, json, math, os, sys
+import csv, hashlib, importlib, json, math, os, sys, subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -14,18 +14,26 @@ def req(ok,msg):
     if not ok: raise RuntimeError(msg)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def load(p):return json.loads(p.read_bytes())
+def verify_file(path,expected):
+    rel=path.relative_to(ROOT).as_posix()
+    blob=subprocess.check_output(["git","show","HEAD:"+rel],cwd=ROOT)
+    actual=path.read_bytes()
+    req(sha(blob)==expected,"Repository blob mismatch "+rel)
+    req(actual==blob,"Checkout byte mismatch "+rel+" expected="+expected+" actual="+sha(actual))
+    return actual
+
 def authenticated():
     extension=load(COURSE/"data/SNAPSHOT_V1_ADDENDUM.json")
-    req(sha((BASE/"receipt.json").read_bytes())==extension["base_receipt_sha256"],"Base receipt")
-    req(sha((BASE/"publication_manifest.json").read_bytes())==extension["base_publication_manifest_sha256"],"Base publication manifest")
-    receipt=load(BASE/"receipt.json")
+    receipt=json.loads(verify_file(BASE/"receipt.json",extension["base_receipt_sha256"]))
+    verify_file(BASE/"publication_manifest.json",extension["base_publication_manifest_sha256"])
     req(receipt["source_commit"]==extension["source_commit"],"Source revision")
     records=receipt["copies"]+extension["added_import_dependencies"]
     expected={r["source"] for r in records}
     req(len(expected)==len(records)==41,"Source coverage")
     for r in records:
-        raw=(SNAP/r["source"]).read_bytes()
-        req(sha(raw)==r["sha256"] and len(raw)==r["bytes"],"Snapshot SHA "+r["source"])
+        raw=verify_file(SNAP/r["source"],r["sha256"])
+        req(len(raw)==r["bytes"],"Snapshot byte count "+r["source"])
+    print("CR00B_AUTHENTICATION_PASS "+str(len(records))+" source files and 2 original receipts",flush=True)
     return extension,records
 def module(name,rel):
     path=SNAP/rel

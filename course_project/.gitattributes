@@ -1,3 +1,4 @@
 data/** -text
 models/reference/** -text
 source_snapshot/** -text
+results/** -text
