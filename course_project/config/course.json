@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "scope": "course_only",
+  "year": 2025,
+  "households": 34,
+  "annual_demand_kwh": 64532,
+  "excluded_support_house": "H08",
+  "assignment": [
+    "A0",
+    "A1"
+  ],
+  "panel_wp": 435,
+  "territories": [
+    {
+      "id": "94022",
+      "trafo_kva": 5,
+      "panels": 12,
+      "inverter_operating_kva": 5,
+      "A0": 10,
+      "A1": 8
+    },
+    {
+      "id": "106039",
+      "trafo_kva": 5,
+      "panels": 12,
+      "inverter_operating_kva": 5,
+      "A0": 12,
+      "A1": 11
+    },
+    {
+      "id": "113699",
+      "trafo_kva": 3,
+      "panels": 7,
+      "inverter_operating_kva": 3,
+      "A0": 4,
+      "A1": 6
+    },
+    {
+      "id": "85398",
+      "trafo_kva": 5,
+      "panels": 12,
+      "inverter_operating_kva": 5,
+      "A0": 4,
+      "A1": 5
+    },
+    {
+      "id": "92395",
+      "trafo_kva": 5,
+      "panels": 12,
+      "inverter_operating_kva": 5,
+      "A0": 4,
+      "A1": 4
+    }
+  ],
+  "export": {
+    "permitted": true,
+    "priority": "local_supply_then_storage_then_surplus_export",
+    "credit_usd_per_kwh": null,
+    "zero_export_comparator": true,
+    "grid_charging": false,
+    "battery_export_primary": false
+  },
+  "battery": {
+    "module_nominal_kwh": 5.12,
+    "physical_min_soc": 0.2,
+    "range_candidate_modules": [
+      0,
+      16
+    ],
+    "reserve_levels": [
+      0.2,
+      0.4,
+      0.6
+    ]
+  },
+  "resilience": {
+    "stressor": "upstream_grid_loss",
+    "modes": [
+      "GFL",
+      "GFM"
+    ],
+    "dispatch": [
+      "standard",
+      "reserve"
+    ],
+    "candidate_outage_hours": 24
+  },
+  "hardware": {
+    "market": "Colombia and Latin America",
+    "frequency_hz": 60,
+    "ac_reference": "120/240 V split-phase model assumption",
+    "selected_sku": null,
+    "three_kva_device": "unresolved"
+  },
+  "execution": {
+    "scientific_runs_authorized": false,
+    "source_qualification_required": true,
+    "resource_group": "research-laptop-science"
+  }
+}
