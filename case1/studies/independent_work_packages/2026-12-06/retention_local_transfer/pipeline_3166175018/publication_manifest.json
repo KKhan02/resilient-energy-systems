@@ -1,0 +1,38 @@
+{
+  "execution_commit": "f94788e339366a2fbe8be746b3f577cebffddab9",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/B5_R70_hourly.csv": {
+      "bytes": 1348773,
+      "sha256": "6ef13acc6d86e005e4659e98999f979c544824bb2b64840c5be9d7f3f5c1430a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/B6_R70_hourly.csv": {
+      "bytes": 1364616,
+      "sha256": "7f9bfcea54dbf5b0647998f280f45c6d984030daa5ea99e5b93ebfe922443021"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/B7_R70_hourly.csv": {
+      "bytes": 1374437,
+      "sha256": "1ebb7f824e1d8260d2360790f95d8ddca26968d89c6afc2d62fd67bac864b336"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/delta_ac.csv": {
+      "bytes": 955,
+      "sha256": "05148f89dcf90984ecda7ffe0214a8acf863db9177b9d770d304c0fc14962a6f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/probes.csv": {
+      "bytes": 6115,
+      "sha256": "3d545a1125f6f6c5b6072aa6e8a8aa1c01dde520680e007a6e084efbefacd4cd"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/receipt.json": {
+      "bytes": 3894,
+      "sha256": "fba92850970f9c0dfeaf4e52b3eca690c9d0ce104474bedb7dc506adbbe2fb1e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_local_transfer/pipeline_3166175018/summary.csv": {
+      "bytes": 886,
+      "sha256": "ef0b48b9e3640c1322ca0064bbf50502e57b46294af4d25ac878120413065db4"
+    }
+  },
+  "mode": "wp2-retention-local-transfer",
+  "pipeline_id": "3166175018",
+  "producer_AC_case_hours": 38,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
