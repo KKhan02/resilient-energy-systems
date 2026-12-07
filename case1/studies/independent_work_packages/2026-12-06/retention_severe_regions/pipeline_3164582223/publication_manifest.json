@@ -1,0 +1,30 @@
+{
+  "execution_commit": "d845ffd1b2b458772e533ffde1e19ccec6ec0a58",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_3164582223/failure_mapping.csv": {
+      "bytes": 54842,
+      "sha256": "5627b51d0da7742c799c62775cbc4ecc036ca07cdac350e7d38ae28ff21ef616"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_3164582223/probes.csv": {
+      "bytes": 761473,
+      "sha256": "591d914b0b289ab922613b4398e6d05cf77db037982e1cc1d55cc37e4c98babb"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_3164582223/receipt.json": {
+      "bytes": 1113,
+      "sha256": "53e385d0f8ac6a6e1a1ca9bf7a77500504a95502acf99a3debc4400ddc54ae2d"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_3164582223/regions.csv": {
+      "bytes": 17462,
+      "sha256": "f7dcd8c1ac235e4b7e1c27f2a93c760bec223efb2e76ceaea86d91ea87741d0f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_severe_regions/pipeline_3164582223/summary.csv": {
+      "bytes": 113,
+      "sha256": "fc94b60ec192ff3fefbdad081f4925b4e627a9577261452f27c36d5596a28f38"
+    }
+  },
+  "mode": "wp2-retention-severe-regions",
+  "pipeline_id": "3164582223",
+  "producer_AC_case_hours": 2463,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

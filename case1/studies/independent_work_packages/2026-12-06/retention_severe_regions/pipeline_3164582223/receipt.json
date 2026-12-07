@@ -1,0 +1,26 @@
+{
+  "annual_redispatch_verified": false,
+  "continuous_region_certified": false,
+  "new_AC_case_hours": 2463,
+  "new_LP": 0,
+  "new_probes": 2370,
+  "new_regions": 93,
+  "original_failures": 295,
+  "output_sha256": {
+    "failure_mapping.csv": "5627b51d0da7742c799c62775cbc4ecc036ca07cdac350e7d38ae28ff21ef616",
+    "probes.csv": "591d914b0b289ab922613b4398e6d05cf77db037982e1cc1d55cc37e4c98babb",
+    "regions.csv": "f7dcd8c1ac235e4b7e1c27f2a93c760bec223efb2e76ceaea86d91ea87741d0f",
+    "summary.csv": "fc94b60ec192ff3fefbdad081f4925b4e627a9577261452f27c36d5596a28f38"
+  },
+  "pipeline_id": "3164582223",
+  "prior_region_commit": "fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02",
+  "prior_region_manifest_sha256": "e8b482a523f6f03f89ead9d6d43777aef2c2bc29982d1ec9db6223fd8004f6e1",
+  "probe_rows": 2876,
+  "regression_checks": 93,
+  "reused_probes": 506,
+  "reused_regions": 20,
+  "source_commit": "1ba4ef1a8a2be6239e03c1319887bab9d35ab82f",
+  "source_manifest_sha256": "9e73d66a41f5c80ae62213e06b7b6ce6a733eabd70a88b9cdd1b2ffb22ad838e",
+  "status": "WP2_RETENTION_SEVERE_REGIONS_COMPLETE",
+  "unique_regions": 113
+}
