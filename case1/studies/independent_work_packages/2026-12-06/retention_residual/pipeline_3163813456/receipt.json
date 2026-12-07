@@ -1,0 +1,36 @@
+{
+  "annual_rows": 26280,
+  "changed_rows": 220,
+  "constraint_rows": 50,
+  "new_AC_case_hours": 322,
+  "new_LP": 3,
+  "new_changed_AC": 134,
+  "new_regions": 7,
+  "nominal_witness_regions": 7,
+  "optimal_LP": 3,
+  "outcomes": {
+    "B5": "ANNUAL_DELTA_REPLAY_COMPLETE",
+    "B6": "ANNUAL_DELTA_REPLAY_COMPLETE",
+    "B7": "ANNUAL_DELTA_REPLAY_COMPLETE"
+  },
+  "output_sha256": {
+    "B5_R70_hourly.csv": "363c62ff462e2e9bed887139101cfea502430d19114db8573faa45136b6a3d24",
+    "B6_R70_hourly.csv": "08df942a66221def6bffe8f88d31f1647e524ee8f8e7cad96913e4bec61d69b9",
+    "B7_R70_hourly.csv": "448a4538dca4700d987f28883d90751e0a5df1143f45a773bd6802c1d15078d5",
+    "constraints.csv": "a66fee9250026b518fbaab9619b984c4f8e279f8b22f8cb131c0b1ef0f545dce",
+    "delta_ac.csv": "83a12be080af4fa7e4ec38c8545087cf1ef896e3e5ee48c15876bdd9368550d7",
+    "failures.csv": "bbc93e22e49fbea0cb52401b7d20ff944640fa0da2b510f782a7a1fb85a4be10",
+    "probes.csv": "98a3fb753cdde680ee26851635668ad84cf3f6fb58e14abc58b93e0f227a05ca",
+    "regions.csv": "3235313b306cf1b68e830a5e8747205b05545b2213728f610e34413626aefa79",
+    "summary.csv": "bafa384911f95834d4c427257d2af767603df1d24fd422e16cdd76ebfc17390f"
+  },
+  "pipeline_id": "3163813456",
+  "region_probe_rows": 181,
+  "regression_checks": 7,
+  "remaining_failures": 0,
+  "reused_changed_AC": 86,
+  "source_commit": "7f8d41b1b5e3941f894e7a4fc8dfe588a9f90fa5",
+  "source_manifest_sha256": "e17666bbdf5a03ae27992f17f5168e89c2a6e94dbded9f7c0b7cf2e92bf9261f",
+  "status": "WP2_RETENTION_RESIDUAL_COMPLETE",
+  "unchanged_prior": 26060
+}

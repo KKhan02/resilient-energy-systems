@@ -1,0 +1,50 @@
+{
+  "execution_commit": "1d57dcd9f008fb2026dbe71b7ec8d213435272ee",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/B5_R70_hourly.csv": {
+      "bytes": 1342424,
+      "sha256": "363c62ff462e2e9bed887139101cfea502430d19114db8573faa45136b6a3d24"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/B6_R70_hourly.csv": {
+      "bytes": 1358662,
+      "sha256": "08df942a66221def6bffe8f88d31f1647e524ee8f8e7cad96913e4bec61d69b9"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/B7_R70_hourly.csv": {
+      "bytes": 1368834,
+      "sha256": "448a4538dca4700d987f28883d90751e0a5df1143f45a773bd6802c1d15078d5"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/constraints.csv": {
+      "bytes": 3287,
+      "sha256": "a66fee9250026b518fbaab9619b984c4f8e279f8b22f8cb131c0b1ef0f545dce"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/delta_ac.csv": {
+      "bytes": 59311,
+      "sha256": "83a12be080af4fa7e4ec38c8545087cf1ef896e3e5ee48c15876bdd9368550d7"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/failures.csv": {
+      "bytes": 106,
+      "sha256": "bbc93e22e49fbea0cb52401b7d20ff944640fa0da2b510f782a7a1fb85a4be10"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/probes.csv": {
+      "bytes": 44207,
+      "sha256": "98a3fb753cdde680ee26851635668ad84cf3f6fb58e14abc58b93e0f227a05ca"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/receipt.json": {
+      "bytes": 1564,
+      "sha256": "58f2a3716ecc4c17e280f7aba19e01f8bb8eb4c54da962865e1730d0ef188a23"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/regions.csv": {
+      "bytes": 868,
+      "sha256": "3235313b306cf1b68e830a5e8747205b05545b2213728f610e34413626aefa79"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_residual/pipeline_3163813456/summary.csv": {
+      "bytes": 1436,
+      "sha256": "bafa384911f95834d4c427257d2af767603df1d24fd422e16cdd76ebfc17390f"
+    }
+  },
+  "mode": "wp2-retention-residual",
+  "pipeline_id": "3163813456",
+  "producer_AC_case_hours": 322,
+  "producer_LP_attempts": 3,
+  "schema": "registered_signed_publication_v1"
+}
