@@ -1,0 +1,34 @@
+{
+  "execution_commit": "4337eed74e5c3830933bd081381081b23e7607bc",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/B5_annual.csv": {
+      "bytes": 2357046,
+      "sha256": "02bc1c2d56c8b86b3b2fb7f8fe97580c18dec848c65cb0ef015642a2e434d023"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/B6_annual.csv": {
+      "bytes": 2380955,
+      "sha256": "3b3936744c7eb86a05f1b831cb820a3ba4d5881a34daa26c5cd507c32d305fc0"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/B7_annual.csv": {
+      "bytes": 2398895,
+      "sha256": "9181e034c4a3fcd449dfd265ce6d956fd68ea9e90a1513f16cc1a2fefe9d726c"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/oracle.csv": {
+      "bytes": 2074357,
+      "sha256": "7e63c688f97c71743c99ca0296baa13893db25ddbeb23fe694ac0f185f596be0"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/receipt.json": {
+      "bytes": 1071,
+      "sha256": "ee269510aff8eddb7e6e9ffd7b07a5d7207158230d11738aacbcf2670a029f0f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_m3/pipeline_3169926652/summary.csv": {
+      "bytes": 1852,
+      "sha256": "4539dd48bce2308e568e3263a34cd23e4e47580db42d37788d89394c82f213a7"
+    }
+  },
+  "mode": "wp2-retention-network-causal-m3",
+  "pipeline_id": "3169926652",
+  "producer_AC_case_hours": 3403,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
