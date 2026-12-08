@@ -26,6 +26,8 @@ CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for 
 
 def destination(mode, pipeline):
     require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+    if mode == "wp4-voltage-sensor-placement":
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_voltage_sensor_placement_2026-12-08/pipeline_" + pipeline + "/"
     if mode in ("wp2-retention-network-causal-r20","wp2-retention-network-causal-r60"):
         return "case1/studies/independent_work_packages/2026-12-06/retention_network_causal_"+mode[-3:]+"/pipeline_" + pipeline + "/"
     if mode in ("wp2-retention-network-causal-m1","wp2-retention-network-causal-m3"):
@@ -99,6 +101,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "wp4-voltage-sensor-placement":
+        return {prefix+n for n in ("points.csv","subset_coverage.csv","node_summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp2-retention-network-causal","wp2-retention-network-causal-m1","wp2-retention-network-causal-m3","wp2-retention-network-causal-r20","wp2-retention-network-causal-r60"):
         return {prefix+n for n in ("B5_annual.csv","B6_annual.csv","B7_annual.csv","oracle.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode == "wp2-retention-causal":
