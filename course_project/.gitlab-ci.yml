@@ -29,14 +29,14 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr04e2_attachment_recovery:
+course_cr04e2_api_query_recovery:
   extends: .course_cr00
   stage: qualify
   timeout: 15m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/recover_cr04e2_attachment.py course_project/workflows/publish_cr04e2.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04E2 attachment recovery syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/recover_cr04e2_attachment.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04E2 original attachment recovery failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/recover_cr04e2_api_query.py course_project/workflows/publish_cr04e2.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04E2 API-query recovery syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/recover_cr04e2_api_query.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04E2 original API-query recovery failed' }
