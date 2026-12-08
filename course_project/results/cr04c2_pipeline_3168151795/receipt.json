@@ -1,0 +1,20 @@
+{
+  "status": "CR04C2_CAPACITY_DIAGNOSIS_COMPLETE",
+  "cases": 1,
+  "optimal_LP_cases": 1,
+  "selected_modules": 3,
+  "diagnostic_candidates": 16,
+  "target_hours": 72,
+  "annual_policy_rows": 17520,
+  "new_AC": 314,
+  "prior_AC_reuse": 16918,
+  "matched_policy_reuse": 288,
+  "new_LP": 2,
+  "source_files": 41,
+  "output_sha256": {
+    "correction_summary.csv": "1749906a1fe44409e4287e6c060c43224df96b5b55f74fc7f7db4444de5398e2",
+    "capacity_diagnosis.csv": "496bc60af18b75ce0e9c25a98af28d23a361d7953925b9eb062f6f0bdab7eb17",
+    "A0_106039_capacity_recovery.zip": "9a619bb1dec9c512f0d52df7ad08a92ec0273c428842ef772b9d68e93186c5f4"
+  },
+  "limitation": "Perfect foresight; conservative existing sampled upper bounds retained; minimum capacity only within these fixed rules and corridors, not universal hardware minimum. No increased PV or transformer/inverter rating, grid charging, ENS or night Q. No final economic or resilience selection."
+}

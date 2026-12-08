@@ -1,0 +1,27 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "ff62c9448edc97a3b2b924ec5ffadf6fdccb5145",
+  "files": {
+    "course_project/results/cr04c2_pipeline_3168151795/A0_106039_capacity_recovery.zip": {
+      "bytes": 1837113,
+      "sha256": "9a619bb1dec9c512f0d52df7ad08a92ec0273c428842ef772b9d68e93186c5f4"
+    },
+    "course_project/results/cr04c2_pipeline_3168151795/capacity_diagnosis.csv": {
+      "bytes": 2790,
+      "sha256": "496bc60af18b75ce0e9c25a98af28d23a361d7953925b9eb062f6f0bdab7eb17"
+    },
+    "course_project/results/cr04c2_pipeline_3168151795/correction_summary.csv": {
+      "bytes": 932,
+      "sha256": "1749906a1fe44409e4287e6c060c43224df96b5b55f74fc7f7db4444de5398e2"
+    },
+    "course_project/results/cr04c2_pipeline_3168151795/receipt.json": {
+      "bytes": 968,
+      "sha256": "17a8a8e9b825bee69ed4d788055274ee6c3c8f59a408a09f41cadc7570703b48"
+    }
+  },
+  "new_AC": 314,
+  "new_LP": 2,
+  "pipeline_id": "3168151795",
+  "schema": "course_cr04c2_publication_v1",
+  "source_corridor_pipeline": "3166358024"
+}
