@@ -38,7 +38,7 @@ def producer_folder(pipeline):
 
 def collect(pipeline):
     folder=producer_folder(pipeline)
-    names=("annual_stress_summary.csv","receipt.json","A0_106039_mapped_severe_annual.zip","A1_106039_mapped_severe_annual.zip","A1_113699_mapped_severe_annual.zip","A0_94022_mapped_severe_annual.zip","A1_94022_mapped_severe_annual.zip","A0_113699_mapped_severe_annual.zip","A0_85398_mapped_severe_annual.zip","A1_85398_mapped_severe_annual.zip","SHARED_92395_star_severe_annual.zip","SHARED_92395_mst_severe_annual.zip")
+    names=("annual_stress_summary.csv","receipt.json","A0_106039_mapped_sensitivity.zip","A1_106039_mapped_sensitivity.zip","A1_113699_mapped_sensitivity.zip","A0_94022_mapped_sensitivity.zip","A1_94022_mapped_sensitivity.zip","A0_113699_mapped_sensitivity.zip","A0_85398_mapped_sensitivity.zip","A1_85398_mapped_sensitivity.zip","SHARED_92395_star_sensitivity.zip","SHARED_92395_mst_sensitivity.zip")
     require(folder.is_dir() and not folder.is_symlink(),"Missing producer folder")
     require({p.name for p in folder.iterdir()}==set(names),"Producer membership")
     raw={}
@@ -56,7 +56,7 @@ def collect(pipeline):
 
 def publish_exact(prefix, files, pipeline):
     require(prefix == "course_project/results/cr04e2_pipeline_" + pipeline + "/", "Unapproved publication root")
-    allowed={prefix+n for n in ("annual_stress_summary.csv","receipt.json","A0_106039_mapped_severe_annual.zip","A1_106039_mapped_severe_annual.zip","A1_113699_mapped_severe_annual.zip","A0_94022_mapped_severe_annual.zip","A1_94022_mapped_severe_annual.zip","A0_113699_mapped_severe_annual.zip","A0_85398_mapped_severe_annual.zip","A1_85398_mapped_severe_annual.zip","SHARED_92395_star_severe_annual.zip","SHARED_92395_mst_severe_annual.zip","publication_manifest.json")}
+    allowed={prefix+n for n in ("annual_stress_summary.csv","receipt.json","A0_106039_mapped_sensitivity.zip","A1_106039_mapped_sensitivity.zip","A1_113699_mapped_sensitivity.zip","A0_94022_mapped_sensitivity.zip","A1_94022_mapped_sensitivity.zip","A0_113699_mapped_sensitivity.zip","A0_85398_mapped_sensitivity.zip","A1_85398_mapped_sensitivity.zip","SHARED_92395_star_sensitivity.zip","SHARED_92395_mst_sensitivity.zip","publication_manifest.json")}
     require(set(files)==allowed, "Unexpected publication members")
     for name, data in files.items():
         require(name in allowed and name.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9_ ./-]+", name) is not None
