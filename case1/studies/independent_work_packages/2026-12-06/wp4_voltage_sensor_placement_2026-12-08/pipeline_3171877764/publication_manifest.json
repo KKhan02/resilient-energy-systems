@@ -1,0 +1,26 @@
+{
+  "execution_commit": "ec671a721482c4ebaaa6260eae99d541a0c276d7",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_voltage_sensor_placement_2026-12-08/pipeline_3171877764/node_summary.csv": {
+      "bytes": 7480,
+      "sha256": "652f26bf624af4ee8160c02dc234183ac4b85e75c153679288809d8997364593"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_voltage_sensor_placement_2026-12-08/pipeline_3171877764/points.csv": {
+      "bytes": 428677,
+      "sha256": "e7e2a1d3973e5bfc55b21bdc30b127c3c1d90a85dba5b1aa41daee4ccf31255e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_voltage_sensor_placement_2026-12-08/pipeline_3171877764/receipt.json": {
+      "bytes": 704,
+      "sha256": "b988f1cd666f84280fc7ad47f858479986829316fb535b0b39263b33e9d74ba2"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_voltage_sensor_placement_2026-12-08/pipeline_3171877764/subset_coverage.csv": {
+      "bytes": 458305,
+      "sha256": "754b1d6c268efe67ae6218ed98a014eaf16af7f934e00f3343df869cb41ef58f"
+    }
+  },
+  "mode": "wp4-voltage-sensor-placement",
+  "pipeline_id": "3171877764",
+  "producer_AC_case_hours": 1196,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

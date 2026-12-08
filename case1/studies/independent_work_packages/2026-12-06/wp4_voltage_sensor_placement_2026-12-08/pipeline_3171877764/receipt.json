@@ -1,0 +1,19 @@
+{
+  "new_AC_case_hours": 1196,
+  "new_LP": 0,
+  "nodes": 88,
+  "output_sha256": {
+    "node_summary.csv": "652f26bf624af4ee8160c02dc234183ac4b85e75c153679288809d8997364593",
+    "points.csv": "e7e2a1d3973e5bfc55b21bdc30b127c3c1d90a85dba5b1aa41daee4ccf31255e",
+    "subset_coverage.csv": "754b1d6c268efe67ae6218ed98a014eaf16af7f934e00f3343df869cb41ef58f"
+  },
+  "pipeline_id": "3171877764",
+  "rows": 1196,
+  "source_bytes_verified": 6,
+  "source_commit": "0d37821f7077b4b8f272b032947acdfeb3a543e4",
+  "source_sample": "all zero-PV rows with retrospective demand cutoff, plus supported mandatory",
+  "status": "WP4_SENSOR_SAMPLE_COMPLETE",
+  "subsets": 4096,
+  "supported_rows": 197,
+  "zero_rows": 999
+}
