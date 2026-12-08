@@ -63,3 +63,6 @@ python case1/teaching/qualify_notebooks.py --output /absolute/path/outside/repos
 ````
 
 Use a new output directory. On Windows choose an appropriate absolute path outside the checkout. Add `--static-only` for the syntax and arithmetic checks without the power-system solver packages. The static-only result does not qualify execution. The core full-run versions must match the pinned research environment; missing libraries cause an explicit failure, not automatic installation. The direct Python-cell test does not validate Jupyter frontend rendering. Optional annual solver exercises and later resilience/economic lessons remain outside this gate. No production model or data changes.
+
+### Headless execution and Jupyter display
+Jupyter users receive rich IPython table rendering. When IPython is absent, the shared setup explicitly displays the same data as plain text. The headless qualification records whether IPython is installed, but does not require or install it. All numerical and scientific assertions, required core package pins, source checks and cell execution requirements remain unchanged. Notebook frontend rendering is outside the headless qualification scope.

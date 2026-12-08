@@ -23,7 +23,7 @@ ROOT = TEACHING.parents[1]
 NOTEBOOKS = sorted(TEACHING.glob("0[0-9]_*.ipynb"))
 EXPECTED_PREFIXES = [f"{i:02d}" for i in range(10)]
 PACKAGES = ("numpy", "pandas", "pypsa", "pandapower", "highspy",
-            "matplotlib", "IPython", "networkx", "xarray")
+            "matplotlib", "networkx", "xarray")
 REFERENCE = {"numpy":"2.3.4", "pandas":"2.3.3", "pypsa":"1.2.4",
              "pandapower":"3.4.0", "highspy":"1.14.0"}
 
@@ -106,7 +106,6 @@ def run_one(path, folder):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from IPython.display import display as real_display
     os.chdir(ROOT)
     folder.mkdir(parents=True, exist_ok=False)
     scope = {"__name__":"__main__"}
@@ -167,7 +166,7 @@ def main():
     counts={p.name:len(list(notebook_cells(p))) for p in NOTEBOOKS}
     check(sum(counts.values())==32,"Default code-cell scope")
     versions={}
-    for name in PACKAGES:
+    for name in (*PACKAGES, "IPython"):
         try:versions[name]=importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:versions[name]=None
     report={"scope":"STATIC_AND_TIME_FIXTURES" if args.static_only else "DEFAULT_PYTHON_CELL_EXECUTION",
@@ -177,7 +176,7 @@ def main():
     try:
         report["time_fixtures"]=time_fixtures()
         if not args.static_only:
-            missing=[name for name,value in versions.items() if value is None]
+            missing=[name for name in PACKAGES if versions[name] is None]
             check(not missing,"Missing required packages: "+", ".join(missing))
             check(all(versions[k]==v for k,v in REFERENCE.items()),
                   "Use the qualified core package versions; no automatic installation")
