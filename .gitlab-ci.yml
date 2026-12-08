@@ -1,4 +1,4 @@
-# WP2 R70 causal PV-first delta; fixed hardware and bounded target AC.
+# WP2.5b M2 network-aware causal reserve; fixed hardware and bounded annual AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -10,7 +10,7 @@ stages: [produce, publish]
   resource_group: research-laptop-science
   interruptible: false
   allow_failure: false
-  timeout: 60m
+  timeout: 90m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'ff44313ab1adb5d2a24c7df9ea69aba1e74f49d8'
+      $source = '3152ef1b6d7c8a7fb22d8f54c21e7573f60585c0'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_causal:
+wp2_retention_network_causal:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -83,21 +83,25 @@ wp2_retention_causal:
       if ($LASTEXITCODE -ne 0) { throw 'Night mitigation publication fetch failed' }
       git fetch --no-tags --depth=1 origin 63eef120a9e8a641ec0aa38798cf1cce9849fdad
       if ($LASTEXITCODE -ne 0) { throw 'Annual mitigation publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin d538ddd08a11fe7d52da54977a03010f0460b0d6
+      if ($LASTEXITCODE -ne 0) { throw 'Causal publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_network_causal.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 M2 network-aware causal reserve syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_network_causal.py selftest
+      if ($LASTEXITCODE -ne 0) { throw 'Causal policy self-test failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_network_causal.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 M2 network-aware causal reserve source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-causal/]
+    paths: [remote-research/wp2-retention-network-causal/]
     expire_in: 90 days
 
 
-wp2_retention_causal_publish:
+wp2_retention_network_causal_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_causal]
+  dependencies: [wp2_retention_network_causal]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_network_causal.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 M2 network-aware causal reserve signed publication failed' }
