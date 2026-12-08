@@ -1,0 +1,23 @@
+{
+  "execution_commit": "8d249cce9cacc3f2c68fbee702b12860673b378b",
+  "files": {
+    "course_project/results/cr04e3a_pipeline_3169665866/corridors.csv": {
+      "bytes": 92704,
+      "sha256": "e2431dffdc57ac126773ea985f63ffed46dbf262683b85dfa00ba81a73e1fc59"
+    },
+    "course_project/results/cr04e3a_pipeline_3169665866/receipt.json": {
+      "bytes": 942,
+      "sha256": "bf8b49267bbf77d03a98d9b4475050423329b9151ed3d880fc27b7c1a30a747d"
+    },
+    "course_project/results/cr04e3a_pipeline_3169665866/samples.csv": {
+      "bytes": 1844668,
+      "sha256": "33c47b1c5cd9b370bb7e520bd1d97b9fd3b2dc7e03f63b42e846e65e51fe32f8"
+    },
+    "course_project/results/cr04e3a_pipeline_3169665866/summary.csv": {
+      "bytes": 575,
+      "sha256": "410ad755bacd271857c04c2c5f180a6bdb453c4376b1f1351d7bb11a0561c922"
+    }
+  },
+  "pipeline_id": "3169665866",
+  "schema": "cr04e3a_publication_v1"
+}
