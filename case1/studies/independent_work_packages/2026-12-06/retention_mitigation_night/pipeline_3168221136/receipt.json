@@ -1,0 +1,26 @@
+{
+  "annual_AC_verified": false,
+  "energy_summaries": 9,
+  "hourly_rows": 216,
+  "new_AC_case_hours": 1246,
+  "new_LP": 0,
+  "new_scan": 1214,
+  "new_trial": 29,
+  "output_sha256": {
+    "annual_energy_summary.csv": "f8fcce0fa9e2d4468ed2a71432d43059c375464e47e4a45eb0d8bcaeb4c9ed06",
+    "hourly.csv": "ae925c406a3ac7472643ae8357002033d8e54d7d3f5803741f2be51d4469a826",
+    "probes.csv": "38ea0a955da3b91b75fce7f4c9dbe475ac1f047f20af31337ec6435509d68745",
+    "regions.csv": "cf1626e5a6305acb3247a09ee6341b01ee4ac010792d1153f2219c7d7093b7b7",
+    "windows.csv": "22f45d45b33e83fff4ac36161b9b6f4cc72b90ed6c35e3d0f497f5b5d51cf913"
+  },
+  "pipeline_id": "3168221136",
+  "probe_rows": 1643,
+  "regions": 72,
+  "regression_AC": 3,
+  "reuse_scan": 429,
+  "reuse_trial": 145,
+  "source_commit": "230c9d4be2d241d0177b39c484843448594c447c",
+  "source_manifest_sha256": "d5ce4d998b5a1ef79a6ca0f089d6260a2d0bb7c4b9eddc3b64bb097e5010eb0a",
+  "status": "WP2_MITIGATION_NIGHT_COMPLETE",
+  "windows": 36
+}
