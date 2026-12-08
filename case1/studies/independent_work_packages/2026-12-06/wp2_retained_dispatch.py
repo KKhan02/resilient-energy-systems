@@ -53,7 +53,7 @@ def bounds(hw,R):
     floor=physical_soc_floor_usable_kwh(hw.battery_modules,.20)
     cap=hw.battery_modules*5.12*R
     return floor,floor+.8*cap,cap
-def metrics(frame,group,R,hw,model,status,new_lp,baseline=None):
+def metrics(frame,group,R,hw,model,status,new_lp,baseline=None,*,enforce_proxy=True):
     f=frame.copy(); low,high,cap=bounds(hw,R)
     e=f.battery_soc_usable_kwh.to_numpy(); ch=f.battery_charge_dc_kw.to_numpy(); dis=f.battery_discharge_dc_kw.to_numpy()
     eta=model.ETA_BAT; phy=e-low+.2*cap; soc=phy/cap
@@ -68,7 +68,7 @@ def metrics(frame,group,R,hw,model,status,new_lp,baseline=None):
     require(float((f.pv_dc_generated_kw-f.pv_dc_available_kw).max())<=1e-5,"PV availability")
     require(float((f.pv_dc_available_kw-f.pv_dc_generated_kw-f.curtailed_pv_dc_kw).abs().max())<=1e-5,"Curtailment closure")
     require(float(f.inverter_ac_kw.max())<=hw.inverter_kva+1e-5 and max(ch)<=hw.battery_power_dc_kw+1e-5 and max(dis)<=hw.battery_power_dc_kw*eta+1e-5,"Fixed power bounds")
-    require(float(f.pcc_kva_proxy.max())<=5.+1e-5,"Transformer proxy")
+    if enforce_proxy: require(float(f.pcc_kva_proxy.max())<=5.+1e-5,"Transformer proxy")
     imports=float(f.grid_import_kw.sum()); demand=float(f.demand_kw.sum()); spill=float(f.curtailed_pv_dc_kw.sum())
     throughput=float((eta*ch.sum()+dis.sum()/eta)/2)
     delta=0. if baseline is None else imports-baseline["annual_import_kwh"]
