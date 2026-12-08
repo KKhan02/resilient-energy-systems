@@ -1,0 +1,105 @@
+{
+  "stage": "CR04E2",
+  "cases": [
+    {
+      "cohort": "A0_106039",
+      "geometry": "mapped",
+      "source_case": "A0_106039_B1",
+      "modules": 3,
+      "stage": "cr04c2",
+      "archive": "A0_106039_capacity_recovery.zip"
+    },
+    {
+      "cohort": "A1_106039",
+      "geometry": "mapped",
+      "source_case": "A1_106039_B1",
+      "modules": 1,
+      "stage": "cr04c1",
+      "archive": "A1_106039_B1_mapped.zip"
+    },
+    {
+      "cohort": "A1_113699",
+      "geometry": "mapped",
+      "source_case": "A1_113699_B1",
+      "modules": 1,
+      "stage": "cr04c1",
+      "archive": "A1_113699_B1_mapped.zip"
+    },
+    {
+      "cohort": "A0_94022",
+      "geometry": "mapped",
+      "source_case": "A0_94022_B2",
+      "modules": 2,
+      "stage": "cr04c1",
+      "archive": "A0_94022_B2_mapped.zip"
+    },
+    {
+      "cohort": "A1_94022",
+      "geometry": "mapped",
+      "source_case": "A1_94022_B3",
+      "modules": 3,
+      "stage": "cr04c1",
+      "archive": "A1_94022_B3_mapped.zip"
+    },
+    {
+      "cohort": "A0_113699",
+      "geometry": "mapped",
+      "source_case": "A0_113699_B2",
+      "modules": 2,
+      "stage": "cr04b2",
+      "archive": "A0_113699_B2_mapped.zip"
+    },
+    {
+      "cohort": "A0_85398",
+      "geometry": "mapped",
+      "source_case": "A0_85398_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "A0_85398_B3_mapped.zip"
+    },
+    {
+      "cohort": "A1_85398",
+      "geometry": "mapped",
+      "source_case": "A1_85398_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "A1_85398_B3_mapped.zip"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "star",
+      "source_case": "SHARED_92395_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "SHARED_92395_B3_star.zip"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "mst",
+      "source_case": "SHARED_92395_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "SHARED_92395_B3_mst.zip"
+    }
+  ],
+  "source_receipts": {
+    "cr03a": "bc3910fbcdb68f826d4594df83488cd778bd49134c1c7716ee1ef619068de3c5",
+    "cr03b": "40f1a70923f0ba40c9ab6423414ef3a43425fb84de3716a66e444f66e4fedb5a",
+    "cr04a": "e31a015a0575ca35f2ec263cfc5e101ade42a7abefe3d622e8d02d6dfd5f457b",
+    "cr04b1": "2108b40815d2892e7356320b67a5c7adc4c11b0540f01eaa6a060727d310ba6c",
+    "cr04b2": "a720140def6c2f1281612fa64fcb70499d9bd52a9b9c3b2003ae7ac9bf345e82",
+    "cr04c1": "e38483b7eb889d5c61e0f9e12496daace8f1212bc7ce88a5fcf9f08b0432783b",
+    "cr04c2": "17a8a8e9b825bee69ed4d788055274ee6c3c8f59a408a09f41cadc7570703b48",
+    "cr04d": "c784a104bf14d42e3e04cacb2567e5e1e15cde42aff29d001e17ff7c6cdf622e",
+    "cr04e1": "375bed1dbe2a4017d75c12523819c8619056a97fcc12dcdcf3ac5a6b1da768d5"
+  },
+  "method": "All ten fixed qualified BESS schedules, annual combined PF .95 and service multiplier 1.6, both export policies, retain and validate 64 exact sampled points per geometry/policy from CR04E1. Audit all 11520 sampled records via their original inner hashes and factor coverage; independently check selected severe rows against energy schedule and summary. No new LP. Report hard limits, separate headroom screen, actual PCC import/export and losses, violation duration and exact timestamps. Archive full-year results. No annual claim for intermediate factors; no automatic infrastructure expansion.",
+  "limitations": "Fixed reference dispatch under combined assumed stress, not reoptimized dispatch or proof of robustness at every possible condition. Balanced proxy, proposed 92395 geometries, no night Q. No new hardware, no causal or outage claims. Headroom criterion is a research diagnostic.",
+  "pf": [
+    0.95
+  ],
+  "length": [
+    1.6
+  ],
+  "points": 8760
+}
