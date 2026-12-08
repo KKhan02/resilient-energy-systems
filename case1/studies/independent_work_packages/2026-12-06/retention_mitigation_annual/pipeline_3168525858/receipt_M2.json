@@ -1,0 +1,41 @@
+{
+  "energy": {
+    "B5": {
+      "annual_import_kwh": 7444.178600373398,
+      "annual_total_usd_historical": 4442.986533516683,
+      "curtailment_kwh": 1890.783254600952,
+      "store_throughput_kwh": 4451.040797923478
+    },
+    "B6": {
+      "annual_import_kwh": 6922.468540341145,
+      "annual_total_usd_historical": 4438.142596399038,
+      "curtailment_kwh": 1312.7881665999491,
+      "store_throughput_kwh": 5012.974754870492
+    },
+    "B7": {
+      "annual_import_kwh": 6527.583907981195,
+      "annual_total_usd_historical": 4470.07803330636,
+      "curtailment_kwh": 875.2428675864229,
+      "store_throughput_kwh": 5439.441159472859
+    }
+  },
+  "length_factor": 1.3,
+  "new_AC_case_hours": 9658,
+  "new_LP": 0,
+  "new_probes": 9656,
+  "output_sha256": {
+    "annual_M2.csv": "eefef758241a2e1f05ed1d683b953f67a46aeab409b8110941921cce459159b5"
+  },
+  "pf": 0.98,
+  "pipeline_id": "3168525858",
+  "regression_AC": 2,
+  "reused_archive": 0,
+  "reused_final": 35,
+  "reused_shared": 16589,
+  "rows": 26280,
+  "source_commit": "7bb9b8c3e596f8f596a826fb334a3d211550835b",
+  "source_manifest_sha256": "90ec5ae9e9233c7f139f5b75db1eb2e715b583e727d7c064e0b12687f973362b",
+  "status": "WP2_MITIGATION_ANNUAL_FACTOR_COMPLETE",
+  "strategy": "M2",
+  "unique_points": 9691
+}

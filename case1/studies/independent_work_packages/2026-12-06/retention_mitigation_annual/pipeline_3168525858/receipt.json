@@ -1,0 +1,21 @@
+{
+  "failures": 0,
+  "new_AC_case_hours": 28974,
+  "new_LP": 0,
+  "output_sha256": {
+    "annual_M1.csv": "e3911b86a3419d7992a7338a776286627d8d2ad6869264dbb42033c7d16b16e9",
+    "annual_M2.csv": "eefef758241a2e1f05ed1d683b953f67a46aeab409b8110941921cce459159b5",
+    "annual_M3.csv": "b44dfa5899c8113ba771b8468f2aea7b7f7a8a97585bb1b94d9c77914e934d5a",
+    "failures.csv": "db318b234961cdaedfb24742b24636d78eef1435fadc4c84de44de8f5099922b",
+    "receipt_M1.json": "8a38d7ead080419a60ed156b60b0379fc516670f30e2eb27efa9cc88ff53ab39",
+    "receipt_M2.json": "a2e6cc332fbfa54ef70c5bb5a42f14330922bbede3ac63630a51346c3825ff75",
+    "receipt_M3.json": "402e9dd08001a6b3d81fddc4730416747a3fe9c73ee78f114269c432621c226b",
+    "summary.csv": "5df6eb09d4cfd427d8e1945a27eb8d1ebb9bfebfd2f9af56cb4ce99993fdcb7a"
+  },
+  "pipeline_id": "3168525858",
+  "rows": 78840,
+  "source_commit": "7bb9b8c3e596f8f596a826fb334a3d211550835b",
+  "source_manifest_sha256": "90ec5ae9e9233c7f139f5b75db1eb2e715b583e727d7c064e0b12687f973362b",
+  "status": "WP2_MITIGATION_ANNUAL_COMPLETE",
+  "unique_points": 29073
+}

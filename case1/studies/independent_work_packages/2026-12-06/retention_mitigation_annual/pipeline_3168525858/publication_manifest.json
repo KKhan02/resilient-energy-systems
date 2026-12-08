@@ -1,0 +1,46 @@
+{
+  "execution_commit": "d21939471a63925b3e2444672c401ee0134dc376",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/annual_M1.csv": {
+      "bytes": 5083634,
+      "sha256": "e3911b86a3419d7992a7338a776286627d8d2ad6869264dbb42033c7d16b16e9"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/annual_M2.csv": {
+      "bytes": 5077153,
+      "sha256": "eefef758241a2e1f05ed1d683b953f67a46aeab409b8110941921cce459159b5"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/annual_M3.csv": {
+      "bytes": 5045063,
+      "sha256": "b44dfa5899c8113ba771b8468f2aea7b7f7a8a97585bb1b94d9c77914e934d5a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/failures.csv": {
+      "bytes": 207,
+      "sha256": "db318b234961cdaedfb24742b24636d78eef1435fadc4c84de44de8f5099922b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/receipt.json": {
+      "bytes": 1084,
+      "sha256": "8edccd00f8f3503aa50dea6ca2aa367a7d708856384e1874916d93b17fbabb0b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/receipt_M1.json": {
+      "bytes": 1276,
+      "sha256": "8a38d7ead080419a60ed156b60b0379fc516670f30e2eb27efa9cc88ff53ab39"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/receipt_M2.json": {
+      "bytes": 1276,
+      "sha256": "a2e6cc332fbfa54ef70c5bb5a42f14330922bbede3ac63630a51346c3825ff75"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/receipt_M3.json": {
+      "bytes": 1275,
+      "sha256": "402e9dd08001a6b3d81fddc4730416747a3fe9c73ee78f114269c432621c226b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_mitigation_annual/pipeline_3168525858/summary.csv": {
+      "bytes": 2344,
+      "sha256": "5df6eb09d4cfd427d8e1945a27eb8d1ebb9bfebfd2f9af56cb4ce99993fdcb7a"
+    }
+  },
+  "mode": "wp2-retention-mitigation-annual",
+  "pipeline_id": "3168525858",
+  "producer_AC_case_hours": 28974,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
