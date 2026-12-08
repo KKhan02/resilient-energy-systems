@@ -1,0 +1,27 @@
+{
+  "status": "CR04E1_SAMPLED_SENSITIVITY_COMPLETE",
+  "geometry_cases": 10,
+  "factor_combinations": 9,
+  "policy_factor_cases": 180,
+  "sample_policy_rows": 11520,
+  "reference_reuse": 1280,
+  "matched_policy_reuse": 4848,
+  "new_AC": 5392,
+  "new_LP": 0,
+  "full_year_AC_runs": 0,
+  "source_files": 41,
+  "output_sha256": {
+    "sensitivity_summary.csv": "c03d3a8969002b54304163614a08114878b537f810685aef3310e99f08771212",
+    "A0_106039_mapped_sensitivity.zip": "07735975d992fbb88fc85ee9f855459f610611f4b9623ca59ca6724885bbdde4",
+    "A1_106039_mapped_sensitivity.zip": "df41bbd2ccec888b5513ef430344867c7dca28f7c071e945e9ea0eba6409f917",
+    "A1_113699_mapped_sensitivity.zip": "2bcdda9af5526a4adb7dfa42b90244020ffa5c9cf4f7505abe4f67ca07801847",
+    "A0_94022_mapped_sensitivity.zip": "39fd065eed52458a440c387ee3a24b5863f969589d3a545bc6ebb15f913bd649",
+    "A1_94022_mapped_sensitivity.zip": "0a4994c4c967c6887116b942a9f5396008795ca66a4630728984e629b3dd8ec1",
+    "A0_113699_mapped_sensitivity.zip": "f4723cf1ec3a138e0fa6c625211c8f9e519718e8c434f6ae468f128e237a23da",
+    "A0_85398_mapped_sensitivity.zip": "a754a3e977db7e831746ce10c279440b4a94b380408779ab59d3f905f5c39479",
+    "A1_85398_mapped_sensitivity.zip": "6f8bd9d3dfe3c8aa0f7de1a3dd3f20bd7153a2911fae9a2dd33f321b81fe288e",
+    "SHARED_92395_star_sensitivity.zip": "520d377f28bb7efdf9b4ab4c3b5d76f80866a42e613f4ebd1bd3b7db07bbf526",
+    "SHARED_92395_mst_sensitivity.zip": "707067b64819435cc1872ac462f3022026cfffc336bd8ded752d6c2607c1bf06"
+  },
+  "limitation": "Fixed dispatch stress test only; no reoptimization, no night Q. Balanced model and assumed service lengths; 92395 geometries proposed. Stress factors are assumptions, not statistical probabilities. Sampled passes cannot establish full-year stress feasibility. Headroom screen .951\u20131.049 pu and 99% loading is a research diagnostic, not regulatory requirement."
+}

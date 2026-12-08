@@ -1,0 +1,59 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "471fc312116b3770142b19a8c2f2d257f9148a7b",
+  "files": {
+    "course_project/results/cr04e1_pipeline_3168376406/A0_106039_mapped_sensitivity.zip": {
+      "bytes": 97780,
+      "sha256": "07735975d992fbb88fc85ee9f855459f610611f4b9623ca59ca6724885bbdde4"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A0_113699_mapped_sensitivity.zip": {
+      "bytes": 96524,
+      "sha256": "f4723cf1ec3a138e0fa6c625211c8f9e519718e8c434f6ae468f128e237a23da"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A0_85398_mapped_sensitivity.zip": {
+      "bytes": 101053,
+      "sha256": "a754a3e977db7e831746ce10c279440b4a94b380408779ab59d3f905f5c39479"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A0_94022_mapped_sensitivity.zip": {
+      "bytes": 101141,
+      "sha256": "39fd065eed52458a440c387ee3a24b5863f969589d3a545bc6ebb15f913bd649"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A1_106039_mapped_sensitivity.zip": {
+      "bytes": 100005,
+      "sha256": "df41bbd2ccec888b5513ef430344867c7dca28f7c071e945e9ea0eba6409f917"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A1_113699_mapped_sensitivity.zip": {
+      "bytes": 102020,
+      "sha256": "2bcdda9af5526a4adb7dfa42b90244020ffa5c9cf4f7505abe4f67ca07801847"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A1_85398_mapped_sensitivity.zip": {
+      "bytes": 100522,
+      "sha256": "6f8bd9d3dfe3c8aa0f7de1a3dd3f20bd7153a2911fae9a2dd33f321b81fe288e"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/A1_94022_mapped_sensitivity.zip": {
+      "bytes": 97385,
+      "sha256": "0a4994c4c967c6887116b942a9f5396008795ca66a4630728984e629b3dd8ec1"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/SHARED_92395_mst_sensitivity.zip": {
+      "bytes": 101466,
+      "sha256": "707067b64819435cc1872ac462f3022026cfffc336bd8ded752d6c2607c1bf06"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/SHARED_92395_star_sensitivity.zip": {
+      "bytes": 100904,
+      "sha256": "520d377f28bb7efdf9b4ab4c3b5d76f80866a42e613f4ebd1bd3b7db07bbf526"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/receipt.json": {
+      "bytes": 1919,
+      "sha256": "375bed1dbe2a4017d75c12523819c8619056a97fcc12dcdcf3ac5a6b1da768d5"
+    },
+    "course_project/results/cr04e1_pipeline_3168376406/sensitivity_summary.csv": {
+      "bytes": 25341,
+      "sha256": "c03d3a8969002b54304163614a08114878b537f810685aef3310e99f08771212"
+    }
+  },
+  "new_AC": 5392,
+  "new_LP": 0,
+  "pipeline_id": "3168376406",
+  "schema": "course_cr04e1_publication_v1",
+  "source_portfolio_audit_pipeline": "3168216553"
+}
