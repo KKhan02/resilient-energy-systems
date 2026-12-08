@@ -1,0 +1,4 @@
+factor,battery,reserve_pct,rows,mandatory_hours,mandatory_pv_zero,direct_only_fail,direct_only_min_v,minimum_mandatory_nominal_margin,below_0951,reachable_0951,without_archived_0951,mandatory_reachable_0951,below_097,reachable_097,without_archived_097,mandatory_reachable_097
+M1,B6,40,8760,72,72,72,0.9349624944718478,8.72185e-7,78,72,6,72,1020,79,941,0
+M2,B6,40,8760,73,73,73,0.9340343238380038,8.11725e-7,79,72,7,72,1017,77,940,0
+M3,B6,40,8760,52,52,52,0.9352496902487027,2.24722e-7,55,52,3,52,834,72,762,0
