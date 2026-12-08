@@ -1,0 +1,26 @@
+{
+  "checks": 86,
+  "execution_commit": "1cba9af17d85b36e3cbaaa9c5ebb2de21b0ae13e",
+  "hourly_records": 632,
+  "limitation": "Synthetic hourly energy/controller fixtures only. No causal annual performance, AC, field hardware or dynamic GFM claim.",
+  "max_balance_residual": 8.881784197001252e-16,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "fixture_checks.csv": "f20bc838f48e6bae42ab05876feea477dc84376104bddd497ea00b281d813c80",
+    "fixture_hourly.csv": "31572792bc85d4bb7bded36d3340cb53137e9dc3516fe015d3e19bdaa2cd5394"
+  },
+  "pipeline_id": "3171628219",
+  "production_annual_runs": 0,
+  "production_outage_runs": 0,
+  "source_pins": {
+    "config/course.json": "61fa5f9de16e99318faf9cfe92d7192d13e115c5891c780036fca2496d7b8005",
+    "data/CR01B_HARDWARE_CANDIDATES.json": "9ef0dbd8240447532b2473ad76b305d4dc2d384ebccca6f5c95d9ee58efa4930",
+    "results/cr04e3c_pipeline_3169935208/receipt.json": "adc3753ef4f3b8489a7fa08193e928e2a27b5a7aa93027256f63d2698438fe55",
+    "source_snapshot/v1/case1/studies/architecture_comparison/ARCH04A_CONDITIONAL_ADEQUACY_METHOD_2026-12-04.md": "846c018d2cbd881c61500663efb66124341be1ac9a48e78192f7d7154e3506d8",
+    "source_snapshot/v1/case1/studies/architecture_comparison/ARCH04B_CAUSAL_RESERVE_METHOD_2026-12-04.md": "0c280226cf42b2cec9d5e74e4cc9fc9952edccbff1b00b187a8f0b51dc432845",
+    "source_snapshot/v1/case1/studies/pypsa_joint_optimization_v1/model.py": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab",
+    "workflows/course_dispatch.py": "c90352e9cc3f199cd7716ae19a0068da7db8916f87c937454da23c34dab89907"
+  },
+  "status": "CR05A_CAUSAL_FIXTURE_PASS"
+}

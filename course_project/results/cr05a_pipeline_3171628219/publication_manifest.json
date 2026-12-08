@@ -1,0 +1,19 @@
+{
+  "execution_commit": "1cba9af17d85b36e3cbaaa9c5ebb2de21b0ae13e",
+  "files": {
+    "course_project/results/cr05a_pipeline_3171628219/fixture_checks.csv": {
+      "bytes": 2452,
+      "sha256": "f20bc838f48e6bae42ab05876feea477dc84376104bddd497ea00b281d813c80"
+    },
+    "course_project/results/cr05a_pipeline_3171628219/fixture_hourly.csv": {
+      "bytes": 118547,
+      "sha256": "31572792bc85d4bb7bded36d3340cb53137e9dc3516fe015d3e19bdaa2cd5394"
+    },
+    "course_project/results/cr05a_pipeline_3171628219/receipt.json": {
+      "bytes": 1635,
+      "sha256": "5d6e93d68d031e9f794ca03c32d86be2798023b594e74d3a388cb52bb87c6ff8"
+    }
+  },
+  "pipeline_id": "3171628219",
+  "schema": "cr05a_publication_v1"
+}
