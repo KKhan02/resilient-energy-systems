@@ -9,7 +9,7 @@ import pandas as pd
 import xarray as xr
 def req(ok,msg):
     if not ok: raise RuntimeError(msg)
-def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export):
+def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export,*,night_bounds=None):
     model_path=Path(snapshot)/"case1/studies/pypsa_joint_optimization_v1"
     sys.path.insert(0,str(model_path))
     import model
@@ -56,6 +56,15 @@ def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export)
     if export:
         exported=-lp.variables["Generator-p"].sel(name="GRID_EXPORT")
         lp.add_constraints(exported<=arr(np.maximum(np.minimum(available*model.ETA_INV,operating_kva)-demand_np,0)),name="course_export_only_PV_surplus")
+    if night_bounds is not None:
+        req(isinstance(night_bounds,pd.DataFrame) and night_bounds.index.equals(demand.index),"Bound chronology")
+        lo=night_bounds["p_min_kw"].to_numpy(float);hi=night_bounds["p_max_kw"].to_numpy(float)
+        req(np.isfinite(lo).all() and np.isfinite(hi).all() and (lo>=0).all() and (lo<=hi).all() and (hi<=operating_kva+1e-9).all(),"Bound range")
+        active=(lo>1e-10)|(hi<operating_kva-1e-10)
+        req((available[active]<=1e-9).all(),"Night bounds applied to PV hours")
+        inverter=lp.variables["Link-p"].sel(name="PV_INVERTER")*model.ETA_INV
+        lp.add_constraints(inverter>=arr(lo),name="course_electrical_lower_p")
+        lp.add_constraints(inverter<=arr(hi),name="course_electrical_upper_p")
     lp.add_objective(imported.sum(),overwrite=True)
     s,c=n.optimize.solve_model(solver_name=settings.solver_name)
     if c=="infeasible":
@@ -83,6 +92,8 @@ def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export)
     req(dc.abs().max()<=tol,"DC balance")
     req((t.inverter_ac_kw<=operating_kva+tol).all(),"Operating output cap")
     req((t.grid_export_kw.abs()<=tol).all() if not export else True,"Zero export")
+    if night_bounds is not None:
+        req((t.inverter_ac_kw.to_numpy()>=lo-tol).all() and (t.inverter_ac_kw.to_numpy()<=hi+tol).all(),"Electrical interval compliance")
     d=float(t.demand_kw.sum());i=float(t.grid_import_kw.sum())
     r={"status":"OPTIMAL_ENERGY_SCREEN_NOT_AC_VALIDATED","solver_calls":2,"demand_kwh":d,
        "imports_kwh":i,"exports_kwh":float(t.grid_export_kw.sum()),

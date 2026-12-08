@@ -29,21 +29,21 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr04b2_replay:
+course_cr04c1_correction:
   extends: .course_cr00
   stage: qualify
   timeout: 3h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/annual_ac_cr04b1.py course_project/workflows/probe_cr04b1.py course_project/workflows/verify_cr04b2_replay.py course_project/workflows/publish_cr04b2.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04b2.py --preflight
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 publication path gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/annual_ac_cr04b1.py --remaining
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 replay or comparison failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04b2.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04B2 replay publication failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/course_dispatch.py course_project/workflows/correct_cr04c1.py course_project/workflows/publish_cr04c1.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c1.py --preflight
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 publication path gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/correct_cr04c1.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 calculation failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c1.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 publication failed' }
   artifacts:
     when: always
     paths:

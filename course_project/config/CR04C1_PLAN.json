@@ -1,0 +1,19 @@
+{
+  "stage": "CR04C1",
+  "cases": [
+    "A0_106039_B1",
+    "A1_106039_B1",
+    "A1_113699_B1",
+    "A0_94022_B2",
+    "A1_94022_B3"
+  ],
+  "source_receipts": {
+    "cr03a": "bc3910fbcdb68f826d4594df83488cd778bd49134c1c7716ee1ef619068de3c5",
+    "cr03b": "40f1a70923f0ba40c9ab6423414ef3a43425fb84de3716a66e444f66e4fedb5a",
+    "cr04b1": "2108b40815d2892e7356320b67a5c7adc4c11b0540f01eaa6a060727d310ba6c",
+    "cr04b2": "a720140def6c2f1281612fa64fcb70499d9bd52a9b9c3b2003ae7ac9bf345e82"
+  },
+  "minimum_margin_kw": 0.01,
+  "method": "Same fixed hardware and chronological LP, add only verified 135 nighttime sampled inverter P intervals. Lower edge plus at most 0.01kW margin within interval. No loss feedback objective yet. Full-year AC replay both policies for every feasible schedule. Reuse authenticated original AC points only at matching timestamp, per-house demand, Q0 and P within 1e-10 kW; reuse matching policy points. Preserve new violations and infeasible LPs. No night Q.",
+  "limits": "Offline perfect-foresight electrical-support dispatch, not causal resilience dispatch. Sampled bands not certificates; no final equipment selection; no forced grid charge or ENS. Additional constraints may require later iterative correction. No final AC claim before output verification."
+}
