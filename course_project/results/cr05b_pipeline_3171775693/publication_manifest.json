@@ -1,0 +1,55 @@
+{
+  "execution_commit": "209b03ebed5a6057e7c9a967be28d37d708b5f9c",
+  "files": {
+    "course_project/results/cr05b_pipeline_3171775693/A0_106039.zip": {
+      "bytes": 4153626,
+      "sha256": "c9aed25b9787757b04db4539ce1fd960c4c72255c2aca1e428d6bccb5a9e83b9"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A0_113699.zip": {
+      "bytes": 4293098,
+      "sha256": "f236bbd72cc0189e5a0a000bd1c3db45af9a001d770402d5321bfcbc70b55c2a"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A0_85398.zip": {
+      "bytes": 4508998,
+      "sha256": "e0e980f2dd6819642c776c5e6407cd2fe47965a4f1075f06f0b9f30920d8f7c0"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A0_94022.zip": {
+      "bytes": 4188527,
+      "sha256": "1025b27410261b9e80d550de6d5c5ba30d90de1453915a78af8c3babbd75ee14"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A1_106039.zip": {
+      "bytes": 4165153,
+      "sha256": "5736517a5a4a902c4fa96c97fe175f58d4f46d62f3e46a82f861de9abfb695ce"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A1_113699.zip": {
+      "bytes": 4190849,
+      "sha256": "48b06cbf3d7df9e4f51bc89c3fafd9af0250077755fc7aff049b397be03dba20"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A1_85398.zip": {
+      "bytes": 4406593,
+      "sha256": "5006706b4caa2dc2f26b53851563de5c54db9dcd566c3243eb034119662fc695"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/A1_94022.zip": {
+      "bytes": 4253594,
+      "sha256": "80893b10a9b80e1b5bd4184829f79c9e5f3e65ef4dd87765a2baad81e6abf6ff"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/SHARED_92395.zip": {
+      "bytes": 4508781,
+      "sha256": "24c2ecb8f9036045858bbb7ce169b905aaa6b0f756e41a4a315752bad4f1e5c6"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/annual_summary.csv": {
+      "bytes": 25095,
+      "sha256": "5d56951e36b53e3daaf70106557ab6b0a39e372dc69650a4201b60b83af67a4f"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/portfolio_summary.csv": {
+      "bytes": 2689,
+      "sha256": "a1d43530f04c020d9cd924703d46a47af37237ef251c47fcd30243e77c4097e3"
+    },
+    "course_project/results/cr05b_pipeline_3171775693/receipt.json": {
+      "bytes": 3296,
+      "sha256": "2820952061d6cbb11d136619ac363b69a596f74b55e7726aa4c06af8609cfc0e"
+    }
+  },
+  "pipeline_id": "3171775693",
+  "schema": "cr05b_publication_v1"
+}
