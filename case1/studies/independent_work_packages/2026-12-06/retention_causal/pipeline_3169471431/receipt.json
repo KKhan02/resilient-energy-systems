@@ -1,0 +1,43 @@
+{
+  "annual_overlay_rows": 78840,
+  "changed_rows": 2507,
+  "counts": {
+    "M1": {
+      "changed": 836,
+      "new_AC": 324,
+      "regression_AC": 2,
+      "reused_annual": 122,
+      "reused_shared": 390
+    },
+    "M2": {
+      "changed": 836,
+      "new_AC": 324,
+      "regression_AC": 2,
+      "reused_annual": 122,
+      "reused_shared": 390
+    },
+    "M3": {
+      "changed": 835,
+      "new_AC": 323,
+      "regression_AC": 2,
+      "reused_annual": 124,
+      "reused_shared": 388
+    }
+  },
+  "energy_rows": 26280,
+  "new_AC_case_hours": 977,
+  "new_LP": 0,
+  "output_sha256": {
+    "B5_R70_hourly.csv": "e1960bf67fc48153c4ad5ee341d005c8aaf4b9cd9b29fe9f5d801155d4b8c27a",
+    "B6_R70_hourly.csv": "e903e449d2330dee08b4e6210b87647a84d6fdb8376003f3c85bf45426b6979b",
+    "B7_R70_hourly.csv": "1e05bbc69387faa9725916dc857d1be6303b9e16c66c95121b3ee647e99cd7fc",
+    "delta_ac.csv": "3c98d78d347777f187db96c14df2c7dd215804d6f0d30e5528c9508e72440974",
+    "energy_summary.csv": "07926a95506026abc2390e5bf06ccc7d4ba27cd944ee0340617d05d0a78abf4b",
+    "summary.csv": "541a5ee5a3526b5aefa75ee39d6245f2c8a9ea109f100dac29e5c9136555c190"
+  },
+  "pipeline_id": "3169471431",
+  "policy": "CURRENT_HOUR_PV_FIRST_R20_CYCLIC",
+  "source_commit": "63eef120a9e8a641ec0aa38798cf1cce9849fdad",
+  "source_manifest_sha256": "6f945e147b9b984f1c7ef1b69b48fafe8708421001e5e70e2374d717e26c4fa3",
+  "status": "WP2_CAUSAL_COMPLETE"
+}

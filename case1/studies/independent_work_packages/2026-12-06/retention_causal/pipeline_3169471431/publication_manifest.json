@@ -1,0 +1,38 @@
+{
+  "execution_commit": "0ce15dadd21d3ac1596472707adff314ffe46ea0",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/B5_R70_hourly.csv": {
+      "bytes": 1313854,
+      "sha256": "e1960bf67fc48153c4ad5ee341d005c8aaf4b9cd9b29fe9f5d801155d4b8c27a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/B6_R70_hourly.csv": {
+      "bytes": 1331362,
+      "sha256": "e903e449d2330dee08b4e6210b87647a84d6fdb8376003f3c85bf45426b6979b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/B7_R70_hourly.csv": {
+      "bytes": 1342126,
+      "sha256": "1e05bbc69387faa9725916dc857d1be6303b9e16c66c95121b3ee647e99cd7fc"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/delta_ac.csv": {
+      "bytes": 522992,
+      "sha256": "3c98d78d347777f187db96c14df2c7dd215804d6f0d30e5528c9508e72440974"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/energy_summary.csv": {
+      "bytes": 1360,
+      "sha256": "07926a95506026abc2390e5bf06ccc7d4ba27cd944ee0340617d05d0a78abf4b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/receipt.json": {
+      "bytes": 1419,
+      "sha256": "ee77c3c00f6fbc67ecad9bb1b42ff1ed1d8d44ba0151ac19984333133fd98274"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/retention_causal/pipeline_3169471431/summary.csv": {
+      "bytes": 1825,
+      "sha256": "541a5ee5a3526b5aefa75ee39d6245f2c8a9ea109f100dac29e5c9136555c190"
+    }
+  },
+  "mode": "wp2-retention-causal",
+  "pipeline_id": "3169471431",
+  "producer_AC_case_hours": 977,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
