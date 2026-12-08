@@ -1,4 +1,4 @@
-# WP2 R70 annual fixed mitigation; fixed hardware and bounded target AC.
+# WP2 R70 causal PV-first delta; fixed hardware and bounded target AC.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '7f41eb786be5af072f94811360e4dc0a7bc0c980'
+      $source = 'ff44313ab1adb5d2a24c7df9ea69aba1e74f49d8'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp2_retention_mitigation_annual_M1:
+wp2_retention_causal:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -81,128 +81,23 @@ wp2_retention_mitigation_annual_M1:
       if ($LASTEXITCODE -ne 0) { throw 'Fixed mitigation publication fetch failed' }
       git fetch --no-tags --depth=1 origin 7bb9b8c3e596f8f596a826fb334a3d211550835b
       if ($LASTEXITCODE -ne 0) { throw 'Night mitigation publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py produce M1
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation source or sampling gate failure' }
+      git fetch --no-tags --depth=1 origin 63eef120a9e8a641ec0aa38798cf1cce9849fdad
+      if ($LASTEXITCODE -ne 0) { throw 'Annual mitigation publication fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta syntax failure' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py produce
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta source or sampling gate failure' }
   artifacts:
     when: always
-    paths: [remote-research/wp2-retention-mitigation-annual/]
+    paths: [remote-research/wp2-retention-causal/]
     expire_in: 90 days
 
 
-wp2_retention_mitigation_annual_M2:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
-      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
-      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
-      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
-      if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
-      if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
-      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
-      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7f8d41b1b5e3941f894e7a4fc8dfe588a9f90fa5
-      if ($LASTEXITCODE -ne 0) { throw 'Annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 8d4f49fdef9aa55a3d7ab63932a7c11a6db849e2
-      if ($LASTEXITCODE -ne 0) { throw 'Final reference publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 1ba4ef1a8a2be6239e03c1319887bab9d35ab82f
-      if ($LASTEXITCODE -ne 0) { throw 'Severe annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 8251a77a11963c2dc1bdc5f2cc875c72b6e83ef2
-      if ($LASTEXITCODE -ne 0) { throw 'Severe region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin b7a03008b385adca741319f97a7842d34f8bb8f8
-      if ($LASTEXITCODE -ne 0) { throw 'Severe chronology publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 17c7bd4a174329b3a5a65bdcc5e622d66785adaf
-      if ($LASTEXITCODE -ne 0) { throw 'Annual cross replay publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7629ebfd5e9be995bd6c37aedbda89a3db982cc5
-      if ($LASTEXITCODE -ne 0) { throw 'Factorial publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 019d3dcb89006390f384be80c329800631f90838
-      if ($LASTEXITCODE -ne 0) { throw 'Joint target publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 15b1c3a68f815388ab99c6dc649404a2b4de8fb2
-      if ($LASTEXITCODE -ne 0) { throw 'Joint annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin bc76127319c609eebf22bd37ed47d2fce56c4148
-      if ($LASTEXITCODE -ne 0) { throw 'Local transfer publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 230c9d4be2d241d0177b39c484843448594c447c
-      if ($LASTEXITCODE -ne 0) { throw 'Fixed mitigation publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7bb9b8c3e596f8f596a826fb334a3d211550835b
-      if ($LASTEXITCODE -ne 0) { throw 'Night mitigation publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py produce M2
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation source or sampling gate failure' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp2-retention-mitigation-annual/]
-    expire_in: 90 days
-
-
-wp2_retention_mitigation_annual_M3:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference source fetch failed' }
-      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
-      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 6e998062372802b79bcddf275a4037c0c721593b
-      if ($LASTEXITCODE -ne 0) { throw 'Paired AC publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 247e01d19c55bede3557a644a5316b7c1a28b0b8
-      if ($LASTEXITCODE -ne 0) { throw 'P-region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin fae1c2a2d2b6ce8204ea95b4b5f84bfe92838f02
-      if ($LASTEXITCODE -ne 0) { throw 'Night-region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin fc1fec7fe245106d3890d8e04996139e96b7f1bc
-      if ($LASTEXITCODE -ne 0) { throw 'Constrained publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 457e653bce186610bae854aca883dbf152ea01cc
-      if ($LASTEXITCODE -ne 0) { throw 'Donor publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7f8d41b1b5e3941f894e7a4fc8dfe588a9f90fa5
-      if ($LASTEXITCODE -ne 0) { throw 'Annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 8d4f49fdef9aa55a3d7ab63932a7c11a6db849e2
-      if ($LASTEXITCODE -ne 0) { throw 'Final reference publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 1ba4ef1a8a2be6239e03c1319887bab9d35ab82f
-      if ($LASTEXITCODE -ne 0) { throw 'Severe annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 8251a77a11963c2dc1bdc5f2cc875c72b6e83ef2
-      if ($LASTEXITCODE -ne 0) { throw 'Severe region publication fetch failed' }
-      git fetch --no-tags --depth=1 origin b7a03008b385adca741319f97a7842d34f8bb8f8
-      if ($LASTEXITCODE -ne 0) { throw 'Severe chronology publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 17c7bd4a174329b3a5a65bdcc5e622d66785adaf
-      if ($LASTEXITCODE -ne 0) { throw 'Annual cross replay publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7629ebfd5e9be995bd6c37aedbda89a3db982cc5
-      if ($LASTEXITCODE -ne 0) { throw 'Factorial publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 019d3dcb89006390f384be80c329800631f90838
-      if ($LASTEXITCODE -ne 0) { throw 'Joint target publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 15b1c3a68f815388ab99c6dc649404a2b4de8fb2
-      if ($LASTEXITCODE -ne 0) { throw 'Joint annual publication fetch failed' }
-      git fetch --no-tags --depth=1 origin bc76127319c609eebf22bd37ed47d2fce56c4148
-      if ($LASTEXITCODE -ne 0) { throw 'Local transfer publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 230c9d4be2d241d0177b39c484843448594c447c
-      if ($LASTEXITCODE -ne 0) { throw 'Fixed mitigation publication fetch failed' }
-      git fetch --no-tags --depth=1 origin 7bb9b8c3e596f8f596a826fb334a3d211550835b
-      if ($LASTEXITCODE -ne 0) { throw 'Night mitigation publication fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation syntax failure' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py produce M3
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation source or sampling gate failure' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp2-retention-mitigation-annual/]
-    expire_in: 90 days
-
-wp2_retention_mitigation_annual_publish:
+wp2_retention_causal_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp2_retention_mitigation_annual_M1, wp2_retention_mitigation_annual_M2, wp2_retention_mitigation_annual_M3]
+  dependencies: [wp2_retention_causal]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_mitigation_annual.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP2 annual fixed mitigation signed publication failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp2_retention_causal.py publish
+      if ($LASTEXITCODE -ne 0) { throw 'WP2 causal PV-first delta signed publication failed' }
