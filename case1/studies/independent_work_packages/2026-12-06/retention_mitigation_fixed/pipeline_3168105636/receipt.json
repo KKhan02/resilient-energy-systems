@@ -1,0 +1,21 @@
+{
+  "annual_claim": false,
+  "events": 6,
+  "factor_groups": 27,
+  "factorial_commit": "7629ebfd5e9be995bd6c37aedbda89a3db982cc5",
+  "new_AC_case_hours": 44,
+  "new_LP": 0,
+  "new_probes": 35,
+  "output_sha256": {
+    "sample.csv": "88362f5c328ca10f5c413cc417d9ba2ab6e9bd5c5701a8f365a50a3dd249a4a8",
+    "summary.csv": "280d756fae9d35b37053f61c9966cd41a57fc7f456fd3cb2a6900b5042494471"
+  },
+  "pipeline_id": "3168105636",
+  "regression_AC": 9,
+  "reused_archive": 55,
+  "reused_shared": 72,
+  "rows": 162,
+  "source_commit": "bc76127319c609eebf22bd37ed47d2fce56c4148",
+  "source_manifest_sha256": "acbf1aa266616b6b03f4b3002932979d207053e12141eec67ba80224cdda3639",
+  "status": "WP2_MITIGATION_FIXED_COMPLETE"
+}
