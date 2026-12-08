@@ -1,0 +1,22 @@
+{
+  "status": "CR04C1_CORRECTIVE_INVESTIGATION_COMPLETE",
+  "cases": 5,
+  "optimal_LP_cases": 4,
+  "infeasible_LP_cases": 1,
+  "target_hours": 135,
+  "annual_policy_rows": 70080,
+  "new_AC": 149,
+  "prior_AC_reuse": 69782,
+  "matched_policy_reuse": 149,
+  "new_LP": 9,
+  "source_files": 41,
+  "output_sha256": {
+    "correction_summary.csv": "b61fd2eef4c7910566ded2bae89a99145197b80a23097decfdbea27ef8340d6c",
+    "A0_106039_B1_mapped.zip": "7ac93c5e381c92a2280558caaf57015ada8a5ffcd7cf333aea96118cdf82513a",
+    "A1_106039_B1_mapped.zip": "500f245736a63bbf10dd6a5c93603f213231ed45786de6038b069ea96986d55d",
+    "A1_113699_B1_mapped.zip": "ee3898f637cfcbbb46badd4cfc68893b4a4c56f7d32345ed141c66dc91b45580",
+    "A0_94022_B2_mapped.zip": "3780cf55acdcc5bce594cb51f6fb521bd2e5483a0b581847cbabf733d2037d55",
+    "A1_94022_B3_mapped.zip": "c9a49e47ca3d250da4dd8ff07895efbf844e589a4328da861944f04e6a3ecf99"
+  },
+  "limitation": "Offline perfect-foresight electrical-support dispatch, not causal resilience dispatch. Sampled bands not certificates; no final equipment selection; no forced grid charge or ENS. Additional constraints may require later iterative correction. No final AC claim before output verification."
+}
