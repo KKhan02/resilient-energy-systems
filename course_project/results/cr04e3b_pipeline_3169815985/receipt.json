@@ -1,0 +1,19 @@
+{
+  "cohorts": 6,
+  "execution_commit": "9bb0a3321b8602fb51789562c6aabf0990773cc4",
+  "full_year_AC_runs": 0,
+  "limitation": "Fixed hardware necessary screen and LP for five complete-bound cohorts only; A0 94022 partial screen plus seven-hour conditional B3 power diagnosis; no annual AC validation, no MST, no hardware selection.",
+  "new_AC": 80,
+  "new_LP": 8,
+  "output_sha256": {
+    "additional_power_samples.csv": "3f55b8ab2c12a84d073f19386784ea035223afdba3c2efd11d316819e0623379",
+    "candidate_schedules.zip": "e7436beeca5b6e2e74e1c7f3b16b5d0b8a4f4359017515c84294b7aa85c8c1b7",
+    "seven_hour_diagnosis.csv": "dbdcfba8ccc0720a2c4dc33d94577786a86edbd2b664ce54f6eba98ef63fda5d",
+    "summary.csv": "8b795e987c697c5a6f2229f644251bf3bed3a8275aaf0d6e07818dc7bd9962dc"
+  },
+  "pipeline_id": "3169815985",
+  "prior_corridors_audited": 505,
+  "prior_receipt_sha256": "bf8b49267bbf77d03a98d9b4475050423329b9151ed3d880fc27b7c1a30a747d",
+  "prior_samples_audited": 11708,
+  "status": "CR04E3B_CHRONOLOGICAL_DIAGNOSTIC_COMPLETE"
+}
