@@ -29,18 +29,18 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr05a_causal_fixture:
+course_cr05b_causal_annual:
   extends: .course_cr00
   stage: qualify
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/causal_cr05.py course_project/workflows/fixture_cr05a.py course_project/workflows/publish_cr05a.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05A syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/fixture_cr05a.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05A causal fixture failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/annual_cr05b.py course_project/workflows/publish_cr05b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR05B syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/annual_cr05b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR05B annual dispatch failed' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - course_project/results/cr05a_job_${CI_PIPELINE_ID}/
+      - course_project/results/cr05b_job_${CI_PIPELINE_ID}/
