@@ -1,0 +1,31 @@
+{
+  "causal_hours_audited": 473040,
+  "causal_members_audited": 54,
+  "execution_commit": "103057cc62780a05719bb8f48e75950d49ed2fc6",
+  "full_year_AC_runs": 0,
+  "geometry_cases": 10,
+  "limitation": "Matched deterministic AC screening only. No annual causal AC feasibility claim, no new hardware or dispatch changes. Severe original full binary still unavailable; all 505 mapped failed clocks included, MST full failed-clock index not available.",
+  "matched_new_reuse": 4165,
+  "new_AC": 1193,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_mapped.zip": "c61143d65948998a58e33b3a5bc13ef05d074ba72d0ecd53ccd54179fdf29711",
+    "A0_113699_mapped.zip": "38410af63c8b57d3c712fe79b479701056ab7312e2dafa44a4ba892ec7383911",
+    "A0_85398_mapped.zip": "a3ce71cc155fd1784fdfc23e7e56f112a07af6d8e1c0875c16231e1070564f5b",
+    "A0_94022_mapped.zip": "477eecb7ca7692279f15dd35bf44a1231d7aa8c1c1311e0d1224fd06dd8d4169",
+    "A1_106039_mapped.zip": "83310391bcf3e5a33906c588ad35d4befa7d8223d56944f78ce4ca219f96dbd2",
+    "A1_113699_mapped.zip": "b81c330adad31542f0fb40269cc0455350145f81c8a137b70eeb72755d5392a1",
+    "A1_85398_mapped.zip": "571ca1dc5f9e8c1021b4f9e126764956488bd8b163f9433b4d322db1e59e4176",
+    "A1_94022_mapped.zip": "8943622d4414c5cf328e4c1979033b944f21b48af8cb23164fc545f9737d4380",
+    "SHARED_92395_mst.zip": "a4375baacffc211e7f00db7164653bfff675c7b59656ad54e94e4e0978589a3c",
+    "SHARED_92395_star.zip": "a56409d0de89760cc59a9a2fb93fbcf95b779731dc1dad45a26abf2fecad782e",
+    "causal_audit.csv": "6b5ae64275fbfd7b669c0145cf8468b61d881f808c85557f64f5f6672f6847d0",
+    "sample_summary.csv": "d5797d94875e99fb2fc9e4a6dbfb7c73802f1b7b4f1c402c0d2f4468d9a66ef1"
+  },
+  "pipeline_id": "3171856417",
+  "prior_AC_reuse": 8778,
+  "sample_policy_rows": 14136,
+  "source_receipt_sha256": "2820952061d6cbb11d136619ac363b69a596f74b55e7726aa4c06af8609cfc0e",
+  "status": "CR05C1_CAUSAL_AC_SCREEN_COMPLETE",
+  "summary_rows": 120
+}
