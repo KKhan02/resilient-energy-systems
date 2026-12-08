@@ -29,19 +29,19 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr04e3b_chronological_diagnosis:
+course_cr04e3c_delta_replay:
   extends: .course_cr00
   stage: qualify
   timeout: 1h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/diagnose_cr04e3b.py course_project/workflows/publish_cr04e3b.py course_project/workflows/course_dispatch.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04E3B syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/diagnose_cr04e3b.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04E3B chronological diagnostic failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/replay_cr04e3c.py course_project/workflows/publish_cr04e3c.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04E3C syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/replay_cr04e3c.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04E3C delta replay failed' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - course_project/results/cr04e3b_job_${CI_PIPELINE_ID}/
+      - course_project/results/cr04e3c_job_${CI_PIPELINE_ID}/
