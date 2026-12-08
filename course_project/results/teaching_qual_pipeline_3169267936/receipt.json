@@ -1,0 +1,54 @@
+{
+  "annual_production_runs": 0,
+  "code_cells_expected": 32,
+  "code_cells_passed": 0,
+  "count_semantics": "new_AC/new_LP refer exclusively to annual scientific production; introductory local LP and AC witness exercises are included in notebook test scope",
+  "evidence_members": {
+    "qualification.json": {
+      "bytes": 3466,
+      "sha256": "ebb3fed0b76f732f0bf12f5dc0a4e12e1f529a4748b0d08f4294160a2a784f30"
+    }
+  },
+  "evidence_zip_sha256": "e5c27f37dee25aee33805055fdedc7a6117617af8785d002b23519b011d84a9e",
+  "figures": 0,
+  "harness_exit_code": 1,
+  "harness_sha256": "a1e81a92163b83ebd8e93ba8f80cd061370da5b53b4793241261dff3f7e1d2e9",
+  "new_AC": 0,
+  "new_LP": 0,
+  "notebooks_expected": 10,
+  "notebooks_passed": 0,
+  "pipeline_id": "3169267936",
+  "qualification_sha256": "ebb3fed0b76f732f0bf12f5dc0a4e12e1f529a4748b0d08f4294160a2a784f30",
+  "source_commit": "7288d884fb7481e64f5323cb7f0b7932206eb974",
+  "status": "TEACHING_QUALIFICATION_FAILED",
+  "time_fixtures": [
+    {
+      "energy_kwh": 18980.000000001644,
+      "minutes": 60,
+      "samples": 8760,
+      "status": "PASS"
+    },
+    {
+      "energy_kwh": 18979.99999998406,
+      "minutes": 15,
+      "samples": 35040,
+      "status": "PASS"
+    },
+    {
+      "fixture": "irregular",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "duplicate",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "descending",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "singleton",
+      "status": "EXPECTED_REJECTION"
+    }
+  ]
+}

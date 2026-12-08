@@ -1,0 +1,80 @@
+{
+  "scope": "DEFAULT_PYTHON_CELL_EXECUTION",
+  "python": "3.12.9 | packaged by conda-forge | (main, Mar  4 2025, 22:37:18) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "pypsa": "1.2.4",
+    "pandapower": "3.4.0",
+    "highspy": "1.14.0",
+    "matplotlib": "3.10.7",
+    "IPython": null,
+    "networkx": "3.6.1",
+    "xarray": "2026.9.0"
+  },
+  "reference_versions": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "pypsa": "1.2.4",
+    "pandapower": "3.4.0",
+    "highspy": "1.14.0"
+  },
+  "notebooks": {
+    "00_Environment_and_Orientation.ipynb": 3,
+    "01_Inputs_and_Assignments.ipynb": 3,
+    "02_PyPSA_Grid_and_PV.ipynb": 4,
+    "03_Battery_and_Dispatch.ipynb": 4,
+    "04_Fixed_PV_Battery_Sizing.ipynb": 3,
+    "05_Pandapower_Fundamentals.ipynb": 3,
+    "06_EPM_Territories_and_Topology.ipynb": 3,
+    "07_Integrated_AC_Validation.ipynb": 3,
+    "08_Corrective_Chronological_Dispatch.ipynb": 3,
+    "09_Sensitivity_and_Portfolio.ipynb": 3
+  },
+  "notebook_sha256": {
+    "00_Environment_and_Orientation.ipynb": "077f9d822a3947426cd2f244da44d2820c4f7c1049820d646655e0ad0f986390",
+    "01_Inputs_and_Assignments.ipynb": "ff3b67d7e0cf4100f1be147e21653a0f613785e5f8b3883f6fb6ad8df5058935",
+    "02_PyPSA_Grid_and_PV.ipynb": "c2ee412c290d900d800fbe01aa5e9452f387bca8c8b29858390ad69b4b1b2ac8",
+    "03_Battery_and_Dispatch.ipynb": "09745dd097b075365fee7754e93aecf36f721842e6e9fd59db4593ee927b2835",
+    "04_Fixed_PV_Battery_Sizing.ipynb": "ff3fc1561379784df6504e50158a61f81baa5a5c27d745829490ad15f02ea512",
+    "05_Pandapower_Fundamentals.ipynb": "356617f55280378b835912f1726ca173b32f32631c915a4b45bd349fa13d8dc8",
+    "06_EPM_Territories_and_Topology.ipynb": "d29a8db57266b2e2fe80ae5c0aee0cb1bc6b6dc2bff33bd972d2c98d554c89c1",
+    "07_Integrated_AC_Validation.ipynb": "f2596283c1f39c83ea57d191003ac822be9f6ad9bfdc69f5a4348c946276c97a",
+    "08_Corrective_Chronological_Dispatch.ipynb": "fb48c14b53953f1b3212a559443a054f84640b5f2742e70e24db04cce7c65ff8",
+    "09_Sensitivity_and_Portfolio.ipynb": "f3ca5af35d6480f07a4597c6bc8b39bd27465494f0e3d37bc250d12491f36b2e"
+  },
+  "source_helper_sha256": "b573a8002b2c2a70c36910805b84725452352c4c0b788f1533645220442a4c7f",
+  "runs": [],
+  "time_fixtures": [
+    {
+      "minutes": 60,
+      "samples": 8760,
+      "energy_kwh": 18980.000000001644,
+      "status": "PASS"
+    },
+    {
+      "minutes": 15,
+      "samples": 35040,
+      "energy_kwh": 18979.99999998406,
+      "status": "PASS"
+    },
+    {
+      "fixture": "irregular",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "duplicate",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "descending",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "singleton",
+      "status": "EXPECTED_REJECTION"
+    }
+  ],
+  "status": "FAIL",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\ResearchRunner\\GitLab-Runner\\builds\\miZz7XEkq\\0\\KKhan02\\resilient-energy-systems\\case1\\teaching\\qualify_notebooks.py\", line 181, in main\n    check(not missing,\"Missing required packages: \"+\", \".join(missing))\n  File \"C:\\Users\\ResearchRunner\\GitLab-Runner\\builds\\miZz7XEkq\\0\\KKhan02\\resilient-energy-systems\\case1\\teaching\\qualify_notebooks.py\", line 38, in check\n    raise RuntimeError(message)\nRuntimeError: Missing required packages: IPython\n"
+}
