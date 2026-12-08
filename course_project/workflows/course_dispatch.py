@@ -9,7 +9,7 @@ import pandas as pd
 import xarray as xr
 def req(ok,msg):
     if not ok: raise RuntimeError(msg)
-def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export,*,night_bounds=None):
+def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export,*,night_bounds=None,load_pf=.98):
     model_path=Path(snapshot)/"case1/studies/pypsa_joint_optimization_v1"
     sys.path.insert(0,str(model_path))
     import model
@@ -20,10 +20,11 @@ def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export,
     req(demand.index.equals(pv.index) and isinstance(demand.index,pd.DatetimeIndex),"Clock")
     req(len(demand)>=2 and (np.diff(demand.index.as_unit("ns").asi8)==3600_000_000_000).all(),"Consecutive hourly clock")
     req(np.isfinite(demand).all() and np.isfinite(pv).all() and (demand>=0).all() and pv.between(0,1.00001).all(),"Input values")
+    req(load_pf in (.98,.95),"Qualified course PF scope")
     power=min(modules*2.24,port_kw)
     # reference_credit only enables the legacy export component. Explicitly remove its price
     # before model construction, then replace objective with physical lexicographic priorities.
-    settings=model.Settings(transformer_kva=operating_kva,loading_pu=1.,load_pf=.98,
+    settings=model.Settings(transformer_kva=operating_kva,loading_pu=1.,load_pf=load_pf,
         max_panels=panels,fixed_panels=panels,max_battery_modules=modules,
         fixed_battery_modules=modules,max_battery_power_kw=max(power,.001),
         max_inverter_kva=operating_kva,export_policy="reference_credit" if export else "zero",
@@ -77,6 +78,8 @@ def solve_course(snapshot,demand,pv,panels,modules,operating_kva,port_kw,export,
     req(s=="ok" and c=="optimal","Phase 2 "+str((s,c)))
     t=model.extract(n,settings,demand)
     tol=1e-5
+    req(np.allclose(t.pcc_q_kvar_proxy,demand.to_numpy(float)*np.sqrt(1/load_pf**2-1),rtol=0,atol=tol),"Scalar PF identity")
+    req(t.pcc_kva_proxy.max()<=operating_kva+1e-3,"Scalar apparent-power envelope")
     req(t.unserved_kw.abs().max()<=tol,"ENS")
     req(t.grid_import_kw.sum()<=best+tol,"Import priority")
     req((t.grid_import_kw*t.grid_export_kw).abs().max()<=tol,"Simultaneous import/export")
