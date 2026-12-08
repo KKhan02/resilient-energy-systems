@@ -1,0 +1,96 @@
+{
+  "stage": "CR04D",
+  "cases": [
+    {
+      "cohort": "A0_106039",
+      "geometry": "mapped",
+      "source_case": "A0_106039_B1",
+      "modules": 3,
+      "stage": "cr04c2",
+      "archive": "A0_106039_capacity_recovery.zip"
+    },
+    {
+      "cohort": "A1_106039",
+      "geometry": "mapped",
+      "source_case": "A1_106039_B1",
+      "modules": 1,
+      "stage": "cr04c1",
+      "archive": "A1_106039_B1_mapped.zip"
+    },
+    {
+      "cohort": "A1_113699",
+      "geometry": "mapped",
+      "source_case": "A1_113699_B1",
+      "modules": 1,
+      "stage": "cr04c1",
+      "archive": "A1_113699_B1_mapped.zip"
+    },
+    {
+      "cohort": "A0_94022",
+      "geometry": "mapped",
+      "source_case": "A0_94022_B2",
+      "modules": 2,
+      "stage": "cr04c1",
+      "archive": "A0_94022_B2_mapped.zip"
+    },
+    {
+      "cohort": "A1_94022",
+      "geometry": "mapped",
+      "source_case": "A1_94022_B3",
+      "modules": 3,
+      "stage": "cr04c1",
+      "archive": "A1_94022_B3_mapped.zip"
+    },
+    {
+      "cohort": "A0_113699",
+      "geometry": "mapped",
+      "source_case": "A0_113699_B2",
+      "modules": 2,
+      "stage": "cr04b2",
+      "archive": "A0_113699_B2_mapped.zip"
+    },
+    {
+      "cohort": "A0_85398",
+      "geometry": "mapped",
+      "source_case": "A0_85398_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "A0_85398_B3_mapped.zip"
+    },
+    {
+      "cohort": "A1_85398",
+      "geometry": "mapped",
+      "source_case": "A1_85398_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "A1_85398_B3_mapped.zip"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "star",
+      "source_case": "SHARED_92395_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "SHARED_92395_B3_star.zip"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "mst",
+      "source_case": "SHARED_92395_B3",
+      "modules": 3,
+      "stage": "cr04b2",
+      "archive": "SHARED_92395_B3_mst.zip"
+    }
+  ],
+  "source_receipts": {
+    "cr03a": "bc3910fbcdb68f826d4594df83488cd778bd49134c1c7716ee1ef619068de3c5",
+    "cr03b": "40f1a70923f0ba40c9ab6423414ef3a43425fb84de3716a66e444f66e4fedb5a",
+    "cr04a": "e31a015a0575ca35f2ec263cfc5e101ade42a7abefe3d622e8d02d6dfd5f457b",
+    "cr04b1": "2108b40815d2892e7356320b67a5c7adc4c11b0540f01eaa6a060727d310ba6c",
+    "cr04b2": "a720140def6c2f1281612fa64fcb70499d9bd52a9b9c3b2003ae7ac9bf345e82",
+    "cr04c1": "e38483b7eb889d5c61e0f9e12496daace8f1212bc7ce88a5fcf9f08b0432783b",
+    "cr04c2": "17a8a8e9b825bee69ed4d788055274ee6c3c8f59a408a09f41cadc7570703b48"
+  },
+  "method": "Authenticate all selected annual PV+BESS energy/AC archives and recompute their annual metrics. Construct requested PV-only injection using same CR03A B0 algebra even for three scalar-infeasible cohorts (no clipping demand or claiming feasibility). Full-year nonlinear AC both policies, exact operating-point reuse from selected and original AC plus CR04A B0 points; all violations retained. Reuse matching policy points. No new LP. Compare losses, PCC imports/exports, voltage, loading, feasible hours and energy self-sufficiency.",
+  "limitations": "PV-only infeasible requested schedules are diagnostic, not feasible supply or ENS estimates. Matched zero export at lossless local AC balance, actual PCC measured. Balanced network proxy, reference PF .98, no night Q. Selected BESS candidates not economic optima; no robustness or causal/islanding claim."
+}
