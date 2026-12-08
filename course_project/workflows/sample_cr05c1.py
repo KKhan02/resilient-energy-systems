@@ -47,7 +47,10 @@ def main():
     checked_folder(delta,"adc3753ef4f3b8489a7fa08193e928e2a27b5a7aa93027256f63d2698438fe55")
     delta_rows=pd.read_csv(delta/"delta_points.csv",parse_dates=["timestamp_lst"])
     indexpath=COURSE/"data/CR04E3A_MAPPED_EVENT_INDEX.json"
-    req(sha(indexpath)=="2104fe1e99ed8e864f0b088b7d30ad6f2e480b1b77fa348f429a7356e7","Mapped events identity")
+    # Exact digest from the successful CR04E3A execution receipt, not a normalized checkout.
+    expected_index_sha = "2104fe1e99ed8e864f0b088b7d30ad6f2cd78b2e480b1b77fa348f429a7356e7"
+    actual_index_sha = sha(indexpath)
+    req(actual_index_sha == expected_index_sha, "Mapped events identity: expected "+expected_index_sha+" actual "+actual_index_sha)
     events=j(indexpath)["cases"];req(sum(len(x["hours"]) for x in events.values())==505,"Mapped events scope")
     vdir=SNAP/"case1/studies/SEEDExchange_StudyA_v6_LocalRunner";sys.path.insert(0,str(vdir))
     import seed_study_a_v6 as v
