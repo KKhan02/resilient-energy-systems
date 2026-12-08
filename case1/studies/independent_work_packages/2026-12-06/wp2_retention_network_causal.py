@@ -1,4 +1,4 @@
-"""WP2.5b pilot: M2 current-hour network-aware reserve, fixed R70 hardware."""
+"""WP2.5b: matched current-hour network-aware reserve across M1/M2/M3."""
 from __future__ import annotations
 import json, os, sys, math
 import numpy as np
@@ -16,8 +16,17 @@ CDIR=BASE+"retention_causal/pipeline_3169471431/"
 CSHA="b763777de486ba796eeed426a11f8a31c92e7beae729fd240d6bdd65f51c21d5"
 NAMES=tuple(g+"_annual.csv" for g in GROUPS)+("oracle.csv","summary.csv","receipt.json")
 CAP=18000
+STRATEGY="M2"
 PF=.98
 LENGTH=1.3
+FACTORS={"M1":(.95,1.,836),"M2":(.98,1.3,836),"M3":(1.,1.6,835)}
+def configure(strategy):
+    global STRATEGY,PF,LENGTH,MODE,ART
+    require(strategy in FACTORS,"Approved factor cell")
+    STRATEGY=strategy
+    PF,LENGTH,_=FACTORS[strategy]
+    MODE="wp2-retention-network-causal" if strategy=="M2" else "wp2-retention-network-causal-"+strategy.lower()
+    ART=ROOT/"remote-research"/MODE
 RESERVE=.40
 def severity(w):
     if w["status"]!="CONVERGED":return math.inf
@@ -65,9 +74,9 @@ def produce():
     m=get_manifest(REF,PARENT,MAN_SHA,"3168525858",9)
     c=get_manifest(CREF,CDIR,CSHA,"3169471431",7)
     lm=get_manifest(L_REF,L_DIR,L_SHA,"3166175018",7)
-    old=frame(REF,PARENT,m,"annual_M2.csv");delta=frame(CREF,CDIR,c,"delta_ac.csv")
-    delta=delta[delta.strategy.eq("M2")]
-    require(len(old)==26280 and len(delta)==836 and not old.duplicated(["group","timestamp_lst"]).any() and not delta.duplicated(["group","timestamp_lst"]).any(),"Signed archive scope")
+    old=frame(REF,PARENT,m,"annual_"+STRATEGY+".csv");delta=frame(CREF,CDIR,c,"delta_ac.csv")
+    delta=delta[delta.strategy.eq(STRATEGY)]
+    require(len(old)==26280 and len(delta)==FACTORS[STRATEGY][2] and not old.duplicated(["group","timestamp_lst"]).any() and not delta.duplicated(["group","timestamp_lst"]).any(),"Signed archive scope")
     archived={}
     for tab in (old,delta):
         for w in tab.to_dict("records"):
@@ -130,7 +139,7 @@ def produce():
         z=pd.DataFrame(elect,index=CLOCK);z.index.name="timestamp_lst"
         ok=z.status.eq("CONVERGED");nom=z.strict_nominal
         loss=float(z.loss_kw.sum()) if ok.all() else None
-        row=dict(group=g,strategy="M2",reserve_fraction=RESERVE,cyclic_iterations=it,initial_above_floor_kwh=initial,final_above_floor_kwh=s,annual_rows=len(z),converged=int(ok.sum()),strict_pass=int(nom.sum()),strict_fail=int((~nom).sum()),below_095=int((z.min_v_pu<.95).sum()),below_097=int((z.min_v_pu<.97).sum()),above_105=int((z.max_v_pu>1.05).sum()),overload_trafo=int((z.max_trafo_pct>100).sum()),overload_line=int((z.max_line_pct>100).sum()),min_v_pu=float(z.min_v_pu.min()),max_trafo_pct=float(z.max_trafo_pct.max()),max_line_pct=float(z.max_line_pct.max()),annual_loss_kwh=loss,loss_adjusted_historical_cost_usd=met["annual_total_usd_historical"]+.29*loss if loss is not None else None,**{k:met[k] for k in ("annual_demand_kwh","annual_import_kwh","self_sufficiency_pct","curtailment_kwh","store_throughput_kwh","annual_total_usd_historical","min_soc_fraction","max_soc_fraction","max_store_residual_kwh","max_ac_energy_residual_kw","max_dc_energy_residual_kw")})
+        row=dict(group=g,strategy=STRATEGY,reserve_fraction=RESERVE,cyclic_iterations=it,initial_above_floor_kwh=initial,final_above_floor_kwh=s,annual_rows=len(z),converged=int(ok.sum()),strict_pass=int(nom.sum()),strict_fail=int((~nom).sum()),below_095=int((z.min_v_pu<.95).sum()),below_097=int((z.min_v_pu<.97).sum()),above_105=int((z.max_v_pu>1.05).sum()),overload_trafo=int((z.max_trafo_pct>100).sum()),overload_line=int((z.max_line_pct>100).sum()),min_v_pu=float(z.min_v_pu.min()),max_trafo_pct=float(z.max_trafo_pct.max()),max_line_pct=float(z.max_line_pct.max()),annual_loss_kwh=loss,loss_adjusted_historical_cost_usd=met["annual_total_usd_historical"]+.29*loss if loss is not None else None,**{k:met[k] for k in ("annual_demand_kwh","annual_import_kwh","self_sufficiency_pct","curtailment_kwh","store_throughput_kwh","annual_total_usd_historical","min_soc_fraction","max_soc_fraction","max_store_residual_kwh","max_ac_energy_residual_kw","max_dc_energy_residual_kw")})
         for reason in ("MANDATORY_SUPPORT","PARTIAL_SUPPORT","SUPPORT_UNAVAILABLE","SUPPORT_NOT_IMPROVED","DISCRETIONARY_REJECTED","ABOVE_RESERVE","DIRECT_OR_RESERVE"):
             row[reason.lower()+"_hours"]=int(z.decision.eq(reason).sum())
         summaries.append(row)
@@ -139,14 +148,14 @@ def produce():
     require(len(summaries)==3 and new<=CAP,"Bounded scope")
     pd.DataFrame(probes).to_csv(ART/"oracle.csv",index=False,lineterminator="\n")
     pd.DataFrame(summaries).to_csv(ART/"summary.csv",index=False,lineterminator="\n")
-    r=dict(status="WP2_NETWORK_CAUSAL_COMPLETE",pipeline_id=pipeline,source_commit=REF,source_manifest_sha256=MAN_SHA,causal_commit=CREF,causal_manifest_sha256=CSHA,policy="CURRENT_HOUR_NETWORK_R40_M2",annual_rows=26280,new_AC_case_hours=new+2,regression_AC=2,unique_requests=len(probes),signed_requests=reused,cache_hits=hits,new_LP=0,output_sha256={n:sha((ART/n).read_bytes()) for n in NAMES if n!="receipt.json"})
+    r=dict(status="WP2_NETWORK_CAUSAL_COMPLETE",pipeline_id=pipeline,source_commit=REF,source_manifest_sha256=MAN_SHA,causal_commit=CREF,causal_manifest_sha256=CSHA,policy="CURRENT_HOUR_NETWORK_R40_"+STRATEGY,annual_rows=26280,new_AC_case_hours=new+2,regression_AC=2,unique_requests=len(probes),signed_requests=reused,cache_hits=hits,new_LP=0,output_sha256={n:sha((ART/n).read_bytes()) for n in NAMES if n!="receipt.json"})
     require(len(probes)==new+reused,"Oracle accounting")
     (ART/"receipt.json").write_bytes(canonical(r));print("WP2_NETWORK_CAUSAL_RECEIPT "+json.dumps(r,sort_keys=True),flush=True)
 def publish():
     pipeline=gate();prefix=destination(MODE,pipeline)
     require(set(p.name for p in ART.iterdir())==set(NAMES),"Exact output set")
     files={n:(ART/n).read_bytes() for n in NAMES};r=json.loads(files["receipt.json"])
-    require(r["status"]=="WP2_NETWORK_CAUSAL_COMPLETE" and r["pipeline_id"]==pipeline and r["source_commit"]==REF and r["causal_commit"]==CREF and r["annual_rows"]==26280 and r["new_AC_case_hours"]<=CAP+2 and r["new_LP"]==0,"Receipt scope")
+    require(r["status"]=="WP2_NETWORK_CAUSAL_COMPLETE" and r["pipeline_id"]==pipeline and r["source_commit"]==REF and r["causal_commit"]==CREF and r["policy"]=="CURRENT_HOUR_NETWORK_R40_"+STRATEGY and r["annual_rows"]==26280 and r["new_AC_case_hours"]<=CAP+2 and r["new_LP"]==0,"Receipt scope")
     require(set(r["output_sha256"])==set(NAMES)-{"receipt.json"},"Coverage")
     for n,d in r["output_sha256"].items():require(sha(files[n])==d,"Output hash")
     for g in GROUPS:
@@ -156,5 +165,6 @@ def publish():
     result[prefix+"publication_manifest.json"]=canonical(dict(schema="registered_signed_publication_v1",mode=MODE,pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],producer_AC_case_hours=r["new_AC_case_hours"],producer_LP_attempts=0,files={n:dict(bytes=len(v),sha256=sha(v)) for n,v in sorted(result.items())}))
     publish_exact(MODE,prefix,result,pipeline)
 if __name__=="__main__":
-    require(len(sys.argv)==2 and sys.argv[1] in ("produce","publish","selftest"),"Command")
+    require(len(sys.argv) in (2,3) and sys.argv[1] in ("produce","publish","selftest"),"Command")
+    configure(sys.argv[2] if len(sys.argv)==3 else "M2")
     {"produce":produce,"publish":publish,"selftest":selftest}[sys.argv[1]]()
