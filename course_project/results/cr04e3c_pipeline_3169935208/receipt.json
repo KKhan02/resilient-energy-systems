@@ -1,0 +1,20 @@
+{
+  "annual_classification_rows": 140160,
+  "execution_commit": "b63062458c0fac708e55ee92e6a1559a03e47ea1",
+  "full_year_AC_runs": 0,
+  "limitation": "Annual classification reconstructed by matched unchanged operating-point reuse, exact source and reference archive identity, all changed/failed/near-limit points evaluated. Severe unchanged classifications derived from independently audited owner archive index; original binary not yet in Git. Not a new complete annual numerical trajectory or field qualification. No A0 or MST correction claims.",
+  "matched_new_reuse": 378,
+  "new_AC": 382,
+  "new_LP": 0,
+  "original_artifact_sha256": "2f7df6aed60beb9f5f01c7e3624006ce878b187e2f56b2040529bc8dd4a32383",
+  "output_sha256": {
+    "annual_classification.csv": "55adf488d25f28d37be0461e6a510861e45786606c8ff03e438759b5f4c37d8e",
+    "delta_points.csv": "fead701bdf534d7b77c35d3f968738e266990c2026087dad92bcabe2d4a824fd"
+  },
+  "pipeline_id": "3169935208",
+  "policy_condition_years": 16,
+  "prior_receipt_sha256": "9ca075fd128b5c5749131a1f9a49c50860fead52cab23648f7a8393edd971ae3",
+  "severe_index_sha256": "a234a3d7968a4a0c543e0c6fc71a87baeda7ea36df9e5d3153a386c908e0d3db",
+  "status": "CR04E3C_DELTA_REPLAY_COMPLETE",
+  "unchanged_baseline_reuse": 139400
+}

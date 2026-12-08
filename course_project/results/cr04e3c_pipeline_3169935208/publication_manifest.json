@@ -1,0 +1,19 @@
+{
+  "execution_commit": "b63062458c0fac708e55ee92e6a1559a03e47ea1",
+  "files": {
+    "course_project/results/cr04e3c_pipeline_3169935208/annual_classification.csv": {
+      "bytes": 2048,
+      "sha256": "55adf488d25f28d37be0461e6a510861e45786606c8ff03e438759b5f4c37d8e"
+    },
+    "course_project/results/cr04e3c_pipeline_3169935208/delta_points.csv": {
+      "bytes": 362536,
+      "sha256": "fead701bdf534d7b77c35d3f968738e266990c2026087dad92bcabe2d4a824fd"
+    },
+    "course_project/results/cr04e3c_pipeline_3169935208/receipt.json": {
+      "bytes": 1260,
+      "sha256": "adc3753ef4f3b8489a7fa08193e928e2a27b5a7aa93027256f63d2698438fe55"
+    }
+  },
+  "pipeline_id": "3169935208",
+  "schema": "cr04e3c_publication_v1"
+}
