@@ -1,0 +1,26 @@
+{
+  "status": "CR04D_PV_ONLY_COMPARISON_COMPLETE",
+  "geometry_cases": 10,
+  "annual_policy_rows": 175200,
+  "qualified_bess_rows_audited": 175200,
+  "new_AC": 35730,
+  "prior_AC_reuse": 70516,
+  "matched_policy_reuse": 68954,
+  "new_LP": 0,
+  "source_files": 41,
+  "output_sha256": {
+    "pv_only_summary.csv": "e54f2b16d9739cd5e2de94d088ac5a2954618777545533f7c28ed51d48eaf73d",
+    "qualified_bess_audit.csv": "6db5e0ade12518e7f26686d441c08204ac8de99591e6ff78bd7e5afb228315b3",
+    "A0_106039_mapped_B0.zip": "d4e55934fcc58741d63a83d8b9e6c47b9d2d159329de72d3dfcc8aaefc73af27",
+    "A1_106039_mapped_B0.zip": "a24b7609d1b71dd72634500592ff8838f6ff3be04f5213145643d4258092eb97",
+    "A1_113699_mapped_B0.zip": "6e11db7ef67ef03dca3afcfb63fc3875870a68cc887a2c868493762b8df4fcbd",
+    "A0_94022_mapped_B0.zip": "211ff5527292abf6817981af0c5b54120648c22f2bc61182abca57a44d52e20f",
+    "A1_94022_mapped_B0.zip": "d85e652e9aed244aa5bc5ac94a2cf36cb221f26d7ecbb82ab0eb159e2f24870d",
+    "A0_113699_mapped_B0.zip": "331b158f601c1cf132740e23dee069de7822628fef54bdd1d519acaff3e36619",
+    "A0_85398_mapped_B0.zip": "bfc709183a8beddfb23e92d5c147f58a53ad8387868048887dd1c0594851f0f4",
+    "A1_85398_mapped_B0.zip": "e6ceb3fd4214b29db63e01923a80ca3d491df3c5ec09a4fb9c38fbec52df04d0",
+    "SHARED_92395_star_B0.zip": "6d835da6de3264909f2870903fe9f37904639e31eef37a729d9a7fceaa21dc9d",
+    "SHARED_92395_mst_B0.zip": "bbc21acc62744c568a9ba262ca56fcde08225700968d8d5dc1c973b827ffe088"
+  },
+  "limitation": "PV-only infeasible requested schedules are diagnostic, not feasible supply or ENS estimates. Matched zero export at lossless local AC balance, actual PCC measured. Balanced network proxy, reference PF .98, no night Q. Selected BESS candidates not economic optima; no robustness or causal/islanding claim."
+}
