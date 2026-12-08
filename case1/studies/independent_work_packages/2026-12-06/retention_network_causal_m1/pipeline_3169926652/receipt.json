@@ -1,0 +1,23 @@
+{
+  "annual_rows": 26280,
+  "cache_hits": 55136,
+  "causal_commit": "d538ddd08a11fe7d52da54977a03010f0460b0d6",
+  "causal_manifest_sha256": "b763777de486ba796eeed426a11f8a31c92e7beae729fd240d6bdd65f51c21d5",
+  "new_AC_case_hours": 3668,
+  "new_LP": 0,
+  "output_sha256": {
+    "B5_annual.csv": "2608a3f7b0070fe4c13a89ca841f42d14bb97d5453ac3224e9e556852e6d56b6",
+    "B6_annual.csv": "508df7d06bdc8f1daf40028f653f20a3e78a4d341ab7ceca59be1805bf87deb2",
+    "B7_annual.csv": "3b0d92a253c004b7716c4441dd9852ff0a78727971cfb2d6d58f311d39a28d1f",
+    "oracle.csv": "13d416a3e9ab59a4ebc16310fd34977a2e2d147822c8bc09d853f8b3187dbc03",
+    "summary.csv": "e941576cd3d34a6740bfd7b96ac273c4fd0f5187b73ec5a55eb5333d1c6fbe56"
+  },
+  "pipeline_id": "3169926652",
+  "policy": "CURRENT_HOUR_NETWORK_R40_M1",
+  "regression_AC": 2,
+  "signed_requests": 8663,
+  "source_commit": "63eef120a9e8a641ec0aa38798cf1cce9849fdad",
+  "source_manifest_sha256": "6f945e147b9b984f1c7ef1b69b48fafe8708421001e5e70e2374d717e26c4fa3",
+  "status": "WP2_NETWORK_CAUSAL_COMPLETE",
+  "unique_requests": 12329
+}
