@@ -52,3 +52,14 @@ Source-authored first edition; notebook execution qualification pending. All cel
 
 ## Team working arrangement
 Owner retains responsibility for all scientific workstreams, including broader Studies A/B/C and extensions. Colleagues can learn, reproduce and extend voluntarily; existing contributions preserved and credited. Andrés may continue independent vulnerability/resilience work if agreed verbally, without blocking the owner-led investigation. No additional mandatory modeling packages assigned.
+
+## Execution qualification (candidate)
+The qualification harness runs the committed source cells in order, in a fresh Python subprocess for every notebook. It captures logs and generated figures outside the repository and records exact notebook SHA-256 hashes, dependency versions, per-cell pass/fail outcomes and timing. It does not publish to GitLab or run optional full-year calculations. The default 32-cell scope includes the two introductory LP solves and a small set of electrical witness evaluations. It also executes the actual orientation energy-integration cell against synthetic 60-minute and 15-minute fixtures, with irregular, duplicate, descending and singleton timestamps expected to fail.
+
+From the repository root, in an isolated compatible Python environment:
+
+```bash
+python case1/teaching/qualify_notebooks.py --output /absolute/path/outside/repository/teaching_check
+````
+
+Use a new output directory. On Windows choose an appropriate absolute path outside the checkout. Add `--static-only` for the syntax and arithmetic checks without the power-system solver packages. The static-only result does not qualify execution. The core full-run versions must match the pinned research environment; missing libraries cause an explicit failure, not automatic installation. The direct Python-cell test does not validate Jupyter frontend rendering. Optional annual solver exercises and later resilience/economic lessons remain outside this gate. No production model or data changes.
