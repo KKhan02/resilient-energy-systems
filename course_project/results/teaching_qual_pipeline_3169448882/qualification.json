@@ -1,0 +1,380 @@
+{
+  "scope": "DEFAULT_PYTHON_CELL_EXECUTION",
+  "python": "3.12.9 | packaged by conda-forge | (main, Mar  4 2025, 22:37:18) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "pypsa": "1.2.4",
+    "pandapower": "3.4.0",
+    "highspy": "1.14.0",
+    "matplotlib": "3.10.7",
+    "networkx": "3.6.1",
+    "xarray": "2026.9.0",
+    "IPython": null
+  },
+  "reference_versions": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "pypsa": "1.2.4",
+    "pandapower": "3.4.0",
+    "highspy": "1.14.0"
+  },
+  "notebooks": {
+    "00_Environment_and_Orientation.ipynb": 3,
+    "01_Inputs_and_Assignments.ipynb": 3,
+    "02_PyPSA_Grid_and_PV.ipynb": 4,
+    "03_Battery_and_Dispatch.ipynb": 4,
+    "04_Fixed_PV_Battery_Sizing.ipynb": 3,
+    "05_Pandapower_Fundamentals.ipynb": 3,
+    "06_EPM_Territories_and_Topology.ipynb": 3,
+    "07_Integrated_AC_Validation.ipynb": 3,
+    "08_Corrective_Chronological_Dispatch.ipynb": 3,
+    "09_Sensitivity_and_Portfolio.ipynb": 3
+  },
+  "notebook_sha256": {
+    "00_Environment_and_Orientation.ipynb": "78e2354781556ae7169b0df790ede0f50500bfcfd2257fb508b06cd94c14733c",
+    "01_Inputs_and_Assignments.ipynb": "bbd140ef6c979594cc147da2b86ced96c266b01670df51c6a94c5dbeaa135308",
+    "02_PyPSA_Grid_and_PV.ipynb": "66a7cc5a1b3a0b403af357c120763f565ee6ab3f223926598db59aafe0e560e9",
+    "03_Battery_and_Dispatch.ipynb": "5e4da4ac492887afe10b6d3cee8be60b40978761a48bb93ab62e35fb7f73d613",
+    "04_Fixed_PV_Battery_Sizing.ipynb": "be7346b7f9b7767ada202490fe00aef41eee5b03eac42078b040b5a09b1e2d59",
+    "05_Pandapower_Fundamentals.ipynb": "7a0eb85432dc0126e5c7ffe9a5972b95deb1e312217947566496c49195b80074",
+    "06_EPM_Territories_and_Topology.ipynb": "a5e53e841574ac43c2119276abac96280e8d005740be4b918ecf8c7f0a375678",
+    "07_Integrated_AC_Validation.ipynb": "aa8e27386725e7f1f5ffc2bb5b069130f310c9590047475363f5bbe406758096",
+    "08_Corrective_Chronological_Dispatch.ipynb": "03e249b5de84862f3ff6f7fd78a527156cecd6e750b1c34d5b464c58703a0423",
+    "09_Sensitivity_and_Portfolio.ipynb": "19ed4afe3a6eaf602668250e3c9eeb0098babd1ce7bd6c58fa2138230f47ea8b"
+  },
+  "source_helper_sha256": "b573a8002b2c2a70c36910805b84725452352c4c0b788f1533645220442a4c7f",
+  "runs": [
+    {
+      "notebook": "00_Environment_and_Orientation.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "00_Environment_and_Orientation.ipynb",
+        "source_sha256": "78e2354781556ae7169b0df790ede0f50500bfcfd2257fb508b06cd94c14733c",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 2.656
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 0.031
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.625
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 1,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "01_Inputs_and_Assignments.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "01_Inputs_and_Assignments.ipynb",
+        "source_sha256": "bbd140ef6c979594cc147da2b86ced96c266b01670df51c6a94c5dbeaa135308",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.859
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 1.813
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.39
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 1,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "02_PyPSA_Grid_and_PV.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "02_PyPSA_Grid_and_PV.ipynb",
+        "source_sha256": "66a7cc5a1b3a0b403af357c120763f565ee6ab3f223926598db59aafe0e560e9",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.859
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 4.313
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.89
+          },
+          {
+            "cell": 8,
+            "status": "PASS",
+            "seconds": 0.0
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 1,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "03_Battery_and_Dispatch.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "03_Battery_and_Dispatch.ipynb",
+        "source_sha256": "5e4da4ac492887afe10b6d3cee8be60b40978761a48bb93ab62e35fb7f73d613",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.828
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 4.235
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.25
+          },
+          {
+            "cell": 8,
+            "status": "PASS",
+            "seconds": 0.109
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 1,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "04_Fixed_PV_Battery_Sizing.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "04_Fixed_PV_Battery_Sizing.ipynb",
+        "source_sha256": "be7346b7f9b7767ada202490fe00aef41eee5b03eac42078b040b5a09b1e2d59",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.844
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 0.25
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.172
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 2,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "05_Pandapower_Fundamentals.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "05_Pandapower_Fundamentals.ipynb",
+        "source_sha256": "7a0eb85432dc0126e5c7ffe9a5972b95deb1e312217947566496c49195b80074",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.843
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 6.875
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.032
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 0,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "06_EPM_Territories_and_Topology.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "06_EPM_Territories_and_Topology.ipynb",
+        "source_sha256": "a5e53e841574ac43c2119276abac96280e8d005740be4b918ecf8c7f0a375678",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.907
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 4.406
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.859
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 1,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "07_Integrated_AC_Validation.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "07_Integrated_AC_Validation.ipynb",
+        "source_sha256": "aa8e27386725e7f1f5ffc2bb5b069130f310c9590047475363f5bbe406758096",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.922
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 6.281
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.625
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 2,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "08_Corrective_Chronological_Dispatch.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "08_Corrective_Chronological_Dispatch.ipynb",
+        "source_sha256": "03e249b5de84862f3ff6f7fd78a527156cecd6e750b1c34d5b464c58703a0423",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.984
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 0.234
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.438
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 2,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    },
+    {
+      "notebook": "09_Sensitivity_and_Portfolio.ipynb",
+      "exit_code": 0,
+      "detail": {
+        "notebook": "09_Sensitivity_and_Portfolio.ipynb",
+        "source_sha256": "19ed4afe3a6eaf602668250e3c9eeb0098babd1ce7bd6c58fa2138230f47ea8b",
+        "cells": [
+          {
+            "cell": 2,
+            "status": "PASS",
+            "seconds": 1.797
+          },
+          {
+            "cell": 4,
+            "status": "PASS",
+            "seconds": 0.235
+          },
+          {
+            "cell": 6,
+            "status": "PASS",
+            "seconds": 0.14
+          }
+        ],
+        "status": "PASS",
+        "figure_count": 2,
+        "optional_short_lp_enabled": false,
+        "optional_annual_correction_enabled": false
+      }
+    }
+  ],
+  "time_fixtures": [
+    {
+      "minutes": 60,
+      "samples": 8760,
+      "energy_kwh": 18980.000000001644,
+      "status": "PASS"
+    },
+    {
+      "minutes": 15,
+      "samples": 35040,
+      "energy_kwh": 18979.99999998406,
+      "status": "PASS"
+    },
+    {
+      "fixture": "irregular",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "duplicate",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "descending",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "singleton",
+      "status": "EXPECTED_REJECTION"
+    }
+  ],
+  "status": "PASS_DEFAULT_CELLS"
+}

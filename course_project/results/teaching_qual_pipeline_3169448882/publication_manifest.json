@@ -1,0 +1,20 @@
+{
+  "destination": "refs/heads/course/transformer-constrained-2026-12-07",
+  "execution_commit": "80d43be18617edd9d5b1940ab2b722f6f282b882",
+  "files": {
+    "course_project/results/teaching_qual_pipeline_3169448882/qualification.json": {
+      "bytes": 11096,
+      "sha256": "bb6922beced86dfeda7b42a03acc59aa8e6bcd6a904153cbff8bb94ae2faab47"
+    },
+    "course_project/results/teaching_qual_pipeline_3169448882/receipt.json": {
+      "bytes": 6927,
+      "sha256": "66253186e2c8dea9b9ec46da907172fbec2e3bbcd1856dcad6d233d70f73256f"
+    },
+    "course_project/results/teaching_qual_pipeline_3169448882/teaching_evidence.zip": {
+      "bytes": 750255,
+      "sha256": "4b759bf6f9f589446810cd08f089bd5f7fde48f057f7f4efc4825ec064138431"
+    }
+  },
+  "pipeline_id": "3169448882",
+  "schema": "teaching_qualification_v1"
+}

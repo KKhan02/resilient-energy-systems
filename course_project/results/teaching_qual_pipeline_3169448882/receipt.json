@@ -1,0 +1,186 @@
+{
+  "annual_production_runs": 0,
+  "code_cells_expected": 32,
+  "code_cells_passed": 32,
+  "count_semantics": "new_AC/new_LP refer exclusively to annual scientific production; introductory local LP and AC witness exercises are included in notebook test scope",
+  "evidence_members": {
+    "00_Environment_and_Orientation.log": {
+      "bytes": 1497,
+      "sha256": "5e1492db93c9bf189fb04054e32149029ef5c0034aefc18361678c23328a3553"
+    },
+    "00_Environment_and_Orientation/cell_06_figure_001.png": {
+      "bytes": 147459,
+      "sha256": "6450b6669a6ceb0afcb62e68994cdc59f5d098acf3a008e05bf07c9961293c4c"
+    },
+    "00_Environment_and_Orientation/receipt.json": {
+      "bytes": 543,
+      "sha256": "58302d32c4d08b1d890820eba63662b791070df8ed4880bf387f98183053b791"
+    },
+    "01_Inputs_and_Assignments.log": {
+      "bytes": 1232,
+      "sha256": "fda621c902c071460ef839e0d8316575f351578e1e0381fcbb631294461c1c3e"
+    },
+    "01_Inputs_and_Assignments/cell_06_figure_001.png": {
+      "bytes": 91536,
+      "sha256": "10c76ef79e5c967c33071482ce2ac32da1a94f9a2eb96cd77bd4735860600721"
+    },
+    "01_Inputs_and_Assignments/receipt.json": {
+      "bytes": 537,
+      "sha256": "5f30bb9e33c591af81cfb71f75a394bcf04194e89b1f1ae02e79741112fefd99"
+    },
+    "02_PyPSA_Grid_and_PV.log": {
+      "bytes": 6887,
+      "sha256": "e69642f38f4eca6a2f2675942b386869903052f3e3171ea65e43cc508e2699ee"
+    },
+    "02_PyPSA_Grid_and_PV/cell_06_figure_001.png": {
+      "bytes": 62424,
+      "sha256": "b9c9806e39419ff5836c6941ad07eb035753f214bfe9b606ba3907a5d193ef89"
+    },
+    "02_PyPSA_Grid_and_PV/receipt.json": {
+      "bytes": 612,
+      "sha256": "f062ee7d3168d12bef6b48a2f78850a8bc917a8c41e7fb0d35b31aca391bc0b2"
+    },
+    "03_Battery_and_Dispatch.log": {
+      "bytes": 14147,
+      "sha256": "e138963c698cebed60e6088737b61ac834c2d8718d8ef3e0a33e0a2d66e4d49e"
+    },
+    "03_Battery_and_Dispatch/cell_06_figure_001.png": {
+      "bytes": 58356,
+      "sha256": "c7965a3b4fc39326b54851bd5289123fd05f8ed203a5bfe76e777b3dd4db0146"
+    },
+    "03_Battery_and_Dispatch/receipt.json": {
+      "bytes": 617,
+      "sha256": "df0d637d21b80a2efcf61b30b709b55516450ddfb575514d3e5dcb1c18748e17"
+    },
+    "04_Fixed_PV_Battery_Sizing.log": {
+      "bytes": 3138,
+      "sha256": "e583bcd1f89cbe542ccb58c7e8421ef71df5c3c6d55ed4d1211b511cfeb93d3b"
+    },
+    "04_Fixed_PV_Battery_Sizing/cell_04_figure_001.png": {
+      "bytes": 61002,
+      "sha256": "844ed4371b6dc479e4bf597df04b02118a650d7753936eec4ff014c4c46add67"
+    },
+    "04_Fixed_PV_Battery_Sizing/cell_06_figure_002.png": {
+      "bytes": 36780,
+      "sha256": "f2abcedcdab1ea6c3ca04dbbfcadcf53c3dbc0f370bfbde167d5a714e74fff19"
+    },
+    "04_Fixed_PV_Battery_Sizing/receipt.json": {
+      "bytes": 538,
+      "sha256": "918c97fbe400b6fd3fc8577bdf20e0b5402e59331bd8a3a635a7ea64a3dae973"
+    },
+    "05_Pandapower_Fundamentals.log": {
+      "bytes": 5967,
+      "sha256": "141d3722d7c308f07ec15c3495f58a7be2df91f3e352ffad6988486893dc756e"
+    },
+    "05_Pandapower_Fundamentals/receipt.json": {
+      "bytes": 539,
+      "sha256": "8b6bc35a3c6d89b990a29699ab262c5243a2660900aa2d1eb9ae1f41ecdf48ca"
+    },
+    "06_EPM_Territories_and_Topology.log": {
+      "bytes": 282,
+      "sha256": "47ff7b5cb61dbed5fa07e2911a24d5d6db03747229105aba81b5a785a2fcc7a6"
+    },
+    "06_EPM_Territories_and_Topology/cell_04_figure_001.png": {
+      "bytes": 44206,
+      "sha256": "405d2e00cc92898772959d5c643861b022d4b2b0cdad05f905702396652740b4"
+    },
+    "06_EPM_Territories_and_Topology/receipt.json": {
+      "bytes": 544,
+      "sha256": "dd8cfe83d8ba558f66081e53cf4ffb5d6556847eaa61876d0853e733debbcdb3"
+    },
+    "07_Integrated_AC_Validation.log": {
+      "bytes": 2402,
+      "sha256": "90a182f4f28203fe0f28c9b6fafcb6319fad5e9752fd56a2151c5bf1441e9ec6"
+    },
+    "07_Integrated_AC_Validation/cell_06_figure_001.png": {
+      "bytes": 89868,
+      "sha256": "d566eafe737dbb01c79450602fcdc5fe5d15641cdc1f2c6da6287ad48c5cc55e"
+    },
+    "07_Integrated_AC_Validation/cell_06_figure_002.png": {
+      "bytes": 40771,
+      "sha256": "ea3ff039be565f729940339db47682ec8f954e674115573f6fc29498a34b41f9"
+    },
+    "07_Integrated_AC_Validation/receipt.json": {
+      "bytes": 540,
+      "sha256": "d79ecbeedb604b06e498e7afdb5407933b0651a4adfc426f0051b3312209aef7"
+    },
+    "08_Corrective_Chronological_Dispatch.log": {
+      "bytes": 505,
+      "sha256": "5ab6b088807e7d8d374349ff627c6d0ae5a93a9752f9707f7ef29bb54717c5f2"
+    },
+    "08_Corrective_Chronological_Dispatch/cell_04_figure_001.png": {
+      "bytes": 35140,
+      "sha256": "e8bbd5c9e63a383ef1227172c1cf807de42b0caef3baf424bb08668a35c351a0"
+    },
+    "08_Corrective_Chronological_Dispatch/cell_06_figure_002.png": {
+      "bytes": 48337,
+      "sha256": "6e86d56812f86c3918a426563881bbe1323e9213cbf793a355bf8eb3c408f565"
+    },
+    "08_Corrective_Chronological_Dispatch/receipt.json": {
+      "bytes": 549,
+      "sha256": "a531e9ad899fd885915625ce7bcbf4ba2982e177478752699f17191aeaa9deb8"
+    },
+    "09_Sensitivity_and_Portfolio.log": {
+      "bytes": 1223,
+      "sha256": "288e88e84147bce767b36d9738a2cf4dea2b6f39b815408f2530c03be47457f1"
+    },
+    "09_Sensitivity_and_Portfolio/cell_04_figure_001.png": {
+      "bytes": 29529,
+      "sha256": "903fbad050b681ce5cd834523e0419faf64037d7f8e87ed814b0a70086dad990"
+    },
+    "09_Sensitivity_and_Portfolio/cell_06_figure_002.png": {
+      "bytes": 22836,
+      "sha256": "3759cb3197b8ff6898354facaf40803ef64dc5919dc8d21999841286caa4b1d4"
+    },
+    "09_Sensitivity_and_Portfolio/receipt.json": {
+      "bytes": 540,
+      "sha256": "c9a871cb92a83eab5711db03c971abdfad5081563f16d0da5e2234abca81f555"
+    },
+    "qualification.json": {
+      "bytes": 11096,
+      "sha256": "bb6922beced86dfeda7b42a03acc59aa8e6bcd6a904153cbff8bb94ae2faab47"
+    }
+  },
+  "evidence_zip_sha256": "4b759bf6f9f589446810cd08f089bd5f7fde48f057f7f4efc4825ec064138431",
+  "figures": 13,
+  "harness_exit_code": 0,
+  "harness_sha256": "754aea7a5bd9b15d6f574540635b9277e8424bbf52cb60d72417513cc78b7389",
+  "new_AC": 0,
+  "new_LP": 0,
+  "notebooks_expected": 10,
+  "notebooks_passed": 10,
+  "pipeline_id": "3169448882",
+  "qualification_sha256": "bb6922beced86dfeda7b42a03acc59aa8e6bcd6a904153cbff8bb94ae2faab47",
+  "source_commit": "80d43be18617edd9d5b1940ab2b722f6f282b882",
+  "status": "TEACHING_QUALIFICATION_PASS",
+  "time_fixtures": [
+    {
+      "energy_kwh": 18980.000000001644,
+      "minutes": 60,
+      "samples": 8760,
+      "status": "PASS"
+    },
+    {
+      "energy_kwh": 18979.99999998406,
+      "minutes": 15,
+      "samples": 35040,
+      "status": "PASS"
+    },
+    {
+      "fixture": "irregular",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "duplicate",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "descending",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "fixture": "singleton",
+      "status": "EXPECTED_REJECTION"
+    }
+  ]
+}
