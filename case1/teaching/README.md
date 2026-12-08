@@ -66,3 +66,6 @@ Use a new output directory. On Windows choose an appropriate absolute path outsi
 
 ### Headless execution and Jupyter display
 Jupyter users receive rich IPython table rendering. When IPython is absent, the shared setup explicitly displays the same data as plain text. The headless qualification records whether IPython is installed, but does not require or install it. All numerical and scientific assertions, required core package pins, source checks and cell execution requirements remain unchanged. Notebook frontend rendering is outside the headless qualification scope.
+
+### Default execution qualification: PASS
+R2 pipeline 3169448882 executed all 10 lessons and 32 default code cells, all six time fixtures passed and 13 figures were generated. Evidence: `course_project/results/teaching_qual_pipeline_3169448882/`. This qualifies headless default execution against pinned core packages, not interactive Jupyter rendering or optional annual solves. Lessons 10–12 remain pending qualified scientific results.
