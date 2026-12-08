@@ -29,21 +29,21 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr04c1_correction:
+course_cr04c2_capacity:
   extends: .course_cr00
   stage: qualify
-  timeout: 3h
+  timeout: 2h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/course_dispatch.py course_project/workflows/correct_cr04c1.py course_project/workflows/publish_cr04c1.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c1.py --preflight
-      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 publication path gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/correct_cr04c1.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 calculation failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c1.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR04C1 publication failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/capacity_cr04c2.py course_project/workflows/correct_cr04c2.py course_project/workflows/publish_cr04c2.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C2 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c2.py --preflight
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C2 publication path gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/correct_cr04c2.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C2 calculation failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_cr04c2.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR04C2 publication failed' }
   artifacts:
     when: always
     paths:
