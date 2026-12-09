@@ -29,19 +29,19 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr05c2c_chronological_night_extension:
+course_cr06a_archive_and_outage_fixtures:
   extends: .course_cr00
   stage: qualify
-  timeout: 2h
+  timeout: 45m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/extend_cr05c2c.py course_project/workflows/publish_cr05c2c.py course_project/workflows/audit_cr05c2b.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05C2C syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/extend_cr05c2c.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05C2C chronological night extension failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/run_cr06a.py course_project/workflows/audit_cr06a.py course_project/workflows/outage_cr06.py course_project/workflows/publish_cr06a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR06A syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/run_cr06a.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR06A archive and fixture qualification failed' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - course_project/results/cr05c2c_job_${CI_PIPELINE_ID}/
+      - course_project/results/cr06a_job_${CI_PIPELINE_ID}/
