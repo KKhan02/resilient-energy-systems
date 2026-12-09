@@ -1,0 +1,5 @@
+{
+  "checks": 6,
+  "scope": "Deterministic current-state decision fixtures; actual runner AC and annual qualification separate.",
+  "status": "PASS"
+}

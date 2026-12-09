@@ -1,0 +1,31 @@
+{
+  "annual_policy_rows": 613200,
+  "baseline_night_rows": 91413,
+  "cache_hits": 375601,
+  "execution_commit": "c438aeea7a92d153ac4a3e3b1b78a990a5e9d281",
+  "full_year_AC_runs": 0,
+  "independent_annual_trajectories": 35,
+  "limitation": "Ideal current per-house state and immediate AC observation. Full night annual AC, sampled daylight only. Full matched baseline night comparison for seven extension conditions only; pilot baseline remains sampled. No full daylight AC. No field controller, optimal reserve, islanding or full-year AC certificate.",
+  "matched_policy_trajectories": 35,
+  "new_AC": 24433,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_SEVERE.zip": "711ad9b1a0948e8622f0429096f6d1a5fd73e6e76c948c238943cb22e88af408",
+    "A0_94022_REFERENCE.zip": "ae653e3d0865627c1b057c11610fc745c0aabe7ba89621de87589ae6064fe98b",
+    "A0_94022_SEVERE.zip": "7d890ab2d660142462dcfb2c18962d556c0625bd91ece047a3ab50d259d78aaa",
+    "A1_106039_REFERENCE.zip": "da6c7e95dfd218af3f2356424030c5d8140b3340c2781dd6fe25d80899b673bc",
+    "A1_106039_SEVERE.zip": "cc5bf06def005e81b1f24a8f9f284ac1972361fc26b74a99dec7f77713031114",
+    "A1_113699_REFERENCE.zip": "212bb7130291bbdd6e4b48375c87314afb4caedfaa662ec6e6a5dd6b766d60db",
+    "A1_113699_SEVERE.zip": "9dea768a72bfa834fea4455cd268dbb7ce5596ba63cc1e4b380be223e3ccb9d8",
+    "fixture.json": "4884bc7b316abbf16bcaad4c14b59651431c0120a70b181f996cb64a66a4835f",
+    "pilot_readback.csv": "2eb5f9d65ac351ae83bc4c01acfd793773edab59fa1fbe22b7d6df0782757271",
+    "summary.csv": "9030431e707ad68ecec0c5256605cbdfa5e286b5fb865c6c3b0a06ec60295ef1"
+  },
+  "pilot_geometry_conditions": 7,
+  "pipeline_id": "3174510140",
+  "prior_AC_reuse": 14034,
+  "prior_pilot_rows_audited": 262800,
+  "source_diagnosis_sha256": "0ef6f660804e1d4310409a325d2ba436e43ba1d5f8e315bac16b6a06b75e8f61",
+  "source_pilot_sha256": "ff58ea25f4df0605f722ecec48f7780beb40ece9f7a79b97637b8210b6d00cbe",
+  "status": "CR05C2C_CHRONOLOGICAL_NIGHT_PILOT_COMPLETE"
+}

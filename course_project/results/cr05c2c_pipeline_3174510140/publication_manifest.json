@@ -1,0 +1,51 @@
+{
+  "execution_commit": "c438aeea7a92d153ac4a3e3b1b78a990a5e9d281",
+  "files": {
+    "course_project/results/cr05c2c_pipeline_3174510140/A0_106039_SEVERE.zip": {
+      "bytes": 5180146,
+      "sha256": "711ad9b1a0948e8622f0429096f6d1a5fd73e6e76c948c238943cb22e88af408"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A0_94022_REFERENCE.zip": {
+      "bytes": 5156911,
+      "sha256": "ae653e3d0865627c1b057c11610fc745c0aabe7ba89621de87589ae6064fe98b"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A0_94022_SEVERE.zip": {
+      "bytes": 5348245,
+      "sha256": "7d890ab2d660142462dcfb2c18962d556c0625bd91ece047a3ab50d259d78aaa"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A1_106039_REFERENCE.zip": {
+      "bytes": 5062244,
+      "sha256": "da6c7e95dfd218af3f2356424030c5d8140b3340c2781dd6fe25d80899b673bc"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A1_106039_SEVERE.zip": {
+      "bytes": 5103809,
+      "sha256": "cc5bf06def005e81b1f24a8f9f284ac1972361fc26b74a99dec7f77713031114"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A1_113699_REFERENCE.zip": {
+      "bytes": 5111208,
+      "sha256": "212bb7130291bbdd6e4b48375c87314afb4caedfaa662ec6e6a5dd6b766d60db"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/A1_113699_SEVERE.zip": {
+      "bytes": 5146918,
+      "sha256": "9dea768a72bfa834fea4455cd268dbb7ce5596ba63cc1e4b380be223e3ccb9d8"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/fixture.json": {
+      "bytes": 151,
+      "sha256": "4884bc7b316abbf16bcaad4c14b59651431c0120a70b181f996cb64a66a4835f"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/pilot_readback.csv": {
+      "bytes": 4062,
+      "sha256": "2eb5f9d65ac351ae83bc4c01acfd793773edab59fa1fbe22b7d6df0782757271"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/receipt.json": {
+      "bytes": 1976,
+      "sha256": "06bcde9b1dd3a17769f66946222ac8dbd1db41c1cdf3aea103932f94fc42540c"
+    },
+    "course_project/results/cr05c2c_pipeline_3174510140/summary.csv": {
+      "bytes": 15174,
+      "sha256": "9030431e707ad68ecec0c5256605cbdfa5e286b5fb865c6c3b0a06ec60295ef1"
+    }
+  },
+  "pipeline_id": "3174510140",
+  "schema": "cr05c2c_publication_v1"
+}
