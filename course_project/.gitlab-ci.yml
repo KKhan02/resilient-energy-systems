@@ -29,19 +29,19 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr05c2a_causal_failure_diagnosis:
+course_cr05c2b_chronological_night_pilot:
   extends: .course_cr00
   stage: qualify
-  timeout: 1h
+  timeout: 2h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/diagnose_cr05c2a.py course_project/workflows/publish_cr05c2a.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05C2A syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/diagnose_cr05c2a.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05C2A causal failure diagnosis failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/pilot_cr05c2b.py course_project/workflows/publish_cr05c2b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR05C2B syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/pilot_cr05c2b.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR05C2B chronological night pilot failed' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - course_project/results/cr05c2a_job_${CI_PIPELINE_ID}/
+      - course_project/results/cr05c2b_job_${CI_PIPELINE_ID}/
