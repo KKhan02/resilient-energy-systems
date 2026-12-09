@@ -1,0 +1,26 @@
+{
+  "execution_commit": "7695e38b4d3011d96b2045addc881bb72aaa7a90",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m2/pipeline_3174910361/LOCAL_annual.csv": {
+      "bytes": 2998437,
+      "sha256": "54fdfe87db0fcf7975487e86c43e8c53b3ac10eab07b5af17d217abefa242b3c"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m2/pipeline_3174910361/UNITY_annual.csv": {
+      "bytes": 2996999,
+      "sha256": "6615062410381b0e0d29a556d72e950846d2aae9d6dcf6b3abc47ae6bbff6531"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m2/pipeline_3174910361/receipt.json": {
+      "bytes": 651,
+      "sha256": "e2c20603e64f4a4543a90906d91e2fa6f04e6c691976bdfe640d1c4880a53eb6"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m2/pipeline_3174910361/summary.csv": {
+      "bytes": 1235,
+      "sha256": "abd469aff787120661b6a73aa5824907f5b9466f81dd3a03bc652dede3cdd5e9"
+    }
+  },
+  "mode": "wp4-measured-day-night-m2",
+  "pipeline_id": "3174910361",
+  "producer_AC_case_hours": 0,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
