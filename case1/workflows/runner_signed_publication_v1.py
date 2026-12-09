@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode in ("wp4-measured-night-controller-m1","wp4-measured-night-controller-m3"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_"+mode[-2:]+"/pipeline_" + pipeline + "/"
     if mode == "wp4-measured-night-controller":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller/pipeline_" + pipeline + "/"
@@ -104,6 +107,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode in ("wp4-measured-night-controller-m1","wp4-measured-night-controller-m3"):
+        return {prefix+n for n in ("PCC_annual.csv","H01_annual.csv","H01_H06_annual.csv","summary.csv","oracle.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-measured-night-controller":
         return {prefix+n for n in ("PCC_annual.csv","H01_annual.csv","H01_H06_annual.csv","summary.csv","oracle.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-voltage-sensor-placement":
