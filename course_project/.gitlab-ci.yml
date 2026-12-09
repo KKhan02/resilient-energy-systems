@@ -29,19 +29,19 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_cr05d3_annual_ac_closure:
+course_cr06c_island_pilot:
   extends: .course_cr00
   stage: qualify
   timeout: 2h
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/run_cr05d3.py course_project/workflows/audit_cr05d2.py course_project/workflows/publish_cr05d3.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05D3 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/workflows/run_cr05d3.py
-      if ($LASTEXITCODE -ne 0) { throw 'CR05D3 annual AC qualification failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/workflows/run_cr06c.py course_project/workflows/audit_cr05d3.py course_project/workflows/publish_cr06c.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR06C syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/run_cr06c.py
+      if ($LASTEXITCODE -ne 0) { throw 'CR06C island pilot failed' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - course_project/results/cr05d3_job_${CI_PIPELINE_ID}/
+      - course_project/results/cr06c_job_${CI_PIPELINE_ID}/
