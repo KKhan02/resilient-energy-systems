@@ -1,0 +1,23 @@
+{
+  "annual_policy_rows": 262800,
+  "cache_hits": 120613,
+  "execution_commit": "742008d926b2434f6d09534276656d53259da836",
+  "full_year_AC_runs": 0,
+  "independent_annual_trajectories": 15,
+  "limitation": "Ideal current per-house state and immediate AC observation. Full night annual AC, sampled daylight only. Baseline severe/night full-year comparison unavailable; outside historical failed sample does not mean newly caused. No field controller, optimal reserve, islanding or full-year AC certificate.",
+  "matched_policy_trajectories": 15,
+  "new_AC": 6106,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_REFERENCE.zip": "7963d856235387fc0eac1600ab190f0dd96f78c2d0c4179a975353397022492e",
+    "A1_94022_REFERENCE.zip": "af59413bffb5fdb7b9f28ef188fe62032a29aa578fbda89740821e1928fae87f",
+    "A1_94022_SEVERE.zip": "093e52a5a21b7613a6dc15056b6de6ab55fd8ff8e2b084d438da29b88ade1da7",
+    "fixture.json": "4884bc7b316abbf16bcaad4c14b59651431c0120a70b181f996cb64a66a4835f",
+    "summary.csv": "df3c7d9ea9a37b10367f57c65414290572e8ea4f9faa1e25c35048e067cd1beb"
+  },
+  "pilot_geometry_conditions": 3,
+  "pipeline_id": "3174322887",
+  "prior_AC_reuse": 8893,
+  "source_diagnosis_sha256": "0ef6f660804e1d4310409a325d2ba436e43ba1d5f8e315bac16b6a06b75e8f61",
+  "status": "CR05C2B_CHRONOLOGICAL_NIGHT_PILOT_COMPLETE"
+}
