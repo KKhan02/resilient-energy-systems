@@ -12,15 +12,16 @@ ROOT=pub.ROOT
 LIMIT=1e-8
 N=8737
 
-def static_ac(net,meta,slack,loads,pf,hw,pp,inject):
+def static_ac(net,meta,slack,loads,pf,hw,pp,inject,algorithm="nr"):
     from pandapower.auxiliary import LoadflowNotConverged
     req(int(net.ext_grid.in_service.sum())==1 and bool(net.ext_grid.at[slack,"in_service"]),"Single local forming reference")
     req(not net.trafo.in_service.any() and not net.sgen.in_service.any(),"No upstream or duplicate source")
+    req(set(net.bus.index[net.bus.in_service])==set(meta["buses"].values()) and int(net.ext_grid.at[slack,"bus"]) in set(meta["buses"].values()),"Active island bus identity")
     inject(net,meta,loads,pf,3.)
     d=float(loads.sum())
     record=dict(demand_kw=d,demand_kvar=d*math.tan(math.acos(pf)),ac_converged=False,voltage_ok=False,line_ok=False,apparent_ok=False)
     try:
-        pp.runpp(net,algorithm="bfsw",init="flat",calculate_voltage_angles=False,max_iteration=75,tolerance_mva=1e-8)
+        pp.runpp(net,algorithm=algorithm,init="flat",calculate_voltage_angles=False,max_iteration=75,tolerance_mva=1e-8,check_connectivity=True)
     except LoadflowNotConverged:
         return dict(record,status="NONCONVERGENT")
     vv=net.res_bus.loc[list(meta["buses"].values()),"vm_pu"].to_numpy(float)
@@ -36,17 +37,36 @@ def static_ac(net,meta,slack,loads,pf,hw,pp,inject):
     return record
 
 def fixture(pp,inject):
-    n=pp.create_empty_network(f_hz=60)
-    b0=pp.create_bus(n,vn_kv=.24);b1=pp.create_bus(n,vn_kv=.24)
-    sl=pp.create_ext_grid(n,b0,vm_pu=1.)
-    li=pp.create_line_from_parameters(n,b0,b1,length_km=.1,r_ohm_per_km=.2,x_ohm_per_km=.1,c_nf_per_km=0,max_i_ka=.1)
-    ld=pp.create_load(n,b1,p_mw=0,q_mvar=0)
-    m=dict(buses={"root":b0,"load":b1},loads={"fixture":ld},line_ids=[li])
+    def make(isolated):
+        n=pp.create_empty_network(f_hz=60)
+        if isolated:
+            hv=pp.create_bus(n,vn_kv=13.2,in_service=False)
+            b1=pp.create_bus(n,vn_kv=.24)
+            b0=pp.create_bus(n,vn_kv=.24)
+            pp.create_ext_grid(n,hv,vm_pu=1.,in_service=False)
+            pp.create_transformer_from_parameters(n,hv,b0,sn_mva=.015,vn_hv_kv=13.2,vn_lv_kv=.24,vk_percent=3.,vkr_percent=1.8,pfe_kw=0.,i0_percent=0.,in_service=False)
+            pp.create_sgen(n,b0,p_mw=0.,q_mvar=0.,in_service=False)
+        else:
+            b0=pp.create_bus(n,vn_kv=.24)
+            b1=pp.create_bus(n,vn_kv=.24)
+        sl=pp.create_ext_grid(n,b0,vm_pu=1.)
+        li=pp.create_line_from_parameters(n,b0,b1,length_km=.1,r_ohm_per_km=.2,x_ohm_per_km=.1,c_nf_per_km=0,max_i_ka=.1)
+        ld=pp.create_load(n,b1,p_mw=0,q_mvar=0)
+        return n,dict(buses={"root":b0,"load":b1},loads={"fixture":ld},line_ids=[li]),sl
     h=Hardware(1,5)
-    x=static_ac(n,m,sl,pd.Series({"fixture":1.}),.95,h,pp,inject)
-    req(x["ac_converged"] and x["required_p_kw"]>1 and x["required_q_kvar"]>x["demand_kvar"] and x["required_s_kva"]>x["required_p_kw"] and x["min_lv_pu"]<1 and x["voltage_ok"] and x["line_ok"] and x["apparent_ok"],"Synthetic lossy island fixture")
-    req(step(x["required_p_kw"],0.,h.floor,h,.2,grid=False,export=False)["local_supply_kw"]<=LIMIT,"Slack not counted as free energy")
-    return dict(status="PASS",fixture_AC=1,**{k:v for k,v in x.items() if k!="status"})
+    results={}
+    for name,isolated,algorithm in (("simple_bfsw",False,"bfsw"),("simple_nr",False,"nr"),("isolated_reordered_nr",True,"nr")):
+        n,m,sl=make(isolated)
+        x=static_ac(n,m,sl,pd.Series({"fixture":1.}),.95,h,pp,inject,algorithm=algorithm)
+        req(x["ac_converged"] and x["required_p_kw"]>1 and x["required_q_kvar"]>x["demand_kvar"] and x["required_s_kva"]>x["required_p_kw"] and x["min_lv_pu"]<1 and x["voltage_ok"] and x["line_ok"] and x["apparent_ok"],"Synthetic lossy island fixture "+name)
+        req(step(x["required_p_kw"],0.,h.floor,h,.2,grid=False,export=False)["local_supply_kw"]<=LIMIT,"Slack not counted as free energy")
+        results[name]=x
+    base=results["simple_bfsw"]
+    tolerances={"required_p_kw":1e-4,"required_q_kvar":1e-4,"required_s_kva":1e-4,"loss_kw":1e-4,"q_loss_kvar":1e-4,"min_lv_pu":1e-7,"max_lv_pu":1e-7,"max_line_pct":1e-3}
+    for name in ("simple_nr","isolated_reordered_nr"):
+        for key,tol in tolerances.items():
+            req(abs(results[name][key]-base[key])<=tol,"Island fixture parity "+name+" "+key)
+    return dict(status="PASS",fixture_AC=3,solver="nr",parity_tolerances=tolerances,results=results)
 
 def main():
     pipeline=pub.gate();prefix="course_project/results/cr06c_pipeline_"+pipeline+"/"
@@ -100,6 +120,11 @@ def main():
             net.ext_grid.loc[:,"in_service"]=False;net.trafo.loc[:,"in_service"]=False;net.sgen.loc[:,"in_service"]=False
             net.bus.loc[~net.bus.index.isin(list(meta["buses"].values())),"in_service"]=False
             slack=pp.create_ext_grid(net,meta["inv_bus"],vm_pu=1.,name="CONDITIONAL_IDEAL_GFM")
+            req(set(meta["line_ids"])==set(net.line.index[net.line.in_service]),"Active island line identity")
+            import networkx as nx
+            graph=nx.Graph();graph.add_nodes_from(meta["buses"].values())
+            graph.add_edges_from((int(net.line.at[i,"from_bus"]),int(net.line.at[i,"to_bus"])) for i in meta["line_ids"])
+            req(set(graph.nodes)==set(meta["buses"].values()) and nx.is_connected(graph),"Connected island LV graph")
             cache={}
             grp=sums[(sums.cohort==c)&(sums.geometry==geo)&(sums.condition==condition)]
             with zipfile.ZipFile(bdir/(c+"_"+geo+".zip")) as z:
@@ -173,7 +198,7 @@ def main():
     pd.DataFrame(events).to_csv(out/"event_prefix_summary.csv",index=False)
     pd.DataFrame(hourly).to_csv(out/"event_prefix_hourly.csv",index=False)
     names=["cr05d3_readback.csv","fixture.json","island_snapshots.csv","event_prefix_summary.csv","event_prefix_hourly.csv"]
-    rec=dict(status="CR06C_CONDITIONAL_ISLAND_PILOT_COMPLETE",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],prior_d3_readback_rows=audited,matched_trajectory_pairs=pairs,selected_events=len(events),selected_event_hours=len(hourly),new_AC=len(snapshots)+1,fixture_AC=1,new_LP=0,limitation="Ideal energized GFM at provisional head, balanced static LV proxy, 1 pu reference, isolated upstream, no partial-load allocation, no continued SOC after first infeasible full-load hour, sampled only. GFM Q capability and dynamics/black start/protection not established.",output_sha256={n:sha(out/n) for n in names})
+    rec=dict(status="CR06C_CONDITIONAL_ISLAND_PILOT_COMPLETE",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],prior_d3_readback_rows=audited,matched_trajectory_pairs=pairs,selected_events=len(events),selected_event_hours=len(hourly),new_AC=len(snapshots)+3,fixture_AC=3,solver="nr",new_LP=0,limitation="Ideal energized GFM at provisional head, balanced static LV proxy, 1 pu reference, isolated upstream, no partial-load allocation, no continued SOC after first infeasible full-load hour, sampled only. GFM Q capability and dynamics/black start/protection not established.",output_sha256={n:sha(out/n) for n in names})
     (out/"receipt.json").write_bytes(pub.canonical(rec));files={prefix+n:(out/n).read_bytes() for n in (*names,"receipt.json")}
     files[prefix+"publication_manifest.json"]=pub.canonical(dict(schema="cr06c_publication_v1",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],files={k:dict(bytes=len(v),sha256=pub.sha(v)) for k,v in files.items()}))
     (out/"publication_manifest.json").write_bytes(files[prefix+"publication_manifest.json"]);pub.publish_exact(prefix,files,pipeline)
