@@ -1,0 +1,34 @@
+{
+  "execution_commit": "11a9d03082dd3185c66ecdb008988fb590811129",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/H01_H06_annual.csv": {
+      "bytes": 2816569,
+      "sha256": "e08c0013f2a4d3f94f402809457eff000d1e80a7a4dee5a88ae301169d8e631e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/H01_annual.csv": {
+      "bytes": 2816570,
+      "sha256": "3b44eee034dcf3b3a8de3d128b283603e6527ddb7d0de3c17b1fbe407c2dac49"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/PCC_annual.csv": {
+      "bytes": 2807177,
+      "sha256": "4f6d85eab426a8360f6d42ddd1da9bc4a65e00d59166a89475d6023fb8607be4"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/oracle.csv": {
+      "bytes": 2227271,
+      "sha256": "140d7af96193184ac2428716f8c309bf405cd2beef2b69afea071ba2d38594c1"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/receipt.json": {
+      "bytes": 864,
+      "sha256": "683cdccfe80fee39571a50ee52e3e4d37f65e74a6ed052223cd36dcbc5b1541f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/summary.csv": {
+      "bytes": 1234,
+      "sha256": "c87f323bb28cc88b541e1923bb942f60ff302161039cbbc1033911986ac22516"
+    }
+  },
+  "mode": "wp4-measured-night-controller-m1",
+  "pipeline_id": "3174318060",
+  "producer_AC_case_hours": 5769,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

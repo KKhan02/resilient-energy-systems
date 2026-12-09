@@ -1,0 +1,21 @@
+{
+  "annual_rows": 26280,
+  "cache_hits": 160110,
+  "factor": "M1",
+  "new_AC_case_hours": 5769,
+  "new_LP": 0,
+  "output_sha256": {
+    "H01_H06_annual.csv": "e08c0013f2a4d3f94f402809457eff000d1e80a7a4dee5a88ae301169d8e631e",
+    "H01_annual.csv": "3b44eee034dcf3b3a8de3d128b283603e6527ddb7d0de3c17b1fbe407c2dac49",
+    "PCC_annual.csv": "4f6d85eab426a8360f6d42ddd1da9bc4a65e00d59166a89475d6023fb8607be4",
+    "oracle.csv": "140d7af96193184ac2428716f8c309bf405cd2beef2b69afea071ba2d38594c1",
+    "summary.csv": "c87f323bb28cc88b541e1923bb942f60ff302161039cbbc1033911986ac22516"
+  },
+  "pipeline_id": "3174318060",
+  "regression_AC": 2,
+  "sensor_commit": "f014587cf1e693997ee39ff6e976b5b6b77f4b0b",
+  "signed_requests": 5564,
+  "source_commit": "0d37821f7077b4b8f272b032947acdfeb3a543e4",
+  "status": "WP4_NIGHT_CONTROLLER_COMPLETE",
+  "unique_requests": 11331
+}
