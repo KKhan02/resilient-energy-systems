@@ -1,0 +1,20 @@
+{
+  "annual_rows": 17520,
+  "factor": "M3",
+  "new_AC_case_hours": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "LOCAL_annual.csv": "ab16c00fc538220f56b677a8d409a520c5a62c7ddfb954cd76b8f60d4eb72958",
+    "UNITY_annual.csv": "0b67320ea053093409350d5cd0a50b465a4c07c6a77ed0286c070375a6c40303",
+    "summary.csv": "1229480b88ce8bde45294b33d15e9fc8223ead48e4aed6d1011694c0bc1d40b0"
+  },
+  "pipeline_id": "3176002643",
+  "requests": 79334,
+  "source_files_verified": 4,
+  "source_refs": [
+    "efc4a2cc1959924aaeb25ab460c256f2cd3e7d94",
+    "5ee4a478fc938b95d9dc7d4e0b04dde808b4caeb",
+    "ab4435b1c547236ee826f8f15b371f4cfb94ab4b"
+  ],
+  "status": "WP4_DAY_NIGHT_COMPLETE"
+}
