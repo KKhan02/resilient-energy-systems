@@ -24,3 +24,6 @@ Goal: economically and electrically defensible shared grid-connected PV/BESS for
 - [Architecture](case1/handover/ARCHITECTURE.md) | [Team integration](case1/handover/TEAM_INTEGRATION.md)
 - [115 figures and walkthrough](case1/professor_walkthrough/README.md)
 - [Previous detailed root](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/33c288de/PROJECT_HANDOVER_LIVE.md), [historical archive index](case1/handover/archive/2026-12-03/INDEX.md) and [manifest](case1/handover/archive/2026-12-03/MANIFEST.json). Archive matches original505042ee; current topic supersedes old statuses.
+
+
+9 Dec WP4.5d [daylight preflight](case1/studies/independent_work_packages/2026-12-06/wp4_daylight_control_preflight/README.md): 13221 final/15500 probe records from signed-reference archives, nonzero Q338 final/909 probe, all archived daylight probes pass nominal. Q necessity not proven, exact same-P Q=0 counterfactual planned after WP4.5c matched qualification; no new solver/pipeline or setting.

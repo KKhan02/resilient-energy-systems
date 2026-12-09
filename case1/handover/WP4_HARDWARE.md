@@ -19,3 +19,6 @@ WP4.5b [pipeline3171877764](https://gitlab.com/KKhan02/resilient-energy-systems/
 
 
 9 Dec WP4.5c matched M1/M3 [pipeline3174318060](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3174318060) submitted, source d0a78bd3a6540028a95e6780123cba4d3ef4438a, execution 11a9d03082dd3185c66ecdb008988fb590811129; jobs [{"id":18795543549,"name":"wp4_measured_night_m3_publish","status":"created"},{"id":18795543548,"name":"wp4_measured_night_m1_publish","status":"created"},{"id":18795543547,"name":"wp4_measured_night_m3","status":"waiting_for_resource"},{"id":18795543546,"name":"wp4_measured_night_m1","status":"pending"}] at readback. Same three night measurement views, 52560 annual rows, <=60000 new AC including4 regressions,0 LP, M2 unchanged. On completion independently verify signed hashes and causal replay, compare against matched C0; no further extension before qualification. Main91765f5c untouched.
+
+
+9 Dec WP4.5d [daylight preflight](../studies/independent_work_packages/2026-12-06/wp4_daylight_control_preflight/README.md): 13221 final/15500 probe records from signed-reference archives, nonzero Q338 final/909 probe, all archived daylight probes pass nominal. Q necessity not proven, exact same-P Q=0 counterfactual planned after WP4.5c matched qualification; no new solver/pipeline or setting.
