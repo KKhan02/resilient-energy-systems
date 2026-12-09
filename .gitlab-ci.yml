@@ -1,4 +1,4 @@
-# WP4.5g matched M1/M3 native local Volt-Var fixed-P comparison.
+# WP4.5h matched M1/M3 signed chronological measured day/night replay.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '7f59c2e8398d305c88dda6918e83554cc1deb394'
+      $source = 'e8a0e4d0280058b41530133531de29641554cb08'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp4_daylight_local_m1:
+wp4_measured_day_night_m1:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -51,25 +51,29 @@ wp4_daylight_local_m1:
       if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
       git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
       if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py case1/workflows/runner_signed_publication_v1.py
+      git fetch --no-tags --depth=1 origin 1fd22e5ca69247b43196f526278a35cb4e90c0e0
+      if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
+      git fetch --no-tags --depth=1 origin 3b0c1d74361b895ec4ad9b0920fdbfb167fcaf88
+      if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py produce M1
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 matched local-Q source or regression gate failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py produce M1
+      if ($LASTEXITCODE -ne 0) { throw 'WP4 daylight source or regression gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-daylight-local-voltvar-m1/]
+    paths: [remote-research/wp4-measured-day-night-m1/]
     expire_in: 90 days
 
-wp4_daylight_local_m1_publish:
+wp4_measured_day_night_m1_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_daylight_local_m1]
+  dependencies: [wp4_measured_day_night_m1]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py publish M1
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py publish M1
       if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
 
-wp4_daylight_local_m3:
+wp4_measured_day_night_m3:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -83,20 +87,24 @@ wp4_daylight_local_m3:
       if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
       git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
       if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py case1/workflows/runner_signed_publication_v1.py
+      git fetch --no-tags --depth=1 origin 5ee4a478fc938b95d9dc7d4e0b04dde808b4caeb
+      if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
+      git fetch --no-tags --depth=1 origin efc4a2cc1959924aaeb25ab460c256f2cd3e7d94
+      if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py produce M3
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 matched local-Q source or regression gate failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py produce M3
+      if ($LASTEXITCODE -ne 0) { throw 'WP4 daylight source or regression gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-daylight-local-voltvar-m3/]
+    paths: [remote-research/wp4-measured-day-night-m3/]
     expire_in: 90 days
 
-wp4_daylight_local_m3_publish:
+wp4_measured_day_night_m3_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_daylight_local_m3]
+  dependencies: [wp4_measured_day_night_m3]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_matched.py publish M3
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_matched.py publish M3
       if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
