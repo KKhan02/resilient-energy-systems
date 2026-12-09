@@ -49,7 +49,7 @@ def audit_pilot(out,profiles,mapping,groups,pv,plan,territories,screen):
             for pol in POLICIES:
                 tag=f"R{r}_{mode}_{pol}";f=pd.read_csv(io.BytesIO(raw[tag+"_annual.csv"]),parse_dates=["timestamp_lst"])
                 ds=pd.read_csv(io.BytesIO(raw[tag+"_day_sample.csv"]),parse_dates=["timestamp_lst"])
-                s=sums[(sums.cohort==c)&(sums.condition==label)&(sums.reserve_pct==r)&(sums.mode==mode)&(sums.policy==pol)]
+                s=sums[(sums.cohort==c)&(sums.condition==label)&(sums.reserve_pct==r)&(sums["mode"]==mode)&(sums.policy==pol)]
                 req(len(s)==1 and len(f)==8760 and pd.DatetimeIndex(f.timestamp_lst).equals(CLOCK),"Pilot clock")
                 s=s.iloc[0];req(np.array_equal(f.night.to_numpy(),night),"Pilot night identity")
                 close(f.demand_kw,demand,"Demand");close(f.pv_dc_available_kw,av,"PV")
