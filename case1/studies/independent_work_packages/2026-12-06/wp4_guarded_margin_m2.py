@@ -257,7 +257,7 @@ def publish():
     pipeline=gate();prefix=destination(MODE,pipeline)
     require(set(p.name for p in ART.iterdir())==set(NAMES),"Exact output set")
     files={n:(ART/n).read_bytes() for n in NAMES};r=json.loads(files["receipt.json"])
-    require(r["status"]=="WP4_MARGIN_M2_COMPLETE" and r["pipeline_id"]==pipeline and r["source_refs"]==[NREF,DREF,QREF,BREF,MREF] and r["annual_rows"]==8760 and 2<=r["new_AC_case_hours"]<=CAP and r["new_LP"]==0 and r["source_files_verified"]==6 and r["regression_AC"]==2 and r["night_target"]==TARGET,"Receipt scope")
+    require(r["status"]=="WP4_GUARDED_MARGIN_M2_COMPLETE" and r["pipeline_id"]==pipeline and r["source_refs"]==[NREF,DREF,QREF,BREF,MREF] and r["annual_rows"]==8760 and 2<=r["new_AC_case_hours"]<=CAP and r["new_LP"]==0 and r["source_files_verified"]==6 and r["regression_AC"]==2 and r["night_target"]==TARGET,"Receipt scope")
     require(set(r["output_sha256"])==set(NAMES[:-1]),"Hash coverage")
     for n,h in r["output_sha256"].items():require(sha(files[n])==h,"Output hash")
     for label in POLICIES:require(pd.read_csv(io.BytesIO(files[label+"_annual.csv"])).timestamp_lst.tolist()==CLOCK_STR,"Annual clock")
