@@ -31,6 +31,9 @@ def destination(mode, pipeline):
     if mode in ("wp4-measured-day-night-m1","wp4-measured-day-night-m3"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_"+mode[-2:]+"/pipeline_" + pipeline + "/"
+    if mode == "wp4-guarded-margin-m2":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_m2/pipeline_" + pipeline + "/"
     if mode == "wp4-margin-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_margin_m2/pipeline_" + pipeline + "/"
@@ -127,6 +130,8 @@ def folder_for(mode, label):
 def allowed_paths(mode, prefix):
     if mode in ("wp4-daylight-local-voltvar-m1","wp4-daylight-local-voltvar-m3"):
         return {prefix+n for n in ("points.csv","regressions.csv","summary.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp4-guarded-margin-m2":
+        return {prefix+n for n in ("GUARDED_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-margin-m2":
         return {prefix+n for n in ("MARGIN_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp4-measured-day-night-m1","wp4-measured-day-night-m2","wp4-measured-day-night-m3"):
