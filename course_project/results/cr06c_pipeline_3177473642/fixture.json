@@ -1,0 +1,68 @@
+{
+  "fixture_AC": 3,
+  "parity_tolerances": {
+    "loss_kw": 0.0001,
+    "max_line_pct": 0.001,
+    "max_lv_pu": 1e-07,
+    "min_lv_pu": 1e-07,
+    "q_loss_kvar": 0.0001,
+    "required_p_kw": 0.0001,
+    "required_q_kvar": 0.0001,
+    "required_s_kva": 0.0001
+  },
+  "results": {
+    "isolated_reordered_nr": {
+      "ac_converged": true,
+      "apparent_ok": true,
+      "demand_kvar": 0.3286841051788632,
+      "demand_kw": 1.0,
+      "line_ok": true,
+      "loss_kw": 0.0011570096042766143,
+      "max_line_pct": 7.60595031628764,
+      "max_lv_pu": 1.0,
+      "min_lv_pu": 0.9987856531168271,
+      "q_loss_kvar": 0.0005785048021383793,
+      "required_p_kw": 1.0011570096042768,
+      "required_q_kvar": 0.3292626099810016,
+      "required_s_kva": 1.0539113929601858,
+      "status": "CONVERGED",
+      "voltage_ok": true
+    },
+    "simple_bfsw": {
+      "ac_converged": true,
+      "apparent_ok": true,
+      "demand_kvar": 0.3286841051788632,
+      "demand_kw": 1.0,
+      "line_ok": true,
+      "loss_kw": 0.0011570061182102885,
+      "max_line_pct": 7.60593885792681,
+      "max_lv_pu": 1.0,
+      "min_lv_pu": 0.9987856549462633,
+      "q_loss_kvar": 0.0005785030591051442,
+      "required_p_kw": 1.0011554995998928,
+      "required_q_kvar": 0.329262113069347,
+      "required_s_kva": 1.0539098032953307,
+      "status": "CONVERGED",
+      "voltage_ok": true
+    },
+    "simple_nr": {
+      "ac_converged": true,
+      "apparent_ok": true,
+      "demand_kvar": 0.3286841051788632,
+      "demand_kw": 1.0,
+      "line_ok": true,
+      "loss_kw": 0.0011570096042766143,
+      "max_line_pct": 7.60595031628764,
+      "max_lv_pu": 1.0,
+      "min_lv_pu": 0.9987856531168271,
+      "q_loss_kvar": 0.0005785048021383793,
+      "required_p_kw": 1.0011570096042768,
+      "required_q_kvar": 0.3292626099810016,
+      "required_s_kva": 1.0539113929601858,
+      "status": "CONVERGED",
+      "voltage_ok": true
+    }
+  },
+  "solver": "nr",
+  "status": "PASS"
+}

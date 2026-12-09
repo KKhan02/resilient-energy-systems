@@ -1,0 +1,31 @@
+{
+  "execution_commit": "d24e1d2f281ed7841c956fe9659bef325dca8330",
+  "files": {
+    "course_project/results/cr06c_pipeline_3177473642/cr05d3_readback.csv": {
+      "bytes": 18319,
+      "sha256": "3ac693a684cfff9e2dde20fb9c94951aef6476e78ce473f743e1b4617fbbd482"
+    },
+    "course_project/results/cr06c_pipeline_3177473642/event_prefix_hourly.csv": {
+      "bytes": 1475032,
+      "sha256": "57385d7d8b7f2992841b802c57d0a8417a6e00aa670ac2afed4fbf270af3a02b"
+    },
+    "course_project/results/cr06c_pipeline_3177473642/event_prefix_summary.csv": {
+      "bytes": 132241,
+      "sha256": "2514f29a8c3dfbffdc423da1199b1ad105bf177f839a2b1149757be1a0f321c7"
+    },
+    "course_project/results/cr06c_pipeline_3177473642/fixture.json": {
+      "bytes": 1962,
+      "sha256": "67224d901d35971aba232dc4d8c8f02f2354afbdde4a18cedb89c8826ba9449e"
+    },
+    "course_project/results/cr06c_pipeline_3177473642/island_snapshots.csv": {
+      "bytes": 1173733,
+      "sha256": "2cee37e545d0843db4537d7a82ef3bafab00e3a8fe65741a184a22b0e8584f9f"
+    },
+    "course_project/results/cr06c_pipeline_3177473642/receipt.json": {
+      "bytes": 1146,
+      "sha256": "7368017878c18818ff7fd142762492468ea2893d82e38a70096bc6a1e9a9e5b9"
+    }
+  },
+  "pipeline_id": "3177473642",
+  "schema": "cr06c_publication_v1"
+}

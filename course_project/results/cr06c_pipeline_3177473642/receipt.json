@@ -1,0 +1,21 @@
+{
+  "execution_commit": "d24e1d2f281ed7841c956fe9659bef325dca8330",
+  "fixture_AC": 3,
+  "limitation": "Ideal energized GFM at provisional head, balanced static LV proxy, 1 pu reference, isolated upstream, no partial-load allocation, no continued SOC after first infeasible full-load hour, sampled only. GFM Q capability and dynamics/black start/protection not established.",
+  "matched_trajectory_pairs": 80,
+  "new_AC": 4161,
+  "new_LP": 0,
+  "output_sha256": {
+    "cr05d3_readback.csv": "3ac693a684cfff9e2dde20fb9c94951aef6476e78ce473f743e1b4617fbbd482",
+    "event_prefix_hourly.csv": "57385d7d8b7f2992841b802c57d0a8417a6e00aa670ac2afed4fbf270af3a02b",
+    "event_prefix_summary.csv": "2514f29a8c3dfbffdc423da1199b1ad105bf177f839a2b1149757be1a0f321c7",
+    "fixture.json": "67224d901d35971aba232dc4d8c8f02f2354afbdde4a18cedb89c8826ba9449e",
+    "island_snapshots.csv": "2cee37e545d0843db4537d7a82ef3bafab00e3a8fe65741a184a22b0e8584f9f"
+  },
+  "pipeline_id": "3177473642",
+  "prior_d3_readback_rows": 525600,
+  "selected_event_hours": 12504,
+  "selected_events": 521,
+  "solver": "nr",
+  "status": "CR06C_CONDITIONAL_ISLAND_PILOT_COMPLETE"
+}
