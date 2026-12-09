@@ -10,3 +10,6 @@ Previous session CR06B summary readback 160 unique, 80/80 matched export pairs, 
 
 ## CR06C recovery | 9 December 2026
 Pipeline 3177186660 failed at first production island AC (job 18819393011, 22:05 CET); D3 audit and simple fixture reached completion before failure by code order, but their raw receipts remain unpublished. BFSW sparse BIBC assembly negative axis 1 index -1 with isolated upstream and relocated slack. Exact root cause internal to solver not fully established. R2 replaces only island production BFSW with Newton–Raphson, checks active bus/line identity and connected LV graph, compares simple BFSW/NR and isolated reordered NR fixtures (3 calls), retains convergence failure as a result and stops on unexpected errors. No physical, dispatch, selection, protection, runner or main changes. Reaudit D3 stored results (no historical solves), then same bounded pilot; independent readback remains required. Extended pipeline 3176002643 passed separately; scientific qualification belongs to extended workstream.
+
+## D3 stored-data audit closed in CR06C R2
+3177473642 published 954a3c41; 60/60 PASS rows 525600 hours independently counted, all six publication metadata hashes/sizes match. See [CR06C](CR06C.md). All-bus legacy limitation remains; no repeat historical solves.
