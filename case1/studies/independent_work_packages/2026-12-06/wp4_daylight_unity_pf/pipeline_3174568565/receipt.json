@@ -1,0 +1,18 @@
+{
+  "daylight_final_records": 13221,
+  "daylight_probes": 15500,
+  "new_AC_case_hours": 915,
+  "new_LP": 0,
+  "new_counterfactuals": 909,
+  "output_sha256": {
+    "counterfactual.csv": "b95bcde19d65cf1dfe151410a772e5699d0f96651366d7d7f6013cb3c11a09fa",
+    "regressions.csv": "a7144d0d8377b585e8ebd861097d509d60c45e10f657881a5dd694237121b971",
+    "summary.csv": "7433723031ac71419f8f1f94fa27d2d3af2a183d7a1d67a50a0a120586a9af51"
+  },
+  "pipeline_id": "3174568565",
+  "regression_AC": 6,
+  "source_bytes_verified": 6,
+  "source_commit": "0d37821f7077b4b8f272b032947acdfeb3a543e4",
+  "status": "WP4_DAYLIGHT_Q0_COMPLETE",
+  "zero_q_reused": 14591
+}
