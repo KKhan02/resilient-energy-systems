@@ -45,7 +45,7 @@ def selftest():
     eq("depleted actual start",run([1.]*24,[0.]*24,h.floor)[0]["local_supply_kw"],0)
     eq("battery port clip",run([5.]*24,[0.]*24,h.maximum)[0]["local_supply_kw"],2.24*eta)
     big=Hardware(4,3)
-    eq("3 kVA inverter limit",run([5.]*24,[0.]*24,big.maximum,big)[0]["local_supply_kw"],3)
+    eq("3 kVA inverter limit",run([5.]*24,[.5]*24,big.maximum,big)[0]["local_supply_kw"],3)
     b0=Hardware(0,5)
     eq("PV only daylight",run([2.]*24,[1.]*24,0,b0)[0]["local_supply_kw"],.95)
     eq("PV charging",run([0.]*24,[1.]*24,h.floor)[0]["soc_end_kwh"],h.floor+math.sqrt(.95))

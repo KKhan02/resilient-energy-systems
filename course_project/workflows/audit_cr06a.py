@@ -82,6 +82,8 @@ def audit_extension(out,profiles,mapping,groups,pv,plan,territories,screen):
                 close(f.grid_import_kw+f.local_supply_kw,f.demand_kw,"Load")
                 close(f.inverter_ac_kw,f.local_supply_kw+f.grid_export_kw,"Inverter")
                 close(f.pv_dc_available_kw,f.direct_pv_ac_kw/ETA_INV+f.battery_charge_dc_kw+f.grid_export_kw/ETA_INV+f.curtailed_pv_dc_kw,"PV conservation")
+                for col in ("direct_pv_ac_kw","battery_charge_dc_kw","battery_store_withdrawal_kw","battery_discharge_dc_kw","local_supply_kw","grid_import_kw","grid_export_kw","curtailed_pv_dc_kw","unserved_kw"):
+                    req(np.isfinite(f[col]).all() and (f[col]>=-1e-8).all(),"Nonnegative finite "+col)
                 floor=hw.reserve(r/100) if mode=="HOLD" else hw.floor
                 req(f.soc_end_kwh.between(floor-1e-8,hw.maximum+1e-8).all() and f.inverter_ac_kw.between(-1e-8,hw.kva+1e-8).all(),"SOC/P limits")
                 req(f.battery_charge_dc_kw.between(-1e-8,hw.port+1e-8).all() and f.battery_store_withdrawal_kw.between(-1e-8,hw.port+1e-8).all(),"Port")
