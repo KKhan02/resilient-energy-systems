@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "wp4-measured-day-night-m2":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m2/pipeline_" + pipeline + "/"
     if mode == "wp4-daylight-local-voltvar-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_daylight_local_voltvar_m2/pipeline_" + pipeline + "/"
@@ -113,6 +116,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "wp4-measured-day-night-m2":
+        return {prefix+n for n in ("LOCAL_annual.csv","UNITY_annual.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-daylight-local-voltvar-m2":
         return {prefix+n for n in ("points.csv","regressions.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-daylight-unity-pf":
