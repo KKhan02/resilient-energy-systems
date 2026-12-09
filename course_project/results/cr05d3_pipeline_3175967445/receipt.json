@@ -1,0 +1,25 @@
+{
+  "annual_policy_rows": 525600,
+  "execution_commit": "fc4963cb1f9d592846e99e65c8f0c70870e00ed6",
+  "limitation": "Five remaining geometries, both conditions; balanced unity-PF inverter proxy, no hardware or island certificate. Retains violations. Loss totals include converged points only. All-bus extrema retained for new and signed sample points; measured PCC columns only when archived or newly solved. Missing historical PCC values remain missing.",
+  "new_AC": 71073,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_113699_mapped_REFERENCE.zip": "5b5968aed45a027849307f5299f8feb6dee936932ed260ceb749e7db5605fe18",
+    "A0_113699_mapped_SEVERE.zip": "d15014f924788a7efdd4b59e15c80d71420bfc277c1b83b32005a9ff36ab0995",
+    "A0_85398_mapped_REFERENCE.zip": "96f82107a3f7f51386e508408a29c2b64fb389d9326fdbbe72b82d3500b1d57c",
+    "A0_85398_mapped_SEVERE.zip": "bff782cc0783593f0e11d90badab4ac6280ab1813348fefd0491fcb39e301627",
+    "A1_85398_mapped_REFERENCE.zip": "2cee385676b236d40b823368f7b3a515ab875637d55e53b3150c1c161f97f879",
+    "A1_85398_mapped_SEVERE.zip": "649112594a158e2c95d3670dbc3005afdc48939717ec9010f35f99abcabe1044",
+    "SHARED_92395_mst_REFERENCE.zip": "6ac293527dface7e2c106c49fbe6677a03f1c940c0bfaee6e9caf085b9054784",
+    "SHARED_92395_mst_SEVERE.zip": "3f6276cdf924b857c9c02281024a0a25d069c278e6a1104e5c636c6f9d9490cb",
+    "SHARED_92395_star_REFERENCE.zip": "97b7f56981ad47417538d0e094db25e915e9d2e81d2dad44b0e8ef8e8b52d824",
+    "SHARED_92395_star_SEVERE.zip": "66c2242487a54918510232e0bee7c77a79e8f8f72a2e22a67f335865a9e6ed1f",
+    "cr05d2_readback.csv": "2fe1909daefcf92ebb8a39f55a1ca15c05779d350117c544bee105d56a374b73",
+    "summary.csv": "87f54ff3beb3732d687c28fd35b2cf2db28fea588edb1a8218398c8fc2d07900"
+  },
+  "pipeline_id": "3175967445",
+  "prior_d2_readback_rows": 700800,
+  "reused_AC": 454527,
+  "status": "CR05D3_ANNUAL_AC_COMPLETE"
+}
