@@ -1,0 +1,25 @@
+{
+  "annual_outage_events": 0,
+  "checks": 1018,
+  "named_checks": [
+    "3 kVA inverter limit",
+    "GFL no intentional island",
+    "PV balance",
+    "PV charging",
+    "PV only daylight",
+    "SOC balance",
+    "battery port clip",
+    "chronological SOC",
+    "depleted actual start",
+    "independent event restart",
+    "load balance",
+    "no grid export",
+    "no grid import",
+    "physical floor",
+    "unchanged future prefix",
+    "zero PV total supply"
+  ],
+  "new_AC": 0,
+  "new_LP": 0,
+  "status": "PASS"
+}

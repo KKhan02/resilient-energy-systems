@@ -1,0 +1,16 @@
+{
+  "annual_outage_events": 0,
+  "annual_rows": 613200,
+  "baseline_night_rows": 91413,
+  "execution_commit": "9da9a8137425819960e92f7272c497396f01ba5c",
+  "new_AC": 0,
+  "new_LP": 0,
+  "oracle_rows": 38467,
+  "output_sha256": {
+    "extension_readback.csv": "e04444a33108b0a4c46f2bff8b442b3e04de4f44f95d549146799469a7f6ed76",
+    "fixture.json": "8e8ecfba2bdb9257ccb1ce7122f9bd240f0205419a7e38613375cdf294e92262"
+  },
+  "pipeline_id": "3174773386",
+  "source_extension_receipt_sha256": "06bcde9b1dd3a17769f66946222ac8dbd1db41c1cdf3aea103932f94fc42540c",
+  "status": "CR06A_ARCHIVE_AND_FIXTURES_PASS"
+}
