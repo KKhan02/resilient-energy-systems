@@ -1,0 +1,2 @@
+# 9 December 2026 handover archive
+Exact previous live root snapshot through WP4.5c matched qualification: [ROOT_THROUGH_WP45C_QUALIFICATION.md](ROOT_THROUGH_WP45C_QUALIFICATION.md). Original commit bd4a730ab6f93bf32e36946224f5dd6582d12569; original root-relative links resolve from the [original file](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/bd4a730ab6f93bf32e36946224f5dd6582d12569/PROJECT_HANDOVER_LIVE.md). Do not use archive statuses instead of current live gate.
