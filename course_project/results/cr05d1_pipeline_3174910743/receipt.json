@@ -1,0 +1,17 @@
+{
+  "annual_policy_rows": 175200,
+  "execution_commit": "eb78f983af4e0d3399b1e42ca8652ca764849c1a",
+  "limitation": "One mapped geometry, both conditions; balanced unity-PF inverter proxy, no hardware or island certificate. Retains violations. Loss totals include converged points only.",
+  "new_AC": 5761,
+  "new_LP": 0,
+  "outage_readback_rows": 698960,
+  "output_sha256": {
+    "A0_94022_REFERENCE.zip": "fd1ac287aa3c9a41a534eb3c977912a5f76b965a63cc87f53155167dc1f5ba4a",
+    "A0_94022_SEVERE.zip": "facd0d24dbec4efd1942586656c675772f5b119de1f7282252e86950325a7283",
+    "outage_readback.csv": "9f24fa05999762c9bf4cdd772ec50d82b7aceaa355dd237d40463fbd27230f2a",
+    "summary.csv": "3fafc4c9c15c6e33183cd73a3f8f36e784a1e7e83121eb1d4daaf485d7f6d321"
+  },
+  "pipeline_id": "3174910743",
+  "reused_AC": 169439,
+  "status": "CR05D1_ANNUAL_AC_COMPLETE"
+}
