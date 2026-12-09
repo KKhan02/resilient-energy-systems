@@ -1,0 +1,27 @@
+{
+  "execution_commit": "0366a26150ff613a1b47153805a8137161df835f",
+  "files": {
+    "course_project/results/cr05c2a_pipeline_3174072671/diagnosis_summary.csv": {
+      "bytes": 12253,
+      "sha256": "18d38313b5220095990ea49f149ef91be76bbe7ea373d695be21ab001d622796"
+    },
+    "course_project/results/cr05c2a_pipeline_3174072671/event_diagnosis.csv": {
+      "bytes": 1218403,
+      "sha256": "79c5af3c457c05ae390067455d4ff8dc9115504c2db293c1aae3f7e83e457bb2"
+    },
+    "course_project/results/cr05c2a_pipeline_3174072671/new_corridor_samples.csv": {
+      "bytes": 43210,
+      "sha256": "d3e987bd92a98e906ff92ce71b5f0af61511b27139f698ba70def96dffa1374d"
+    },
+    "course_project/results/cr05c2a_pipeline_3174072671/receipt.json": {
+      "bytes": 1324,
+      "sha256": "0ef6f660804e1d4310409a325d2ba436e43ba1d5f8e315bac16b6a06b75e8f61"
+    },
+    "course_project/results/cr05c2a_pipeline_3174072671/sample_readback.csv": {
+      "bytes": 14794,
+      "sha256": "9bc2b3f5fceffa9dc92324db27659f2b2a0f3e12c8670b59c96b342daaeaa941"
+    }
+  },
+  "pipeline_id": "3174072671",
+  "schema": "cr05c2a_publication_v1"
+}

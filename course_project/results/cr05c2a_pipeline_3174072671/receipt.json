@@ -1,0 +1,23 @@
+{
+  "controller_changes": 0,
+  "distinct_geometry_condition_events": 653,
+  "execution_commit": "0366a26150ff613a1b47153805a8137161df835f",
+  "failed_policy_rows": 3918,
+  "full_year_AC_runs": 0,
+  "historical_event_corridors": 637,
+  "limitation": "Tested feasible injection points only, not a continuous envelope or necessary minimum. Historical reference cap can be lower than installed current cap. Unreachable tested points do not prove all unsampled points unreachable. SOC comparisons are isolated counterfactuals, not causal dispatch or annual feasibility. No reserve release adopted.",
+  "new_AC": 272,
+  "new_LP": 0,
+  "new_event_corridors": 16,
+  "output_sha256": {
+    "diagnosis_summary.csv": "18d38313b5220095990ea49f149ef91be76bbe7ea373d695be21ab001d622796",
+    "event_diagnosis.csv": "79c5af3c457c05ae390067455d4ff8dc9115504c2db293c1aae3f7e83e457bb2",
+    "new_corridor_samples.csv": "d3e987bd92a98e906ff92ce71b5f0af61511b27139f698ba70def96dffa1374d",
+    "sample_readback.csv": "9bc2b3f5fceffa9dc92324db27659f2b2a0f3e12c8670b59c96b342daaeaa941"
+  },
+  "pipeline_id": "3174072671",
+  "sample_rows_audited": 14136,
+  "source_sample_receipt_sha256": "3e0a0334701e4865a5bba11e81d032d4f13de867f3a97ea74a38b20c87e535d2",
+  "status": "CR05C2A_CAUSAL_FAILURE_DIAGNOSIS_COMPLETE",
+  "summary_groups_audited": 120
+}
