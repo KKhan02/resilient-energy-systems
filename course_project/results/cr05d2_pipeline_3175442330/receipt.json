@@ -1,0 +1,23 @@
+{
+  "annual_policy_rows": 700800,
+  "execution_commit": "edb06d7a4c7d41ba487f5fe6cb84651e2bc97081",
+  "limitation": "Four mapped geometries, both conditions; balanced unity-PF inverter proxy, no hardware or island certificate. Retains violations. Loss totals include converged points only.",
+  "new_AC": 22414,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_REFERENCE.zip": "2e5c39f8a10bea47331162c9f5bc5fe9bee12434b4b924bb0724de1e9281e19a",
+    "A0_106039_SEVERE.zip": "da12886e590d07caa31470c64d70a63782e651aa90cf8dac889f0dee9d90fc64",
+    "A1_106039_REFERENCE.zip": "40f77b3a6cbcb7bb5d230c4bd84563be8b8c2aa14a470bb5a44f09d4d73c4226",
+    "A1_106039_SEVERE.zip": "704fc4779b85a1f95c72bd04e1d553b1c9fd915834b4e838fcd812812bfe25a4",
+    "A1_113699_REFERENCE.zip": "ac0c5b17772b82a0347eb8807ab0a428430da2b8037b51ff02504dc6afffda0e",
+    "A1_113699_SEVERE.zip": "642fa44f55197ff620b3a5a1903355fb3ba4fd97baf521dff21b9f65af21b1ab",
+    "A1_94022_REFERENCE.zip": "ea929cee8920eec765215badbaf418b53b8fc503c51ac20c6522cf3bddab4f9b",
+    "A1_94022_SEVERE.zip": "366ecef3664f2a99ea2815db866a4d7e28329e5d4cf63b150ca614f167e09eed",
+    "cr05d1_readback.csv": "2cf2c3bf2b3d757dd45ebcfb2d9bb5e1ce61153e15a85499af5b1d44515fca02",
+    "summary.csv": "4d971719d449a370acedce084641cc3e103d9363edb6ca77ab41de4121b7b613"
+  },
+  "pipeline_id": "3175442330",
+  "prior_pilot_readback_rows": 175200,
+  "reused_AC": 678386,
+  "status": "CR05D2_ANNUAL_AC_COMPLETE"
+}
