@@ -22,3 +22,5 @@ WP4.5b [pipeline3171877764](https://gitlab.com/KKhan02/resilient-energy-systems/
 
 
 9 Dec WP4.5d [daylight preflight](../studies/independent_work_packages/2026-12-06/wp4_daylight_control_preflight/README.md): 13221 final/15500 probe records from signed-reference archives, nonzero Q338 final/909 probe, all archived daylight probes pass nominal. Q necessity not proven, exact same-P Q=0 counterfactual planned after WP4.5c matched qualification; no new solver/pipeline or setting.
+
+9 Dec WP4.5c matched M1/M3 independently qualified: pipeline3174318060 PASS4/4, publication efc4a2cc/3b0c1d74, 12/12 metadata,52560 final rows,342070 causal requests zero discrepancies. PCC/H01/pair violations M1 34/0/0 M2 32/0/0 M3 26/0/0; pair exact C0 dispatch all factors; 101 safe blind night records across factors. [Matched qualification](../studies/independent_work_packages/2026-12-06/wp4_measured_night_controller/QUALIFICATION_MATCHED.md). WP4.5d exact Q0 comparator prepared 909 fixed-P counterfactuals +6 regression AC,0 LP, no changed settings. Runtime pending. No field claim.
