@@ -11,6 +11,8 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - WP2.5c R20/R40/R60 M2 comparison independently qualified pipeline3171450930: 52560 rows,99706 policy requests zero discrepancies; failures55/1/0 across B5/6/7; B6 R40 lowest historical cost nominal pass; field/price/robust-margin gates open. R40 matched M1/M2/M3 78840 rows,3 violations in B5 only, B6/B7 6/6 nominal pass. No automatic R60 extension. [WP2 finance](case1/handover/WP2_FINANCE.md).
 - A selected comparisons complete; field validation and infrastructure economics open. B4.9–B4.11 independently qualified183960 annual records across21 configurations. ARCH02–05 selected comparisons qualified, ARCH05 closed. C1b.8 selected 8/8 annual trajectories pass (8760 closure, 8758+2 exact witness rows), C1a.6 full raw remains open, installed cost and field validation open; C2 conditional only. 115 active figures. Independent WP1–4 authorized, separate from team. Cross-source weather 78888 hours, 27/3281 seven-day windows jointly low, adverse common window28May–3Jun2020. No new prices or physical assumptions.
 
+- Owner 9 Dec: earthing adequacy/remediation is extended research only; course excludes separate household remediation and fault/earthing modelling. [WP4 earthing extension](case1/studies/independent_work_packages/2026-12-06/wp4_earthing_remediation_scope_2026-12-09.md), planned evidence-first, no new model assumptions/runs. Full household demand; no critical-load split.
+
 ## Read next
 - [Scope and standing rulings](case1/handover/SCOPE_AND_RULINGS.md) mandatory.
 - [Execution and evidence protocol](case1/handover/EXECUTION_PROTOCOL.md) mandatory before runs.
