@@ -14,7 +14,7 @@ from wp4_measured_night_controller import view
 MODE="wp4-margin-m2"
 CAP=30000
 TARGET=.951
-BREF="0a693df4"
+BREF="0a693df46c81873eecc8feaa0b33f9505a6a813f"
 BDIR=BASE+"wp4_measured_day_night_m2/pipeline_3174910361/"
 ART=ROOT/"remote-research"/MODE
 POLICIES={"MARGIN":"q0"}
@@ -76,11 +76,19 @@ def margin_decision(l,pv,s,window,cap,power,inv,eta,eb,oracle,target):
 
 def produce():
     pipeline=gate();selftest();validate_models()
+    def fixture(p):
+        return dict(status="CONVERGED",ac_feasible=True,min_v_pu=.9505+.002*p,max_v_pu=1.,max_trafo_pct=80.,max_line_pct=10.)
+    args=(3.,0.,1.,8.,10.,5.,8.,.95,.97,fixture)
+    require(margin_decision(*args,.95)==decision(*args),"Nominal decision parity")
+    require(margin_decision(*args,TARGET)[2]>0.,"Margin reserve release")
+    require(margin_decision(3.,0.,0.,8.,10.,5.,8.,.95,.97,fixture,TARGET)[4]=="SUPPORT_UNAVAILABLE","Unavailable support preserved")
     a=read("annual");o=read("night");d=read("day");q=read("q0")
     b=raw(BREF,BDIR+"UNITY_annual.csv")
     require(len(b)==2996999 and sha(b)=="6615062410381b0e0d29a556d72e950846d2aae9d6dcf6b3abc47ae6bbff6531","Signed baseline")
     baseline=pd.read_csv(io.BytesIO(b),float_precision="round_trip")
     require(baseline.timestamp_lst.tolist()==CLOCK_STR and baseline.strict_nominal.all() and baseline.q_selected_kvar.eq(0.).all(),"Baseline identity")
+    ex=baseline.night&baseline.min_v_pu.lt(TARGET)
+    require(int(ex.sum())==79 and int((ex&baseline.observed_min_v_pu.ge(TARGET)).sum())==0 and int((ex&baseline.start_physical_soc.lt(.4)).sum())==8 and int((~baseline.night&baseline.min_v_pu.lt(TARGET)).sum())==0,"Baseline margin classification")
     _,v6,ids,trace,_,_,_,_=prepare()
     import pandapower as pp
     from run_epm_validation import build_net
@@ -163,13 +171,14 @@ def produce():
                 l=float(l);pv=float(pv);isnight=pv<=1e-9
                 def observe(p):
                     return view(query(ts,p,pv),SENSORS)
-                direct,ch,use,observed,reason=margin_decision(l,pv,s,window,cap,hw.battery_power_dc_kw,8.,eta,eb,observe,TARGET if isnight else .95)
+                args=(l,pv,s,window,cap,hw.battery_power_dc_kw,8.,eta,eb,observe)
+                direct,ch,use,observed,reason=margin_decision(*args,TARGET) if isnight else decision(*args)
                 prev=s;dis=use*eb;s+=eb*ch-use;p=eta*(direct+dis)
                 actual=query(ts,p,pv);obs=view(actual,SENSORS)
                 require(-1e-8<=s<=window+1e-8,"SOC")
                 rows.append((low+s,direct+ch,ch,dis,p,max(0.,l-p),pv-direct-ch))
                 elect.append(dict(decision=reason,start_physical_soc=(prev+.2*cap)/cap,night=isnight,
-                    observed_min_v_pu=obs["min_v_pu"],observed_pass=strict(obs),strict_nominal=strict(actual),
+                    observed_min_v_pu=obs["min_v_pu"],observed_pass=strict(obs),observed_target_pass=strict(obs) and float(obs["min_v_pu"])>=(TARGET if isnight else .95),strict_nominal=strict(actual),
                     **{k:v for k,v in actual.items() if k not in ("timestamp_lst","inverter_ac_kw")}))
             if abs(s-initial)<=1e-7:break
             initial=s
