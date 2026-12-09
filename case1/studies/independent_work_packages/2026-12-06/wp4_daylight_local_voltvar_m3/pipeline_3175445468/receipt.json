@@ -1,0 +1,17 @@
+{
+  "factor": "M3",
+  "final_rows": 4407,
+  "new_AC_case_hours": 5169,
+  "new_LP": 0,
+  "new_local_operating_points": 5167,
+  "output_sha256": {
+    "points.csv": "82545eaba3b876ef87a3e57ec0ff1fdef182896e17251f19417107d3d9026f25",
+    "regressions.csv": "2119ae82042943772a42aded5f429b1d812f268b2b3556e8667df77b10ebcd07",
+    "summary.csv": "a60e77f8226a2a91ad824ff9e10a6498ed2f427616811906ac39240bf869aef8"
+  },
+  "pipeline_id": "3175445468",
+  "q0_commit": "ab4435b1c547236ee826f8f15b371f4cfb94ab4b",
+  "regression_AC": 2,
+  "source_commit": "0d37821f7077b4b8f272b032947acdfeb3a543e4",
+  "status": "WP4_LOCAL_MATCHED_COMPLETE"
+}
