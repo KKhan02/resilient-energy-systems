@@ -15,3 +15,6 @@ Archived CR05D/CR06B/CR07B matched 160 candidate rows; 40 RELEASE-HOLD, 80 HOLD-
 
 ## CR08D proposal (not executed)
 Owner asked about additional battery modules to preserve emergency reserve while allowing RELEASE. Fixed kWh emergency budget equal to original 60%-20% window; +1 per affected site and capacity-only ceil(1.5*n) screen, unchanged PV/inverter/transformer. No guaranteed SOC, no new runs or final selection; separate port sensitivity, actual PV recharge, all-start and AC verification required. [Method](../studies/CR08D_PROTECTED_RESERVE_PROPOSAL_2026-12-10.md).
+
+## CR08D1 execution candidate
+Owner approved proceeding. Pilot A1_113699: 1 to 2 modules, 2.048 kWh protected Store energy, retain separate original 2.048 kWh RELEASE window below normal operation. Two port cases (2.24 and 3 kW), reference/severe and both export policies, 8 annual trajectories/70080 fresh final AC hours, 69896 energy-only starts. Empty-start cyclic primary, full-start sensitivity; compare authenticated CR08B/C2a baseline. Candidate not yet runtime qualified. Recovery and island AC follow; no final design change. [Method](../studies/CR08D1_PILOT_METHOD_2026-12-10.md).
