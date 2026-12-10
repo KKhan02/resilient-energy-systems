@@ -1,0 +1,8 @@
+sensors,detected_uv,missed_uv,false_alarms,missed_uv_with_thermal,missed_below_0951
+PCC,0,73,0,3,91
+H01,72,1,0,0,1
+PCC+H01,72,1,0,0,1
+H06,10,63,0,1,75
+PCC+H06,10,63,0,1,75
+H01+H06,73,0,0,0,0
+PCC+H01+H06,73,0,0,0,0
