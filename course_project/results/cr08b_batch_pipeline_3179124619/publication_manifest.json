@@ -1,0 +1,43 @@
+{
+  "execution_commit": "4d9245462e7925f1873c63794c0edfd7b556325a",
+  "files": {
+    "course_project/results/cr08b_batch_pipeline_3179124619/A0_94022_mapped_REFERENCE.zip": {
+      "bytes": 6637507,
+      "sha256": "2081be7cf27558c0b939ef504e477702295a486d8bbaa9054b54c6f78661d36b"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/A0_94022_mapped_SEVERE.zip": {
+      "bytes": 6672687,
+      "sha256": "a09bc09f3252866d827483f1cdaa8f0101318a749a89c105f39f4c0b6bdf6097"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/A1_94022_mapped_REFERENCE.zip": {
+      "bytes": 6677153,
+      "sha256": "9fe701b8cdb33839e025c4f04d2670d16573c86b72a2a6f7bfa27d86a9c8f9b6"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/A1_94022_mapped_SEVERE.zip": {
+      "bytes": 6690622,
+      "sha256": "07cd67ea273dae9c7bc3ebaba3c3f1fc6bdc1b3c5b2c3fa9dce9947cad210973"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/batch_hourly_readback.csv": {
+      "bytes": 3841,
+      "sha256": "06ecbd7d52287f39a167d70d8402ae7adf3fb888a9b0218e1af1dacbfe75ac24"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/fixture.json": {
+      "bytes": 2295,
+      "sha256": "44f37788c7b92e0f3f852197fbe275859290f4f71012af4f5cb6b476ff1db169"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/pilot_hourly_readback.csv": {
+      "bytes": 1988,
+      "sha256": "0e5d24a9d3058532981e29e8e3e38d936abe55d346aa66f5d3e579c1514a0eb7"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/receipt.json": {
+      "bytes": 1767,
+      "sha256": "8a865e679de622a2ad1bebc5308bd3c740eb04a542c302911abb5be74a7a292e"
+    },
+    "course_project/results/cr08b_batch_pipeline_3179124619/summary.csv": {
+      "bytes": 7594,
+      "sha256": "020c22b5e231c96a8c3b8768d368339bd791a08325b89bd3a332caeba12ae614"
+    }
+  },
+  "pipeline_id": "3179124619",
+  "schema": "cr08b_batch_publication_v1"
+}
