@@ -1,4 +1,4 @@
-# WP4.6a.5 matched M1/M3 guarded margin sensitivity.
+# WP4.6b.1 M2 chronological nighttime measurement bias sensitivity.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '342cf3f9ef328ccf4062acba828cb0c0ebc03ca5'
+      $source = '596bc8c8de60487457318f58766bf55d00f1bac7'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp4_guarded_margin_m1:
+wp4_bias_m2:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -51,64 +51,30 @@ wp4_guarded_margin_m1:
       if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
       git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
       if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 1fd22e5ca69247b43196f526278a35cb4e90c0e0
+      git fetch --no-tags --depth=1 origin a74967083bbc08ed6391864f795ebf9c90d398cd
       if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 3b0c1d74361b895ec4ad9b0920fdbfb167fcaf88
+      git fetch --no-tags --depth=1 origin 9102b15d7badc33f95b9648e45d407764b866dad
       if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 1bafe69a6e499a01f4f21726d4d546df7d3e6665
-      if ($LASTEXITCODE -ne 0) { throw 'Signed matched UNITY comparator fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py case1/workflows/runner_signed_publication_v1.py
+      git fetch --no-tags --depth=1 origin 0a693df46c81873eecc8feaa0b33f9505a6a813f
+      if ($LASTEXITCODE -ne 0) { throw 'Signed M2 comparator fetch failed' }
+      git fetch --no-tags --depth=1 origin 59d7d2b074a3d34805234bf6a2f8fed053971f87
+      if ($LASTEXITCODE -ne 0) { throw 'Signed prior margin evidence fetch failed' }
+      git fetch --no-tags --depth=1 origin a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f
+      if ($LASTEXITCODE -ne 0) { throw 'Signed guarded comparator fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py produce M1
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py produce
       if ($LASTEXITCODE -ne 0) { throw 'WP4 daylight source or regression gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-guarded-margin-m1/]
+    paths: [remote-research/wp4-bias-m2/]
     expire_in: 90 days
 
-wp4_guarded_margin_m1_publish:
+wp4_bias_m2_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_guarded_margin_m1]
+  dependencies: [wp4_bias_m2]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py publish M1
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
-
-wp4_guarded_margin_m3:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference fetch failed' }
-      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
-      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch source fetch failed' }
-      git fetch --no-tags --depth=1 origin 0d37821f7077b4b8f272b032947acdfeb3a543e4
-      if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
-      git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
-      if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 5ee4a478fc938b95d9dc7d4e0b04dde808b4caeb
-      if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin efc4a2cc1959924aaeb25ab460c256f2cd3e7d94
-      if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 0404e8a50b67a978e5bb9e204ffaeee07c88c732
-      if ($LASTEXITCODE -ne 0) { throw 'Signed matched UNITY comparator fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py produce M3
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 daylight source or regression gate failed' }
-  artifacts:
-    when: always
-    paths: [remote-research/wp4-guarded-margin-m3/]
-    expire_in: 90 days
-
-wp4_guarded_margin_m3_publish:
-  extends: .c1_common
-  stage: publish
-  dependencies: [wp4_guarded_margin_m3]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_matched.py publish M3
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py publish
       if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
