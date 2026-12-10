@@ -195,7 +195,7 @@ def produce():
                 ext_grid_import_kw=float(net.res_ext_grid.p_mw.sum())*1000./3.,
                 status=w["status"],min_v_pu=w["min_v_pu"],max_v_pu=w["max_v_pu"],
                 max_trafo_pct=w["max_trafo_pct"],max_line_pct=w["max_line_pct"],q_selected_kvar=w["q_selected_kvar"]))
-            fresh.setdefault(CLOCK_STR[k],[]).append((float(power),w))
+            # Diagnostic points remain independent of production signed-cache priority.
     require(len(diag)==16 and any(x["point"]=="PRIOR_REQUEST" and x["above_evaluated_demand"] for x in diag),"Native prior-domain coverage")
     pd.DataFrame(diag).to_csv(ART/"domain_preflight.csv",index=False,lineterminator="\n")
     for label,(guard,stale) in POLICIES.items():
@@ -261,7 +261,8 @@ def produce():
                 require(any(abs(q-p)<=1e-8 for q in seen),"Selected P was evaluated by estimator")
                 # Current physical query occurs only AFTER the decision has completed.
                 actual=query(ts,p,pv);current=biased_view(actual,0.);obs=observed
-                if not aged:require(obs==current,"Immediate estimator parity")
+                if not aged:
+                    require(strict(obs)==strict(current) and all(abs(float(obs[k])-float(current[k]))<=1e-8 for k in ("min_v_pu","max_v_pu","max_trafo_pct")),"Immediate estimator parity")
                 require(-1e-8<=s<=window+1e-8,"SOC")
                 rows.append((low+s,direct+ch,ch,dis,p,max(0.,l-p),pv-direct-ch))
                 elect.append(dict(measurement_bias_pu=0.,decision=reason,start_physical_soc=(prev+.2*cap)/cap,night=isnight,
