@@ -95,8 +95,8 @@ def main():
     from pandapower.auxiliary import LoadflowNotConverged
     req(BATCH["cohort"] in ("A1_106039","A1_94022","A0_106039","A0_94022"),"Allowed cohort")
     sel=next(x for x in plan["cases"] if x["cohort"]==BATCH["cohort"] and x["geometry"]=="mapped")
-    c=sel["cohort"];a=sel["assignment"];tid=sel["territory"]
-    ids=sel["house_ids"];req(ids==hist["groups"][a][tid] and len(ids)==sel["house_count"],"Membership")
+    c=sel["cohort"];assignment=sel["assignment"];tid=sel["territory"]
+    ids=sel["house_ids"];req(ids==hist["groups"][assignment][tid] and len(ids)==sel["house_count"],"Membership")
     trace=pd.DataFrame({i:profiles[mapping[i]].to_numpy(float) for i in ids},index=CLOCK)
     d=trace.sum(axis=1).to_numpy(float);req(abs(d.sum()-sel["annual_demand_kwh"])<.1,"Annual demand")
     hw0=Hardware(sel["modules"],sel["kva"]);av=(pv*hw0.panels*.435).to_numpy(float)
@@ -127,7 +127,7 @@ def main():
     summaries=[];fixtures=[];counts={"final":0,"dispatch":0,"fixture":0,"dispatch_cache_hits":0};names=["fixture.json","summary.csv"]
     for cond in plan["conditions"]:
         label=cond["name"];pf=float(cond["pf"]);length=float(cond["route_factor"])
-        terr=v.new_territory(SNAP,a,tid,ids,length)
+        terr=v.new_territory(SNAP,assignment,tid,ids,length)
         net,meta=build_net(terr,"head")
         req(set(meta["loads"])==set(ids) and float(terr.trafo["kva"])==hw0.kva,"Network identity")
         lv_ids=list(meta["buses"].values());hh_ids=[meta["buses"]["HOUSE_"+i] for i in ids]
