@@ -1,11 +1,11 @@
-# WP4.6b.4 read-only signed archive reproduction.
+# WP4.4 and WP4.5a read-only historical reproduction.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
 stages: [audit]
-wp4_zero_command_screen_audit:
+wp4_historical_audit:
   stage: audit
   tags: [research-laptop]
   resource_group: research-laptop-extended-compute
@@ -27,23 +27,23 @@ wp4_zero_command_screen_audit:
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '902fce514457d375cee4535d21ef614421bc4379'
+      $source = '207f1caa4618c9fe77be53440df4dae04ca962d9'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
-      $refs = @('9102b15d7badc33f95b9648e45d407764b866dad','59d7d2b074a3d34805234bf6a2f8fed053971f87','a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f','82146fe7d7d2eb37574e5e2fabad9600c8848ad6','a38953fee70ebf6dc2f5e454c24b69d9f5330460','3b3745adeefb76464027fe5924f5e415c6588f79')
+      $refs = @('0d37821f7077b4b8f272b032947acdfeb3a543e4')
       foreach ($ref in $refs) {
         git fetch --no-tags --depth=1 origin $ref
         if ($LASTEXITCODE -ne 0) { throw 'Signed source fetch failed' }
       }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_screen.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_historical_audit.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_screen.py
-      if ($LASTEXITCODE -ne 0) { throw 'Independent zero-command screen failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_historical_audit.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent historical WP4 audit failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-zero-command-screen/]
+    paths: [remote-research/wp4-historical-audit/]
     expire_in: 90 days
