@@ -3,3 +3,6 @@
 
 ## CR08C2a candidate
 Source pinned at B06/CR08C1, no historical candidate SOC use. All 100 final trajectories independently replayed by design, 8737 starts each, preserve per-event and start-month metrics, both policies, 100 utilization rows. Source re-audit and scalar/vector fixture gate; no AC/LP. CR08C2b follows after successful independent publication readback. Execution candidate only; see live pipeline.
+
+## CR08C2a qualified; C2b candidate
+3180845929 PASS 382s; publication e8bdbe69, 26/26 SHA/bytes (22206061 bytes), manifest 0dde0fd1bac13a7a3ebfcc3ba5bae8c5a0b0eeede8db57cfa992cacc6c1d236d. 100/100 annual/source/monthly summary keys and counts, 876000 converged annual source rows, 3447 failed, 873700 events, 20968800 event-hours, 1372 scalar checks, 1018 fixture checks. No independent ZIP decompression in chat. STAR BESS A0/A1 mean ENS reference 95.146804/93.368576 kWh, severe 97.396979/93.640879; mean energy served 46.1873/47.1930% reference. Both portfolios zero full 24h community coverage (at least one territory never passes). A0 85398/92395 full coverage 15.7834/15.9437%; A1 94022/85398/92395 0.0687/0.5379/15.9437%. Equal-clock conditional energy-only, not probability. C2b bounded island replay prepared; no new assumptions. See method and current pipeline. 
