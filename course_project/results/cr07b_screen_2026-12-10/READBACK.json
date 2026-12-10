@@ -1,0 +1,13 @@
+{
+  "input_publication_commit": "e2ec5a9932f0254aed15c17d80c6e7f84aef5420",
+  "rows": {
+    "annual": 160,
+    "tariff": 640,
+    "lifecycle": 160,
+    "portfolio": 48
+  },
+  "unique_annual_keys": 160,
+  "arithmetic_discrepancies": 0,
+  "checks": "annual net and gross import bounds; zero export equality; tariff arithmetic and incremental lower cost; PV comparison and battery-only annualized net arithmetic; row counts; not full independent regeneration",
+  "status": "PASS_STORED_ARITHMETIC"
+}
