@@ -1,0 +1,44 @@
+{
+  "annual_hours_readback": 876000,
+  "converged_static": 3541,
+  "energy_events_readback": 873700,
+  "execution_commit": "e3df6569175606984a7aef15017359183aae5101",
+  "first_failure_counts": {
+    "ENERGY_OR_DC_PORT": 418,
+    "INVERTER_KVA": 30,
+    "NONE": 20,
+    "NO_LOCAL_SOURCE": 100,
+    "VOLTAGE": 4
+  },
+  "fixture_AC": 3,
+  "full_24h_events": 20,
+  "grid_only_no_source_events": 100,
+  "limitation": "Selected nonprobabilistic events only. Ideal energized GFM, PV-only hypothetical, grid-only no source. No partial load allocation or SOC continuation after first failed full-service hour. No dynamic, transfer, black start, equipment or protection approval.",
+  "new_AC": 3544,
+  "new_LP": 0,
+  "output_sha256": {
+    "event_prefix_hourly.csv": "73ba3beb2d03a5a3d2168824ea4b55748fa1eb11bb6d68a9ca7451ae10f4ae09",
+    "event_prefix_summary.csv": "7a886d5eae9a9fd29e28d4538aa03581b81761b2baa25ccd6fc54c112282aacc",
+    "fixture.json": "67224d901d35971aba232dc4d8c8f02f2354afbdde4a18cedb89c8826ba9449e",
+    "island_snapshots.csv": "cedb07a82c03019969ddd84553c587b22ee93b298f783dc8905fdad43c6a2ebc",
+    "source_readback.csv": "1d934f9bb94fe53834aaa18a331429b2bca263ae5e4a4e3cab8f7db3db5f50c8",
+    "trajectory_summary.csv": "a8f4bfff629450d144213ff43b6b288736ecbc19e47c0f409b31e30a37c335d5"
+  },
+  "pipeline_id": "3180918602",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "selected_event_hours": 13728,
+  "selected_events": 572,
+  "shortened_vs_energy": 10,
+  "source_annual_manifests": {
+    "cr08b_batch_pipeline_3178855713": "6b896fc41c8af86d135483ec34c8fc2f1b6ef8fcdf8ad02144bd2e3eb8288d05",
+    "cr08b_batch_pipeline_3179124619": "b739bbc2ea3fef5afdb0c841b1b414762391c44d75846770d796219231b2dc68",
+    "cr08b_batch_pipeline_3179628121": "c2cb1d139242824dd82fcb81ba6e58cc5bc2dcfc07bbd6ffa0b987d0541ef081",
+    "cr08b_batch_pipeline_3180160288": "a2cdaf1f4068f9f0f89763036dd0b550e111293e4315aa7761a66519a0c4cdbf",
+    "cr08b_batch_pipeline_3180542882": "bba5927e3a66d36aa6561bda026a87eb0b608e5c0562590b908ee815067428d3",
+    "cr08b_pilot_pipeline_3178424297": "d3b2e641788a40dd5843f9d78fb57b9a964f858459b91798a952c3833716ce10"
+  },
+  "source_event_manifest": "0dde0fd1bac13a7a3ebfcc3ba5bae8c5a0b0eeede8db57cfa992cacc6c1d236d",
+  "status": "CR08C2B_BOUNDED_CONDITIONAL_ISLAND_COMPLETE",
+  "trajectories": 100,
+  "unique_static_island_snapshots": 3541
+}

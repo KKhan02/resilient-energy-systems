@@ -1,0 +1,35 @@
+{
+  "execution_commit": "e3df6569175606984a7aef15017359183aae5101",
+  "files": {
+    "course_project/results/cr08c2b_pipeline_3180918602/event_prefix_hourly.csv": {
+      "bytes": 1590462,
+      "sha256": "73ba3beb2d03a5a3d2168824ea4b55748fa1eb11bb6d68a9ca7451ae10f4ae09"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/event_prefix_summary.csv": {
+      "bytes": 172295,
+      "sha256": "7a886d5eae9a9fd29e28d4538aa03581b81761b2baa25ccd6fc54c112282aacc"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/fixture.json": {
+      "bytes": 1962,
+      "sha256": "67224d901d35971aba232dc4d8c8f02f2354afbdde4a18cedb89c8826ba9449e"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/island_snapshots.csv": {
+      "bytes": 959833,
+      "sha256": "cedb07a82c03019969ddd84553c587b22ee93b298f783dc8905fdad43c6a2ebc"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/receipt.json": {
+      "bytes": 2407,
+      "sha256": "1c49f6c2e9605d6392a4ddad026222cdce99a8ee7673e9ae1b6b6e4a7c299233"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/source_readback.csv": {
+      "bytes": 21979,
+      "sha256": "1d934f9bb94fe53834aaa18a331429b2bca263ae5e4a4e3cab8f7db3db5f50c8"
+    },
+    "course_project/results/cr08c2b_pipeline_3180918602/trajectory_summary.csv": {
+      "bytes": 5754,
+      "sha256": "a8f4bfff629450d144213ff43b6b288736ecbc19e47c0f409b31e30a37c335d5"
+    }
+  },
+  "pipeline_id": "3180918602",
+  "schema": "cr08c2b_publication_v1"
+}
