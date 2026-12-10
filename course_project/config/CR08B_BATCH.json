@@ -1,0 +1,19 @@
+{
+  "schema": "cr08b_batch_v1",
+  "id": "B02",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "cases": [
+    [
+      "A0_106039",
+      "mapped"
+    ],
+    [
+      "A1_106039",
+      "mapped"
+    ]
+  ],
+  "expected_final_rows": 175200,
+  "direct_ac_cap": 360000,
+  "pilot_publication": "cr08b_pilot_pipeline_3178424297",
+  "pilot_publication_commit": "5576d947ae66a2da06ab37b40888321c6a362f0b"
+}
