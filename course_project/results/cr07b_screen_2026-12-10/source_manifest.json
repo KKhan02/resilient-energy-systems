@@ -1,0 +1,55 @@
+{
+  "schema": "cr07b_screen_v1",
+  "source_ref": "f71e485d2a4f645d8dcdd9fd419e3c4431d82a5d",
+  "inputs": [
+    {
+      "path": "course_project/results/cr05d1_pipeline_3174910743/summary.csv",
+      "sha256": "3fafc4c9c15c6e33183cd73a3f8f36e784a1e7e83121eb1d4daaf485d7f6d321",
+      "rows": 20
+    },
+    {
+      "path": "course_project/results/cr05d2_pipeline_3175442330/summary.csv",
+      "sha256": "4d971719d449a370acedce084641cc3e103d9363edb6ca77ab41de4121b7b613",
+      "rows": 80
+    },
+    {
+      "path": "course_project/results/cr05d3_pipeline_3175967445/summary.csv",
+      "sha256": "87f54ff3beb3732d687c28fd35b2cf2db28fea588edb1a8218398c8fc2d07900",
+      "rows": 60
+    },
+    {
+      "path": "course_project/results/cr06b_pipeline_3174857931/summary.csv",
+      "sha256": "7e8a7175056e58855178da336a18acb11fa7a2c7b6c6e07cab0fe8d0f9553e71",
+      "rows": 160
+    },
+    {
+      "path": "course_project/results/cr04d_pipeline_3168216553/pv_only_summary.csv",
+      "sha256": "e54f2b16d9739cd5e2de94d088ac5a2954618777545533f7c28ed51d48eaf73d",
+      "rows": 20
+    }
+  ],
+  "source_rows": 340,
+  "outputs": {
+    "energy": 160,
+    "tariffs": 640,
+    "lifecycle": 160,
+    "portfolios": 48
+  },
+  "tariffs_cop_per_kwh": [
+    454.2,
+    567.75,
+    903.38,
+    1062.8
+  ],
+  "battery_proxy_cop": 4800000,
+  "discount_rate": 0.06,
+  "horizon_years": 25,
+  "battery_life_years": 20,
+  "replacement_year": 20,
+  "residual_fraction": 0.75,
+  "crf": 0.07822671821227395,
+  "battery_annualized_cop": 426951.0722901179,
+  "ac_new": 0,
+  "lp_new": 0,
+  "limitations": "Aggregate loss bounds; preliminary flat tariff/zero-credit and battery-only costs; no final equipment/tariff or installed economics."
+}
