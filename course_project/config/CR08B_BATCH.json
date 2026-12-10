@@ -1,19 +1,15 @@
 {
   "schema": "cr08b_batch_v1",
-  "id": "B05",
+  "id": "B06",
   "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
   "cases": [
     [
-      "SHARED_92395",
-      "star"
-    ],
-    [
-      "SHARED_92395",
-      "mst"
+      "A0_113699",
+      "mapped"
     ]
   ],
-  "expected_final_rows": 175200,
-  "direct_ac_cap": 360000,
+  "expected_final_rows": 87600,
+  "direct_ac_cap": 180000,
   "pilot_publication": "cr08b_pilot_pipeline_3178424297",
   "pilot_publication_commit": "5576d947ae66a2da06ab37b40888321c6a362f0b"
 }

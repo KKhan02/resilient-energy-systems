@@ -42,7 +42,12 @@ def main():
     from pandapower.auxiliary import LoadflowNotConverged
     sys.path.insert(0,str(SNAP/"case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1"))
     from run_92395_star_mst import make_territory
-    req(BATCH["plan_sha256"]==PLAN_SHA and len(BATCH["cases"])==2 and len({tuple(x) for x in BATCH["cases"]})==2,"Batch identity")
+    ncases=len(BATCH["cases"])
+    req(BATCH["plan_sha256"]==PLAN_SHA and len({tuple(x) for x in BATCH["cases"]})==ncases,"Batch identity")
+    req((BATCH["id"]=="B06" and BATCH["cases"]==[["A0_113699","mapped"]] and CAP==180000) or (BATCH["id"]!="B06" and ncases==2 and CAP==360000),"Bounded batch identity")
+    expected_trajectories=10*ncases
+    expected_rows=8760*expected_trajectories
+    req(BATCH["expected_final_rows"]==expected_rows,"Batch planned coverage")
     prior=COURSE/"results"/BATCH["pilot_publication"]
     prior_manifest=json.loads((prior/"publication_manifest.json").read_bytes())
     for path,info in prior_manifest["files"].items():
@@ -177,11 +182,11 @@ def main():
             with zipfile.ZipFile(out/name,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as zz:
                 for n,raw in members.items():zz.writestr(n,raw)
                 zz.writestr("case_manifest.json",pub.canonical(dict(cohort=sel["cohort"],geometry=sel["geometry"],condition=label,plan_sha256=PLAN_SHA,member_sha256={n:pub.sha(raw) for n,raw in members.items()})))
-    req(len(summaries)==20 and counts["final"]==BATCH["expected_final_rows"]==175200,"Batch coverage")
+    req(len(summaries)==expected_trajectories and counts["final"]==BATCH["expected_final_rows"]==expected_rows,"Batch coverage")
     pd.DataFrame(summaries).to_csv(out/"summary.csv",index=False)
     audit(out,pd.DataFrame(summaries),plan,hist,mapping,profiles,pv,archives).to_csv(out/"batch_hourly_readback.csv",index=False)
     (out/"fixture.json").write_bytes(pub.canonical(dict(status="PASS",controller_fixture=selftest(),direct_legacy_parity=fixtures)))
-    rec=dict(status="CR08B_BATCH_COMPLETE_NOT_UNIVERSAL_FEASIBILITY",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],plan_sha256=PLAN_SHA,source_pins=51,batch_id=BATCH["id"],final_annual_trajectories=20,final_hourly_rows=175200,pilot_hourly_rows_audited=87600,batch_hourly_rows_audited=175200,new_AC=sum(counts[k] for k in ("final","dispatch","fixture")),legacy_fixture_wrapper_calls=len(fixtures),legacy_fixture_internal_solver_calls=2*len(fixtures),new_LP=0,historical_AC_reuse=0,historical_dispatch_reuse=0,direct_AC_counts=counts,output_sha256={n:pub.sha((out/n).read_bytes()) for n in names},limitation="Conditional balanced 3/5 kVA proxies, current-state oracle, fresh annual grid-connected only. Unresolved hardware, field, tariff, protection. Nonconverged totals partial; outage replay follows.")
+    rec=dict(status="CR08B_BATCH_COMPLETE_NOT_UNIVERSAL_FEASIBILITY",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],plan_sha256=PLAN_SHA,source_pins=51,batch_id=BATCH["id"],final_annual_trajectories=expected_trajectories,final_hourly_rows=expected_rows,pilot_hourly_rows_audited=87600,batch_hourly_rows_audited=expected_rows,new_AC=sum(counts[k] for k in ("final","dispatch","fixture")),legacy_fixture_wrapper_calls=len(fixtures),legacy_fixture_internal_solver_calls=2*len(fixtures),new_LP=0,historical_AC_reuse=0,historical_dispatch_reuse=0,direct_AC_counts=counts,output_sha256={n:pub.sha((out/n).read_bytes()) for n in names},limitation="Conditional balanced 3/5 kVA proxies, current-state oracle, fresh annual grid-connected only. Unresolved hardware, field, tariff, protection. Nonconverged totals partial; outage replay follows.")
     (out/"receipt.json").write_bytes(pub.canonical(rec))
     files={prefix+n:(out/n).read_bytes() for n in (*names,"receipt.json")}
     files[prefix+"publication_manifest.json"]=pub.canonical(dict(schema="cr08b_batch_publication_v1",pipeline_id=pipeline,execution_commit=os.environ["CI_COMMIT_SHA"],files={k:dict(bytes=len(v),sha256=pub.sha(v)) for k,v in files.items()}))
