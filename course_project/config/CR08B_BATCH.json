@@ -1,14 +1,14 @@
 {
   "schema": "cr08b_batch_v1",
-  "id": "B02",
+  "id": "B03",
   "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
   "cases": [
     [
-      "A0_106039",
+      "A0_94022",
       "mapped"
     ],
     [
-      "A1_106039",
+      "A1_94022",
       "mapped"
     ]
   ],
