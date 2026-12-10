@@ -12,3 +12,6 @@ Source pinned at B06/CR08C1, no historical candidate SOC use. All 100 final traj
 
 ## CR08C4 reserve adaptive capacity
 Archived CR05D/CR06B/CR07B matched 160 candidate rows; 40 RELEASE-HOLD, 80 HOLD-R20, 48 portfolio and 16 frozen candidate-to-final comparisons. All 40 RELEASE pairs improve connected failures but increase conditional ENS vs same reserve HOLD. STAR zero-export R20/40/60 HOLD A0 mean ENS 102.995/92.559/83.535 kWh, A1 101.372/92.907/85.605 kWh; reference failures remain 110/25 across HOLD. Incremental R60 illustrative bill A0 1938335 COP/y, A1 1747839. Legacy candidate evidence not final AC qualification, no reselection or new AC/LP. [Results](../results/cr08c4_reserve_2026-12-10/README.md). Next figures/report.
+
+## CR08D proposal (not executed)
+Owner asked about additional battery modules to preserve emergency reserve while allowing RELEASE. Fixed kWh emergency budget equal to original 60%-20% window; +1 per affected site and capacity-only ceil(1.5*n) screen, unchanged PV/inverter/transformer. No guaranteed SOC, no new runs or final selection; separate port sensitivity, actual PV recharge, all-start and AC verification required. [Method](../studies/CR08D_PROTECTED_RESERVE_PROPOSAL_2026-12-10.md).
