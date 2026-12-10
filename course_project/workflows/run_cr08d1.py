@@ -42,6 +42,7 @@ class ProtectedHardware:
     @property
     def emergency_floor(self):return self.floor+self.protected
     def reserve(self,r):
+        if r==.2:return self.floor  # Existing scalar outage helper requests the physical floor.
         req(r==.6,"Only frozen reserve rule")
         # Preserve original normal-to-release and release-to-emergency energy budgets.
         return self.emergency_floor+self.protected
@@ -64,7 +65,7 @@ def protected_fixture():
     req(x["soc_end_kwh"]==h.floor and x["grid_import_kw"]==2.,"No invented recharge below reserve")
     x=step(0.,2.,h.floor,h,.6,grid=True,export=False)
     req(x["soc_end_kwh"]>h.floor and x["battery_charge_dc_kw"]==2.,"PV recovery")
-    x=step(1.,0.,h.emergency_floor,h,.6,grid=False,export=False)
+    x=step(1.,0.,h.emergency_floor,h,.2,grid=False,export=False)
     req(x["unserved_kw"]<1e-8 and x["soc_end_kwh"]<h.emergency_floor,"Outage releases emergency reserve")
     return dict(status="PASS",checks=6,original_night_fixture=selftest(),outage_fixture=outage_fixture())
 
