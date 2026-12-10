@@ -1,0 +1,64 @@
+{
+  "schema": "cr08c3_integrated_v1",
+  "source_commit": "eda88d5f27fbd9c4301ca13fef07f863e55c4473",
+  "sources": [
+    {
+      "id": "annual",
+      "path": "course_project/results/cr08c_consolidation_2026-12-10/annual_summary.csv",
+      "sha256": "42965e15a4c2ce9aae6781c95534c92fb5b88ff9576dab0ea67da6a3dcfd5c48",
+      "bytes": 35882
+    },
+    {
+      "id": "portfolio",
+      "path": "course_project/results/cr08c_consolidation_2026-12-10/portfolio_summary.csv",
+      "sha256": "da61967985182f538b7be66ee618532f6828ec05ecdf940ef961037dda667ee0",
+      "bytes": 6768
+    },
+    {
+      "id": "economic",
+      "path": "course_project/results/cr08c_consolidation_2026-12-10/battery_economics.csv",
+      "sha256": "8679c343d9822f73b8843baf4377d10c096fc7c9001b7e9da9f487947ba682ad",
+      "bytes": 25076
+    },
+    {
+      "id": "energy",
+      "path": "course_project/results/cr08c2a_pipeline_3180845929/summary.csv",
+      "sha256": "1b8d0e49330ed4bc9a69dc4790d0faf4090614b852a6abf2d7935ba20b36fcfd",
+      "bytes": 43983
+    },
+    {
+      "id": "monthly",
+      "path": "course_project/results/cr08c2a_pipeline_3180845929/monthly.csv",
+      "sha256": "db0df81c164154c14a9ceeb6d35febe83d6b81477d24e9159104980016995836",
+      "bytes": 389396
+    },
+    {
+      "id": "util",
+      "path": "course_project/results/cr08c2a_pipeline_3180845929/utilization.csv",
+      "sha256": "3f844fef174a98ae08a79db096f5b5c19970b8fba3ef4a1d2db6cb96f9da6785",
+      "bytes": 32377
+    },
+    {
+      "id": "events",
+      "path": "course_project/results/cr08c2b_pipeline_3180918602/event_prefix_summary.csv",
+      "sha256": "7a886d5eae9a9fd29e28d4538aa03581b81761b2baa25ccd6fc54c112282aacc",
+      "bytes": 172295
+    },
+    {
+      "id": "ac",
+      "path": "course_project/results/cr08c2b_pipeline_3180918602/trajectory_summary.csv",
+      "sha256": "a8f4bfff629450d144213ff43b6b288736ecbc19e47c0f409b31e30a37c335d5",
+      "bytes": 5754
+    }
+  ],
+  "rows": {
+    "territory": 100,
+    "portfolio": 40,
+    "monthly": 480,
+    "economics": 192,
+    "shortened": 10
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "method": "Exact-key joins; arithmetic and monthly count parity; five territories per portfolio; coverage bounds from common-clock marginal counts; samples kept separate."
+}
