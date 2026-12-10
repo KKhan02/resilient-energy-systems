@@ -13,6 +13,8 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 
 - Owner 9 Dec: earthing adequacy/remediation is extended research only; course excludes separate household remediation and fault/earthing modelling. [WP4 earthing extension](case1/studies/independent_work_packages/2026-12-06/wp4_earthing_remediation_scope_2026-12-09.md), planned evidence-first, no new model assumptions/runs. Full household demand; no critical-load split.
 
+- Additional WP4.6b.1 byte and severity readback: 7/7 exact SHA-256 recalculated, 12597685 bytes; +bias 36 rescued/0 new/26 common, deficit .058019->.022976 pu h; -bias 1 common. [Audit](case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/INDEPENDENT_BYTE_AND_SEVERITY_READBACK_2026-12-10.md). Delay3179182573 still waiting; no duplicate. Input byte audit and historical Python open.
+
 ## Read next
 - [Scope and standing rulings](case1/handover/SCOPE_AND_RULINGS.md) mandatory.
 - [Execution and evidence protocol](case1/handover/EXECUTION_PROTOCOL.md) mandatory before runs.
