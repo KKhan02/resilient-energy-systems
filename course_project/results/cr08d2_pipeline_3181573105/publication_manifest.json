@@ -1,0 +1,27 @@
+{
+  "execution_commit": "16417d92b0a2257c22e315a2528b0818c08bb427",
+  "files": {
+    "course_project/results/cr08d2_pipeline_3181573105/A1_106039_REFERENCE.zip": {
+      "bytes": 6786373,
+      "sha256": "3ef81aa176d1aaff454d209100a7252371ed9831a92abb0e5f0d3f578c9c1efd"
+    },
+    "course_project/results/cr08d2_pipeline_3181573105/A1_106039_SEVERE.zip": {
+      "bytes": 6805859,
+      "sha256": "ef058bbe3872c0d0c00ef0ed98384def31e5ad42363538a252f8e9c911dac2ea"
+    },
+    "course_project/results/cr08d2_pipeline_3181573105/fixture.json": {
+      "bytes": 1656,
+      "sha256": "362f5674a4548c2e187bb5f6193a811114ed2c6ec68197491b0c61cd0c98cfab"
+    },
+    "course_project/results/cr08d2_pipeline_3181573105/receipt.json": {
+      "bytes": 1506,
+      "sha256": "11314c6781ea3400efa293080ba58c4fe801a6baef5387899100ceb4cb50139f"
+    },
+    "course_project/results/cr08d2_pipeline_3181573105/summary.csv": {
+      "bytes": 7732,
+      "sha256": "4608d6cde12ac8899703452f5b70aa501feff9442bc3d4aa4bdf002d258fcb66"
+    }
+  },
+  "pipeline_id": "3181573105",
+  "schema": "cr08d2_publication_v1"
+}
