@@ -1,0 +1,22 @@
+{
+  "source_ref": "087f0785c1af117a4f52914acdf0c915a250c4f8",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "source_summary_paths": [
+    "course_project/results/cr08b_pilot_pipeline_3178424297/summary.csv",
+    "course_project/results/cr08b_batch_pipeline_3178855713/summary.csv",
+    "course_project/results/cr08b_batch_pipeline_3179124619/summary.csv",
+    "course_project/results/cr08b_batch_pipeline_3179628121/summary.csv",
+    "course_project/results/cr08b_batch_pipeline_3180160288/summary.csv",
+    "course_project/results/cr08b_batch_pipeline_3180542882/summary.csv"
+  ],
+  "totals": {
+    "trajectories": 100,
+    "converged": 876000,
+    "feasible": 50,
+    "failed_trajectory_hours": 3447
+  },
+  "portfolio_rows": 40,
+  "economics_rows": 192,
+  "new_AC": 0,
+  "new_LP": 0
+}
