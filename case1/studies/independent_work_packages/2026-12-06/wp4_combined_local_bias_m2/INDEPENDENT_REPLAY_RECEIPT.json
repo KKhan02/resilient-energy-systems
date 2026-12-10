@@ -1,0 +1,75 @@
+{
+  "pipeline": 3181186461,
+  "source": "ba564e5a0413908ed1ce9bb09d82b0ea9e0420e3",
+  "publication": "f70a843c",
+  "source_metadata_matched": 22,
+  "source_bytes": 51390771,
+  "source_raw_hash_independently_recomputed": false,
+  "annual_rows": 52560,
+  "total_queries": 286016,
+  "final_iteration_queries": 143020,
+  "checks": 1103760,
+  "missing": 0,
+  "differences": 0,
+  "cycles": 2,
+  "final_above_floor_kwh": 15.327993559573873,
+  "max_numeric_delta": 4.862954483542126e-10,
+  "new_AC": 0,
+  "new_LP": 0,
+  "policies": [
+    {
+      "policy": "FULL_ZERO",
+      "queries": 48214,
+      "final_queries": 24109,
+      "max_delta": 4.999378688808065e-11,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    },
+    {
+      "policy": "H01_LOST_ZERO",
+      "queries": 47106,
+      "final_queries": 23555,
+      "max_delta": 4.862954483542126e-10,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    },
+    {
+      "policy": "FULL_POS",
+      "queries": 47950,
+      "final_queries": 23977,
+      "max_delta": 4.999378688808065e-11,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    },
+    {
+      "policy": "FULL_NEG",
+      "queries": 48516,
+      "final_queries": 24260,
+      "max_delta": 4.999378688808065e-11,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    },
+    {
+      "policy": "H01_LOST_POS",
+      "queries": 47016,
+      "final_queries": 23510,
+      "max_delta": 4.862954483542126e-10,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    },
+    {
+      "policy": "H01_LOST_NEG",
+      "queries": 47214,
+      "final_queries": 23609,
+      "max_delta": 4.999378688808065e-11,
+      "checks": 183960,
+      "missing": 0,
+      "differences": 0
+    }
+  ]
+}
