@@ -1,21 +1,23 @@
-# WP4.6b.3 M2 fresh local mandatory-support override.
+# WP4.6b.4 read-only signed archive reproduction.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [produce, publish]
-.c1_common:
+stages: [audit]
+wp4_zero_command_screen_audit:
+  stage: audit
   tags: [research-laptop]
-  resource_group: research-laptop-science
+  resource_group: research-laptop-extended-compute
   interruptible: false
   allow_failure: false
-  timeout: 90m
+  timeout: 25m
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
     PYTHONUNBUFFERED: "1"
-  before_script:
+  dependencies: []
+  script:
     - |
       $ErrorActionPreference = 'Stop'
       $session = (Get-Process -Id $PID).SessionId
@@ -25,64 +27,23 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '322f5ebb6bbbfad098af4fb04b83a46b1ec7158f'
+      $source = '902fce514457d375cee4535d21ef614421bc4379'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
-      $env:MPLBACKEND = 'Agg'
-      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
-      New-Item -ItemType Directory -Path remote-research -Force | Out-Null
-
-
-wp4_local_override_m2:
-  extends: .c1_common
-  stage: produce
-  dependencies: []
-  script:
-    - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference fetch failed' }
-      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
-      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch source fetch failed' }
-      git fetch --no-tags --depth=1 origin 0d37821f7077b4b8f272b032947acdfeb3a543e4
-      if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
-      git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
-      if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin a74967083bbc08ed6391864f795ebf9c90d398cd
-      if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 9102b15d7badc33f95b9648e45d407764b866dad
-      if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 0a693df46c81873eecc8feaa0b33f9505a6a813f
-      if ($LASTEXITCODE -ne 0) { throw 'Signed M2 comparator fetch failed' }
-      git fetch --no-tags --depth=1 origin 59d7d2b074a3d34805234bf6a2f8fed053971f87
-      if ($LASTEXITCODE -ne 0) { throw 'Signed prior margin evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f
-      if ($LASTEXITCODE -ne 0) { throw 'Signed guarded comparator fetch failed' }
-      git fetch --no-tags --depth=1 origin 82146fe7d7d2eb37574e5e2fabad9600c8848ad6
-      if ($LASTEXITCODE -ne 0) { throw 'Signed measurement-bias points fetch failed' }
-      git fetch --no-tags --depth=1 origin a38953fee70ebf6dc2f5e454c24b69d9f5330460
-      if ($LASTEXITCODE -ne 0) { throw 'Signed actuation-delay points fetch failed' }
-      git fetch --no-tags --depth=1 origin 3b3745adeefb76464027fe5924f5e415c6588f79
-      if ($LASTEXITCODE -ne 0) { throw 'Signed observation-delay points and parents fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2.py selftest
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 local override fixtures failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 source, parent parity or local override gate failed' }
+      $refs = @('9102b15d7badc33f95b9648e45d407764b866dad','59d7d2b074a3d34805234bf6a2f8fed053971f87','a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f','82146fe7d7d2eb37574e5e2fabad9600c8848ad6','a38953fee70ebf6dc2f5e454c24b69d9f5330460','3b3745adeefb76464027fe5924f5e415c6588f79')
+      foreach ($ref in $refs) {
+        git fetch --no-tags --depth=1 origin $ref
+        if ($LASTEXITCODE -ne 0) { throw 'Signed source fetch failed' }
+      }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_screen.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax gate failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_screen.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent zero-command screen failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-local-override-m2/]
+    paths: [remote-research/wp4-zero-command-screen/]
     expire_in: 90 days
-
-wp4_local_override_m2_publish:
-  extends: .c1_common
-  stage: publish
-  dependencies: [wp4_local_override_m2]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
