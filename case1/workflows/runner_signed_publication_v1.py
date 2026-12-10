@@ -34,6 +34,9 @@ def destination(mode, pipeline):
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_"+mode[-2:]+"/pipeline_" + pipeline + "/"
+    if mode == "wp4-combined-local-bias-m2":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m2/pipeline_" + pipeline + "/"
     if mode == "wp4-sensor-loss-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_" + pipeline + "/"
@@ -153,6 +156,8 @@ def allowed_paths(mode, prefix):
         return {prefix+n for n in ("points.csv","regressions.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         return {prefix+n for n in ("GUARDED_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp4-combined-local-bias-m2":
+        return {prefix+n for n in ("FULL_ZERO_annual.csv","H01_LOST_ZERO_annual.csv","FULL_POS_annual.csv","FULL_NEG_annual.csv","H01_LOST_POS_annual.csv","H01_LOST_NEG_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-sensor-loss-m2":
         return {prefix+n for n in ("ALL_AVAILABLE_annual.csv","PCC_LOST_annual.csv","H01_LOST_annual.csv","H06_LOST_annual.csv","ALL_LOST_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-zero-command-chronological-m2":
