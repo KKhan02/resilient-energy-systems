@@ -1,0 +1,35 @@
+{
+  "batch_hourly_rows_audited": 175200,
+  "batch_id": "B02",
+  "direct_AC_counts": {
+    "dispatch": 19598,
+    "dispatch_cache_hits": 58794,
+    "final": 175200,
+    "fixture": 12
+  },
+  "execution_commit": "5f14bc80740d68cafeeb543399fef0234a3d9f37",
+  "final_annual_trajectories": 20,
+  "final_hourly_rows": 175200,
+  "historical_AC_reuse": 0,
+  "historical_dispatch_reuse": 0,
+  "legacy_fixture_internal_solver_calls": 24,
+  "legacy_fixture_wrapper_calls": 12,
+  "limitation": "Conditional balanced 3/5 kVA proxies, current-state oracle, fresh annual grid-connected only. Unresolved hardware, field, tariff, protection. Nonconverged totals partial; outage replay follows.",
+  "new_AC": 194810,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_mapped_REFERENCE.zip": "96213bf9f87f7b001181c234ab6a8fc84048dd66f8a1d6b92080b39dc9c11829",
+    "A0_106039_mapped_SEVERE.zip": "9fde4b748456a14f86d9256cc270ec2874adf6fbdadf720438458ce4397412a9",
+    "A1_106039_mapped_REFERENCE.zip": "72a843734d8073caf3da84bfc8842291ed892e76053c4c2c9e9a7b88caa90bac",
+    "A1_106039_mapped_SEVERE.zip": "b1f55ff52e57c72c7ae92ba9d184a28df36b866183bbaea51d6bb0645058c74a",
+    "batch_hourly_readback.csv": "df179d0b43ba7121f2b81a70240b418adec22fcc8c02015eacc0f3e6fc668a57",
+    "fixture.json": "2eff59946a9cbe5925eb9c0b4df4c067c03f2feb253148f8fa31f214d5dad9ed",
+    "pilot_hourly_readback.csv": "0e5d24a9d3058532981e29e8e3e38d936abe55d346aa66f5d3e579c1514a0eb7",
+    "summary.csv": "7a2e3c4d0fa824930eef784a47a6b29d7f5259e65e1cbebfa46b090cf3b36658"
+  },
+  "pilot_hourly_rows_audited": 87600,
+  "pipeline_id": "3178855713",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "source_pins": 51,
+  "status": "CR08B_BATCH_COMPLETE_NOT_UNIVERSAL_FEASIBILITY"
+}
