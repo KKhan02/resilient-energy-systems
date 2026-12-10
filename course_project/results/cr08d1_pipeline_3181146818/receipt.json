@@ -1,0 +1,30 @@
+{
+  "direct_AC_counts": {
+    "dispatch": 8922,
+    "dispatch_cache_hits": 133830,
+    "final": 70080,
+    "fixture": 6
+  },
+  "energy_events": 69896,
+  "execution_commit": "795afb41b2fa8668832d8de01f3a3b9bb722231a",
+  "final_annual_trajectories": 8,
+  "final_hourly_rows": 70080,
+  "historical_AC_reuse": 0,
+  "historical_dispatch_reuse": 0,
+  "legacy_fixture_internal_solver_calls": 12,
+  "legacy_fixture_wrapper_calls": 6,
+  "limitation": "Conditional balanced 3 kVA proxy; 2 modules, fixed or increased port, protected absolute reserve, fresh annual AC and energy-only all starts. Low-start cyclic results primary; full-start history sensitivity reported. No recovery, island AC or equipment qualification yet.",
+  "new_AC": 79008,
+  "new_LP": 0,
+  "output_sha256": {
+    "A1_113699_REFERENCE.zip": "aae92aabb1d22e2b24cad0ef17f626d6c10a6c1c47ebce233b175261a89eb65f",
+    "A1_113699_SEVERE.zip": "fba6545c21d0ab310e08c0619b3ef400cde2f5270c4e09ac9d93b165109e0934",
+    "fixture.json": "f8eec31d03f975d9df23fef18e46ae5f18eba8fd0f7ea7d8c27eff097bfca68a",
+    "summary.csv": "72229ed5cdffb50154bbb8d6aa60021f0191da4bd2efe776fe722ead9fee623c"
+  },
+  "pipeline_id": "3181146818",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "scalar_parity_checks": 112,
+  "source_pins": 51,
+  "status": "CR08D1_PILOT_COMPLETE_NOT_UNIVERSAL_FEASIBILITY"
+}

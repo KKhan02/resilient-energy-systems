@@ -1,0 +1,75 @@
+{
+  "controller_fixture": {
+    "checks": 6,
+    "original_night_fixture": {
+      "checks": 6,
+      "scope": "Deterministic current-state decision fixtures; actual runner AC and annual qualification separate.",
+      "status": "PASS"
+    },
+    "outage_fixture": {
+      "annual_outage_events": 0,
+      "checks": 1018,
+      "named_checks": [
+        "3 kVA inverter limit",
+        "GFL no intentional island",
+        "PV balance",
+        "PV charging",
+        "PV only daylight",
+        "SOC balance",
+        "battery port clip",
+        "chronological SOC",
+        "depleted actual start",
+        "independent event restart",
+        "load balance",
+        "no grid export",
+        "no grid import",
+        "physical floor",
+        "unchanged future prefix",
+        "zero PV total supply"
+      ],
+      "new_AC": 0,
+      "new_LP": 0,
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "direct_legacy_parity": [
+    {
+      "condition": "REFERENCE",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "REFERENCE",
+      "hour_index": 5916,
+      "p_kw": 1.5143773271912377,
+      "status": "PASS"
+    },
+    {
+      "condition": "REFERENCE",
+      "hour_index": 6691,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 5916,
+      "p_kw": 1.5143773271912377,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 6691,
+      "p_kw": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
