@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-labelledby="title desc">
+<title id="title">Voltage robustness under combined measurement uncertainty</title><desc id="desc">Six annual cases with total nighttime supervisory command loss. Panel A counts electrical violation hours. Panel B sums undervoltage deficit. Blue indicates all sensors; orange indicates H01 unavailable.</desc>
+<rect width="920" height="470" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b3b" font-size="13">
+<text x="36" y="34" font-size="23" font-weight="bold">WP4.6b.6 | Combined sensor loss and voltage bias</text>
+<text x="36" y="57" >Fixed M2, B6 R70 | 8,760 h per case | complete nighttime supervisory command loss</text>
+<text x="66" y="98" font-size="16" font-weight="bold">A. Electrical violation hours</text>
+<path d="M66 349.0H426" stroke="#dbe3e9" fill="none"/>
+<text x="58" y="353.0" text-anchor="end" font-size="12">0</text>
+<path d="M66 291.5H426" stroke="#dbe3e9" fill="none"/>
+<text x="58" y="295.5" text-anchor="end" font-size="12">20</text>
+<path d="M66 234.0H426" stroke="#dbe3e9" fill="none"/>
+<text x="58" y="238.0" text-anchor="end" font-size="12">40</text>
+<path d="M66 176.5H426" stroke="#dbe3e9" fill="none"/>
+<text x="58" y="180.5" text-anchor="end" font-size="12">60</text>
+<path d="M66 119.0H426" stroke="#dbe3e9" fill="none"/>
+<text x="58" y="123.0" text-anchor="end" font-size="12">80</text>
+<rect x="89" y="346.12" width="35" height="2.88" fill="#276782"/>
+<text x="106.5" y="340.12" text-anchor="middle" font-size="12">1</text>
+<rect x="128" y="147.75" width="35" height="201.25" fill="#b45a2b"/>
+<text x="145.5" y="141.75" text-anchor="middle" font-size="12">70</text>
+<text x="126" y="369" text-anchor="middle">−0.001</text>
+<rect x="209" y="349.00" width="35" height="0.00" fill="#276782"/>
+<text x="226.5" y="343.0" text-anchor="middle" font-size="12">0</text>
+<rect x="248" y="142.00" width="35" height="207.00" fill="#b45a2b"/>
+<text x="265.5" y="136.0" text-anchor="middle" font-size="12">72</text>
+<text x="246" y="369" text-anchor="middle">0</text>
+<rect x="329" y="139.12" width="35" height="209.88" fill="#276782"/>
+<text x="346.5" y="133.12" text-anchor="middle" font-size="12">73</text>
+<rect x="368" y="139.12" width="35" height="209.88" fill="#b45a2b"/>
+<text x="385.5" y="133.12" text-anchor="middle" font-size="12">73</text>
+<text x="366" y="369" text-anchor="middle">+0.001</text>
+<text x="246.0" y="391" text-anchor="middle" font-size="12">Common measurement bias (pu)</text>
+<text x="511" y="98" font-size="16" font-weight="bold">B. Undervoltage deficit (pu·h)</text>
+<path d="M511 349.0H871" stroke="#dbe3e9" fill="none"/>
+<text x="503" y="353.0" text-anchor="end" font-size="12">0.00</text>
+<path d="M511 291.5H871" stroke="#dbe3e9" fill="none"/>
+<text x="503" y="295.5" text-anchor="end" font-size="12">0.08</text>
+<path d="M511 234.0H871" stroke="#dbe3e9" fill="none"/>
+<text x="503" y="238.0" text-anchor="end" font-size="12">0.16</text>
+<path d="M511 176.5H871" stroke="#dbe3e9" fill="none"/>
+<text x="503" y="180.5" text-anchor="end" font-size="12">0.24</text>
+<path d="M511 119.0H871" stroke="#dbe3e9" fill="none"/>
+<text x="503" y="123.0" text-anchor="end" font-size="12">0.32</text>
+<rect x="534" y="348.04" width="35" height="0.96" fill="#276782"/>
+<text x="551.5" y="342.04" text-anchor="middle" font-size="12">0.001</text>
+<rect x="573" y="160.29" width="35" height="188.71" fill="#b45a2b"/>
+<text x="590.5" y="154.29" text-anchor="middle" font-size="12">0.263</text>
+<text x="571" y="369" text-anchor="middle">−0.001</text>
+<rect x="654" y="349.00" width="35" height="0.00" fill="#276782"/>
+<text x="671.5" y="343.0" text-anchor="middle" font-size="12">0.000</text>
+<rect x="693" y="152.26" width="35" height="196.74" fill="#b45a2b"/>
+<text x="710.5" y="146.26" text-anchor="middle" font-size="12">0.274</text>
+<text x="691" y="369" text-anchor="middle">0</text>
+<rect x="774" y="303.85" width="35" height="45.15" fill="#276782"/>
+<text x="791.5" y="297.85" text-anchor="middle" font-size="12">0.063</text>
+<rect x="813" y="146.36" width="35" height="202.64" fill="#b45a2b"/>
+<text x="830.5" y="140.36" text-anchor="middle" font-size="12">0.282</text>
+<text x="811" y="369" text-anchor="middle">+0.001</text>
+<text x="691.0" y="391" text-anchor="middle" font-size="12">Common measurement bias (pu)</text>
+<rect x="262" y="410" width="15" height="12" fill="#276782"/><rect x="449" y="410" width="15" height="12" fill="#b45a2b"/>
+<text x="284" y="421" >All sensors available</text>
+<text x="471" y="421" >H01 unavailable</text>
+<text x="36" y="452" font-size="11" fill="#495a66">Source: pipeline 3181186461, summary.csv. Physical limit 0.95 pu. Discrete scenarios, not failure probabilities.</text>
+</g></svg>
