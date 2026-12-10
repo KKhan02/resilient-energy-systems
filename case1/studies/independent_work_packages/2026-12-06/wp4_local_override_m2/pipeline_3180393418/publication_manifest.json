@@ -1,0 +1,42 @@
+{
+  "execution_commit": "bde5296165ead7d8fba99727c6c1301d992cfd1c",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/GUARDED_ACTUATION_annual.csv": {
+      "bytes": 4716100,
+      "sha256": "6db6c6ec0d9ef56e0094b63b75ae8215f877da2394abcb3ed77256fb4577830e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/GUARDED_OBSERVATION_annual.csv": {
+      "bytes": 4684469,
+      "sha256": "ccbf0e11f8127215ec9c21dac8cc09abac957fb383c17fab3c1ecd3989789f70"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/NOMINAL_ACTUATION_annual.csv": {
+      "bytes": 4724787,
+      "sha256": "1f3b38afeba4fee1feb33417f81a8b62d3065537cdd726c979923c355e9ac439"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/NOMINAL_OBSERVATION_annual.csv": {
+      "bytes": 4684896,
+      "sha256": "e4d086e30664404b3c2270e9461f97f16aaa20e45d37e5505c3e0473c7e7f9be"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/new_points.csv": {
+      "bytes": 150733,
+      "sha256": "13218761869a1314879a3c307ec485587c73c2c237b8315a0901bfea6c499374"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/parent_parity.csv": {
+      "bytes": 491,
+      "sha256": "c8233d6a5dcc9b6e445c4fc565c1b849835432f516f617384e54dff34f926400"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/receipt.json": {
+      "bytes": 1450,
+      "sha256": "91a7a2ea75e6998b33fb7c9bd10e5b0b8c42be4e365e3c2d84e73900be479fcc"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_3180393418/summary.csv": {
+      "bytes": 2306,
+      "sha256": "496b25e0cfdf4797e3c9901d22f733263db1f0432e317725cbd4589de718a8b4"
+    }
+  },
+  "mode": "wp4-local-override-m2",
+  "pipeline_id": "3180393418",
+  "producer_AC_case_hours": 642,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
