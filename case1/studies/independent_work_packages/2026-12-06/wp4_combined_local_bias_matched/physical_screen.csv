@@ -1,0 +1,3 @@
+factor,pf,route,night_rows,strict_fail,uv_hours,thermal_hours,min_v_pu,max_trafo_pct,cumulative_uv_deficit_pu_h,witness_at_parent_soc
+M1,0.95,1,4353,72,72,5,0.9349624944718478,106.3508080431218,0.2795544866010117,72
+M3,1,1.6,4353,52,52,0,0.9352496902487027,99.92552198927537,0.19075239822883083,52

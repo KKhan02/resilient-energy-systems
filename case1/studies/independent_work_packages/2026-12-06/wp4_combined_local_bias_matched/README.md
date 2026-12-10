@@ -1,0 +1,16 @@
+# WP4.6b.7 | Matched physical uncertainty entry gate
+
+10 December 2026. **Retrospective screen complete; new chronological cases not executed.** Four original source files independently checked against pinned GitLab size/SHA-256 metadata, 4/4. Direct CSV readback: two parent annual paths, 17,520 rows, 12,116 sensor-bearing AC oracle points, 8,706 unique nighttime zero-P states, each factor 4,353 nights. No AC/LP. [Source pins](screen_receipt.json), [summary](physical_screen.csv), [24 mask/bias rows](observability_screen.csv). Source bytes not independently rehashed in this screen.
+
+| Physical case | PF | Route factor | Zero-P failures | Thermal | Min V | UV deficit pu h | Corrective witnesses at parent SOC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M1 | .95 | 1.0 | 72 | 5 | .934962494472 | .279554486601 | 72/72 |
+| M3 | 1.00 | 1.6 | 52 | 0 | .935249690249 | .190752398229 | 52/52 |
+
+For each violating zero-P night point, a signed same-factor strict feasible positive-P witness exists at or below min(8 kW inverter, household demand, battery power, starting above-floor SOC converted through .95*sqrt(.95)). Parent SOC is the qualified UNITY path, not the new zero-command trajectory. Do not equate witness existence to chronological support or a practical measurement-only controller. H01 lost at zero bias hides 61/72 M1 and 47/52 M3 initial UV hours (M2 63/73). At +.001 bias hides 68/72 and 49/52. PCC lost gives the same trigger as all sensors in these exact states; H06 lost misses one M3 initial UV at zero bias. Retain all sensor roles and thermal/protection visibility; no equipment removal or topology claim. M1 and M3 vary PF and routing jointly; no causal isolation of either parameter.
+
+## Next bounded chronological comparison
+
+Use existing registered M1 and M3 factors, same B6 R70 5 kVA transformer, 8 kVA inverter, 21.504 kWh retained capacity, 20% physical floor, 40% optional reserve, Q0 day/night, no export/charging from grid, fixed 2025 load/PV. Complete nighttime supervisory command loss. Same six policies as qualified M2: all sensors or H01 lost x -0.001/0/+0.001 pu common night bias. 6 x 8760 per factor, total 105,120 new annual output rows, no new investment LP. Reuse only same-factor signed AC points and guarded-margin points with exact P/timestamp identity; never reuse M2 points in another physical network. Use same controller law (including daytime), independent cyclic SOC closure; two native same-factor baseline regressions per factor, exact zero-P witness and night-clock parity 72/5 M1, 52/0 M3. No new settings, no forced pass, no imputation. Each new zero-bias path is its own within-factor comparator, since matched chronological fallback parents do not yet exist. Report strict/UV/thermal violations, deficit, hidden/missed/false-alarm, SOC/energy, historical cost. Bound fresh AC to existing 30,000 calls/factor including regressions. Independent raw/source audit and controller replay before conclusions. Keep new evidence separated from the M2 qualified gate. No probability or hardware feasibility claim.
+
+Source preparation and execution not yet submitted. Practical measurement-based mitigation follows bounded matched comparison, not indefinite stress combinations.

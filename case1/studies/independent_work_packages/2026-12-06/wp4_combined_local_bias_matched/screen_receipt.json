@@ -1,0 +1,73 @@
+{
+  "status": "RETROSPECTIVE_SCREEN_COMPLETE",
+  "source_metadata_matched": 4,
+  "source_bytes": 10387350,
+  "raw_source_bytes_independently_rehashed": false,
+  "annual_rows": 17520,
+  "oracle_points": 12116,
+  "zero_night_rows": 8706,
+  "new_AC": 0,
+  "new_LP": 0,
+  "configs": [
+    {
+      "factor": "M1",
+      "pf": 0.95,
+      "route": 1,
+      "oracle_rows": 6168,
+      "zero_night_rows": 4353,
+      "annual_rows": 8760,
+      "uv_hours": 72,
+      "strict_fail": 72,
+      "thermal": 5,
+      "min_voltage": 0.9349624944718478,
+      "max_trafo": 106.3508080431218,
+      "deficit": 0.2795544866010117,
+      "witness_at_parent_soc": 72,
+      "unbounded_witness": 72,
+      "source_pins": [
+        {
+          "ref": "3b0c1d74361b895ec4ad9b0920fdbfb167fcaf88",
+          "path": "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m1/pipeline_3174318060/oracle.csv",
+          "sha256": "140d7af96193184ac2428716f8c309bf405cd2beef2b69afea071ba2d38594c1",
+          "bytes": 2227271
+        },
+        {
+          "ref": "1bafe69a6e499a01f4f21726d4d546df7d3e6665",
+          "path": "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m1/pipeline_3176002643/UNITY_annual.csv",
+          "sha256": "262a4fa96baffa710989334b0b1d859c5962c13177f454a1eaf3f64c8c53a299",
+          "bytes": 2997061
+        }
+      ]
+    },
+    {
+      "factor": "M3",
+      "pf": 1,
+      "route": 1.6,
+      "oracle_rows": 5948,
+      "zero_night_rows": 4353,
+      "annual_rows": 8760,
+      "uv_hours": 52,
+      "strict_fail": 52,
+      "thermal": 0,
+      "min_voltage": 0.9352496902487027,
+      "max_trafo": 99.92552198927537,
+      "deficit": 0.19075239822883083,
+      "witness_at_parent_soc": 52,
+      "unbounded_witness": 52,
+      "source_pins": [
+        {
+          "ref": "efc4a2cc1959924aaeb25ab460c256f2cd3e7d94",
+          "path": "case1/studies/independent_work_packages/2026-12-06/wp4_measured_night_controller_m3/pipeline_3174318060/oracle.csv",
+          "sha256": "9cd5561752970d6bda0ed45bbe81f127c34c5fcc6a8d70275cdfb58a5c5fcb19",
+          "bytes": 2168195
+        },
+        {
+          "ref": "0404e8a50b67a978e5bb9e204ffaeee07c88c732",
+          "path": "case1/studies/independent_work_packages/2026-12-06/wp4_measured_day_night_m3/pipeline_3176002643/UNITY_annual.csv",
+          "sha256": "0b67320ea053093409350d5cd0a50b465a4c07c6a77ed0286c070375a6c40303",
+          "bytes": 2994823
+        }
+      ]
+    }
+  ]
+}
