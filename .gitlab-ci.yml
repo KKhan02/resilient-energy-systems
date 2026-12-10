@@ -1,4 +1,4 @@
-# WP4.6b.4 M2 chronological zero-supervisory-night-command comparison.
+# WP4.6b.5 M2 matched chronological nighttime voltage sensor-loss comparison.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '73358233776cd9f307db8a21065744187d8556a2'
+      $source = '937a727ee6ef46d7f8494559f817d2ea7b30fd43'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp4_zero_command_chronological_m2:
+wp4_sensor_loss_m2:
   extends: .c1_common
   resource_group: research-laptop-extended-compute
   stage: produce
@@ -70,22 +70,26 @@ wp4_zero_command_chronological_m2:
       if ($LASTEXITCODE -ne 0) { throw 'Signed observation-delay points and parents fetch failed' }
       git fetch --no-tags --depth=1 origin 997c3fa31f1ad23541eeda736cbd4ead28307ba0
       if ($LASTEXITCODE -ne 0) { throw 'Signed local override evidence fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2.py case1/workflows/runner_signed_publication_v1.py
+      git fetch --no-tags --depth=1 origin 511cfd7040500ef34d2205cd6450e6f849f90cb3
+      if ($LASTEXITCODE -ne 0) { throw 'Signed zero-command comparator fetch failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/verify_sensor_loss_screen.py
+      if ($LASTEXITCODE -ne 0) { throw 'Independent sensor-screen parity failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2.py selftest
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2.py selftest
       if ($LASTEXITCODE -ne 0) { throw 'WP4 chronological fallback fixtures failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2.py produce
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2.py produce
       if ($LASTEXITCODE -ne 0) { throw 'WP4 source, zero-P parity or chronological fallback gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-zero-command-chronological-m2/]
+    paths: [remote-research/wp4-sensor-loss-m2/]
     expire_in: 90 days
 
-wp4_zero_command_chronological_m2_publish:
+wp4_sensor_loss_m2_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_zero_command_chronological_m2]
+  dependencies: [wp4_sensor_loss_m2]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2.py publish
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2.py publish
       if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
