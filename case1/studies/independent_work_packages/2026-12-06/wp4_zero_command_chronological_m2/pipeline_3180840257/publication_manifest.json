@@ -1,0 +1,30 @@
+{
+  "execution_commit": "7db26fa795a399c5cf5fddc86f9b033c450b0ca5",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_3180840257/ZERO_COMMAND_LOCAL_annual.csv": {
+      "bytes": 4340547,
+      "sha256": "0dc2d6967caa5cec1793c7f8ca075c5e811f10b553de05330e52175e180d598e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_3180840257/ZERO_COMMAND_annual.csv": {
+      "bytes": 4335514,
+      "sha256": "436078fab4e2d2ef7ae4c5b4268a3f28c28a88e49e427cd5e474a340ff4c3b69"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_3180840257/new_points.csv": {
+      "bytes": 194943,
+      "sha256": "ba62e424098be4fe15f812026fce1f1166ee4135cdd8401cd5c9dd6413af3eb0"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_3180840257/receipt.json": {
+      "bytes": 1164,
+      "sha256": "65bab8db8d4205cbba434fc0b4bbe920f9e9568f3ca25517047097050707191c"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_3180840257/summary.csv": {
+      "bytes": 1569,
+      "sha256": "ce1cbbaa5e8a440555b8474aed3bed06b401ebc31838f9a7ba67dffc14396fa6"
+    }
+  },
+  "mode": "wp4-zero-command-chronological-m2",
+  "pipeline_id": "3180840257",
+  "producer_AC_case_hours": 856,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

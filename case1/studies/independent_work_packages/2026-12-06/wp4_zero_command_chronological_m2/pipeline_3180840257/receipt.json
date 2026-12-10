@@ -1,0 +1,29 @@
+{
+  "annual_rows": 17520,
+  "new_AC_case_hours": 856,
+  "new_LP": 0,
+  "night_target": 0.951,
+  "output_sha256": {
+    "ZERO_COMMAND_LOCAL_annual.csv": "0dc2d6967caa5cec1793c7f8ca075c5e811f10b553de05330e52175e180d598e",
+    "ZERO_COMMAND_annual.csv": "436078fab4e2d2ef7ae4c5b4268a3f28c28a88e49e427cd5e474a340ff4c3b69",
+    "new_points.csv": "ba62e424098be4fe15f812026fce1f1166ee4135cdd8401cd5c9dd6413af3eb0",
+    "summary.csv": "ce1cbbaa5e8a440555b8474aed3bed06b401ebc31838f9a7ba67dffc14396fa6"
+  },
+  "pipeline_id": "3180840257",
+  "regression_AC": 2,
+  "requests": 95142,
+  "source_files_verified": 16,
+  "source_refs": [
+    "9102b15d7badc33f95b9648e45d407764b866dad",
+    "a74967083bbc08ed6391864f795ebf9c90d398cd",
+    "ab4435b1c547236ee826f8f15b371f4cfb94ab4b",
+    "0a693df46c81873eecc8feaa0b33f9505a6a813f",
+    "59d7d2b074a3d34805234bf6a2f8fed053971f87",
+    "a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f",
+    "82146fe7d7d2eb37574e5e2fabad9600c8848ad6",
+    "a38953fee70ebf6dc2f5e454c24b69d9f5330460",
+    "3b3745adeefb76464027fe5924f5e415c6588f79",
+    "997c3fa31f1ad23541eeda736cbd4ead28307ba0"
+  ],
+  "status": "WP4_ZERO_COMMAND_CHRONOLOGICAL_COMPLETE"
+}
