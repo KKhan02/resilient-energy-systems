@@ -34,6 +34,9 @@ def destination(mode, pipeline):
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_"+mode[-2:]+"/pipeline_" + pipeline + "/"
+    if mode == "wp4-observation-delay-m2":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_" + pipeline + "/"
     if mode == "wp4-actuation-delay-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_actuation_delay_m2/pipeline_" + pipeline + "/"
@@ -141,6 +144,8 @@ def allowed_paths(mode, prefix):
         return {prefix+n for n in ("points.csv","regressions.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         return {prefix+n for n in ("GUARDED_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp4-observation-delay-m2":
+        return {prefix+n for n in ("NOMINAL_REF_annual.csv","GUARDED_REF_annual.csv","NOMINAL_STALE_annual.csv","GUARDED_STALE_annual.csv","summary.csv","new_points.csv","domain_preflight.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-actuation-delay-m2":
         return {prefix+n for n in ("NOMINAL_REF_annual.csv","GUARDED_REF_annual.csv","NOMINAL_DELAY_annual.csv","GUARDED_DELAY_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-bias-m2":
