@@ -1,0 +1,38 @@
+{
+  "execution_commit": "451bfe52049d7ff017b3367dbde711638cb8c137",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/GUARDED_NEG_annual.csv": {
+      "bytes": 3084986,
+      "sha256": "f8ff669cdc8ee2204b1ab093024d5608c0cebdb4faaebf8ec924bf260f30b404"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/GUARDED_POS_annual.csv": {
+      "bytes": 3074452,
+      "sha256": "b66abe2f73e1354ed1ebd663e3b8a75e9c256e53022ced228e33249c24422fa7"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/NOMINAL_NEG_annual.csv": {
+      "bytes": 3085054,
+      "sha256": "37250348a73e221f016466aeab42ac38e379f2c7e6a49e6d1839fe4a46d9a01a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/NOMINAL_POS_annual.csv": {
+      "bytes": 3074594,
+      "sha256": "8f37411f77731dc02047d39178bdd4e833982755e0e850e75cb88a5ed8630685"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/new_points.csv": {
+      "bytes": 275208,
+      "sha256": "3aa89561dabd0386be376a23a931d263ec9fc984ea8ed70c96d4f5c944acc0e6"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/receipt.json": {
+      "bytes": 1142,
+      "sha256": "1e8535064a08ca548dfaf3ec88aa619b6e2f33a4f952f18947c8ffa295756c5d"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2/pipeline_3178862857/summary.csv": {
+      "bytes": 2249,
+      "sha256": "b20f8a630dbfab411ebb70f10da7d92b0c6f2dd5a9ecaeac7f613fccc8dbc241"
+    }
+  },
+  "mode": "wp4-bias-m2",
+  "pipeline_id": "3178862857",
+  "producer_AC_case_hours": 1174,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
