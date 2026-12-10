@@ -1,0 +1,42 @@
+{
+  "execution_commit": "142df5e2bccf250a6c134c25937fa0fa7d075ad9",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/GUARDED_REF_annual.csv": {
+      "bytes": 4733602,
+      "sha256": "705d329365cb25ddda8dab15a4ac29be6499a651d8f5d9a05525c33c92830c25"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/GUARDED_STALE_annual.csv": {
+      "bytes": 4747472,
+      "sha256": "8db9c9efbb5c49aa6e7c5e8035bd6610f9c506e4c3a777c1fb572349478aa068"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/NOMINAL_REF_annual.csv": {
+      "bytes": 4733444,
+      "sha256": "f371d9f113397adce2ede5020ead61379b1dec588dd5fede44b5f38e587647fc"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/NOMINAL_STALE_annual.csv": {
+      "bytes": 4747384,
+      "sha256": "e04646fb98e595bdf7f8df84be0f3ea94e70c010e9e01afe7dfa458f61885610"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/domain_preflight.csv": {
+      "bytes": 3942,
+      "sha256": "cde4754b83009131ef10ef7161e4c0aa14b8f9c9d59c3d3af77210c41d34e3dd"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/new_points.csv": {
+      "bytes": 543118,
+      "sha256": "ad0770782675a68c0cc098c08d98e8d0bd18003c8a638fa14a59e8bb342e42cd"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/receipt.json": {
+      "bytes": 1381,
+      "sha256": "a50022d2e4112376b3d8d1da84374c274152a29f04d92d199d2f7862377ff49f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_observation_delay_m2/pipeline_3180142361/summary.csv": {
+      "bytes": 2475,
+      "sha256": "a476e26509d17ab3fa40848c2302373c3c9fa4e540e6afb27767f486f24df716"
+    }
+  },
+  "mode": "wp4-observation-delay-m2",
+  "pipeline_id": "3180142361",
+  "producer_AC_case_hours": 2391,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
