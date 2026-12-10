@@ -1,0 +1,44 @@
+{
+  "source_commit": "0389924cefece8ab8214a791272b45867fc87780",
+  "sources": [
+    {
+      "id": "annual",
+      "path": "course_project/results/cr07b_screen_2026-12-10/annual_reserve_energy.csv",
+      "sha256": "eb0b1c60f7b07ccafb2e697a35a3ad6a1abf5e847e50a9e7344e5f22767ef473",
+      "bytes": 67262
+    },
+    {
+      "id": "hold",
+      "path": "course_project/results/cr07b_screen_2026-12-10/portfolio_hold_comparison.csv",
+      "sha256": "2a18aad71fcd80bed597d129c5e1165dc2db7f18909fe7caa1c35f830cf9d0a2",
+      "bytes": 10801
+    },
+    {
+      "id": "energy",
+      "path": "course_project/results/cr06b_pipeline_3174857931/summary.csv",
+      "sha256": "7e8a7175056e58855178da336a18acb11fa7a2c7b6c6e07cab0fe8d0f9553e71",
+      "bytes": 68949
+    },
+    {
+      "id": "final",
+      "path": "course_project/results/cr08c3_integrated_2026-12-10/portfolio_integrated.csv",
+      "sha256": "c366598004841f40af67fa1ceb1ef4c55d0b87911e64ac5b3770865942823563",
+      "bytes": 12505
+    },
+    {
+      "id": "plan",
+      "path": "course_project/config/CR08A_PLAN.json",
+      "sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+      "bytes": 29294
+    }
+  ],
+  "counts": {
+    "candidate": 160,
+    "release": 40,
+    "hold": 80,
+    "portfolio": 48,
+    "frozen": 16
+  },
+  "new_AC": 0,
+  "new_LP": 0
+}
