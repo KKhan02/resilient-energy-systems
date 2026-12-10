@@ -1,4 +1,4 @@
-# WP4.6b.1 M2 chronological nighttime measurement bias sensitivity.
+# WP4.6b.2A M2 chronological nighttime discharge actuation lag.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -25,7 +25,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '596bc8c8de60487457318f58766bf55d00f1bac7'
+      $source = 'd9438f1245fd1fc876b01bf83c537341605e6a43'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -37,7 +37,7 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp4_bias_m2:
+wp4_actuation_delay_m2:
   extends: .c1_common
   stage: produce
   dependencies: []
@@ -61,20 +61,24 @@ wp4_bias_m2:
       if ($LASTEXITCODE -ne 0) { throw 'Signed prior margin evidence fetch failed' }
       git fetch --no-tags --depth=1 origin a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f
       if ($LASTEXITCODE -ne 0) { throw 'Signed guarded comparator fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py case1/workflows/runner_signed_publication_v1.py
+      git fetch --no-tags --depth=1 origin 82146fe7d7d2eb37574e5e2fabad9600c8848ad6
+      if ($LASTEXITCODE -ne 0) { throw 'Signed measurement-bias points fetch failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_actuation_delay_m2.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py produce
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_actuation_delay_m2.py selftest
+      if ($LASTEXITCODE -ne 0) { throw 'WP4 delay limiter fixtures failed' }
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_actuation_delay_m2.py produce
       if ($LASTEXITCODE -ne 0) { throw 'WP4 daylight source or regression gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-bias-m2/]
+    paths: [remote-research/wp4-actuation-delay-m2/]
     expire_in: 90 days
 
-wp4_bias_m2_publish:
+wp4_actuation_delay_m2_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_bias_m2]
+  dependencies: [wp4_actuation_delay_m2]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_bias_m2.py publish
+      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_actuation_delay_m2.py publish
       if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
