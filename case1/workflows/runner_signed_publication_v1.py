@@ -34,6 +34,9 @@ def destination(mode, pipeline):
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_guarded_margin_"+mode[-2:]+"/pipeline_" + pipeline + "/"
+    if mode == "wp4-zero-command-chronological-m2":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/wp4_zero_command_chronological_m2/pipeline_" + pipeline + "/"
     if mode == "wp4-local-override-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_local_override_m2/pipeline_" + pipeline + "/"
@@ -147,6 +150,8 @@ def allowed_paths(mode, prefix):
         return {prefix+n for n in ("points.csv","regressions.csv","summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp4-guarded-margin-m1","wp4-guarded-margin-m3"):
         return {prefix+n for n in ("GUARDED_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
+    if mode == "wp4-zero-command-chronological-m2":
+        return {prefix+n for n in ("ZERO_COMMAND_annual.csv","ZERO_COMMAND_LOCAL_annual.csv","summary.csv","new_points.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-local-override-m2":
         return {prefix+n for n in ("NOMINAL_ACTUATION_annual.csv","GUARDED_ACTUATION_annual.csv","NOMINAL_OBSERVATION_annual.csv","GUARDED_OBSERVATION_annual.csv", "summary.csv","new_points.csv","parent_parity.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-observation-delay-m2":
