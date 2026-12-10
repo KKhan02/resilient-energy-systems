@@ -1,0 +1,106 @@
+{
+  "controller_fixture": {
+    "checks": 6,
+    "scope": "Deterministic current-state decision fixtures; actual runner AC and annual qualification separate.",
+    "status": "PASS"
+  },
+  "direct_legacy_parity": [
+    {
+      "cohort": "A0_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A0_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 5916,
+      "p_kw": 0.8849880127173826,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A0_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 7173,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A0_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A0_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 5916,
+      "p_kw": 0.8849880127173826,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A0_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 7173,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 5916,
+      "p_kw": 1.1495006075622747,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "REFERENCE",
+      "geometry": "mapped",
+      "hour_index": 7363,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 5916,
+      "p_kw": 1.1495006075622747,
+      "status": "PASS"
+    },
+    {
+      "cohort": "A1_85398",
+      "condition": "SEVERE",
+      "geometry": "mapped",
+      "hour_index": 7363,
+      "p_kw": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
