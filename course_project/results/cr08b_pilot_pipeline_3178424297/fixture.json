@@ -1,0 +1,46 @@
+{
+  "controller_fixture": {
+    "checks": 6,
+    "scope": "Deterministic current-state decision fixtures; actual runner AC and annual qualification separate.",
+    "status": "PASS"
+  },
+  "direct_legacy_parity": [
+    {
+      "condition": "REFERENCE",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "REFERENCE",
+      "hour_index": 5916,
+      "p_kw": 1.5143773271912377,
+      "status": "PASS"
+    },
+    {
+      "condition": "REFERENCE",
+      "hour_index": 6691,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 0,
+      "p_kw": 0.0,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 5916,
+      "p_kw": 1.5143773271912377,
+      "status": "PASS"
+    },
+    {
+      "condition": "SEVERE",
+      "hour_index": 6691,
+      "p_kw": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "direct_AC_counts": {
+    "dispatch": 8922,
+    "dispatch_cache_hits": 26766,
+    "final": 87600,
+    "fixture": 6
+  },
+  "execution_commit": "aab5164a6b85c29baa53eec13e6d53c02266e8e4",
+  "final_annual_trajectories": 10,
+  "final_hourly_rows": 87600,
+  "historical_AC_reuse": 0,
+  "historical_dispatch_reuse": 0,
+  "legacy_fixture_internal_solver_calls": 12,
+  "legacy_fixture_wrapper_calls": 6,
+  "limitation": "Conditional balanced 3 kVA proxy, current-state oracle, fresh annual grid-connected only. Unresolved hardware, field, tariff, protection. Nonconverged totals partial; outage replay follows.",
+  "new_AC": 96528,
+  "new_LP": 0,
+  "output_sha256": {
+    "A1_113699_REFERENCE.zip": "3a19aef5c50fd0fd1ba9d3aa7fccb14d1ad5920d5a8fbb6e63e46b7c91d1478d",
+    "A1_113699_SEVERE.zip": "169ff500b2b42f8163e98f63e79b1e4eb1d65d4c3c7faed6271e480239ce570b",
+    "fixture.json": "b78720e22d634236cd318897b5d488d2595e8b26f08031c2bd8860a6e9ff660d",
+    "summary.csv": "0413f7edd61cda648abcf1c1a903878dcd8643b844cc9a49b3a84b25114c2cd6"
+  },
+  "pipeline_id": "3178424297",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "source_pins": 51,
+  "status": "CR08B_PILOT_COMPLETE_NOT_UNIVERSAL_FEASIBILITY"
+}
