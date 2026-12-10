@@ -1,0 +1,33 @@
+{
+  "annual_rows": 43800,
+  "new_AC_case_hours": 54,
+  "new_LP": 0,
+  "night_target": 0.951,
+  "output_sha256": {
+    "ALL_AVAILABLE_annual.csv": "719631c68aa4374f232453301907e89c9e3341c64a91863bcd8e902819dab746",
+    "ALL_LOST_annual.csv": "ef98d7742fb913d7bdb177b387499420eb3713e0416f8cefad1f6883c3ed1c58",
+    "H01_LOST_annual.csv": "6e85abdf410c623807edbc921723156af2c27cd9fff84f752ca88d55f8b0e6c3",
+    "H06_LOST_annual.csv": "25adf4d89d2b7deb8c8671b4efdc1154db1545e8b75f549a39388121542adbe4",
+    "PCC_LOST_annual.csv": "e282194e55ab58d2eac742970a65c751642b5c7af67cc8a276fdbec4ad4c0e6f",
+    "new_points.csv": "22165aafaad9ac2a57a8360c62c21e5518ce65e6c281c84ac92ae3b44a7f7fe3",
+    "summary.csv": "f5fac236c368c72ab6f0cd951b927c60f0583fd0b8b77da83d433ef520a811f0"
+  },
+  "pipeline_id": "3181046600",
+  "regression_AC": 2,
+  "requests": 238658,
+  "source_files_verified": 19,
+  "source_refs": [
+    "9102b15d7badc33f95b9648e45d407764b866dad",
+    "a74967083bbc08ed6391864f795ebf9c90d398cd",
+    "ab4435b1c547236ee826f8f15b371f4cfb94ab4b",
+    "0a693df46c81873eecc8feaa0b33f9505a6a813f",
+    "59d7d2b074a3d34805234bf6a2f8fed053971f87",
+    "a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f",
+    "82146fe7d7d2eb37574e5e2fabad9600c8848ad6",
+    "a38953fee70ebf6dc2f5e454c24b69d9f5330460",
+    "3b3745adeefb76464027fe5924f5e415c6588f79",
+    "997c3fa31f1ad23541eeda736cbd4ead28307ba0",
+    "511cfd7040500ef34d2205cd6450e6f849f90cb3"
+  ],
+  "status": "WP4_SENSOR_LOSS_COMPLETE"
+}

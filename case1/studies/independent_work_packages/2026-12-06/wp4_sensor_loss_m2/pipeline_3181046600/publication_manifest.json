@@ -1,0 +1,42 @@
+{
+  "execution_commit": "53a961a06f65334614ecfb2f7660b248596ee6f6",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/ALL_AVAILABLE_annual.csv": {
+      "bytes": 4489523,
+      "sha256": "719631c68aa4374f232453301907e89c9e3341c64a91863bcd8e902819dab746"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/ALL_LOST_annual.csv": {
+      "bytes": 4411321,
+      "sha256": "ef98d7742fb913d7bdb177b387499420eb3713e0416f8cefad1f6883c3ed1c58"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/H01_LOST_annual.csv": {
+      "bytes": 4467774,
+      "sha256": "6e85abdf410c623807edbc921723156af2c27cd9fff84f752ca88d55f8b0e6c3"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/H06_LOST_annual.csv": {
+      "bytes": 4472039,
+      "sha256": "25adf4d89d2b7deb8c8671b4efdc1154db1545e8b75f549a39388121542adbe4"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/PCC_LOST_annual.csv": {
+      "bytes": 4472111,
+      "sha256": "e282194e55ab58d2eac742970a65c751642b5c7af67cc8a276fdbec4ad4c0e6f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/new_points.csv": {
+      "bytes": 12804,
+      "sha256": "22165aafaad9ac2a57a8360c62c21e5518ce65e6c281c84ac92ae3b44a7f7fe3"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/receipt.json": {
+      "bytes": 1473,
+      "sha256": "402fff32a8b321502b8a90b82de021d99c0f8a8416e4a810553e66c735a7bee8"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_sensor_loss_m2/pipeline_3181046600/summary.csv": {
+      "bytes": 2864,
+      "sha256": "f5fac236c368c72ab6f0cd951b927c60f0583fd0b8b77da83d433ef520a811f0"
+    }
+  },
+  "mode": "wp4-sensor-loss-m2",
+  "pipeline_id": "3181046600",
+  "producer_AC_case_hours": 54,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
