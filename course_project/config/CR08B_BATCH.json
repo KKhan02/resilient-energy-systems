@@ -1,15 +1,15 @@
 {
   "schema": "cr08b_batch_v1",
-  "id": "B04",
+  "id": "B05",
   "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
   "cases": [
     [
-      "A0_85398",
-      "mapped"
+      "SHARED_92395",
+      "star"
     ],
     [
-      "A1_85398",
-      "mapped"
+      "SHARED_92395",
+      "mst"
     ]
   ],
   "expected_final_rows": 175200,
