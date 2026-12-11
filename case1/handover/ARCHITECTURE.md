@@ -40,3 +40,5 @@ Final audit/Stage30 source10abfae4262d21d050a7a8386de0d138a9721cb7 execution085f
 11 Dec owner questioned synthetic within-household splits. Retain full household demand; no arbitrary site allocation. GIS transformer240/120 vs LV110/220 and neutral calibre fields recovered; service terminal mapping unverified. OpenDSS engine availability and EPM clarification open. [Scope](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_SPLIT_PHASE_SCOPE_CLARIFICATION.md).
 
 11 Dec owner correction: 120V whole-household working basis, source-first audit. Recovered original EPM 5kVA proxy and conductor tables; no new legacy AC claims. [Audit](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_FOUNDATION_CORRECTION.md). DSS install prepared.
+
+DSS install pipeline3187146237 submitted, source59846cae, execution1b2a7d75; pending runtime. No new physical run. Existing research Conda env only; no upgrade/removal.
