@@ -25,3 +25,6 @@ Sources: CR03A annual summary, CR08C1 annual summary, CR08C3 portfolio monthly, 
 
 ## F07 | Operating margins from independent hourly readback
 [F07 hourly margins](F07_hourly_margins.svg) displays strict threshold durations by BESS export trajectory; all 100 cases in [CSV](../results/course_synthesis_2026-12-11/hourly_threshold_counts.csv). All 20 original CR08B ZIPs independently authenticated and read outside runner. No new solver calls. Thresholds not standards; counts overlap. 12 standalone figures now available.
+
+
+Owner review: original [A0/A1 mapped LV territories](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png) restored as report Figure 1. [F12 historical sampled frontiers](F12_historical_joint_optimization_frontiers.svg), 6820 solved tasks, 20 infeasible retained in original table. Simplified F01 preserved, superseded in report.

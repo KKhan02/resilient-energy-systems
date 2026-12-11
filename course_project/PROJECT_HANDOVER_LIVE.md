@@ -58,3 +58,6 @@ Published [consolidated report](report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md)
 
 ## Owner review | reduced-scope closeout OPEN
 Restored original Stage 12 A0/A1 mapped LV graphic. Added six source review appendices (model and price CSV, 13 gates CSV, model assumptions/course/frozen CR08A JSON) for group review. Further work: full historical optimization Pareto evidence, AC-aware screening narrative, grid-connected/GFL/GFM island diagrams, matched GFL/GFM economics and representative operating traces. Frozen annual campaign and conditional outage calculations complete; final scientific synthesis NOT complete. No new AC/LP or main changes.
+
+
+Historical evidence synthesis: F12 plotted all 6820 solved historical tasks (20 infeasible remain in original records), 60 cohort/rating groups, 1630 sampled nondominated objective records. Added original AC-aware feedback demonstration and campaign scope to report. No claim that all archived tasks are AC-qualified. No new AC/LP. Course domain trade-off remains open.

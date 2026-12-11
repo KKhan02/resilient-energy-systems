@@ -71,6 +71,18 @@ The historical energy screen shows diminishing storage returns in heavily loaded
 
 Shared 92395 appears once here and once per portfolio. A0 and A1 each contain 34 households, 55 panels and 23.925 kWp aggregate bookkeeping capacity. A0 uses 13 modules (66.56 kWh nominal); A1 uses 11 (56.32 kWh). Nameplate capacity above the 20% physical floor is 53.248 and 45.056 kWh, respectively, before losses and normal reserve restrictions. Actual available backup energy depends on the pre-hour SOC, device power and control.
 
+### 3.2 Historical joint investment optimization and AC-aware screening
+
+The original 6,840-task PyPSA/Linopy study covered 12 synthetic household configurations and five hypothetical transformer ratings (5, 10, 15, 20 and 25 kVA). It chose integer PV and battery counts, inverter rating, battery power and hourly dispatch under perfect foresight. 6,820 tasks found energy-screen optima; 20 were infeasible. The original 90% algebraic PCC loading screen, fixed load PF, zero-export policy and historical USD cost basis are distinct from the final course model. These cases are the methodological starting point, not the current approved design domain.
+
+![Historical 6,840-task sampled Pareto evidence](../figures/F12_historical_joint_optimization_frontiers.svg)
+
+All 6,820 solved task points are included, with 1630 sampled nondominated objective records calculated separately by household configuration and assumed transformer rating. The 20 infeasible records are retained in the original table but have no objective pair to plot. The plotted frontier is sampled, not an exhaustive continuous mathematical frontier; overlapping tasks are intentional. [Full original data](../../case1/studies/pypsa_joint_optimization_v1/outputs/full_study/complete_study_results.csv), [frontier data](../results/course_synthesis_2026-12-11/historical_sampled_frontier.csv), [coverage by case and rating](../results/course_synthesis_2026-12-11/historical_frontier_coverage.csv). The historic 5 kVA per-household facets and selection tiers are preserved in [frontier reuse](../../case1/studies/household_frontier_reuse_v1/README.md).
+
+The historical AC-aware campaign merged 6,339 distinct hardware configurations and queued 1,214 mapped/hardware-screen-ready candidates, not 1,214 proven feasible designs. Only three original designs had complete dispatch trajectories saved. The next steps were manufacturer-SOC constrained fixed-hardware annual redispatch, independent nodal AC replay and SOC-consistent corrections. In the seven-house 94022 demonstration, four original 0.97–1.03 pu violations became zero after complete-year feedback; minimum voltage improved from 0.968184 to 0.970099 pu and peak transformer loading fell from 62.29% to 58.58% at unchanged modeled annual cost (USD 2,810.01 before network losses). This historical 26-panel/5-module/7.6 kVA case exceeds the current course hardware boundary and is not a course recommendation. See [AC-aware walkthrough](../../case1/professor_walkthrough/09_AC_Aware_Redispatch/README.md), [campaign screening](../../case1/professor_walkthrough/10_Campaign_Equipment_Feasibility/README.md) and [territory sizing frontiers](../../case1/professor_walkthrough/16_StudyA_Annual_Evidence_Closure/python_figures/42_territory_sizing_frontiers.png).
+
+The reduced course domain fixes PV and inverter ratings by transformer, compares discrete storage, then applies causal reserve controllers and fresh chronological AC checks (Sections 4–5). It is incorrect to call all 6,840 historical tasks AC validated or to infer a final course Pareto optimum from them. The final course economic/AC/resilience frontier across every eligible discrete choice is still an open analysis; the frozen design is feasibility-first.
+
 ## 4. Annual connected performance
 
 ### 4.1 Transformer-level comparison
@@ -229,7 +241,7 @@ The synthetic demand and single resource year limit generalization. The controll
 3. Storage raises the import reduction to roughly 40%, with stronger energy-shifting benefit at lightly loaded sites and peak-support value at heavily loaded sites. Neither A0 nor A1 is qualified for unconditional field implementation.
 4. Conditional 24-hour whole-community outage service is incomplete under the frozen input year, even with storage. Reserve protection improves some territory outcomes but cannot justify a blanket backup guarantee.
 5. Economic attractiveness depends on export settlement, household tariff and full installed costs. A lower quoted component subtotal does not establish a lower installed cost, particularly where reconnection is necessary.
-6. Next implementation steps are to verify EPM attachments, metering and requirements, establish community priorities and governance, obtain comparable installed quotations and qualify hardware and protection. Further numerical expansion is not required to answer the frozen course question.
+6. Next implementation steps are to verify EPM attachments, metering and requirements, establish community priorities and governance, obtain comparable installed quotations and qualify hardware and protection. The frozen annual and conditional outage comparison is complete, but the explicit reduced-scope cost/AC/resilience trade-off across discrete storage options and matched backup-capable versus GFL lifecycle comparison remain open. Reuse the archived cases first; additional bounded runs require a specific evidence gap and approved scope.
 
 ## Evidence and reproduction
 
