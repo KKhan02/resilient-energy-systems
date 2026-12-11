@@ -218,6 +218,38 @@ The original 24-hour candidate is extended to 4, 8, 12, 24, 48 and 72 hours. Reu
 
 Reference STAR export BESS, ENS in kWh/event. A0 has more complete short-duration community starts despite A1's slightly higher average served energy. Long durations require chronological PV recharge and finite battery energy rather than extrapolating 24-hour averages. See [territory results](../results/course_duration_sweep_2026-12-11/territory_duration.csv), [portfolio results](../results/course_duration_sweep_2026-12-11/portfolio_duration.csv), [executed method](../workflows/independent_duration_sweep.py) and [parity receipt](../results/course_duration_sweep_2026-12-11/PARITY_READBACK.json). The island AC, reserve recovery and duration-sensitive cost comparisons are open.
 
+### 5.4 Extended continuous interruptions and bounded staggered-outage pilot
+
+![Extended outage duration and staggered recovery gaps](../figures/F18_extended_outages_and_recovery_gaps.svg)
+
+The six additional continuous durations are 96, 120, 168, 240, 336 and 720 hours; the 72-hour checkpoint is repeated for parity. All 100 CR08B source members and 20 outer ZIP hashes match the previous authenticated audit. The 700 territory and 280 portfolio summaries contain 5,957,500 trajectory-events including the 72-hour regression; 1,100 prior 72-hour summary comparisons agree (maximum rounded absolute delta 4.71e-8). The two campaigns together pass 4,400 scalar/vector comparisons. Nonwrapping eligible start clocks and actual initial SOC are retained; the 30-day case is a hypothetical extreme, not an observed interruption. This is energy-only, not island AC or dynamic qualification.
+
+| Duration (h) | Starts per territory | A0 mean ENS (kWh) | A1 mean ENS (kWh) | A0 served % | A1 served % |
+|---:|---:|---:|---:|---:|---:|
+| 72 | 8689 | 301.59 | 299.18 | 43.15 | 43.60 |
+| 96 | 8665 | 404.83 | 402.10 | 42.77 | 43.15 |
+| 120 | 8641 | 508.11 | 505.07 | 42.53 | 42.88 |
+| 168 | 8593 | 714.69 | 711.03 | 42.27 | 42.56 |
+| 240 | 8521 | 1024.70 | 1020.10 | 42.06 | 42.32 |
+| 336 | 8425 | 1438.46 | 1432.59 | 41.91 | 42.15 |
+| 720 | 8041 | 3105.24 | 3094.69 | 41.55 | 41.75 |
+
+Reference STAR export BESS. No complete community-wide event for any listed duration. A0 and A1 approach approximately 42% mean energy adequacy as recurring PV availability dominates initial battery energy. The severe 30-day percentages are 41.51% and 41.75%.
+
+**Repeated-interruption pilot.** Five masks hold total outage exposure at 72 hours: three 24-hour outages separated by 2, 6, 12 or 24 grid-connected hours, or six 12-hour outages separated by six grid-connected hours. The elapsed span differs, so outage demand and solar exposure also differ. Compare each pattern to continuous 72-hour events on the same eligible starting clocks. No SOC reset, precharging or grid charging. Restoration gaps use the qualified PV-first energy rule with the frozen reserve target held (R20 or R60); this is NOT a fresh current-state AC-aware RELEASE controller or transfer replay. The grid supplies residual demand during gaps. A matched-clock physical-floor gap comparator isolates the effect of conserving normal reserve. Across 40 BESS trajectories, 200 territory and 80 portfolio results cover 1,733,080 primary staggered trajectory-events plus the same number of analytical floor-gap comparisons. Both policies use the same gap masks; exact common-clock community intersections, no independence assumption.
+
+| Pattern | A0 mean ENS reduction (kWh) | A1 mean ENS reduction (kWh) | A1 starts with higher ENS (%) | A1 mean net gap stored-energy gain (kWh) |
+|---|---:|---:|---:|---:|
+| 3 × 24 h, 2 h gaps | 0.32 | 0.65 | 43.68 | 0.68 |
+| 3 × 24 h, 6 h gaps | 0.97 | 1.93 | 42.18 | 2.04 |
+| 3 × 24 h, 12 h gaps | 1.93 | 3.84 | 38.85 | 4.06 |
+| 3 × 24 h, 24 h gaps | 3.72 | 7.15 | 34.57 | 7.79 |
+| 6 × 12 h, 6 h gaps | 2.44 | 4.71 | 44.87 | 4.91 |
+
+For A1, three 24-hour interruptions with two 24-hour gaps improve mean energy served from 43.55% to 44.89% (1.35 percentage points) and reduce ENS by 7.15 kWh. At identical staggered clocks, retaining the normal reserve reduces mean ENS by 6.91 kWh versus the physical-floor gap comparator, but buys energy from the grid during restoration. Total mean gap grid import in this A1 case is 213.18 kWh over 48 restored hours; it is not battery charging from the grid. In 34.57% of eligible starts, staggered ENS exceeds continuous ENS because different hours are interrupted. The largest reference territory mean benefit in that pattern is A1_94022: 4.72 kWh/event and 3.79 percentage points. R20 HOLD territories show negligible average reserve-policy benefit. No pattern produces complete service across all 72 outage hours. Retain the bounded staggered pilot as informative for reserve management, rather than undertake an unrestricted mask sweep. Recovery with the original AC-aware controller, grid-connected margin during gaps, repeated event recovery and island AC remain OPEN.
+
+[Extended territory](../results/course_extended_outages_2026-12-11/territory_extended.csv) · [extended portfolio](../results/course_extended_outages_2026-12-11/portfolio_extended.csv) · [staggered territory](../results/course_extended_outages_2026-12-11/territory_stagger.csv) · [staggered portfolio](../results/course_extended_outages_2026-12-11/portfolio_stagger.csv) · [method](../results/course_extended_outages_2026-12-11/METHOD.md) · [receipt](../results/course_extended_outages_2026-12-11/receipt.json).
+
 ## 6. Economic comparison
 
 ### 6.1 Grid energy expenditure before equipment and financing

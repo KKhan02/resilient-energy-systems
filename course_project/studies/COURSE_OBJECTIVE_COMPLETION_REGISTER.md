@@ -36,3 +36,7 @@ No new numerical or hardware design decisions are implied by this register. Expl
 
 ## Candidate reconciliation checkpoint
 44 original energy cases and 96 sampled summaries recovered; 120 matched BESS reference/severe pairs (40 frozen/protected, 80 legacy reserve), 540 tariff/credit comparisons, 72 duration-frequency normalized economic sensitivities. Evidence-tiered sampled frontier now available; the complete discrete causal/AC design-domain frontier, protected-reserve raw audit, multi-duration island and recovery remain OPEN. No candidate selected or missing cost set to zero. See [candidate evidence](../results/course_candidate_tradeoff_2026-12-11/METHOD.md).
+
+
+## Long-duration and bounded staggered resilience checkpoint
+Continuous energy-only duration sweep extended to 720h (100 frozen members, 5,957,500 events including 72h parity). Five equal-down-hour stagger patterns tested across 40 BESS trajectories, 1,733,080 primary events plus matched floor-gap counterfactuals, 4,400 scalar parity checks. Mean community improvements modest; retain bounded result and do not launch arbitrary further masks. Grid-restoration HOLD is not original AC-aware RELEASE recovery. Multi-duration island AC, post-outage original controller recovery, protected/legacy candidate extension, field and economic evidence remain OPEN. See [method](../results/course_extended_outages_2026-12-11/METHOD.md).

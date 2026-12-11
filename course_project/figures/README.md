@@ -36,3 +36,5 @@ Owner review: original [A0/A1 mapped LV territories](../../case1/professor_walkt
 [F15 research progression (report/poster)](F15_research_progression.svg) and [F16 duration-dependent conditional energy resilience](F16_outage_duration_sweep.svg). New 4–72h energy replay is not a new AC island validation. Graphical quality review remains open.
 
 [F17 protected-reserve cost and outage ENS](F17_protected_reserve_cost_tradeoff.svg), zero export 1062.8 COP/kWh, original reference/severe screens; partial costs only, no new solves.
+
+[F18 extended continuous interruptions and bounded staggered recovery gaps](F18_extended_outages_and_recovery_gaps.svg): 72h to 30 days, same 72 outage-hour stagger masks, conditional energy-only. No original AC recovery qualification.
