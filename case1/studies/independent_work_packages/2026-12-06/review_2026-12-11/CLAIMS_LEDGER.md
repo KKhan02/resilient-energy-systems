@@ -23,3 +23,5 @@ P2.1 N12 update: hypothetical physical sensitivities show source voltage/tap eff
 P2.2 C1b supports same MV/tap dominance; nominal corrected pass not robust. Signed sampled house .896–1.092pu, internal LV max1.113, no thermal violations; all-LV failures449/347 signed/off. Internal nodes not customer regulatory measurement. See P2_C1B_FINDINGS.md.
 
 P2.3 N14 10kVA reinforcement retains thermal margin but sampled signed min .895pu; three-model P2.1–3 source/tap dominate. P2.4a synthetic three-wire circuit independently checked against analytical reductions, not full network or field validated. See P2_SYNTHESIS_AND_SPLIT_PHASE_ENTRY.md.
+
+P2.4b radial synthetic verification passes sweep vs nodal Newton (shared circuit law); demonstrates hidden L-N drop despite near-nominal L-L, but no actual service assignments/neutral/transformer evidence or separate OpenDSS engine. See P2_RADIAL_SPLIT_PHASE_FINDINGS.md.
