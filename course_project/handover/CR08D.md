@@ -12,3 +12,5 @@ Next CR08D4 A0_106039, 12 households, 22776 kWh/year, 5.22 kWp/5 kVA, 3→4/5 mo
 
 ### 11 December | CR08D4 source-transfer recovery
 Pipeline [3186195692](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3186195692), job 18886600912, failed 15:05 CET during shallow clone (early EOF, incomplete body, invalid index-pack, exit 128). Runner 60033802 online; no model script executed, no numerical outputs. CR08D3 remains qualified within prior limits. Retry as a fresh API pipeline on this documentation-only checkpoint with GET_SOURCES_ATTEMPTS=2 (one extra source-download attempt), unchanged scientific configuration and publisher; no runner settings changes. Check live course pipeline list for new ID and state; do not edit while publisher is active. If repeated checkout failure, diagnose transport before further submissions. CR08D4 qualification and CR08D5 remain pending.
+
+API variable override rejected HTTP 400 (insufficient permission); no executable pipeline created. Set the same two-attempt source-fetch policy in the course CI job definition instead, with no project settings or scientific changes. Resubmit API pipeline without variable overrides.

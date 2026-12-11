@@ -14,6 +14,7 @@ stages: [qualify]
   variables:
     GIT_STRATEGY: clone
     GIT_DEPTH: "1"
+    GET_SOURCES_ATTEMPTS: "2"
     PYTHONUNBUFFERED: "1"
     GIT_CONFIG_COUNT: "1"
     GIT_CONFIG_KEY_0: "core.longpaths"
