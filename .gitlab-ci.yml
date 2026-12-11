@@ -1,4 +1,4 @@
-# P2.2 C1b physical uncertainty, sampled AC only.
+# P2.3 N14 D5/T10 physical uncertainty, sampled AC only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -26,7 +26,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '0e24839e5c9bec22a34da163cde68ed1f6ca97c1'
+      $source = '41c930da418717f7f091db8100bad51b55b708ac'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,27 +38,30 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-p2_physical_c1b:
+p2_physical_n14:
   extends: .c1_common
   resource_group: research-laptop-extended-compute
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/p2_physical_c1b_screen_v1.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'P2 C1b syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_c1b_screen_v1 produce
-      if ($LASTEXITCODE -ne 0) { throw 'P2 C1b source or physical sensitivity gate failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/p2_physical_n14_screen_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'P2 N14 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_n14_screen_v1 produce
+      if ($LASTEXITCODE -ne 0) { throw 'P2 N14 source or physical sensitivity gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/p2-physical-c1b/]
+    paths: [remote-research/p2-physical-n14/]
     expire_in: 90 days
 
-p2_physical_c1b_publish:
+p2_physical_n14_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [p2_physical_c1b]
+  dependencies: [p2_physical_n14]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_c1b_screen_v1 publish
-      if ($LASTEXITCODE -ne 0) { throw 'P2 C1b signed publication failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_n14_screen_v1 publish
+      if ($LASTEXITCODE -ne 0) { throw 'P2 N14 signed publication failed' }
