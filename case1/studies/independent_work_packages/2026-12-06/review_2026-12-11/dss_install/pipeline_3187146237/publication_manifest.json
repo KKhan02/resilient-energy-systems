@@ -1,0 +1,12 @@
+{
+  "execution_commit": "1b2a7d754728fe07c9020901f5fbdc4c93dbe021",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/dss_install/pipeline_3187146237/receipt.json": {
+      "bytes": 7235,
+      "sha256": "62dc104862ff6b526e1664a40e9ecd2ecc084a2de488a685a42b9a00481a0be7"
+    }
+  },
+  "mode": "p2-dss-install",
+  "pipeline_id": "3187146237",
+  "schema": "registered_signed_publication_v1"
+}
