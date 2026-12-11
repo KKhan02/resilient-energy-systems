@@ -1,0 +1,241 @@
+# Transformer-constrained community solar PV and battery storage in El Arenal, San Rafael
+
+**SEEDexchange | Resilient Energy Systems | Consolidated course research report**  
+11 December 2026 | Evidence cutoff: 683b40c8d0a5fe813b159ab58f89a0a7ffbd099b | Numerical comparison: CR08B/C, optional CR08D
+
+## Abstract
+
+This study evaluates shared photovoltaic generation and modular batteries within five existing distribution-transformer territories in El Arenal, Colombia. It compares grid-only, PV-only and PV+BESS operation for 34 modeled households using hourly 2025 demand and solar profiles, two household assignments, two network conditions and matched surplus-export and zero-export policies. The inverter operating limit is tied to each transformer rating. The reference STAR portfolio reduces grid imports by approximately 31% with PV alone and 40% with storage. Four of ten modeled geometry/cohort cases exhibit transformer loading above nameplate even without PV. The frozen A0 battery design retains 19 reference screen-exceedance territory-hours; hypothetical A1 passes all five territories under the original reference screens but has little operating margin. Conditional 24-hour upstream-outage service covers approximately 46–47% of mean reference energy demand with batteries; no complete community-wide 24-hour start is found. Storage economics depend on import tariff, export remuneration and omitted installation costs. The independent offline audit authenticates all 20 annual archives and reproduces 876,000 hourly records and 3,447 original screen exceedances. Results establish modeled performance, not field feasibility, actual outage probabilities or procurement approval.
+
+## 1. Research question, objectives and boundaries
+
+How much can transformer-constrained shared PV and modular storage reduce purchased electricity and improve conditional resilience while maintaining modeled network operating limits, and what trade-offs arise for investment and operation?
+
+The study evaluates annual energy and electrical constraints, compares discrete storage choices, assesses conditional outage energy adequacy and examines economic and governance conditions. The unit of design is an existing transformer territory, not a single combined community power plant. The 34-household comparison excludes support house H08 using the authoritative H08-to-profile-25 mapping. A0 is a provisional mapped assignment; A1 is a hypothetical nearest-transformer reassignment of three households, H03 and H06 to 113699 and H13 to 85398. Only three of the 34 attachments have definite evidence. Shared 92395 has alternative STAR and MST modeled routes; these are mutually exclusive and not surveyed. The primary presentation uses STAR without adopting it as an approved construction plan.
+
+![Figure 1. Household and transformer associations](../figures/F01_site_associations.svg)
+
+**Interpretation.** The geographic association changes household demand per kVA. A1 is not an optimization of load balance. No PV expansion, transformer reinforcement, new LV network design, critical-load fractions, measured outage probability, or dynamic protection qualification is included. The broader research programme is separate.
+
+## 2. Inputs, assumptions and reproducible methodology
+
+| Input or modeling assumption | Basis and limitation |
+|---|---|
+| Demand | 34 distinct synthetic hourly 2025 profiles; 1,898 kWh/year each, 64,532 kWh/year total. Historical seasonal profiles and stochastic diversity, not measured household traces; homogeneous annual demand. |
+| Solar | NASA POWER 2025 LST, 8,760 aligned timestamps, 1,773.009 kWh/m² annual GHI. A common normalized modeled PV yield, not measured local output. |
+| Transformers | Four 5 kVA and one 3 kVA existing ratings from EPM evidence; provisional attachments, impedance and balanced network representation. |
+| PV | 435 W modules, 12 per 5 kVA territory and seven per 3 kVA territory. Inherited DC/AC ratios 1.044 and 1.015; exact approval and string compatibility unresolved. |
+| Battery | 5.12 kWh/module, physical SOC floor 20%; reserve levels 20/40/60%, causal HOLD or RELEASE; 95% inverter efficiency and approximately 0.9747 one-way battery efficiency in proxy. |
+| Power proxy | 2.24 kW per module from 44.8 V × 50 A, device-capped battery port up to 5.376 kW at 44.8 V × 120 A for candidate 5 kVA inverter. Exact SKU, phase and BMS compatibility open. |
+| Dispatch | PV serves local demand first, then storage, then surplus export; matched zero export; no grid charging, battery export or nighttime inverter Q. |
+| Network conditions | Reference PF 0.98 / route factor 1.0; severe PF 0.95 / factor 1.6. Balanced AC proxies, not surveyed phase allocation. |
+| Electrical screens | 0.95–1.05 pu all-bus voltage; transformer and line loading ≤100%; original numerical tolerances 10⁻⁶ pu and 10⁻⁴ percentage points. Export policy tested. These are research screens. |
+| Outage | 24-hour non-wrapping upstream-loss starts, actual pre-hour SOC, full household demand, no precharge; ideal energized grid-forming source as conditional proxy. Grid-following without local source supplies zero. |
+| Economics | Stored Colombian price register and illustrative flat tariff/export sensitivities. No actual household billing, approved export compensation or complete installation quote. |
+
+![Figure 2. Frozen demand and solar resource](../figures/F02_demand_resource.svg)
+
+**Interpretation.** The mean hourly demand peaks at 19:00, outside the main solar production period. November has the highest mean daily synthetic demand and comparatively low irradiation. The seasonal mismatch matters for both imports and conditional backup.
+
+### 2.1 Calculation sequence
+
+CR03A/B uses a historical perfect-foresight energy-envelope screen of discrete batteries. CR08A freezes candidates by minimizing modeled exceedances, then imports, then lower reserve among the historical choices. This is a feasibility-first selection, not an economic optimum. CR08B runs causal chronological dispatch and a fresh balanced AC replay for all hours; the support controller and final AC evaluation use the same physical proxies. CR08C computes actual-SOC outage scenarios and sample static island AC checks. CR08D evaluates optional extra battery energy to protect reserve without reselection. CR04 historical perfect-foresight outcomes are retained but superseded by CR08B for final causal screen comparisons.
+
+For each hourly interval, the stored battery energy evolves as E_next = E_start + η_bat × P_charge × Δt − P_store_withdrawal × Δt. Discharged DC power is η_bat × P_store_withdrawal. At the modeled PCC, net import minus export equals demand minus inverter AC supply plus modeled active network losses within the solver residual. Annual import reduction is (I_grid − I_case)/I_grid. Screen hours count the union of voltage, loading, export or convergence failures for each trajectory; territory-hour sums need not correspond to distinct clock hours. Conditional ENS is the sum of unserved energy over each 24-hour start; energy served percentage is total served energy divided by total demanded energy over the uniform set of starts. Full community service means all five territories can serve their demand simultaneously; a single territory with zero complete starts bounds the community result at zero.
+
+## 3. Baseline network state and sizing
+
+![Figure 3. Baseline peak transformer loading](../figures/F03_baseline_loading.svg)
+
+Four cohort cases exceed the transformer nameplate screen under grid-only demand: A0_106039 (123.87%), A1_106039 (113.88%), A1_113699 (109.14%) and A0_94022 (102.55%). A1_94022 instead exhibits baseline voltage exceedances despite loading below 100%. Plausible explanations for overload include uncertain attachments, synthetic peak coincidence and actual overload. EPM metering and verified connections are needed to distinguish them. PV cannot remove evening peaks without adequate coincident storage discharge.
+
+![Figure 4. Historical energy-envelope sizing curves](../figures/F04_sizing_curves.svg)
+
+The historical energy screen shows diminishing storage returns in heavily loaded territories. A0_85398 self-sufficiency increases from 39.68% at B0 to 76.13% at B4; A0_106039 rises only from 26.34% at B1 to 26.39% at B4 and its B0 energy-envelope case is infeasible. These are sizing-screen results rather than final causal AC results.
+
+### 3.1 Frozen transformer-specific hardware and controller choices
+
+| Territory | Homes | kVA | PV kWp | Modules / kWh | Policy | Homes/kVA |
+| --- | --- | --- | --- | --- | --- | --- |
+| A0_106039 | 12 | 5 | 5.220 | 3 / 15.36 | RELEASE R60 | 2.40 |
+| A0_113699 | 4 | 3 | 3.045 | 2 / 10.24 | HOLD R20 | 1.33 |
+| A0_85398 | 4 | 5 | 5.220 | 3 / 15.36 | HOLD R20 | 0.80 |
+| A0_94022 | 10 | 5 | 5.220 | 2 / 10.24 | RELEASE R60 | 2.00 |
+| A1_106039 | 11 | 5 | 5.220 | 1 / 5.12 | RELEASE R60 | 2.20 |
+| A1_113699 | 6 | 3 | 3.045 | 1 / 5.12 | RELEASE R60 | 2.00 |
+| A1_85398 | 5 | 5 | 5.220 | 3 / 15.36 | HOLD R20 | 1.00 |
+| A1_94022 | 8 | 5 | 5.220 | 3 / 15.36 | RELEASE R60 | 1.60 |
+| SHARED_92395 | 4 | 5 | 5.220 | 3 / 15.36 | HOLD R20 | 0.80 |
+
+Shared 92395 appears once here and once per portfolio. A0 and A1 each contain 34 households, 55 panels and 23.925 kWp aggregate bookkeeping capacity. A0 uses 13 modules (66.56 kWh nominal); A1 uses 11 (56.32 kWh). Nameplate capacity above the 20% physical floor is 53.248 and 45.056 kWh, respectively, before losses and normal reserve restrictions. Actual available backup energy depends on the pre-hour SOC, device power and control.
+
+## 4. Annual connected performance
+
+### 4.1 Transformer-level comparison
+
+Reference, export-enabled, STAR at 92395. Imports and exports in kWh/year, transformer maxima in percent of nameplate; final column gives original screen counts for reference and severe BESS operation.
+
+| Territory | Grid import | PV import | BESS import | PV export | BESS export | Grid peak % | BESS peak % | BESS min pu | Ref / severe exceedance h |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A0_106039 | 23441 | 17570 | 17360 | 221 | 1 | 123.87 | 115.888 | 0.9444900 | 14 / 83 |
+| A0_113699 | 7829 | 5160 | 4341 | 856 | 0 | 72.40 | 72.396 | 0.9694062 | 0 / 0 |
+| A0_85398 | 7928 | 4803 | 2195 | 2893 | 167 | 43.53 | 61.980 | 0.9702117 | 0 / 0 |
+| A0_94022 | 19605 | 14018 | 13623 | 488 | 74 | 102.55 | 100.698 | 0.9384599 | 5 / 104 |
+| A1_106039 | 21464 | 15724 | 15515 | 342 | 124 | 113.88 | 99.995 | 0.9580317 | 0 / 4 |
+| A1_113699 | 11749 | 8482 | 8271 | 277 | 56 | 109.14 | 99.983 | 0.9500171 | 0 / 0 |
+| A1_85398 | 9858 | 6151 | 3972 | 2319 | 43 | 52.97 | 59.454 | 0.9642842 | 0 / 0 |
+| A1_94022 | 15670 | 10618 | 9831 | 1002 | 179 | 82.86 | 80.300 | 0.9499993 | 0 / 1 |
+| SHARED_92395 | 7917 | 4788 | 2192 | 2888 | 176 | 43.33 | 54.470 | 0.9698827 | 0 / 0 |
+
+A0_85398 and shared 92395 gain around 2.6 MWh/year of additional import reduction from storage relative to PV alone. A0_106039 gains only about 210 kWh/year while transformer peak loading remains 115.89%. This distinguishes energy shifting on lightly loaded sites from peak support on constrained sites. A1_106039 meets the reference screen at 99.995% peak loading but retains four severe exceedance hours. A1_94022 reference voltage of approximately 0.9499993 pu passes only with the original numerical tolerance.
+
+### 4.2 Portfolio results
+
+| Assignment | Condition | Configuration | Import kWh | Export kWh | Curtailed DC kWh | Territories passing /5 | Exceedance territory-h |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A0 | REFERENCE | Grid only | 66720 | 0 | 0 | 3 | 110 |
+| A0 | REFERENCE | PV only, export | 46339 | 7345 | 0 | 3 | 110 |
+| A0 | REFERENCE | PV only, zero export | 46652 | 0 | 8098 | 3 | 110 |
+| A0 | REFERENCE | PV+BESS, export | 39710 | 419 | 0 | 3 | 19 |
+| A0 | REFERENCE | PV+BESS, zero export | 39730 | 0 | 464 | 3 | 19 |
+| A0 | SEVERE | Grid only | 66889 | 0 | 0 | 3 | 421 |
+| A0 | SEVERE | PV only, export | 46484 | 7322 | 0 | 3 | 419 |
+| A0 | SEVERE | PV only, zero export | 46819 | 0 | 8098 | 3 | 419 |
+| A0 | SEVERE | PV+BESS, export | 39870 | 413 | 0 | 3 | 187 |
+| A0 | SEVERE | PV+BESS, zero export | 39890 | 0 | 458 | 3 | 187 |
+| A1 | REFERENCE | Grid only | 66658 | 0 | 0 | 2 | 25 |
+| A1 | REFERENCE | PV only, export | 45763 | 6829 | 0 | 2 | 25 |
+| A1 | REFERENCE | PV only, zero export | 46078 | 0 | 7554 | 2 | 25 |
+| A1 | REFERENCE | PV+BESS, export | 39782 | 578 | 0 | 5 | 0 |
+| A1 | REFERENCE | PV+BESS, zero export | 39813 | 0 | 643 | 5 | 0 |
+| A1 | SEVERE | Grid only | 66817 | 0 | 0 | 1 | 86 |
+| A1 | SEVERE | PV only, export | 45895 | 6804 | 0 | 1 | 86 |
+| A1 | SEVERE | PV only, zero export | 46235 | 0 | 7554 | 1 | 86 |
+| A1 | SEVERE | PV+BESS, export | 39936 | 576 | 0 | 3 | 5 |
+| A1 | SEVERE | PV+BESS, zero export | 39969 | 0 | 643 | 3 | 5 |
+
+![Figure 5a. Annual imports](../figures/F05a_imports.svg)
+
+![Figure 5b. Annual exports](../figures/F05b_exports.svg)
+
+Reference PV-only imports fall by 30.5% (A0) and 31.3% (A1) compared with grid-only; PV+BESS reduces imports by 40.5% and 40.3%, respectively. Under zero-export constraints, storage reduces curtailed PV from 8,098 to 464 kWh DC/year (A0) and 7,554 to 643 kWh DC/year (A1). Under surplus export, modeled curtailment is negligible; this does not establish that a smaller PV array would perform identically.
+
+![Figure 6. Electrical screen exceedances](../figures/F06_screen_exceedances.svg)
+
+Reference A0 BESS has 19 screen-exceedance territory-hours, concentrated at 106039 and 94022; A1 has zero with numerical tolerance. Severe BESS has 187 and 5, respectively. Shared 92395 MST has 138 severe BESS exceedance hours per export policy, unlike STAR. That geometry result is conditional on modeled line routes and does not approve any construction.
+
+### 4.3 Operating margin and verification
+
+![Figure 7. Hourly threshold sensitivity](../figures/F07_hourly_margins.svg)
+
+The independent offline readback authenticated 20/20 annual archives and 100/100 trajectory members, reproduced 876,000 converged records, 50 trajectories meeting all original screens and 3,447 screen-exceedance trajectory-hours. Twelve rounded annual summary quantities were reconciled using a common sorted fingerprint. Strict comparison without solver tolerance yields 3,467 combined exceedances. Across the campaign there are 5,916 hours above 90% transformer loading, 1,046 above 100%, 86,994 below 0.97 pu, 2,839 below 0.95 pu and 23 below 0.93 pu. No values are below 0.90 pu or above 1.03 pu. Reference A0 and A1 export BESS portfolios have 315 and 151 territory-hours above 90%, and 2,878 and 1,998 below 0.97 pu. These are alternative research thresholds, not verified Colombian regulatory requirements. The calculation independently checks stored numerical consistency, not the physical accuracy of the underlying network or demand.
+
+## 5. Conditional outage adequacy and reserve trade-off
+
+Reference STAR export-enabled BESS, 8,737 equal-weighted non-wrapping 24-hour starts per territory.
+
+| Territory | Mean served % | Mean ENS kWh | Full 24 h starts /8737 | Stored-energy cycles/year | Worst month / served % |
+| --- | --- | --- | --- | --- | --- |
+| A0_106039 | 33.86 | 41.28 | 0 | 16.2 | 11 / 21.6 |
+| A0_113699 | 45.65 | 11.31 | 0 | 90.4 | 11 / 36.9 |
+| A0_85398 | 75.11 | 5.18 | 1379 | 189.3 | 2 / 61.5 |
+| A0_94022 | 38.11 | 32.18 | 0 | 45.7 | 11 / 27.7 |
+| A1_106039 | 31.61 | 39.12 | 0 | 48.2 | 11 / 24.8 |
+| A1_113699 | 36.58 | 19.79 | 0 | 48.5 | 11 / 29.7 |
+| A1_85398 | 61.69 | 9.96 | 47 | 159.0 | 11 / 49.8 |
+| A1_94022 | 53.61 | 19.30 | 6 | 59.0 | 11 / 43.6 |
+| SHARED_92395 | 74.99 | 5.20 | 1393 | 188.2 | 2 / 61.2 |
+
+Equivalent nominal discharge cycles are stored-energy withdrawals divided by nominal battery capacity, not measured degradation or manufacturer cycle life.
+
+![Figure 8. Monthly conditional outage adequacy](../figures/F08_monthly_outage.svg)
+
+Reference A0/A1 mean energy served is 46.19%/47.19%, corresponding to 95.15/93.37 kWh mean ENS per 24-hour community start. Severe served fractions are 44.91%/47.04%. November is worst at portfolio level for both assignments: reference mean service 34.76%/38.23%; July is best at 62.44%/62.70%. There are no complete 24-hour community starts in the frozen comparison. Individual lightly loaded territories do have complete starts, as shown above. A 5.22 kWp territory produces about 16.5 kWh AC/day on annual average, compared with about 5.20 kWh/day per household. This illustrates the energy imbalance at eight to twelve homes; it is not a universal bound on every possible weather and initial SOC.
+
+The ideal energized GFM case assumes the local source can operate; sampled static island checks are conditional. CR08C2b covers 572 deliberately selected events and 3,541 AC snapshots, not a frequency sample. Reported first limiting mechanisms include energy/DC port (418), inverter kVA (30), voltage (4), no source (100), and 20 full events. No black-start, switching, neutral reference, protection or restoration capability is established.
+
+![Figure 9. HOLD versus RELEASE](../figures/F09_reserve_tradeoff.svg)
+
+All 40 matched HOLD/RELEASE comparisons reduce connected exceedances under RELEASE while increasing mean outage ENS relative to HOLD. Reserve selection therefore requires explicit coordination between peak support and backup.
+
+![Figure 11. Optional protected-reserve sensitivity](../figures/F11_protected_reserve.svg)
+
+CR08D compares additional modules while protecting emergency energy. Five sensitivity batches completed; no final design reselection. At A0_94022, adding a third module reduces reference mean ENS from 32.184 to 28.390 kWh yet retains five reference and 104 severe screen exceedance hours. A0_106039 gains only 0.027 kWh/event from the fifth versus fourth module. These findings do not establish that additional storage eliminates the connected or 24-hour outage constraints.
+
+## 6. Economic comparison
+
+### 6.1 Grid energy expenditure before equipment and financing
+
+For the matched portfolio, C_grid = import × import price − export × export credit. Savings are the difference to the corresponding grid-only case. This is an annual flat-price proxy excluding fixed charges, tax treatment, household allocation, asset financing, replacement, O&M and installation. It is not a calculated customer bill. The 120-row [operating-cost sensitivity](../results/course_synthesis_2026-12-11/whole_system_grid_energy_cost_sensitivity.csv) covers all 20 STAR portfolio outcomes and three previously studied import proxies with two export credits.
+
+Reference, illustrative 500 COP/kWh export credit, figures in million COP/year. Column headings 454.2 and 1062.8 are import proxies in COP/kWh.
+
+| Assignment | Configuration | Net energy cost, 454.2 | Net energy cost, 1062.8 | Saving at 1062.8 |
+| --- | --- | --- | --- | --- |
+| A0 | Grid only | 30.304 | 70.910 | 0.000 |
+| A0 | PV only, export | 17.375 | 45.577 | 25.333 |
+| A0 | PV only, zero export | 21.189 | 49.582 | 21.328 |
+| A0 | PV+BESS, export | 17.827 | 41.995 | 28.915 |
+| A0 | PV+BESS, zero export | 18.045 | 42.225 | 28.685 |
+| A1 | Grid only | 30.276 | 70.845 | 0.000 |
+| A1 | PV only, export | 17.371 | 45.222 | 25.622 |
+| A1 | PV only, zero export | 20.929 | 48.972 | 21.872 |
+| A1 | PV+BESS, export | 17.780 | 41.992 | 28.853 |
+| A1 | PV+BESS, zero export | 18.083 | 42.313 | 28.531 |
+
+The reduction in grid expenditure is not net profit. For example, reference A0 PV-only with export avoids about 25.33 M COP/year of modeled net grid energy expenditure at the high import proxy; storage adds only about 3.58 M COP/year before battery costs. With the lower tariff and the same export credit, adding storage can raise net grid energy expenditure by reducing export revenue.
+
+### 6.2 Priced equipment and incremental storage economics
+
+| Configuration | Panels | Batteries | Priced subtotal, M COP |
+|---|---:|---:|---:|
+| PV-only A0 or A1 | 55 | 0 | 30.969–32.152 |
+| PV+BESS A0 | 55 | 13 | 112.647–113.830 |
+| PV+BESS A1 | 55 | 11 | 103.047–104.230 |
+
+The register uses comparable PV modules 332,491–354,000 COP, four 5 kW PV-only inverters at 3,170,530 COP or four 5 kW hybrid candidates at 7,990,000 COP, and batteries at a 4,800,000 COP/module proxy. Both 3 kVA inverter prices, mounting, cabling, protection, metering, installation, taxes normalization, O&M and LV work remain unresolved. These subtotals are not complete installed CAPEX or a binding quotation. A1 saves two battery modules (9.6 M COP in listed prices) but reconnection is unpriced.
+
+![Figure 10. Incremental battery economics](../figures/F10_tariff_economics.svg)
+
+The existing lifecycle battery-only proxy is 426,951 COP/module/year (25 years, 6%, replacement in year 20, linear salvage). At 1,062.8 COP/kWh import and 500 export credit, incremental annual battery benefits are −1.968 M COP (A0) and −1.466 M COP (A1). With zero export credit but export allowed, benefits are +1.495/+1.660 M COP; with zero export +1.806/+1.962 M COP. Eight of 36 tariff sensitivity rows are positive. All rows at the 454.2 and 567.75 import proxies are negative. The incremental battery calculation does not price the inverter upgrade or all project assets; omitted costs can change the sign. No household subsidy eligibility, profitability, installed NPV, LCOE or payback claim follows.
+
+## 7. Integrated vulnerability and adaptive capacity
+
+| Exposure / stressor | Sensitivity and modeled impact | Adaptation and remaining evidence |
+|---|---|---|
+| Upstream interruption | Full-load conditional 24-hour service is incomplete; finite local PV and SOC determine service. | Reserve policy and local storage help conditionally; verified grid-forming capability and transfer/earthing/protection are prerequisites. |
+| High demand and limited transformer | Baseline overload predates PV. Heavy cohorts consume most local production during daylight and need evening support. | Verify EPM loading and attachments; agree operating margins and monitor the PCC. A1 is a hypothesis, not a reconnection decision. |
+| Severe voltage/PF/route case | Reference headroom is small and severe conditions increase exceedances. | Field measurement and verified impedance/phase data, then evaluate practical control margins. |
+| Seasonal resource and demand | November mean portfolio outage service is lowest. | Discuss seasonal reserve scheduling and voluntary demand coordination. These measures are proposed, not newly simulated. |
+| Reserve depletion | Peak-support RELEASE reduces connected exceedances at the expense of outage adequacy. | Community and EPM agree on the service objective and reserve policy; monitor SOC and actual interruption outcomes. |
+| Economic and social constraints | Costs, subsidy eligibility, contribution shares and ability to maintain common assets are unverified. | Transparent accounting, member participation, agreed costs and benefit allocation, maintenance fund and clear accountability; require community consultation. |
+
+The historical Living Lab governance material identifies physical, social and economic boundaries, locally adapted rules and transparent consumption monitoring as relevant considerations. The earlier El Arenal pilot proposes community ownership, an agreement on representation and cost/benefit sharing, and coordinated monitoring with EPM. These are design proposals rather than established facts about current household circumstances or legal permission. We do not assign numerical social vulnerability rankings or critical-load fractions without evidence.
+
+The practical questions for consultation are: who can participate and under what connection boundary; how should savings, reserve availability and expenses be shared; who maintains the equipment and finances replacement; who authorizes outage priorities; and how can members challenge or revise rules? Establish clear responsibilities for the community, EPM and qualified installers. Affordability and emergency needs require household-level information and consent, not inference from homogeneous modeled electricity use.
+
+## 8. Implementation evidence and limitations
+
+All 13 field/vendor gates remain open: PCC ownership and island permission, connection rules, fault levels, transformer winding/neutral and impedance, actual LV conductors and phases, GFM fault-current envelope, protection coordination, isolation and transfer, earthing, reconnection, black start, DC safety and witnessed commissioning. Exact hardware and Colombian connection requirements require confirmation with EPM and equipment manufacturers. Applicable voltage and loading requirements have not been independently established here; the modeled screens are not a compliance determination.
+
+The synthetic demand and single resource year limit generalization. The controller and AC validator share physical assumptions, so numerical independence does not validate field topology. Annual and conditional outage calculations do not establish subhourly power quality, thermal aging, repeated-outage recovery, dynamic stability, safe islanding or actual interruption frequency. The exact frozen design is not an economic optimum; the slight DC/AC oversizing is an inherited assumption. Field evidence, installed costs and governance assessment remain outside this numerical freeze.
+
+## 9. Conclusions and recommendations
+
+1. Existing transformer limits materially constrain the design. Investigate actual 106039 and 94022 loadings and connections before committing to equipment.
+2. Transformer-constrained PV reduces modeled annual grid purchases by roughly 31%. It is a useful candidate for a staged grid-connected pilot, conditional on interconnection approval and measured network margins, not an automatic installation recommendation.
+3. Storage raises the import reduction to roughly 40%, with stronger energy-shifting benefit at lightly loaded sites and peak-support value at heavily loaded sites. Neither A0 nor A1 is qualified for unconditional field implementation.
+4. Conditional 24-hour whole-community outage service is incomplete under the frozen input year, even with storage. Reserve protection improves some territory outcomes but cannot justify a blanket backup guarantee.
+5. Economic attractiveness depends on export settlement, household tariff and full installed costs. A lower quoted component subtotal does not establish a lower installed cost, particularly where reconnection is necessary.
+6. Next implementation steps are to verify EPM attachments, metering and requirements, establish community priorities and governance, obtain comparable installed quotations and qualify hardware and protection. Further numerical expansion is not required to answer the frozen course question.
+
+## Evidence and reproduction
+
+- [Frozen course configuration](../config/course.json), [CR08A selection](../studies/CR08A_SELECTION_2026-12-10.md), [CR08B annual replay handover](../handover/CR08B.md).
+- [Annual consolidation](../results/cr08c_consolidation_2026-12-10/README.md), [integrated territory and portfolio results](../results/cr08c3_integrated_2026-12-10/README.md), [reserve trade-off](../results/cr08c4_reserve_2026-12-10/README.md), [protected reserve handover](../handover/CR08D.md).
+- [Independent archive audit](../results/course_synthesis_2026-12-11/INDEPENDENT_HOURLY_AUDIT.md), [executed audit script](../workflows/independent_cr08b_hourly_audit.py), [input and cost evidence](../results/course_synthesis_2026-12-11/INPUTS_MARGIN_COST_READBACK.md).
+- [Component cost register](../config/CR07A_COMPONENT_COST_REVIEW.csv), [13 implementation gates](../config/CR06E_EVIDENCE_GATES.csv), [hardware evidence](../studies/CR06D_HARDWARE_EVIDENCE_2026-12-09.md), [technical vulnerability synthesis](COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md).
+- Course source materials: Dr. Herena Torio, *Previous results*, pp. 3–4, 12–15, 17 (historical demand, governance and minimal grid-connected PV direction); CoGrid Consulting, *Community Energy (CE) Pilot for El Arenal*, pp. 2, 10–13 (proposed governance, ownership and implementation framework, not validation).
+- [Independent review disposition](../studies/COURSE_REVIEW_DISPOSITION_2026-12-11.md). [All scientific figures](../figures/README.md).
+
+This report consolidates existing results and derives only arithmetic operating-cost sensitivities. No new AC/LP, no new sizing, no new physical or tariff assumptions and no change to extended research.

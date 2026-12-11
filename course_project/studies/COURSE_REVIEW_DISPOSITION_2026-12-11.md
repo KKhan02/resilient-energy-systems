@@ -30,3 +30,7 @@ Third synthesis: F02 input profiles published (8760 aligned timestamps, correct 
 
 ### Fourth synthesis | F3 and F9
 F3 hourly threshold postprocessing complete, F9 independent offline frozen CR08B archive recomputation complete (20 ZIPs, 100 trajectories, 876000 rows); no new AC/LP. Strict union 3467 vs original 3447. F07 published. Applicable EPM/CREG and transformer thermal planning requirements remain unverified; CR08D optional raw audit remains separate. Integrated vulnerability synthesis added; final report and presentation remain.
+
+
+### Fifth synthesis | Consolidated course report
+F1 consolidated report with all 12 figures, F7 explicit territory/controller and outage/utilization tables, F8 120 whole-system grid-energy expenditure sensitivities before asset costs; full installed economics remain open. F13 documentation hygiene: report index points to current report and preserves superseded historical draft; scientific config flags and folder names remain unchanged intentionally to preserve source pins. Governance discussion separates proposed measures from measured social evidence. Report ready for team review, not final submission or implementation approval. No new AC/LP.
