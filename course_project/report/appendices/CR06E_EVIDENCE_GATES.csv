@@ -1,0 +1,14 @@
+gate,required_evidence,provider,status
+PCC_OWNERSHIP,Actual single-line and ownership boundary plus written island permission,EPM and community,OPEN
+CONNECTION_RULES,Applicable CNO 2121 annexes and classification plus approved settings,EPM,OPEN
+GRID_FAULT_LEVEL,Maximum and minimum fault level plus upstream protection curves,EPM,OPEN
+TRANSFORMER,Verified nameplate impedance and winding neutral configuration,EPM,OPEN
+LV_GEOMETRY,Actual branch and neutral conductors and impedance plus phase assignments,Field survey and EPM,OPEN
+GFM_FAULT_ENVELOPE,Manufacturer current versus time by fault type and per-leg limit,Inverter manufacturer,OPEN
+PROTECTION_COORDINATION,Device curves interrupting ratings selectivity and thermal withstand,Qualified designer,OPEN
+ISOLATION_TRANSFER,Approved interlock isolation feedback and transfer rating,Manufacturer and EPM,OPEN
+EARTHING,Verified earthing mode neutral reference fault return and touch voltage,Qualified designer and field survey,OPEN
+RECONNECTION,Approved grid return permissives and certified transfer method,EPM and manufacturer,OPEN
+BLACK_START,Exact SKU battery compatibility and documented restart tests,Manufacturer and integrator,OPEN
+DC_SAFETY,DC fault protection isolation surge enclosure and BMS requirements,Qualified designer and manufacturer,OPEN
+COMMISSIONING,Approved witnessed tests and conformity documentation,EPM and qualified installer,OPEN

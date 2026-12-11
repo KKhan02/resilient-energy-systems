@@ -1,0 +1,777 @@
+{
+  "schema": "cr08a_frozen_computational_comparison_v1",
+  "status": "RESEARCH_COMPARISON_FREEZE_NOT_PHYSICAL_OR_ECONOMIC_APPROVAL",
+  "source_commit": "24e38c17a9efe59def92b5740092ea2869fda07c",
+  "selection_rule": [
+    "min reference failures across both export policies",
+    "min severe failures across both export policies",
+    "min reconstructed reference zero-export imports",
+    "min reserve as tie-break"
+  ],
+  "conditions": [
+    {
+      "name": "REFERENCE",
+      "pf": 0.98,
+      "route_factor": 1
+    },
+    {
+      "name": "SEVERE",
+      "pf": 0.95,
+      "route_factor": 1.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "GRID_ONLY",
+      "modules": 0,
+      "pv": false,
+      "policy": "NO_GENERATION"
+    },
+    {
+      "name": "PV_ONLY_EXPORT",
+      "modules": 0,
+      "pv": true,
+      "policy": "SURPLUS_EXPORT"
+    },
+    {
+      "name": "PV_ONLY_ZERO",
+      "modules": 0,
+      "pv": true,
+      "policy": "MATCHED_ZERO_EXPORT"
+    },
+    {
+      "name": "BESS_EXPORT",
+      "modules": "selected",
+      "pv": true,
+      "policy": "SURPLUS_EXPORT"
+    },
+    {
+      "name": "BESS_ZERO",
+      "modules": "selected",
+      "pv": true,
+      "policy": "MATCHED_ZERO_EXPORT"
+    }
+  ],
+  "cases": [
+    {
+      "cohort": "A0_106039",
+      "geometry": "mapped",
+      "assignment": "A0",
+      "territory": "106039",
+      "house_ids": [
+        "H11",
+        "H13",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "house_count": 12,
+      "annual_demand_kwh": 22776,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CURRENT_STATE_NIGHT_SUPPORT",
+      "selected_reserve_pct": 60,
+      "selected_mode": "RELEASE",
+      "prior_selection_metrics": {
+        "reserve_pct": 60,
+        "mode": "RELEASE",
+        "reference_policy_hour_failures": 28,
+        "severe_policy_hour_failures": 166,
+        "reference_zero_export_import_kwh": 17360.298748445
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 60,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 28,
+          "severe_policy_hour_failures": 166,
+          "reference_zero_export_import_kwh": 17360.298748445
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 40,
+          "severe_policy_hour_failures": 196,
+          "reference_zero_export_import_kwh": 17359.055068656
+        },
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 144,
+          "severe_policy_hour_failures": 356,
+          "reference_zero_export_import_kwh": 17359.450438581
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 144,
+          "severe_policy_hour_failures": 356,
+          "reference_zero_export_import_kwh": 17359.450438581
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 144,
+          "severe_policy_hour_failures": 356,
+          "reference_zero_export_import_kwh": 17360.790008791
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A1_106039",
+      "geometry": "mapped",
+      "assignment": "A1",
+      "territory": "106039",
+      "house_ids": [
+        "H11",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "house_count": 11,
+      "annual_demand_kwh": 20878,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 1,
+      "battery_nominal_kwh": 5.12,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CURRENT_STATE_NIGHT_SUPPORT",
+      "selected_reserve_pct": 60,
+      "selected_mode": "RELEASE",
+      "prior_selection_metrics": {
+        "reserve_pct": 60,
+        "mode": "RELEASE",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 8,
+        "reference_zero_export_import_kwh": 15524.200241572
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 60,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 8,
+          "reference_zero_export_import_kwh": 15524.200241572
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 12,
+          "reference_zero_export_import_kwh": 15464.86807457
+        },
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 32,
+          "severe_policy_hour_failures": 66,
+          "reference_zero_export_import_kwh": 15428.438362676
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 32,
+          "severe_policy_hour_failures": 66,
+          "reference_zero_export_import_kwh": 15464.967793588
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 32,
+          "severe_policy_hour_failures": 66,
+          "reference_zero_export_import_kwh": 15524.418651785
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A1_113699",
+      "geometry": "mapped",
+      "assignment": "A1",
+      "territory": "113699",
+      "house_ids": [
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H10"
+      ],
+      "house_count": 6,
+      "annual_demand_kwh": 11388,
+      "panels": 7,
+      "pv_kwp": 3.045,
+      "kva": 3,
+      "modules": 1,
+      "battery_nominal_kwh": 5.12,
+      "device_proxy": "UNRESOLVED_3KVA_LOW_VOLTAGE_PROXY",
+      "selected_controller": "CURRENT_STATE_NIGHT_SUPPORT",
+      "selected_reserve_pct": 60,
+      "selected_mode": "RELEASE",
+      "prior_selection_metrics": {
+        "reserve_pct": 60,
+        "mode": "RELEASE",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 0,
+        "reference_zero_export_import_kwh": 8275.2225653625
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 60,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 8275.2225653625
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 2,
+          "reference_zero_export_import_kwh": 8235.8395927706
+        },
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 14,
+          "severe_policy_hour_failures": 34,
+          "reference_zero_export_import_kwh": 8222.3204779775
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 14,
+          "severe_policy_hour_failures": 34,
+          "reference_zero_export_import_kwh": 8235.8716851629
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 14,
+          "severe_policy_hour_failures": 34,
+          "reference_zero_export_import_kwh": 8275.2550991657
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A0_94022",
+      "geometry": "mapped",
+      "assignment": "A0",
+      "territory": "94022",
+      "house_ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H06",
+        "H26",
+        "H27",
+        "H28",
+        "H29",
+        "H34",
+        "H35"
+      ],
+      "house_count": 10,
+      "annual_demand_kwh": 18980,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 2,
+      "battery_nominal_kwh": 10.24,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CURRENT_STATE_NIGHT_SUPPORT",
+      "selected_reserve_pct": 60,
+      "selected_mode": "RELEASE",
+      "prior_selection_metrics": {
+        "reserve_pct": 60,
+        "mode": "RELEASE",
+        "reference_policy_hour_failures": 10,
+        "severe_policy_hour_failures": 208,
+        "reference_zero_export_import_kwh": 13628.468699648
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 60,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 10,
+          "severe_policy_hour_failures": 208,
+          "reference_zero_export_import_kwh": 13628.468699648
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 20,
+          "severe_policy_hour_failures": 246,
+          "reference_zero_export_import_kwh": 13570.777795014
+        },
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 76,
+          "severe_policy_hour_failures": 482,
+          "reference_zero_export_import_kwh": 13558.904082684
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 76,
+          "severe_policy_hour_failures": 482,
+          "reference_zero_export_import_kwh": 13571.154165354
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 76,
+          "severe_policy_hour_failures": 482,
+          "reference_zero_export_import_kwh": 13629.464577664
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A1_94022",
+      "geometry": "mapped",
+      "assignment": "A1",
+      "territory": "94022",
+      "house_ids": [
+        "H01",
+        "H02",
+        "H26",
+        "H27",
+        "H28",
+        "H29",
+        "H34",
+        "H35"
+      ],
+      "house_count": 8,
+      "annual_demand_kwh": 15184,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CURRENT_STATE_NIGHT_SUPPORT",
+      "selected_reserve_pct": 60,
+      "selected_mode": "RELEASE",
+      "prior_selection_metrics": {
+        "reserve_pct": 60,
+        "mode": "RELEASE",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 2,
+        "reference_zero_export_import_kwh": 9840.0595054267
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 60,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 2,
+          "reference_zero_export_import_kwh": 9840.0595054267
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "RELEASE",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 8,
+          "reference_zero_export_import_kwh": 9786.1622953976
+        },
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 4,
+          "severe_policy_hour_failures": 62,
+          "reference_zero_export_import_kwh": 9753.6019244674
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 4,
+          "severe_policy_hour_failures": 62,
+          "reference_zero_export_import_kwh": 9786.1732316144
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 4,
+          "severe_policy_hour_failures": 62,
+          "reference_zero_export_import_kwh": 9840.070442967
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A0_113699",
+      "geometry": "mapped",
+      "assignment": "A0",
+      "territory": "113699",
+      "house_ids": [
+        "H04",
+        "H05",
+        "H07",
+        "H10"
+      ],
+      "house_count": 4,
+      "annual_demand_kwh": 7592,
+      "panels": 7,
+      "pv_kwp": 3.045,
+      "kva": 3,
+      "modules": 2,
+      "battery_nominal_kwh": 10.24,
+      "device_proxy": "UNRESOLVED_3KVA_LOW_VOLTAGE_PROXY",
+      "selected_controller": "CAUSAL_PV_FIRST",
+      "selected_reserve_pct": 20,
+      "selected_mode": "HOLD",
+      "prior_selection_metrics": {
+        "reserve_pct": 20,
+        "mode": "HOLD",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 0,
+        "reference_zero_export_import_kwh": 4340.5702071925
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 4340.5702071925
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 4351.3265414845
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 4443.8824966521
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A0_85398",
+      "geometry": "mapped",
+      "assignment": "A0",
+      "territory": "85398",
+      "house_ids": [
+        "H09",
+        "H12",
+        "H14",
+        "H15"
+      ],
+      "house_count": 4,
+      "annual_demand_kwh": 7592,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CAUSAL_PV_FIRST",
+      "selected_reserve_pct": 20,
+      "selected_mode": "HOLD",
+      "prior_selection_metrics": {
+        "reserve_pct": 20,
+        "mode": "HOLD",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 0,
+        "reference_zero_export_import_kwh": 2201.5037030594
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 2201.5037030594
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 2455.5097541171
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 3029.5935641993
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "A1_85398",
+      "geometry": "mapped",
+      "assignment": "A1",
+      "territory": "85398",
+      "house_ids": [
+        "H09",
+        "H12",
+        "H13",
+        "H14",
+        "H15"
+      ],
+      "house_count": 5,
+      "annual_demand_kwh": 9490,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CAUSAL_PV_FIRST",
+      "selected_reserve_pct": 20,
+      "selected_mode": "HOLD",
+      "prior_selection_metrics": {
+        "reserve_pct": 20,
+        "mode": "HOLD",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 0,
+        "reference_zero_export_import_kwh": 3974.5463092198
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 3974.5463092198
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 4154.3067910167
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 4563.2253127947
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "star",
+      "assignment": "SHARED",
+      "territory": "92395",
+      "house_ids": [
+        "H30",
+        "H31",
+        "H32",
+        "H33"
+      ],
+      "house_count": 4,
+      "annual_demand_kwh": 7592,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CAUSAL_PV_FIRST",
+      "selected_reserve_pct": 20,
+      "selected_mode": "HOLD",
+      "prior_selection_metrics": {
+        "reserve_pct": 20,
+        "mode": "HOLD",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 0,
+        "reference_zero_export_import_kwh": 2199.2298510079
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 2199.2298510079
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 2449.1517494199
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 0,
+          "reference_zero_export_import_kwh": 3019.727576379
+        }
+      ],
+      "role": "PRIMARY_ASSIGNMENT_COMPARISON"
+    },
+    {
+      "cohort": "SHARED_92395",
+      "geometry": "mst",
+      "assignment": "SHARED",
+      "territory": "92395",
+      "house_ids": [
+        "H30",
+        "H31",
+        "H32",
+        "H33"
+      ],
+      "house_count": 4,
+      "annual_demand_kwh": 7592,
+      "panels": 12,
+      "pv_kwp": 5.22,
+      "kva": 5,
+      "modules": 3,
+      "battery_nominal_kwh": 15.36,
+      "device_proxy": "CONDITIONAL_DEYE_5KVA_PROXY",
+      "selected_controller": "CAUSAL_PV_FIRST",
+      "selected_reserve_pct": 20,
+      "selected_mode": "HOLD",
+      "prior_selection_metrics": {
+        "reserve_pct": 20,
+        "mode": "HOLD",
+        "reference_policy_hour_failures": 0,
+        "severe_policy_hour_failures": 276,
+        "reference_zero_export_import_kwh": 2248.5729790205
+      },
+      "all_candidates": [
+        {
+          "reserve_pct": 20,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 276,
+          "reference_zero_export_import_kwh": 2248.5729790205
+        },
+        {
+          "reserve_pct": 40,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 278,
+          "reference_zero_export_import_kwh": 2498.5075378026
+        },
+        {
+          "reserve_pct": 60,
+          "mode": "HOLD",
+          "reference_policy_hour_failures": 0,
+          "severe_policy_hour_failures": 302,
+          "reference_zero_export_import_kwh": 3069.1296203874
+        }
+      ],
+      "role": "DIAGNOSTIC_GEOMETRY_COMPARATOR"
+    }
+  ],
+  "source_sha256": {
+    "course_project/source_snapshot/v1/case1/core/__init__.py": "05eeeb2c4cc7ffcba0b9f5e1869858f1e55497dd78d4bf7279fff63317b0f17a",
+    "course_project/source_snapshot/v1/case1/core/energy_interface.py": "42f179e75b37d44371ba83cb179ba490df67b5ae434036c4c29ac40964f9cd9e",
+    "course_project/source_snapshot/v1/case1/core/ac_point.py": "45d4ad3e25616d4a3a994d29d0a9c4af7e5a6ae8d5ce72477f0de0330421238c",
+    "course_project/source_snapshot/v1/case1/core/a_adapter.py": "fee7d560d22baf82a3ab0450791a714c4d76ffd9d201975ab61b93efcad87771",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/epm_topology.py": "0f25b37dd5cfba71c872701ab6c301da636805b303ed9744dec5e2dbcd0821d7",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/run_epm_validation.py": "f7358f23de8d5c499e6c89efd40edccdff2ed2c64463273de8e522f29c66356e",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/hil_voltvar.py": "9a63bd182b7c1ac29e15afdfbe7fe6f67d5402a9ad655b6dcd8a4bddefe70b5c",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/coordinated_q_control.py": "10560af0fedfa9a92f72621ac775273be59eca0493fdf2eed4b4ec8d26504325",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/data/epm_network_relevant_sanitized.geojson": "adfa33a8a01b0b33ee449c69924515fed05ad49665868e8c1ae8ba5d047c1bab",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/seed_study_a_v6.py": "7c0ecb05230807c4ed206f0fea36fc6af68b9d4744cec7adb18f3ce6109f95c8",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/input_manifest_v6_2.json": "cc7704e1939d4a43d06322ebe14a826f5d09812b0f1b9da35bd8ab93c71ffbf5",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/household_profiles_2025_excel_35.csv": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c",
+    "course_project/source_snapshot/v1/Energy Community - San Rafael/pandapower_results_nasa/nasa_hourly_pv_and_load_inputs.csv": "276d3d782e3610196463704899c1026abc568a35cdbc32117a34367cd0c4b265",
+    "course_project/source_snapshot/v1/case1/data/NASA_POWER_SanRafael_hourly_2025.csv": "b8555ec0e89c2cff4909c70a0b02d78b9f770e9356e0904dba00599219db9736",
+    "course_project/source_snapshot/v1/case1/data/NASA_POWER_SanRafael_hourly_2025_metadata.json": "a53c849ff4e9b789ad11335a7f1f313d6dc79157dba2acab53257867fa560e34",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/validate_annual_ac.py": "03909ae1b9357d1db192cf895a12d4cf8116c4e22437dafee150eb2ed377a7f4",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/corridors.py": "baf75dd3d3f966812f5254780421af87e83d6057c17b92d1f34cc1d1e7d77689",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/run_annual_feedback.py": "334081961a22d3705c0b7dc3647938901809d8288dc27cf01a0c2cf5e0a3f5fa",
+    "course_project/source_snapshot/v1/case1/workflows/integrated_replay.py": "2040959d1562aabdf60da38469a56481c2262f6ba9ad16bb54503a4eb66d3987",
+    "course_project/source_snapshot/v1/case1/studies/architecture_comparison/ARCH04A_CONDITIONAL_ADEQUACY_METHOD_2026-12-04.md": "846c018d2cbd881c61500663efb66124341be1ac9a48e78192f7d7154e3506d8",
+    "course_project/source_snapshot/v1/case1/studies/architecture_comparison/ARCH04B_CAUSAL_RESERVE_METHOD_2026-12-04.md": "0c280226cf42b2cec9d5e74e4cc9fc9952edccbff1b00b187a8f0b51dc432845",
+    "course_project/source_snapshot/v1/case1/requirements.txt": "499249ef91490e3b300d43e81547071133292028ff63de68bd53277bce29531f",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/data/transformers_evidence.csv": "ca65a576a04db1f2e352233a9420ef88311d1cfa1429abf4b7c2d95812634891",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/data/houses_candidate_associations.csv": "ad830d00739180d41755605b79d3091abbd9d4e3804779d526f8b33012cf50b9",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/paired_house_transformer_assignments.csv": "4ecdd9044a6dbc4288b8d4da04cc692505dc9433e4f363b8177c68c57b58edbd",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9",
+    "course_project/source_snapshot/v1/case1/studies/pypsa_joint_optimization_v1/model.py": "4f04a7b6c94bdb3f40f2f09074b6896f13eb543598af18291ae9b10e31606eab",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/fixed_hardware.py": "126ecaf3127814abde12ec287f280af3e653c1f22bfd096b9c39c6d48afeebd4",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1/run_92395_star_mst.py": "35d02d139fb6b14893d89c8d231779be4d13a43aa2a9832eb30005cf7609caf1",
+    "course_project/source_snapshot/v1/case1/workflows/arch04a_conditional_adequacy_v1.py": "fe621223b26752e14aff1cdb277f21f115a2c064ccc0fda238a1fee5caaf8461",
+    "course_project/source_snapshot/v1/case1/workflows/arch04b_causal_reserve_v1.py": "8caa9cd16ce9a0e16d4856fb48582cd3c6a9a3b129717dafadd2888c0c381f96",
+    "course_project/source_snapshot/v1/case1/studies/household_frontier_reuse_v1/outputs/stage_a_50_network_routing.csv": "ccd3158bd13ad97a93e7a65d3eaec96f41c2b9af77aa48dd5d83513a94d34f3a",
+    "course_project/source_snapshot/v1/case1/workflows/runner_publication_probe_v1.py": "ec09c7036a38de9ef3b732577e76718266e9960ebc7cb9d563c0ed0b7d9f6550",
+    "course_project/source_snapshot/v1/case1/workflows/runner_signed_publication_v1.py": "a60b417314af1457a3314151e983a4df30053484fed1b71036795d5ffb3d86d7",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_manifest.json": "3b0cbf34e1b997d13a8c70856fbb79d452d9de0f168df8bb8f29b9954766c43d",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/pvbess_phase_01/energy_A0_106039_min_cost_ref/energy_hourly_2025.csv": "6fe8599485751b7c600174b84cec81c187ec4e523e46e274305ec78d7df12278",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_summary.json": "efa1087caaa0911721ee0598f8fe06d0aab7d641fff95a3efacbc2a00a86176a",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_v6_LocalRunner/outputs/run_01/gross_A0_106039_annual_8760h/ac_hourly.csv": "432e610e8c3339cae0c0421d4ab5f4493c7008ff93ec3df4bbac5e815cb5753d",
+    "course_project/source_snapshot/v1/case1/studies/epm_gis_pandapower_v1/transformer_q_guard.py": "33b0c7c1ecbe8728cccd88ae6edb7673d0657a4b93826b62390ad9896e1dd480",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/run_pilot.py": "ab03fe77ba9e63bf5bc700378e1fd3a7d80d213b7ed2e31bc17dfdfe1512e887",
+    "course_project/source_snapshot/v1/case1/studies/ac_aware_redispatch_v1/scenario_membership.py": "106ed922986824a7fd43d2b3368f4b73f7248bb5d2c02b73efd364f2cdef4934",
+    "course_project/config/course.json": "61fa5f9de16e99318faf9cfe92d7192d13e115c5891c780036fca2496d7b8005",
+    "course_project/config/CR04E2_PLAN.json": "a6331eaafc923d7d7fe3ec916db5376d4c89fae46621d4d6babdfa860719a360",
+    "course_project/config/model_assumptions.json": "e5ee26964686f821026a4ba3a5ccb6d92b537a23cac11e299f1e013b0c2f4537",
+    "course_project/workflows/causal_cr05.py": "55ef9405b8d738e906e92f518ac9cf1c2df38ab737e04a218a86da2301fe5506",
+    "course_project/workflows/pilot_cr05c2b.py": "b4c43e24b18d0dac2cc0d9efb74a8f77d12b89ae19e94d0603754a98e10b5dfa",
+    "course_project/workflows/diagnose_cr05c2a.py": "0703982b9e1edf09a06eb0a8308692a01563a9b105c9eb9df7d90549db4ff018",
+    "course_project/workflows/publish_cr05c2b.py": "32f64f9d79ff7e7ade753d85a4f2765c1ce04d21a1b67f8cbf1090a7266d9745",
+    "course_project/results/cr07b_screen_2026-12-10/annual_reserve_energy.csv": "eb0b1c60f7b07ccafb2e697a35a3ad6a1abf5e847e50a9e7344e5f22767ef473",
+    "course_project/results/cr07b_screen_2026-12-10/READBACK.json": "a80693e8affd9406cc66d8604049ee956e5edbb2297a2e541cae11b3a91a1830",
+    "course_project/results/cr06c_pipeline_3177473642/event_prefix_summary.csv": "2514f29a8c3dfbffdc423da1199b1ad105bf177f839a2b1149757be1a0f321c7"
+  },
+  "final_annual_trajectories": 100,
+  "final_hourly_rows": 876000,
+  "first_pilot": {
+    "cohort": "A1_113699",
+    "geometry": "mapped",
+    "conditions": [
+      "REFERENCE",
+      "SEVERE"
+    ],
+    "final_trajectories": 10,
+    "final_hourly_rows": 87600
+  },
+  "constraints": {
+    "same_source_2025": true,
+    "all_household_demand": true,
+    "physical_soc_floor": 0.2,
+    "no_grid_charge": true,
+    "no_battery_export": true,
+    "q_ratio": 0,
+    "critical_load_split": false,
+    "household_earthing_remediation": false,
+    "actual_pcc_zero_export_required": true,
+    "no_candidate_dispatch_or_ac_reuse": true,
+    "within_fresh_dispatch_cache_only": true,
+    "independent_final_ac_every_hour": true,
+    "hardware_and_tariff_unapproved": true,
+    "dc_ac_nameplate_difference_historical_unconfirmed": true
+  },
+  "limitations": "Source-signed provisional balanced network and fixed candidates; no field approval, no selected physical SKU or actual tariff; no new sizing or load fraction. Retain failures. Re-run outage scenarios from final SOC after fresh annual qualification."
+}

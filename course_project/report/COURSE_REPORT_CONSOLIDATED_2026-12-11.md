@@ -13,7 +13,9 @@ How much can transformer-constrained shared PV and modular storage reduce purcha
 
 The study evaluates annual energy and electrical constraints, compares discrete storage choices, assesses conditional outage energy adequacy and examines economic and governance conditions. The unit of design is an existing transformer territory, not a single combined community power plant. The 34-household comparison excludes support house H08 using the authoritative H08-to-profile-25 mapping. A0 is a provisional mapped assignment; A1 is a hypothetical nearest-transformer reassignment of three households, H03 and H06 to 113699 and H13 to 85398. Only three of the 34 attachments have definite evidence. Shared 92395 has alternative STAR and MST modeled routes; these are mutually exclusive and not surveyed. The primary presentation uses STAR without adopting it as an approved construction plan.
 
-![Figure 1. Household and transformer associations](../figures/F01_site_associations.svg)
+![Figure 1. Original A0 versus A1 mapped LV territories](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png)
+
+Original Stage 12 map restored. Mapped EPM LV backbone is distinct from assumed service connections. Support-only infrastructure may appear as context; 34 active households remain the comparison population.
 
 **Interpretation.** The geographic association changes household demand per kVA. A1 is not an optimization of load balance. No PV expansion, transformer reinforcement, new LV network design, critical-load fractions, measured outage probability, or dynamic protection qualification is included. The broader research programme is separate.
 
@@ -239,3 +241,15 @@ The synthetic demand and single resource year limit generalization. The controll
 - [Independent review disposition](../studies/COURSE_REVIEW_DISPOSITION_2026-12-11.md). [All scientific figures](../figures/README.md).
 
 This report consolidates existing results and derives only arithmetic operating-cost sensitivities. No new AC/LP, no new sizing, no new physical or tariff assumptions and no change to extended research.
+
+
+## Appendices for group review
+
+[Appendix index and reviewer instructions](appendices/README.md). These are exact review copies of the original course assumption and cost registers and frozen input contracts. Use existing reviewer columns; do not modify executable inputs without approval. Historical assumptions are distinct from current course overrides. Unknown costs stay unknown.
+
+- Appendix A: [CR07A_MODEL_ASSUMPTIONS_REVIEW.csv](appendices/CR07A_MODEL_ASSUMPTIONS_REVIEW.csv)
+- Appendix B: [CR07A_COMPONENT_COST_REVIEW.csv](appendices/CR07A_COMPONENT_COST_REVIEW.csv)
+- Appendix C: [CR06E_EVIDENCE_GATES.csv](appendices/CR06E_EVIDENCE_GATES.csv)
+- Appendix D: [model_assumptions.json](appendices/model_assumptions.json)
+- Appendix E: [course.json](appendices/course.json)
+- Appendix F: [CR08A_PLAN.json](appendices/CR08A_PLAN.json)
