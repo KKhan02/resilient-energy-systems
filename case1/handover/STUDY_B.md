@@ -30,3 +30,5 @@ Publication: 3 Dec, active manifest case1/professor_walkthrough/STUDY_B_FIGURES_
 11 Dec P2.3 N14 B411 D5/T10 severe MST fixed dispatch physical uncertainty source prepared. Same 25 variants/2 modes and <=74 selected hours, <=3703 AC,0 LP. Signed parent all8760 pass, not necessarily robust. [Method](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_C1B_FINDINGS.md). Pending run.
 
 P2.3 submitted pipeline3186954233, source41c930da, execution94583012; source/baseline/tap/runtime gates pending, no new LP. No main/course change.
+
+11 Dec P2.3 passed pipeline3186954233, 2800 points+3 fixtures, no nonconvergence or LP; signed min .894663, off .885240, peak transformer53.367/74.790%, source/tap dominate. All-LV sampled flags420/405. [P2 synthesis](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_SYNTHESIS_AND_SPLIT_PHASE_ENTRY.md). No annual/field claim.
