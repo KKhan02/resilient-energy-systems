@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source": "cr08c2a_pipeline_3180845929/summary.csv",
+  "matched_trajectories": 100,
+  "comparisons": 900,
+  "max_absolute_rounded_delta": 4.986254964478576e-9,
+  "source_member_sha_matches": 100,
+  "territory_rows": 600,
+  "portfolio_rows": 240,
+  "conditional_energy_events": 5239800
+}

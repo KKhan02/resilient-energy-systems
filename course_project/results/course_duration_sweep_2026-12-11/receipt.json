@@ -1,0 +1,101 @@
+{
+  "status": "EXECUTED_OFFLINE_CONDITIONAL_ENERGY_ONLY",
+  "durations": [
+    4,
+    8,
+    12,
+    24,
+    48,
+    72
+  ],
+  "archives": [
+    {
+      "archive": "A0_106039_mapped_REFERENCE.zip",
+      "sha256": "96213bf9f87f7b001181c234ab6a8fc84048dd66f8a1d6b92080b39dc9c11829"
+    },
+    {
+      "archive": "A0_106039_mapped_SEVERE.zip",
+      "sha256": "9fde4b748456a14f86d9256cc270ec2874adf6fbdadf720438458ce4397412a9"
+    },
+    {
+      "archive": "A0_113699_mapped_REFERENCE.zip",
+      "sha256": "73b5fab6b4b33f513eb4a70e7cf46d497116d32f73c992adb20f71ed74f34d40"
+    },
+    {
+      "archive": "A0_113699_mapped_SEVERE.zip",
+      "sha256": "f91e10d207efb0794539f8db571786c33c3a7274c79808327103cb349fd11ae0"
+    },
+    {
+      "archive": "A0_85398_mapped_REFERENCE.zip",
+      "sha256": "4fc9a791c4cf2a6b1288652e6facdebff16743b148dc95996a707aa14786f22b"
+    },
+    {
+      "archive": "A0_85398_mapped_SEVERE.zip",
+      "sha256": "de768634c9f026c667f8048073adccbdd3b55e8fae29bffb390801167b0811ad"
+    },
+    {
+      "archive": "A0_94022_mapped_REFERENCE.zip",
+      "sha256": "2081be7cf27558c0b939ef504e477702295a486d8bbaa9054b54c6f78661d36b"
+    },
+    {
+      "archive": "A0_94022_mapped_SEVERE.zip",
+      "sha256": "a09bc09f3252866d827483f1cdaa8f0101318a749a89c105f39f4c0b6bdf6097"
+    },
+    {
+      "archive": "A1_106039_mapped_REFERENCE.zip",
+      "sha256": "72a843734d8073caf3da84bfc8842291ed892e76053c4c2c9e9a7b88caa90bac"
+    },
+    {
+      "archive": "A1_106039_mapped_SEVERE.zip",
+      "sha256": "b1f55ff52e57c72c7ae92ba9d184a28df36b866183bbaea51d6bb0645058c74a"
+    },
+    {
+      "archive": "A1_113699_REFERENCE.zip",
+      "sha256": "3a19aef5c50fd0fd1ba9d3aa7fccb14d1ad5920d5a8fbb6e63e46b7c91d1478d"
+    },
+    {
+      "archive": "A1_113699_SEVERE.zip",
+      "sha256": "169ff500b2b42f8163e98f63e79b1e4eb1d65d4c3c7faed6271e480239ce570b"
+    },
+    {
+      "archive": "A1_85398_mapped_REFERENCE.zip",
+      "sha256": "2147aa79f4e5409096b5b39a78197ba82a19d106eb33a8f1f39598f9e6af9281"
+    },
+    {
+      "archive": "A1_85398_mapped_SEVERE.zip",
+      "sha256": "b5b29e46ec31a0243619441fae8b8e6c4fa7d205b05a42a4035edd0681ee87f9"
+    },
+    {
+      "archive": "A1_94022_mapped_REFERENCE.zip",
+      "sha256": "9fe701b8cdb33839e025c4f04d2670d16573c86b72a2a6f7bfa27d86a9c8f9b6"
+    },
+    {
+      "archive": "A1_94022_mapped_SEVERE.zip",
+      "sha256": "07cd67ea273dae9c7bc3ebaba3c3f1fc6bdc1b3c5b2c3fa9dce9947cad210973"
+    },
+    {
+      "archive": "SHARED_92395_mst_REFERENCE.zip",
+      "sha256": "ce5a35e80fd16823ea0bb6bf97089dfa80c7a674bcfcd15d2f0a7fd10d85fd7d"
+    },
+    {
+      "archive": "SHARED_92395_mst_SEVERE.zip",
+      "sha256": "47bf3869debf13645eb60d91fc9c049964393c5f578ccbc80ae2d618d4450fae"
+    },
+    {
+      "archive": "SHARED_92395_star_REFERENCE.zip",
+      "sha256": "1cea6b40998657a054f1be8797a501e384e432a5ea4cdb318681978fc17c0978"
+    },
+    {
+      "archive": "SHARED_92395_star_SEVERE.zip",
+      "sha256": "4cc8236520ddb1dec48b95bcec84a349e6dfd10f8d39194798e21188a9f8a2c9"
+    }
+  ],
+  "source_members": 100,
+  "territory_rows": 600,
+  "portfolio_rows": 240,
+  "trajectory_events": 5239800,
+  "scalar_parity_checks": 2828,
+  "new_AC": 0,
+  "new_LP": 0,
+  "limitations": "Independent nonwrapping starts, actual pre-hour SOC; ideal energized GFM, no post-outage recovery, no actual outage probability, no AC/dynamic/protection validation. GFL with no forming source has no local AC supply. No changes to frozen models."
+}
