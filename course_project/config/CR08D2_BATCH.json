@@ -1,6 +1,6 @@
 {
-  "cohort": "A0_106039",
-  "baseline_folder": "cr08b_batch_pipeline_3178855713",
+  "cohort": "A0_94022",
+  "baseline_folder": "cr08b_batch_pipeline_3179124619",
   "expected_trajectories": 8,
   "pilot_manifest_sha256": "f1b5c4d308194944f8b1170352baa0d55546a13e9033f3881fe6ca3fed8f672b"
 }
