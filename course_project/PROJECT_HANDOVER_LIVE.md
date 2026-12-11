@@ -2,6 +2,8 @@
 
 > **HOLD: owner-mandated foundation correction (11 December).** Read [urgent correction notice](handover/FOUNDATION_CORRECTION_2026-12-11.md) before any work. No new scientific runs or final AC-dependent claims on legacy 240 V proxy; audit and corrected model validation first. Historical statuses below are conditional. OpenDSS installed in existing research env.
 
+> **FA1/FA2 update:** [source reconciliation and hardware screen](handover/FOUNDATION_CORRECTION_2026-12-11.md#11-december--source-audit-update). 3 kVA transformer parameters explicitly unresolved in GM-02; all legacy course AC claims remain conditional. No new scientific runs.
+
 Updated 11 December 2026. Canonical course-only entry; read active checkpoint first and historical sections as needed. Separate from main/extended A/B/C/WP1–4. Protected ref `course/transformer-constrained-2026-12-07`, shared restricted runner and execution lock. No changes to settings, protection, main or extended research.
 
 ## Current scope
