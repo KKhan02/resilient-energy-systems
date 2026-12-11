@@ -1,4 +1,4 @@
-# WP4.6c.2 bounded M2 chronological maximum-support comparator.
+# P2.1 N12 physical uncertainty, sampled AC only.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -26,7 +26,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '038953c78ea7d10bf37870071a2c0e94a1c2194f'
+      $source = 'f8124b3908616eb327cb400c862fad49bfefcac9'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,61 +38,30 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-wp4_practical_one_shot_m2:
+p2_physical_n12:
   extends: .c1_common
   resource_group: research-laptop-extended-compute
   stage: produce
   dependencies: []
   script:
     - |
-      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
-      if ($LASTEXITCODE -ne 0) { throw 'Immutable reference fetch failed' }
-      git fetch --no-tags --depth=1 origin 1f557d7536521af56a89d5a6f4e04e69691a65ea
-      if ($LASTEXITCODE -ne 0) { throw 'Retained dispatch source fetch failed' }
-      git fetch --no-tags --depth=1 origin 0d37821f7077b4b8f272b032947acdfeb3a543e4
-      if ($LASTEXITCODE -ne 0) { throw 'Signed R40 source fetch failed' }
-      git fetch --no-tags --depth=1 origin ab4435b1c547236ee826f8f15b371f4cfb94ab4b
-      if ($LASTEXITCODE -ne 0) { throw 'Signed unity-PF evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin a74967083bbc08ed6391864f795ebf9c90d398cd
-      if ($LASTEXITCODE -ne 0) { throw 'Signed local Volt-Var evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 9102b15d7badc33f95b9648e45d407764b866dad
-      if ($LASTEXITCODE -ne 0) { throw 'Signed night measurement evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 0a693df46c81873eecc8feaa0b33f9505a6a813f
-      if ($LASTEXITCODE -ne 0) { throw 'Signed M2 comparator fetch failed' }
-      git fetch --no-tags --depth=1 origin 59d7d2b074a3d34805234bf6a2f8fed053971f87
-      if ($LASTEXITCODE -ne 0) { throw 'Signed prior margin evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f
-      if ($LASTEXITCODE -ne 0) { throw 'Signed guarded comparator fetch failed' }
-      git fetch --no-tags --depth=1 origin 82146fe7d7d2eb37574e5e2fabad9600c8848ad6
-      if ($LASTEXITCODE -ne 0) { throw 'Signed measurement-bias points fetch failed' }
-      git fetch --no-tags --depth=1 origin a38953fee70ebf6dc2f5e454c24b69d9f5330460
-      if ($LASTEXITCODE -ne 0) { throw 'Signed actuation-delay points fetch failed' }
-      git fetch --no-tags --depth=1 origin 3b3745adeefb76464027fe5924f5e415c6588f79
-      if ($LASTEXITCODE -ne 0) { throw 'Signed observation-delay points and parents fetch failed' }
-      git fetch --no-tags --depth=1 origin 997c3fa31f1ad23541eeda736cbd4ead28307ba0
-      if ($LASTEXITCODE -ne 0) { throw 'Signed local override evidence fetch failed' }
-      git fetch --no-tags --depth=1 origin 511cfd7040500ef34d2205cd6450e6f849f90cb3
-      if ($LASTEXITCODE -ne 0) { throw 'Signed zero-command comparator fetch failed' }
-      git fetch --no-tags --depth=1 origin c712f29a6e3432022a763f9aaf552421b90ed79d
-      if ($LASTEXITCODE -ne 0) { throw 'Signed sensor-loss parent fetch failed' }
-      git fetch --no-tags --depth=1 origin f70a843cbd19b640f8077aa1eed1e64fb56d663e
-      if ($LASTEXITCODE -ne 0) { throw 'Signed Controller A comparator fetch failed' }
-      & $conda run --no-capture-output -n research python -m py_compile case1/studies/independent_work_packages/2026-12-06/wp4_practical_one_shot_m2.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_practical_one_shot_m2.py selftest
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 chronological fallback fixtures failed' }
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_practical_one_shot_m2.py produce
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 source, zero-P parity or chronological fallback gate failed' }
+      $study = 'case1/studies/SEEDExchange_StudyB_Integration_v1'
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/p2_physical_n12_screen_v1.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'P2 syntax failed' }
+      & $conda run --no-capture-output -n research python "$study/build_independent_b1.py" --repo-root . --out remote-research/integration-b1
+      if ($LASTEXITCODE -ne 0) { throw 'Signed geometry reconstruction failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_n12_screen_v1 produce
+      if ($LASTEXITCODE -ne 0) { throw 'P2 source or physical sensitivity gate failed' }
   artifacts:
     when: always
-    paths: [remote-research/wp4-practical-one-shot-m2/]
+    paths: [remote-research/p2-physical-n12/]
     expire_in: 90 days
 
-wp4_practical_one_shot_m2_publish:
+p2_physical_n12_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [wp4_practical_one_shot_m2]
+  dependencies: [p2_physical_n12]
   script:
     - |
-      & $conda run --no-capture-output -n research python case1/studies/independent_work_packages/2026-12-06/wp4_practical_one_shot_m2.py publish
-      if ($LASTEXITCODE -ne 0) { throw 'WP4 signed publication failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.p2_physical_n12_screen_v1 publish
+      if ($LASTEXITCODE -ne 0) { throw 'P2 signed publication failed' }
