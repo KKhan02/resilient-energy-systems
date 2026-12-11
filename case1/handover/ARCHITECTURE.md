@@ -46,3 +46,5 @@ DSS install pipeline3187146237 submitted, source59846cae, execution1b2a7d75; pen
 11 Dec foundation audit gate, course correction1a15661f; DSS install3187146237 PASS,100 original packages unchanged. All new scientific simulation paused, register and static extraction prepared. [Audit](../studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md).
 
 FA1 static audit extraction pipeline3187200250 submitted; source9af36277, executione21ced08; 0 scientific AC/LP. Pending publication and source reconciliation; no corrected feasibility claim.
+
+FA1 extraction3187200250 PASS,6/6 metadata, FA2 first workbook/GM-02 and6820-row static device screen;3kVA parameter gap explicit in utility guidance. [Readback](../studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA1_FA2_READBACK.md). No model or dispatch changed.
