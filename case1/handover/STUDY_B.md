@@ -28,3 +28,5 @@ Pipeline3149082219 job18614365806 success (182.923 s). All 8 original ZIPs, 8 PN
 Publication: 3 Dec, active manifest case1/professor_walkthrough/STUDY_B_FIGURES_85_92_VERIFIED_MANIFEST.json; original 24 and revised 9 files hash verified, 22 member CRC checks, all 11 PNG versions visually inspected. Figure index 92. Layout only. Numerical conclusions published; selected Study B closure complete.
 
 11 Dec P2.3 N14 B411 D5/T10 severe MST fixed dispatch physical uncertainty source prepared. Same 25 variants/2 modes and <=74 selected hours, <=3703 AC,0 LP. Signed parent all8760 pass, not necessarily robust. [Method](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_C1B_FINDINGS.md). Pending run.
+
+P2.3 submitted pipeline3186954233, source41c930da, execution94583012; source/baseline/tap/runtime gates pending, no new LP. No main/course change.
