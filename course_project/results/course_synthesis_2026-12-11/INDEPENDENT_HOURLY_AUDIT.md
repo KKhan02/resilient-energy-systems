@@ -14,3 +14,5 @@ Offline extraction and arithmetic in a separate container, not the research runn
 | Vmin <0.90 pu |0|0|0|0|
 
 STAR 92395 counted once per portfolio. A1 reference has one strict voltage exceedance, but zero under original numerical tolerance. This does not support robust headroom.
+
+Reproduction: [executed offline Python source](../../workflows/independent_cr08b_hourly_audit.py). Run with the directory containing the 20 pinned original ZIPs as the first argument and an empty output directory as the second argument. Requires pandas and NumPy; no solver dependencies. SHA-256 of executed source: f97b28aeaedb83fc8fe67b149433045dadbd53aa7c4d8cdc27a382e5c1911847.
