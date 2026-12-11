@@ -17,3 +17,5 @@ Read approved scope, review response and evidence references. All claims conditi
 5. EPM confirmation of collective generation/export remuneration and interconnection/intentional island permissions; protection and earthing field evidence.
 ## Evidence language
 Executed = solver ran; published = results stored; hash-verified = actual byte hash (or explicitly metadata-only); replay-consistent = reproduced decisions/accounting on same physical states; physically cross-validated = separate tool/data/physical model; field-demonstrated = measured implementation. Do not equate any lower category with higher. 0.95–1.05 research band and 0.97–1.03 sensitivity retained; 0.90–1.10 regulatory reference not certified from hourly model. Numerical precision is not physical accuracy. Historical files retained.
+
+P2.1 N12 update: hypothetical physical sensitivities show source voltage/tap effects >.027 pu, sampled signed minimum .880 and upper1.068 pu. DER support helps lower voltage but can cause upper-band exceedance in high-source scenarios. See P2_N12_FINDINGS.md. Same solver, no field inference.
