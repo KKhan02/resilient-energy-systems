@@ -1,0 +1,41 @@
+{
+  "cohort": "A0_106039",
+  "designs": [
+    [
+      4,
+      "FIXED_PORT"
+    ],
+    [
+      5,
+      "FIXED_PORT"
+    ]
+  ],
+  "direct_AC_counts": {
+    "dispatch": 10471,
+    "dispatch_cache_hits": 156993,
+    "final": 70080,
+    "fixture": 6
+  },
+  "energy_events": 69896,
+  "execution_commit": "586fb14a3cdbd0cfab0a837080fc45a5657bceec",
+  "final_annual_trajectories": 8,
+  "final_hourly_rows": 70080,
+  "historical_AC_reuse": 0,
+  "historical_dispatch_reuse": 0,
+  "legacy_fixture_internal_solver_calls": 12,
+  "legacy_fixture_wrapper_calls": 6,
+  "limitation": "Conditional balanced 5 kVA proxy; bounded expanded modules, unique fixed/increased port cases, protected absolute reserve; fresh annual AC and all-start energy only. Low-start cyclic primary, full-start sensitivity. No recovery, island AC or equipment qualification yet.",
+  "new_AC": 80557,
+  "new_LP": 0,
+  "output_sha256": {
+    "A0_106039_REFERENCE.zip": "0a9cac64fc09d94112b8a67d16506a2ef9235ebfb41ec51128a0c7b005b0c564",
+    "A0_106039_SEVERE.zip": "ee9a63a4a30490cc6ee2f4beb3302ecdec0d8d60d12fb285711aa7dba17b86fc",
+    "fixture.json": "d46c2fbf396c27a0296dbbdfa9250bd2b8dd0007272c87c3f54e5aa103fc89f6",
+    "summary.csv": "71a248d4bd06f7c5442a7a13ea136f8d86681fe0cf119f673af75a21d40e803f"
+  },
+  "pipeline_id": "3186267587",
+  "plan_sha256": "d63d476c37b2bebc0b88cb035f5dc4f56d1923ef7531228494a281fde0615a98",
+  "scalar_parity_checks": 112,
+  "source_pins": 51,
+  "status": "CR08D2_PILOT_COMPLETE_NOT_UNIVERSAL_FEASIBILITY"
+}
