@@ -1,6 +1,6 @@
 # Transformer-constrained community solar PV and battery storage in El Arenal, San Rafael
 
-**SEEDexchange | Resilient Energy Systems | Consolidated course research report**  
+**SEEDexchange | Resilient Energy Systems | Working consolidated research report (OPEN)**  
 11 December 2026 | Evidence cutoff: 683b40c8d0a5fe813b159ab58f89a0a7ffbd099b | Numerical comparison: CR08B/C, optional CR08D
 
 ## Abstract
@@ -18,6 +18,10 @@ The study evaluates annual energy and electrical constraints, compares discrete 
 Original Stage 12 map restored. Mapped EPM LV backbone is distinct from assumed service connections. Support-only infrastructure may appear as context; 34 active households remain the comparison population.
 
 **Interpretation.** The geographic association changes household demand per kVA. A1 is not an optimization of load balance. No PV expansion, transformer reinforcement, new LV network design, critical-load fractions, measured outage probability, or dynamic protection qualification is included. The broader research programme is separate.
+
+![Research development and reduced course scope](../figures/F15_research_progression.svg)
+
+The progression above distinguishes historical investigation from the current course design and identifies unresolved objectives. [Live objective register](../studies/COURSE_OBJECTIVE_COMPLETION_REGISTER.md).
 
 ## 2. Inputs, assumptions and reproducible methodology
 
@@ -197,6 +201,23 @@ Across 572 deliberately selected event witnesses there were 418 energy/DC-port f
 
 A0_85398, starting 6 July at 22:00 LST, serves the full 24 hours conditionally under the static island proxy. A1_113699, starting 1 January at midnight, has an energy-only full-service prefix of two hours, reduced to one hour when the electrical model and loss-adjusted battery energy are included. The second interval fails the energy/DC-port screen. After that failure the model does not continue partial-load dispatch or restore the source; blank records are not zero demand or a demonstrated outage duration. The plots display the stored-energy coordinate, not physical SOC percent, and the reported available AC quantity, not an independently specified inverter capacity. Both witnesses use the frozen full household demand. [Exact 48 selected hourly records](../results/course_synthesis_2026-12-11/island_operation_witnesses.csv), [source snapshot records](../results/cr08c2b_pipeline_3180918602/island_snapshots.csv).
 
+### 5.3 Duration-dependent conditional resilience
+
+![Conditional resilience across six interruption durations](../figures/F16_outage_duration_sweep.svg)
+
+The original 24-hour candidate is extended to 4, 8, 12, 24, 48 and 72 hours. Reuse 100 authenticated CR08B annual trajectories and actual pre-hour SOC; for duration D there are 8760-D+1 independent nonwrapping starts. All five configurations, ten geometry/cohort cases, two conditions and both export comparators where applicable are retained. The vectorized chronological energy model independently matches scalar replay in 2,828 checks. The original 24-hour summary is reproduced for all 100 trajectories (900 scalar summary comparisons, largest absolute rounded difference 4.99e-9; all 100 source member hashes match). New results: 5,239,800 trajectory-events, 600 territory-duration summary rows and 240 portfolio-duration rows; portfolio exact common-clock full-service intersection, not an independence approximation. GFL without forming source supplies zero. The ideal energized GFM energy proxy permits energy-limited partial service and does not model actual island restart after energy failure. No new island AC or LP. No repeated-outage recovery, real failure probabilities or actual outage frequency.
+
+| Duration (h) | Starts per territory | A0 mean ENS | A1 mean ENS | A0 served % | A1 served % | A0 complete community starts | A1 complete community starts |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 8757 | 10.53 | 10.41 | 64.28 | 64.68 | 1448 | 1208 |
+| 8 | 8753 | 26.75 | 25.98 | 54.60 | 55.92 | 364 | 278 |
+| 12 | 8749 | 43.55 | 42.30 | 50.73 | 52.15 | 4 | 0 |
+| 24 | 8737 | 95.15 | 93.37 | 46.19 | 47.19 | 0 | 0 |
+| 48 | 8713 | 198.35 | 196.26 | 43.91 | 44.50 | 0 | 0 |
+| 72 | 8689 | 301.59 | 299.18 | 43.15 | 43.60 | 0 | 0 |
+
+Reference STAR export BESS, ENS in kWh/event. A0 has more complete short-duration community starts despite A1's slightly higher average served energy. Long durations require chronological PV recharge and finite battery energy rather than extrapolating 24-hour averages. See [territory results](../results/course_duration_sweep_2026-12-11/territory_duration.csv), [portfolio results](../results/course_duration_sweep_2026-12-11/portfolio_duration.csv), [executed method](../workflows/independent_duration_sweep.py) and [parity receipt](../results/course_duration_sweep_2026-12-11/PARITY_READBACK.json). The island AC, reserve recovery and duration-sensitive cost comparisons are open.
+
 ## 6. Economic comparison
 
 ### 6.1 Grid energy expenditure before equipment and financing
@@ -246,6 +267,21 @@ For identical frozen PV/BESS hardware and identical grid-connected dispatch, the
 | A1 | SEVERE | 176.81 | 93.64 | 83.17 |
 
 Let ΔC be incremental annualized backup capability cost (inverter feature difference, approved isolation, protection, metering, installation, incremental O&M and replacement), n the number of equivalent 24-hour interruption events/year, and V the economic value per kWh of avoided ENS. The illustrative break-even is V = ΔC/(n × avoided ENS per event). Because observed interruption frequency, duration mix, value of lost load and exact matched GFL/GFM hardware costs are unknown, an installed lifecycle comparison is not yet possible. The [12-row normalized sensitivity](../results/course_synthesis_2026-12-11/gfl_gfm_break_even_normalized.csv) uses one, five and ten hypothetical equivalent 24-hour events/year and reports COP/kWh per 1 million COP/year incremental cost. These are arithmetic scale examples, not adopted site frequencies or outage probabilities. Actual AC-constrained partial energy benefit is not established by the bounded full-service-prefix study. The energy-only avoided ENS is conditional and must not be treated as guaranteed backup delivery. The earlier hybrid versus PV-only listing difference is not an isolated GFM control premium because the devices differ in storage interface and functions. No invented premium, frequency, or value of lost load is assumed.
+
+### 6.4 Actual inverter price evidence and architecture boundary
+
+The 9 December cost register gives Livoltek GT1-5KD1 PV-only grid-following 5 kW at 3,170,530 COP (excludes IVA), Deye SUN-5K-SG01LP1-US 5 kW backup-capable hybrid candidate at 7,990,000 COP (tax unspecified), and the earlier CR01B hardware evidence gives Growatt SPH3000TL BL-US 3 kW hybrid candidate at 8,836,000 COP (tax basis unresolved). The Growatt price was re-read on the supplier page on 11 December. The 5 kW prices are preserved as historical listed-price proxies, not newly confirmed quotations; the exact product pages were inaccessible during current recheck. An indexed Valle Solar listing also identifies a 3.3 kW Livoltek GT1-3K3S1 at 2,197,910 COP; rating and split-phase compatibility are not confirmed, and it is not an approved 3 kVA device. Keep this as a separate review candidate, not an adopted price. The 3 kVA compatible solution and BMS/neutral are still open.
+
+| 5 kW equipment comparison | Listed price COP |
+|---|---:|
+| PV-only GFL | 3,170,530 |
+| Backup-capable hybrid candidate | 7,990,000 |
+| Listed difference, before tax normalization | 4,819,470 |
+| Four 5 kW sites, difference | 19,277,880 |
+
+This is a PV-only to hybrid hardware/function difference, not a pure GFM control premium. On the *same* compatible hybrid inverter, GFL connected operation with backup disabled versus enabled may require no incremental inverter purchase, but certified transfer, protection, engineering and island permission may still cost money. A matched separate battery-capable GFL product is not yet verified. A conceptual same-device inverter price difference is zero by construction, not evidence that the whole backup system has no incremental cost. A fully comparable installed lifecycle model must include matched storage capability, replacement, taxes, labor, transfer, O&M and applicable outage costs. The current numerical comparison uses identical frozen hardware as a counterfactual and does not demonstrate separate device performance. [Price review evidence](../results/course_duration_sweep_2026-12-11/inverter_architecture_price_review.csv).
+
+As an explicitly incomplete scale calculation using the existing 25-year/6%/15-year inverter replacement and linear salvage assumptions, the 5 kW listed equipment difference annualizes to approximately 505,044 COP/year per site, or 2,020,176 COP/year for four sites (excluding IVA normalization and O&M). Do not attribute this entire amount to GFM. The actual matched GFL/GFM incremental installed cost remains OPEN. For a duration mix, annual avoided ENS = sum over duration classes of (events/year × mean avoided ENS at that duration); multiply by value of lost load only if justified. Use existing 24-hour normalized results as one example, not the sole duration.
 
 ## 7. Integrated vulnerability and adaptive capacity
 

@@ -5,3 +5,5 @@
 Historical [initial synthesis draft](COURSE_REPORT_DRAFT_2026-12-11.md) retained, superseded by consolidated report. Historical CR04 closeout is superseded by CR08B for final causal electrical screen outcomes; retain original evidence. No claim of submission approval or implementation readiness.
 
 [Group review appendices](appendices/README.md). Reduced-scope closeout reopened at owner review; historical sizing and AC evidence, mode diagrams and backup economics need fuller synthesis.
+
+**Course research status OPEN.** [Objective completion register](../studies/COURSE_OBJECTIVE_COMPLETION_REGISTER.md). The working report incorporates duration-dependent conditional energy results and inverter price evidence; no final submission claim.

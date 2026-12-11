@@ -1,0 +1,7 @@
+category,model,rating_kw,listed_price_cop,tax_basis,evidence_date,status,source,limitation
+PV_ONLY_GFL,Livoltek GT1-5KD1,5,3170530,excludes IVA,2026-12-09,FROZEN_LISTING_RECHECK_UNAVAILABLE,https://vallesolar.co/inversores/inversor-on-grid-livoltek-gt1-5kd1-5-kw-fase-dividida/,not battery capable
+BACKUP_HYBRID,Deye SUN-5K-SG01LP1-US,5,7990000,unspecified,2026-12-09,FROZEN_LISTING_RECHECK_UNAVAILABLE,https://ineldec.com/producto/inversor-hibrido-5-kw-48v-deye-sun-5k-sg01lp1/,not approved for community island
+BACKUP_HYBRID,Growatt SPH3000TL BL-US,3,8836000,unspecified,2026-12-11,SUPPLIER_LISTING_READBACK,https://artesolutions.com.co/producto/inversor-hibrido-growatt-sph-3000w-48v-220v/,backup neutral and BMS unresolved
+PV_ONLY_GFL_CANDIDATE,Livoltek GT1-3K3S1,3.3,2197910,unspecified,2026-12-11,INDEXED_LISTING_NOT_ADOPTED,https://vallesolar.co/marcas/livoltek/,3.3 kW not verified compatible 3 kVA output
+MATCHED_BESS_GFL,,5,,unknown,2026-12-11,OPEN,,matched battery interface and device quote needed
+MATCHED_BESS_GFL,,3,,unknown,2026-12-11,OPEN,,matched battery interface and device quote needed
