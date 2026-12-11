@@ -1,0 +1,26 @@
+{
+  "execution_commit": "94583012088ca583b8cce7ac362565684eb98487",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n14/pipeline_3186954233/points.csv": {
+      "bytes": 874434,
+      "sha256": "fa9f552544d07a203ae1326cae63d5a8b3a8456be09a531229cc568e1640a312"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n14/pipeline_3186954233/receipt.json": {
+      "bytes": 797,
+      "sha256": "a4d43d5e711455e39638543c39f72acd8711fd14cb5ab6a3135e3a50601e06e4"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n14/pipeline_3186954233/selected_hours.csv": {
+      "bytes": 5991,
+      "sha256": "4cafc512955bd635d9f0a363189fd3e0698d4c1b172af305998cc8d8268393b8"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n14/pipeline_3186954233/summary.csv": {
+      "bytes": 8587,
+      "sha256": "8b375c77359c6993d83a4885995bec51b7b910e0e9de14a9aa09f264812c8ecd"
+    }
+  },
+  "mode": "p2-physical-n14-screen",
+  "pipeline_id": "3186954233",
+  "producer_AC_case_hours": 2803,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

@@ -1,0 +1,24 @@
+{
+  "baseline_regression_max": 7.105427357601002e-15,
+  "dispatch_modes": 2,
+  "new_AC": 2803,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "option": "N14_D5_T10_MST_SEVERE",
+  "output_sha256": {
+    "points.csv": "fa9f552544d07a203ae1326cae63d5a8b3a8456be09a531229cc568e1640a312",
+    "selected_hours.csv": "4cafc512955bd635d9f0a363189fd3e0698d4c1b172af305998cc8d8268393b8",
+    "summary.csv": "8b375c77359c6993d83a4885995bec51b7b910e0e9de14a9aa09f264812c8ecd"
+  },
+  "parent_sha": "6b95b7d964854679fe46a9300d184b661100caf157061f83d9a6cca3674d121f",
+  "pipeline_id": "3186954233",
+  "points": 2800,
+  "sample_hours": 56,
+  "scenarios": 25,
+  "status": "P2_N14_SCREEN_COMPLETE",
+  "tap_fixture_secondary_pu": {
+    "-1": 1.0252870435376162,
+    "0": 0.9996548765875716,
+    "1": 0.9752730605248375
+  }
+}
