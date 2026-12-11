@@ -16,3 +16,6 @@ With full coverage .951 catches all 197 zero-P UV records under +.001 bias (no f
 4. Evidence gate: actual local inverter setpoint and readback authority, phase/voltage compatibility, remote node measurement path surviving supervisory failure, BMS power limits and anti-export, response/settling behavior and protection. Need EPM/site/vendor verification. Prior sensor placement study showed H01+H06 is candidate pair, not a proven redundant system.
 
 [Screen table](trigger_screen.csv), [Python reproduction](verify_trigger_screen.py).
+
+### WP4.6c.1 maximum-support entry gate
+[New frozen-state numerical screen and chronological gate](ONE_SHOT_ENTRY_GATE.md). Full unbiased 73 alarms request 314.14 kWh vs79.98 kWh parent; 566/581 commands match archived strict-feasible points,15 missing. No annual trajectory or new control settings.
