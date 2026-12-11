@@ -1,0 +1,70 @@
+{
+  "status": "EXECUTED_OFFLINE_CONDITIONAL_ENERGY_ONLY",
+  "source_archive_sha256": {
+    "A0_106039_mapped_REFERENCE.zip": "96213bf9f87f7b001181c234ab6a8fc84048dd66f8a1d6b92080b39dc9c11829",
+    "A0_106039_mapped_SEVERE.zip": "9fde4b748456a14f86d9256cc270ec2874adf6fbdadf720438458ce4397412a9",
+    "A0_113699_mapped_REFERENCE.zip": "73b5fab6b4b33f513eb4a70e7cf46d497116d32f73c992adb20f71ed74f34d40",
+    "A0_113699_mapped_SEVERE.zip": "f91e10d207efb0794539f8db571786c33c3a7274c79808327103cb349fd11ae0",
+    "A0_85398_mapped_REFERENCE.zip": "4fc9a791c4cf2a6b1288652e6facdebff16743b148dc95996a707aa14786f22b",
+    "A0_85398_mapped_SEVERE.zip": "de768634c9f026c667f8048073adccbdd3b55e8fae29bffb390801167b0811ad",
+    "A0_94022_mapped_REFERENCE.zip": "2081be7cf27558c0b939ef504e477702295a486d8bbaa9054b54c6f78661d36b",
+    "A0_94022_mapped_SEVERE.zip": "a09bc09f3252866d827483f1cdaa8f0101318a749a89c105f39f4c0b6bdf6097",
+    "A1_106039_mapped_REFERENCE.zip": "72a843734d8073caf3da84bfc8842291ed892e76053c4c2c9e9a7b88caa90bac",
+    "A1_106039_mapped_SEVERE.zip": "b1f55ff52e57c72c7ae92ba9d184a28df36b866183bbaea51d6bb0645058c74a",
+    "A1_113699_REFERENCE.zip": "3a19aef5c50fd0fd1ba9d3aa7fccb14d1ad5920d5a8fbb6e63e46b7c91d1478d",
+    "A1_113699_SEVERE.zip": "169ff500b2b42f8163e98f63e79b1e4eb1d65d4c3c7faed6271e480239ce570b",
+    "A1_85398_mapped_REFERENCE.zip": "2147aa79f4e5409096b5b39a78197ba82a19d106eb33a8f1f39598f9e6af9281",
+    "A1_85398_mapped_SEVERE.zip": "b5b29e46ec31a0243619441fae8b8e6c4fa7d205b05a42a4035edd0681ee87f9",
+    "A1_94022_mapped_REFERENCE.zip": "9fe701b8cdb33839e025c4f04d2670d16573c86b72a2a6f7bfa27d86a9c8f9b6",
+    "A1_94022_mapped_SEVERE.zip": "07cd67ea273dae9c7bc3ebaba3c3f1fc6bdc1b3c5b2c3fa9dce9947cad210973",
+    "SHARED_92395_mst_REFERENCE.zip": "ce5a35e80fd16823ea0bb6bf97089dfa80c7a674bcfcd15d2f0a7fd10d85fd7d",
+    "SHARED_92395_mst_SEVERE.zip": "47bf3869debf13645eb60d91fc9c049964393c5f578ccbc80ae2d618d4450fae",
+    "SHARED_92395_star_REFERENCE.zip": "1cea6b40998657a054f1be8797a501e384e432a5ea4cdb318681978fc17c0978",
+    "SHARED_92395_star_SEVERE.zip": "4cc8236520ddb1dec48b95bcec84a349e6dfd10f8d39194798e21188a9f8a2c9"
+  },
+  "source_members": 100,
+  "durations": [
+    72,
+    96,
+    120,
+    168,
+    240,
+    336,
+    720
+  ],
+  "patterns": [
+    [
+      24,
+      2,
+      3
+    ],
+    [
+      24,
+      6,
+      3
+    ],
+    [
+      24,
+      12,
+      3
+    ],
+    [
+      24,
+      24,
+      3
+    ],
+    [
+      12,
+      6,
+      6
+    ]
+  ],
+  "continuous_trajectory_events": 5957500,
+  "stagger_trajectory_events": 1733080,
+  "scalar_checks": 4400,
+  "previous_72h_comparisons": 1100,
+  "max_72h_rounded_delta": 4.707406731085939e-08,
+  "new_AC": 0,
+  "new_LP": 0,
+  "limitations": "Nonwrapping independent start windows. Gap recovery = PV-first HOLD energy rule at frozen reserve target (not AC night-support replay); floor-gap sensitivity is analytical comparator. No grid charge. GFM ideal energized, partial energy service; no black-start/transfer/AC or actual frequency. Same outage-hour total, not same affected hours; demand and PV exposure differ. 720h is hypothetical extreme not expected local outage."
+}
