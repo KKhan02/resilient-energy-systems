@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "p2-physical-n12-screen":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n12/pipeline_" + pipeline + "/"
     if mode == "wp4-practical-one-shot-m2":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_" + pipeline + "/"
@@ -158,6 +161,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "p2-physical-n12-screen":
+        return {prefix+n for n in ("points.csv","summary.csv","selected_hours.csv","receipt.json","publication_manifest.json")}
     if mode == "wp4-practical-one-shot-m2":
         labels=("FULL_ZERO","H01_LOST_ZERO","FULL_POS","FULL_NEG","H01_LOST_POS","H01_LOST_NEG")
         names=tuple(label+"_T"+threshold+"_annual.csv" for threshold in ("950","951") for label in labels)
