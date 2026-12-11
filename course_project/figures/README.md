@@ -9,3 +9,12 @@ Publish only from qualified course results.
 
 ## Initial course synthesis | 11 December
 [F03 baseline loading](F03_baseline_loading.svg); [F05a imports](F05a_imports.svg); [F05b exports](F05b_exports.svg); [F11 optional protected reserve](F11_protected_reserve.svg). Source CR08C1 summary tables and qualified CR08D summaries. Reference STAR figures; A0 provisional and A1 hypothetical. Four standalone SVGs, remaining essential figures pending.
+
+### Additional course synthesis figures
+- [F01_site_associations.svg](F01_site_associations.svg)
+- [F04_sizing_curves.svg](F04_sizing_curves.svg)
+- [F06_screen_exceedances.svg](F06_screen_exceedances.svg)
+- [F08_monthly_outage.svg](F08_monthly_outage.svg)
+- [F09_reserve_tradeoff.svg](F09_reserve_tradeoff.svg)
+- [F10_tariff_economics.svg](F10_tariff_economics.svg)
+Sources: CR03A annual summary, CR08C1 annual summary, CR08C3 portfolio monthly, CR08C4 release_vs_hold, tariff sensitivity CSV, paired house assignments and transformer evidence. No new solver calls. Exact hourly margin figure and demand/resource figure pending.

@@ -22,3 +22,5 @@ Reviewed full file at master. Preserve reviewer original and immutable science. 
 | F16 | Transport retry separated from science | Closed as infrastructure observation |
 
 Reviewer energy ceiling is an annual-average explanatory bound, not a universal proof against every 24h event. Published model shows no full-community 24h starts in the frozen study. Lower tariff reduces battery benefit holding credit fixed; do not assume negative benefit across all tariff/credit combinations without computing. CR08D5 was already running at previous turn and is now complete. No new AC/LP.
+
+Second synthesis commit: F1 ten standalone SVGs and expanded draft; F7 sizing curves; F8 tariff figure and eight positive cases, distinguish zero-credit from 500-credit result. F3 hourly thresholds remain pending despite exceedance matrix. F9 independent full raw audit still open. No new scientific runs.
