@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="795" viewBox="0 0 1040 795" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1040" height="795" fill="#fff"/>
+<text x="38" y="40" font-size="25" text-anchor="start" fill="#16263b" font-weight="bold">Nighttime control: robustness versus stored energy</text>
+<text x="38" y="65" font-size="14" text-anchor="start" fill="#243247" font-weight="normal">M2 | B6 R70 | fixed hardware | 2025 | conditional balanced AC model</text>
+<text x="38" y="101" font-size="17" text-anchor="start" fill="#16263b" font-weight="bold">A. Annual strict electrical violation hours</text>
+<line x1="75" y1="383" x2="995" y2="383" stroke="#d6dde6" stroke-width="1" />
+<text x="66" y="387" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0</text>
+<line x1="75" y1="324.25" x2="995" y2="324.25" stroke="#d6dde6" stroke-width="1" />
+<text x="66" y="328.25" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">20</text>
+<line x1="75" y1="265.5" x2="995" y2="265.5" stroke="#d6dde6" stroke-width="1" />
+<text x="66" y="269.5" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">40</text>
+<line x1="75" y1="206.75" x2="995" y2="206.75" stroke="#d6dde6" stroke-width="1" />
+<text x="66" y="210.75" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">60</text>
+<line x1="75" y1="148" x2="995" y2="148" stroke="#d6dde6" stroke-width="1" />
+<text x="66" y="152" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">80</text>
+<rect x="103.66666666666669" y="380.0625" width="28" height="2.9375" fill="#315f94"/>
+<text x="117.66666666666669" y="375.0625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">1</text>
+<rect x="137.66666666666669" y="353.625" width="28" height="29.375" fill="#cc7926"/>
+<text x="151.66666666666669" y="348.625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">10</text>
+<rect x="171.66666666666669" y="350.6875" width="28" height="32.3125" fill="#23877d"/>
+<text x="185.66666666666669" y="345.6875" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">11</text>
+<text x="151.66666666666669" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">Full −bias</text>
+<rect x="257" y="383" width="28" height="0" fill="#315f94"/>
+<text x="271" y="378" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">0</text>
+<rect x="291" y="359.5" width="28" height="23.5" fill="#cc7926"/>
+<text x="305" y="354.5" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">8</text>
+<rect x="325" y="353.625" width="28" height="29.375" fill="#23877d"/>
+<text x="339" y="348.625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">10</text>
+<text x="305" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">Full unbiased</text>
+<rect x="410.33333333333337" y="168.5625" width="28" height="214.4375" fill="#315f94"/>
+<text x="424.33333333333337" y="163.5625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">73</text>
+<rect x="444.33333333333337" y="327.1875" width="28" height="55.8125" fill="#cc7926"/>
+<text x="458.33333333333337" y="322.1875" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">19</text>
+<rect x="478.33333333333337" y="359.5" width="28" height="23.5" fill="#23877d"/>
+<text x="492.33333333333337" y="354.5" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">8</text>
+<text x="458.33333333333337" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">Full +bias</text>
+<rect x="563.6666666666667" y="177.375" width="28" height="205.625" fill="#315f94"/>
+<text x="577.6666666666667" y="172.375" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">70</text>
+<rect x="597.6666666666667" y="212.625" width="28" height="170.375" fill="#cc7926"/>
+<text x="611.6666666666667" y="207.625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">58</text>
+<rect x="631.6666666666667" y="233.1875" width="28" height="149.8125" fill="#23877d"/>
+<text x="645.6666666666667" y="228.1875" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">51</text>
+<text x="611.6666666666667" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">H01 lost −bias</text>
+<rect x="717" y="171.5" width="28" height="211.5" fill="#315f94"/>
+<text x="731" y="166.5" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">72</text>
+<rect x="751" y="197.9375" width="28" height="185.0625" fill="#cc7926"/>
+<text x="765" y="192.9375" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">63</text>
+<rect x="785" y="212.625" width="28" height="170.375" fill="#23877d"/>
+<text x="799" y="207.625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">58</text>
+<text x="765" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">H01 lost unbiased</text>
+<rect x="870.3333333333334" y="168.5625" width="28" height="214.4375" fill="#315f94"/>
+<text x="884.3333333333334" y="163.5625" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">73</text>
+<rect x="904.3333333333334" y="183.25" width="28" height="199.75" fill="#cc7926"/>
+<text x="918.3333333333334" y="178.25" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">68</text>
+<rect x="938.3333333333334" y="197.9375" width="28" height="185.0625" fill="#23877d"/>
+<text x="952.3333333333334" y="192.9375" font-size="12" text-anchor="middle" fill="#243247" font-weight="normal">63</text>
+<text x="918.3333333333334" y="403" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">H01 lost +bias</text>
+<rect x="235" y="116" width="14" height="10" fill="#315f94"/>
+<text x="255" y="125" font-size="12" text-anchor="start" fill="#243247" font-weight="normal">A: estimator, 0.950</text>
+<rect x="475" y="116" width="14" height="10" fill="#cc7926"/>
+<text x="495" y="125" font-size="12" text-anchor="start" fill="#243247" font-weight="normal">B: max support, 0.950</text>
+<rect x="715" y="116" width="14" height="10" fill="#23877d"/>
+<text x="735" y="125" font-size="12" text-anchor="start" fill="#243247" font-weight="normal">B: max support, 0.951</text>
+<text x="38" y="439" font-size="17" text-anchor="start" fill="#16263b" font-weight="bold">B. 24 September 2025: accurate measurements, 0.950 pu</text>
+<text x="84" y="475" font-size="14" text-anchor="start" fill="#16263b" font-weight="bold">End-of-hour physical SOC</text>
+<line x1="84" y1="664.3571428571429" x2="494" y2="664.3571428571429" stroke="#d6dde6" stroke-width="1" />
+<text x="78" y="668.3571428571429" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">20%</text>
+<line x1="84" y1="609.7857142857142" x2="494" y2="609.7857142857142" stroke="#d6dde6" stroke-width="1" />
+<text x="78" y="613.7857142857142" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">40%</text>
+<line x1="84" y1="555.2142857142858" x2="494" y2="555.2142857142858" stroke="#d6dde6" stroke-width="1" />
+<text x="78" y="559.2142857142858" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">60%</text>
+<line x1="84" y1="500.6428571428571" x2="494" y2="500.6428571428571" stroke="#d6dde6" stroke-width="1" />
+<text x="78" y="504.6428571428571" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">80%</text>
+<line x1="84" y1="664.3571428571429" x2="494" y2="664.3571428571429" stroke="#b42318" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="490" y="659.3571428571429" font-size="11" text-anchor="end" fill="#b42318" font-weight="normal">20% physical floor</text>
+<path d="M104 523.1233911308415 L178 566.19847393982 L252 621.8995965757586 L326 622.8946953168543 L400 622.8946953168543 L474 622.8946953168543" fill="none" stroke="#315f94" stroke-width="2.5"/>
+<circle cx="104" cy="523.1233911308415" r="3.5" fill="#315f94"/>
+<circle cx="178" cy="566.19847393982" r="3.5" fill="#315f94"/>
+<circle cx="252" cy="621.8995965757586" r="3.5" fill="#315f94"/>
+<circle cx="326" cy="622.8946953168543" r="3.5" fill="#315f94"/>
+<circle cx="400" cy="622.8946953168543" r="3.5" fill="#315f94"/>
+<circle cx="474" cy="622.8946953168543" r="3.5" fill="#315f94"/>
+<path d="M104 563.4447719836628 L178 627.5565231411742 L252 664.3571428571429 L326 664.3571428571429 L400 664.3571428571429 L474 664.3571428571429" fill="none" stroke="#cc7926" stroke-width="2.5"/>
+<circle cx="104" cy="563.4447719836628" r="3.5" fill="#cc7926"/>
+<circle cx="178" cy="627.5565231411742" r="3.5" fill="#cc7926"/>
+<circle cx="252" cy="664.3571428571429" r="3.5" fill="#cc7926"/>
+<circle cx="326" cy="664.3571428571429" r="3.5" fill="#cc7926"/>
+<circle cx="400" cy="664.3571428571429" r="3.5" fill="#cc7926"/>
+<circle cx="474" cy="664.3571428571429" r="3.5" fill="#cc7926"/>
+<text x="104" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">18:00</text>
+<text x="178" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">19:00</text>
+<text x="252" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">20:00</text>
+<text x="326" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">21:00</text>
+<text x="400" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">22:00</text>
+<text x="474" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">23:00</text>
+<text x="585" y="475" font-size="14" text-anchor="start" fill="#16263b" font-weight="bold">Minimum physical voltage (pu)</text>
+<line x1="585" y1="678" x2="995" y2="678" stroke="#d6dde6" stroke-width="1" />
+<text x="579" y="682" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0.940</text>
+<line x1="585" y1="630.25" x2="995" y2="630.25" stroke="#d6dde6" stroke-width="1" />
+<text x="579" y="634.25" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0.950</text>
+<line x1="585" y1="582.5" x2="995" y2="582.5" stroke="#d6dde6" stroke-width="1" />
+<text x="579" y="586.5" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0.960</text>
+<line x1="585" y1="534.75" x2="995" y2="534.75" stroke="#d6dde6" stroke-width="1" />
+<text x="579" y="538.75" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0.970</text>
+<line x1="585" y1="487" x2="995" y2="487" stroke="#d6dde6" stroke-width="1" />
+<text x="579" y="491" font-size="11" text-anchor="end" fill="#243247" font-weight="normal">0.980</text>
+<line x1="585" y1="630.25" x2="995" y2="630.25" stroke="#b42318" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="991" y="625.25" font-size="11" text-anchor="end" fill="#b42318" font-weight="normal">0.950 pu limit</text>
+<path d="M605 630.10748153955 L679 629.9259276498747 L753 630.017364182175 L827 630.1096502299496 L901 564.41593099595 L975 552.9347086278251" fill="none" stroke="#315f94" stroke-width="2.5"/>
+<circle cx="605" cy="630.10748153955" r="3.5" fill="#315f94"/>
+<circle cx="679" cy="629.9259276498747" r="3.5" fill="#315f94"/>
+<circle cx="753" cy="630.017364182175" r="3.5" fill="#315f94"/>
+<circle cx="827" cy="630.1096502299496" r="3.5" fill="#315f94"/>
+<circle cx="901" cy="564.41593099595" r="3.5" fill="#315f94"/>
+<circle cx="975" cy="552.9347086278251" r="3.5" fill="#315f94"/>
+<path d="M605 576.2555857069497 L679 601.9363658550245 L753 655.4561655182246 L827 631.4781084074498 L901 564.41593099595 L975 552.9347086278251" fill="none" stroke="#cc7926" stroke-width="2.5"/>
+<circle cx="605" cy="576.2555857069497" r="3.5" fill="#cc7926"/>
+<circle cx="679" cy="601.9363658550245" r="3.5" fill="#cc7926"/>
+<circle cx="753" cy="655.4561655182246" r="3.5" fill="#cc7926"/>
+<circle cx="827" cy="631.4781084074498" r="3.5" fill="#cc7926"/>
+<circle cx="901" cy="564.41593099595" r="3.5" fill="#cc7926"/>
+<circle cx="975" cy="552.9347086278251" r="3.5" fill="#cc7926"/>
+<text x="605" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">18:00</text>
+<text x="679" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">19:00</text>
+<text x="753" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">20:00</text>
+<text x="827" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">21:00</text>
+<text x="901" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">22:00</text>
+<text x="975" y="696" font-size="11" text-anchor="middle" fill="#243247" font-weight="normal">23:00</text>
+<rect x="329" y="724" width="15" height="4" fill="#315f94"/>
+<text x="351" y="729" font-size="12" text-anchor="start" fill="#243247" font-weight="normal">A: estimator</text>
+<rect x="515" y="724" width="15" height="4" fill="#cc7926"/>
+<text x="537" y="729" font-size="12" text-anchor="start" fill="#243247" font-weight="normal">B: maximum support</text>
+<text x="38" y="762" font-size="11" text-anchor="start" fill="#243247" font-weight="normal">Source: signed annual output and matched A trajectories. No new hardware, field validation or dynamic claim.</text>
+<text x="38" y="779" font-size="11" text-anchor="start" fill="#243247" font-weight="normal">The 0.951 B cases are compared with the existing 0.950 A reference, not matched-threshold estimator cases.</text>
+</svg>

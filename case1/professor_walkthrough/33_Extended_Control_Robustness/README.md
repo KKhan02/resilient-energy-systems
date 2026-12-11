@@ -32,3 +32,9 @@ WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 p
 
 
 WP4.6c.2 execution: [3186355114](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3186355114), pending at readback. No annual results yet.
+
+
+### WP4.6c.2 chronological comparator qualified
+![Maximum support chronology](figure_03_one_shot_tradeoff.svg)
+
+**Extended figure WP4-03.** All twelve maximum-support scenarios fail at least one hour. Under full unbiased sensing the maximum-support comparator exhausts energy earlier; 24 September illustrates two successive failures despite available measurements. A and B have identical installed hardware. [Qualification and event evidence](../../studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/ONE_SHOT_QUALIFICATION.md). No course figure changed.

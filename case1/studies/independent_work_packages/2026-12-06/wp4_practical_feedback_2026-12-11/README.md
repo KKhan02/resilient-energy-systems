@@ -26,3 +26,6 @@ With full coverage .951 catches all 197 zero-P UV records under +.001 bias (no f
 
 
 [Chronological pipeline 3186355114](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3186355114) submitted; pending at readback. Results not yet qualified.
+
+
+[WP4.6c.2 independent qualification](ONE_SHOT_QUALIFICATION.md): 12/12 replay pass; 0/12 complete annual electrical pass. No physical setting adopted.
