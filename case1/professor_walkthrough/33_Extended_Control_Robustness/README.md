@@ -12,3 +12,6 @@ Source: immutable publication f70a843c, pipeline 3181186461 summary.csv SHA-256 
 python plot_combined_uncertainty.py ../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m2/pipeline_3181186461/summary.csv figure_01_combined_uncertainty.svg
 ```
 Original local Python SVG SHA-256 bce8c81fbfdf416eec8801fa5582d8c011454e8cc63dbc5deb2744c64639489b; 4,821 bytes. Repository readback to confirm exact transfer.
+
+## Matched physical uncertainty extension
+WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 planned new hourly records. [Design and retrospective evidence](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/README.md). [Pipeline 3185632574](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3185632574) submitted 11 December; chronological results and new figures pending independent qualification. No existing figure changed.
