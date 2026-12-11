@@ -1,0 +1,23 @@
+{
+  "baseline_regression_max": 1.4210854715202004e-14,
+  "dispatch_modes": 2,
+  "new_AC": 2853,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "points.csv": "8b8dc05d8c8cc769df93d3e4349c02589ec96582799945354d37a84cb22f7810",
+    "selected_hours.csv": "208299661b194a21bed16e4cb4a35a55a5384b10d8e0f31a15436f76faee81d2",
+    "summary.csv": "6b3e74f74a2ece3d70e36dc28aa74b3bcd6e96eff5ba6948c338ee1e20fb43c6"
+  },
+  "parent_sha": "d9b9aed28512faa8a35f3484ca52b84650c187b6fb428a5567fd5eb970ee7531",
+  "pipeline_id": "3186798713",
+  "points": 2850,
+  "sample_hours": 57,
+  "scenarios": 25,
+  "status": "P2_N12_SCREEN_COMPLETE",
+  "tap_fixture_secondary_pu": {
+    "-1": 1.0252870435376162,
+    "0": 0.9996548765875716,
+    "1": 0.9752730605248375
+  }
+}

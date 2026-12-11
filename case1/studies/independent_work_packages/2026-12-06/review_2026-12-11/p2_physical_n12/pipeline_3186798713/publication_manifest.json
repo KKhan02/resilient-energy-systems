@@ -1,0 +1,26 @@
+{
+  "execution_commit": "5987298708a95abba3ec7f58ce9b50ab44865635",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n12/pipeline_3186798713/points.csv": {
+      "bytes": 1125110,
+      "sha256": "8b8dc05d8c8cc769df93d3e4349c02589ec96582799945354d37a84cb22f7810"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n12/pipeline_3186798713/receipt.json": {
+      "bytes": 761,
+      "sha256": "5f8010b09cef2a73082d3389a2167bb1b8a483d507511263687a6af008c374a3"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n12/pipeline_3186798713/selected_hours.csv": {
+      "bytes": 6036,
+      "sha256": "208299661b194a21bed16e4cb4a35a55a5384b10d8e0f31a15436f76faee81d2"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/p2_physical_n12/pipeline_3186798713/summary.csv": {
+      "bytes": 9777,
+      "sha256": "6b3e74f74a2ece3d70e36dc28aa74b3bcd6e96eff5ba6948c338ee1e20fb43c6"
+    }
+  },
+  "mode": "p2-physical-n12-screen",
+  "pipeline_id": "3186798713",
+  "producer_AC_case_hours": 2853,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
