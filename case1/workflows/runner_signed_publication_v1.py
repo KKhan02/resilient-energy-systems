@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "foundation-source-audit":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_" + pipeline + "/"
     if mode == "p2-dss-install":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/dss_install/pipeline_" + pipeline + "/"
@@ -170,6 +173,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "foundation-source-audit":
+        return {prefix+n for n in ("source_inventory.csv","workbook_cells.csv","parameter_candidates.csv","code_inventory.csv","pdf_extraction.json","receipt.json","publication_manifest.json")}
     if mode == "p2-dss-install":
         return {prefix+n for n in ("receipt.json","publication_manifest.json")}
     if mode == "p2-physical-n14-screen":

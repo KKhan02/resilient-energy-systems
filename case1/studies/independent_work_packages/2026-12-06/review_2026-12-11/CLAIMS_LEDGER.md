@@ -25,3 +25,5 @@ P2.2 C1b supports same MV/tap dominance; nominal corrected pass not robust. Sign
 P2.3 N14 10kVA reinforcement retains thermal margin but sampled signed min .895pu; three-model P2.1–3 source/tap dominate. P2.4a synthetic three-wire circuit independently checked against analytical reductions, not full network or field validated. See P2_SYNTHESIS_AND_SPLIT_PHASE_ENTRY.md.
 
 P2.4b radial synthetic verification passes sweep vs nodal Newton (shared circuit law); demonstrates hidden L-N drop despite near-nominal L-L, but no actual service assignments/neutral/transformer evidence or separate OpenDSS engine. See P2_RADIAL_SPLIT_PHASE_FINDINGS.md.
+
+11 Dec owner correction: all old AC feasibility and linked rankings legacy-conditional; hold new science pending source-to-model audit and corrected physical contract. Course notice1a15661f. No silent defaults or actual phase assignment. [Foundation audit](foundation_audit/README.md).
