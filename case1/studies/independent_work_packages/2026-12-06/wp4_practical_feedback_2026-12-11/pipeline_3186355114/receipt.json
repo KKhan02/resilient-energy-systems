@@ -1,0 +1,46 @@
+{
+  "annual_rows": 105120,
+  "new_AC_case_hours": 53,
+  "new_LP": 0,
+  "night_thresholds": [
+    0.95,
+    0.951
+  ],
+  "output_sha256": {
+    "FULL_NEG_T950_annual.csv": "db0740bbb0f3d61e518df807e9e5dd2b398723ab46e624e1666206e329267881",
+    "FULL_NEG_T951_annual.csv": "38e1f37dd2f2df6e108552ffa80580f90791affe2c2a078a8b04c625d2ab9174",
+    "FULL_POS_T950_annual.csv": "ba90f842e1604e9c90c2a7b46178b1627d96f3eb68a546771d7fe99b6e66e49b",
+    "FULL_POS_T951_annual.csv": "26432ad635be6c250e1d2a7d06df4ca1e21b8dd6f0d39440f05b0a54691245d9",
+    "FULL_ZERO_T950_annual.csv": "0703804a3ef8c8b70c38630e32b44d78382950fa03415ba0f2eb13306bfdff9f",
+    "FULL_ZERO_T951_annual.csv": "506e6110d0cdfbf60bb520419fcbc7b7802aae97e6f8cab52468502b02875881",
+    "H01_LOST_NEG_T950_annual.csv": "bbba6091ffb7c3232e4c8dbc2434f1b6b7930222cc0d4be5c2516368ef4debda",
+    "H01_LOST_NEG_T951_annual.csv": "14c83a280b6b9ad645447fe95d5d189f8d742aa4ff80528fbdfdc50f9748f955",
+    "H01_LOST_POS_T950_annual.csv": "e5662dd314ec7e6749862fab33d2a1061e7fc89e10b7fd869f83ad44e6ce4cab",
+    "H01_LOST_POS_T951_annual.csv": "9c569d5e07512bea897c37723de126d6722f3f1965429e5d0daae922c2212753",
+    "H01_LOST_ZERO_T950_annual.csv": "1195cd7c7105ac63c2373ab47c0f79c85def654ded4cb93833259fbd6e07abdd",
+    "H01_LOST_ZERO_T951_annual.csv": "55fd873a10b045d0ac1f466f0df736d1c56a8b1977b254d4dfca1f342986cb28",
+    "new_points.csv": "f8659329a4cffed6a77feae9da7e9c137eb1ea23e258109050d6b4f0e213a9a8",
+    "summary.csv": "dde3ea4ac23f0218ee50587550da83044c67b9cd3adb596875e75103d28d593d"
+  },
+  "pipeline_id": "3186355114",
+  "regression_AC": 2,
+  "requests": 562254,
+  "screen_margin": 0.951,
+  "source_files_verified": 30,
+  "source_refs": [
+    "9102b15d7badc33f95b9648e45d407764b866dad",
+    "a74967083bbc08ed6391864f795ebf9c90d398cd",
+    "ab4435b1c547236ee826f8f15b371f4cfb94ab4b",
+    "0a693df46c81873eecc8feaa0b33f9505a6a813f",
+    "59d7d2b074a3d34805234bf6a2f8fed053971f87",
+    "a476522a90a7cb6ec493f9eb047fcc3b30b9fc2f",
+    "82146fe7d7d2eb37574e5e2fabad9600c8848ad6",
+    "a38953fee70ebf6dc2f5e454c24b69d9f5330460",
+    "3b3745adeefb76464027fe5924f5e415c6588f79",
+    "997c3fa31f1ad23541eeda736cbd4ead28307ba0",
+    "511cfd7040500ef34d2205cd6450e6f849f90cb3",
+    "c712f29a6e3432022a763f9aaf552421b90ed79d",
+    "f70a843cbd19b640f8077aa1eed1e64fb56d663e"
+  ],
+  "status": "WP4_PRACTICAL_ONE_SHOT_COMPLETE"
+}

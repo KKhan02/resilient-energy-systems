@@ -1,0 +1,70 @@
+{
+  "execution_commit": "47058126d17650590514eb4347f7dc6ca1b19cd4",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_NEG_T950_annual.csv": {
+      "bytes": 4549874,
+      "sha256": "db0740bbb0f3d61e518df807e9e5dd2b398723ab46e624e1666206e329267881"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_NEG_T951_annual.csv": {
+      "bytes": 4555034,
+      "sha256": "38e1f37dd2f2df6e108552ffa80580f90791affe2c2a078a8b04c625d2ab9174"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_POS_T950_annual.csv": {
+      "bytes": 4545824,
+      "sha256": "ba90f842e1604e9c90c2a7b46178b1627d96f3eb68a546771d7fe99b6e66e49b"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_POS_T951_annual.csv": {
+      "bytes": 4549472,
+      "sha256": "26432ad635be6c250e1d2a7d06df4ca1e21b8dd6f0d39440f05b0a54691245d9"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_ZERO_T950_annual.csv": {
+      "bytes": 4527724,
+      "sha256": "0703804a3ef8c8b70c38630e32b44d78382950fa03415ba0f2eb13306bfdff9f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/FULL_ZERO_T951_annual.csv": {
+      "bytes": 4532442,
+      "sha256": "506e6110d0cdfbf60bb520419fcbc7b7802aae97e6f8cab52468502b02875881"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_NEG_T950_annual.csv": {
+      "bytes": 4532665,
+      "sha256": "bbba6091ffb7c3232e4c8dbc2434f1b6b7930222cc0d4be5c2516368ef4debda"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_NEG_T951_annual.csv": {
+      "bytes": 4537886,
+      "sha256": "14c83a280b6b9ad645447fe95d5d189f8d742aa4ff80528fbdfdc50f9748f955"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_POS_T950_annual.csv": {
+      "bytes": 4527961,
+      "sha256": "e5662dd314ec7e6749862fab33d2a1061e7fc89e10b7fd869f83ad44e6ce4cab"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_POS_T951_annual.csv": {
+      "bytes": 4532776,
+      "sha256": "9c569d5e07512bea897c37723de126d6722f3f1965429e5d0daae922c2212753"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_ZERO_T950_annual.csv": {
+      "bytes": 4511016,
+      "sha256": "1195cd7c7105ac63c2373ab47c0f79c85def654ded4cb93833259fbd6e07abdd"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/H01_LOST_ZERO_T951_annual.csv": {
+      "bytes": 4515248,
+      "sha256": "55fd873a10b045d0ac1f466f0df736d1c56a8b1977b254d4dfca1f342986cb28"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/new_points.csv": {
+      "bytes": 12524,
+      "sha256": "f8659329a4cffed6a77feae9da7e9c137eb1ea23e258109050d6b4f0e213a9a8"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/receipt.json": {
+      "bytes": 2375,
+      "sha256": "fb409d7aa054a7d47038776168e132e104b0e337afa238c45fd53df8b9f8b0af"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/pipeline_3186355114/summary.csv": {
+      "bytes": 7389,
+      "sha256": "dde3ea4ac23f0218ee50587550da83044c67b9cd3adb596875e75103d28d593d"
+    }
+  },
+  "mode": "wp4-practical-one-shot-m2",
+  "pipeline_id": "3186355114",
+  "producer_AC_case_hours": 53,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}
