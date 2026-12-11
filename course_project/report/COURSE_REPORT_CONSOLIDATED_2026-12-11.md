@@ -176,6 +176,14 @@ All 40 matched HOLD/RELEASE comparisons reduce connected exceedances under RELEA
 
 CR08D compares additional modules while protecting emergency energy. Five sensitivity batches completed; no final design reselection. At A0_94022, adding a third module reduces reference mean ENS from 32.184 to 28.390 kWh yet retains five reference and 104 severe screen exceedance hours. A0_106039 gains only 0.027 kWh/event from the fifth versus fourth module. These findings do not establish that additional storage eliminates the connected or 24-hour outage constraints.
 
+### 5.1 Grid-connected, GFL outage and conditional GFM island operation
+
+![Grid-connected and islanded model configurations](../figures/F13_grid_connected_gfl_gfm_island.svg)
+
+Grid-connected operation has the upstream source as voltage/frequency reference. The GFL outage comparator has no independently energized reference, so modeled local AC supply is zero, even if DC energy is present. For the conditional GFM case, CR08C2b removes upstream supply and the transformer from the island network, replaces the PQ inverter at the LV head with an ideal energized 1 pu source, and imposes actual household P/Q, line losses, voltage/thermal, inverter kVA and DC energy/port limits. It does not use a slack source to create free energy. A PV-only GFM case remains hypothetical and does not establish battery-less startup. An ideal energized GFM model is not a detailed dynamic controller or transfer validation. [Island method](../studies/CR08C2B_METHOD_2026-12-10.md), [numerical receipt](../results/cr08c2b_pipeline_3180918602/receipt.json), [protection and reconnection assessment](../studies/CR06E_PROTECTION_RECONNECTION_2026-12-09.md).
+
+Across 572 deliberately selected event witnesses there were 418 energy/DC-port first failures, 30 inverter-kVA first failures, four voltage first failures, 100 no-source events and 20 full-service events; 10 prefixes shortened relative to the energy-only calculation. The 3,541 unique AC snapshots all converged. These counts describe the selected cases, not probability. No partial-load continuation after first full-service failure was modeled. Actual utility isolation, safe transfer, grid return and black start require the 13 unresolved gates in Appendix C.
+
 ## 6. Economic comparison
 
 ### 6.1 Grid energy expenditure before equipment and financing
@@ -212,6 +220,19 @@ The register uses comparable PV modules 332,491–354,000 COP, four 5 kW PV-only
 ![Figure 10. Incremental battery economics](../figures/F10_tariff_economics.svg)
 
 The existing lifecycle battery-only proxy is 426,951 COP/module/year (25 years, 6%, replacement in year 20, linear salvage). At 1,062.8 COP/kWh import and 500 export credit, incremental annual battery benefits are −1.968 M COP (A0) and −1.466 M COP (A1). With zero export credit but export allowed, benefits are +1.495/+1.660 M COP; with zero export +1.806/+1.962 M COP. Eight of 36 tariff sensitivity rows are positive. All rows at the 454.2 and 567.75 import proxies are negative. The incremental battery calculation does not price the inverter upgrade or all project assets; omitted costs can change the sign. No household subsidy eligibility, profitability, installed NPV, LCOE or payback claim follows.
+
+### 6.3 Backup-capable versus grid-following operation: conditional economic comparison
+
+For identical frozen PV/BESS hardware and identical grid-connected dispatch, the modeled outage service difference is due to the presence of a functioning local voltage reference; no additional grid-connected savings are attributed to GFM. Reference/severe STAR, BESS export, conditional equal-start weighting:
+
+| Assignment | Condition | GFL ENS kWh/event | Ideal GFM ENS kWh/event | Avoided ENS kWh/event |
+|---|---|---:|---:|---:|
+| A0 | REFERENCE | 176.81 | 95.15 | 81.66 |
+| A0 | SEVERE | 176.81 | 97.40 | 79.41 |
+| A1 | REFERENCE | 176.81 | 93.37 | 83.44 |
+| A1 | SEVERE | 176.81 | 93.64 | 83.17 |
+
+Let ΔC be incremental annualized backup capability cost (inverter feature difference, approved isolation, protection, metering, installation, incremental O&M and replacement), n the number of equivalent 24-hour interruption events/year, and V the economic value per kWh of avoided ENS. The illustrative break-even is V = ΔC/(n × avoided ENS per event). Because observed interruption frequency, duration mix, value of lost load and exact matched GFL/GFM hardware costs are unknown, an installed lifecycle comparison is not yet possible. The [12-row normalized sensitivity](../results/course_synthesis_2026-12-11/gfl_gfm_break_even_normalized.csv) uses one, five and ten hypothetical equivalent 24-hour events/year and reports COP/kWh per 1 million COP/year incremental cost. These are arithmetic scale examples, not adopted site frequencies or outage probabilities. Actual AC-constrained partial energy benefit is not established by the bounded full-service-prefix study. The energy-only avoided ENS is conditional and must not be treated as guaranteed backup delivery. The earlier hybrid versus PV-only listing difference is not an isolated GFM control premium because the devices differ in storage interface and functions. No invented premium, frequency, or value of lost load is assumed.
 
 ## 7. Integrated vulnerability and adaptive capacity
 
@@ -252,7 +273,7 @@ The synthetic demand and single resource year limit generalization. The controll
 - Course source materials: Dr. Herena Torio, *Previous results*, pp. 3–4, 12–15, 17 (historical demand, governance and minimal grid-connected PV direction); CoGrid Consulting, *Community Energy (CE) Pilot for El Arenal*, pp. 2, 10–13 (proposed governance, ownership and implementation framework, not validation).
 - [Independent review disposition](../studies/COURSE_REVIEW_DISPOSITION_2026-12-11.md). [All scientific figures](../figures/README.md).
 
-This report consolidates existing results and derives only arithmetic operating-cost sensitivities. No new AC/LP, no new sizing, no new physical or tariff assumptions and no change to extended research.
+This report consolidates existing evidence, derives sampled historical frontiers and arithmetic operating-cost and normalized backup sensitivities. No new AC/LP, no new hardware selection, no adopted new physical or tariff assumptions and no change to extended research. Course closeout remains open pending the missing comparison and group review.
 
 
 ## Appendices for group review

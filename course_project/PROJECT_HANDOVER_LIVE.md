@@ -61,3 +61,6 @@ Restored original Stage 12 A0/A1 mapped LV graphic. Added six source review appe
 
 
 Historical evidence synthesis: F12 plotted all 6820 solved historical tasks (20 infeasible remain in original records), 60 cohort/rating groups, 1630 sampled nondominated objective records. Added original AC-aware feedback demonstration and campaign scope to report. No claim that all archived tasks are AC-qualified. No new AC/LP. Course domain trade-off remains open.
+
+
+Added F13 conceptual grid-connected/GFL outage/GFM island modes, conditional GFL/GFM energy and normalized cost break-even with explicit unknown premium/frequency/VOLL. No new AC/LP. Remaining: recover reduced-scope discrete candidate and AC screening evidence, produce matched cost/electrical/resilience trade-off for approved course domain, complete GFL/GFM installed-cost evidence or conditional bounds, add representative island operating traces; report/presentation remain open. No scope expansion or changes to main.

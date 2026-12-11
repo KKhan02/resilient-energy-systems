@@ -34,3 +34,7 @@ F3 hourly threshold postprocessing complete, F9 independent offline frozen CR08B
 
 ### Fifth synthesis | Consolidated course report
 F1 consolidated report with all 12 figures, F7 explicit territory/controller and outage/utilization tables, F8 120 whole-system grid-energy expenditure sensitivities before asset costs; full installed economics remain open. F13 documentation hygiene: report index points to current report and preserves superseded historical draft; scientific config flags and folder names remain unchanged intentionally to preserve source pins. Governance discussion separates proposed measures from measured social evidence. Report ready for team review, not final submission or implementation approval. No new AC/LP.
+
+
+### Owner review follow-up
+Report closeout reopened: original grouping restored, full historical frontier and AC screening provenance presented, network mode schematic and GFL/GFM normalized economic bounds added, source assumptions appendices provided. Matched backup lifecycle costs, final discrete cost/AC/resilience trade-off and representative island traces remain unresolved. No new model assumptions adopted. More visual and analysis work required before submission.
