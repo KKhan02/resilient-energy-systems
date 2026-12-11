@@ -1,0 +1,15 @@
+# WP4.6d.1 | Retrospective measured-response entry gate
+11 December 2026. Source pinned 394a82bc, qualified pipelines 3186355114 (B) and 3181186461 (A). Read 8760 rows each FULL_ZERO_T950_annual.csv and H01_LOST_ZERO_T950_annual.csv (B), and matched FULL_ZERO_annual.csv (A); total 26280 direct rows including reference. No new AC/LP, no independent solver or new control trajectory. Prior qualification hashes reused, not independently recomputed this turn. No controller gain or timing adopted.
+
+Filter B night=True, applied_reason=LOCAL_MAX_SUPPORT, inverter_ac_kw-pre_local_ac_kw>1e-9 kW. Define dp as that difference, dv=post_local_observed_min_v_pu-pre_local_observed_min_v_pu, k=dv/dp. Quantiles nearest index round((n-1)*q), not interpolated. Existing threshold .950. All 77 responses positive.
+
+| Mask | Commands | k min | k p05 | k median | k p95 | k max | observed threshold crossings | observed-safe physical-UV night hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full |67|.003840965414|.003842914174|.003859528129|.003919859667|.003988954570|65|0|
+| H01 lost |10|.003847440425|.003847440425|.003855630364|.003872993132|.003872993132|10|63|
+
+For crossings (pre observed <.950, post observed >=.950, k>0), compute retrospective linear interpolation P=(.950-pre observed)/k. Sum AC corrective energy over one-hour records, not stored withdrawal. Full 65 B=257.323744571 kWh, interpolated=64.022590201 kWh, matched A=63.426005383 kWh; 65/65 A physical voltage >=.95; max initial observed voltage difference 0; MAE .011876474767 kW, max .033492844702 kW, 16 estimates below A power. H01 lost 10 crossings B43.733733400 vs interpolation4.101368621 kWh; all 10 actual crossing commands physical voltage >=.95. All-night H01 observed-safe physical undervoltage 63 (post observed minimum >=.95 and actual min<.95), none in full sensing. These are selected successful B actions, not representative proof of all states. Interpolation depends on post-maximum-command observation, cannot be causal before action. No claim that interpolated power would actually meet threshold or that annual battery/voltage performance would improve. Bias, thermal, unseen buses, saturation and chronological energy remain independent constraints.
+
+Next: evidence-first sequential feedback design with bounded initial probe, readback, saturation and measured sensitivity, then compare fixed M2 hardware under existing full/lost and bias thresholds. Do not select step/gain, command settling time, sampling rate or sensor placement without evidence and owner review. Within-hour quasi-static iterations are not physical response time. No B extension M1/M3. External review still not located (project/Library title and content, prior chat search, GitLab research branch external-review content and branch inventory; context repository tree main returned 404); do not conflate earlier reviews. No new pipeline. Main and course untouched.
+
+Reproduction: run the adjacent Node script against the three exact archived CSV files (arguments B full, B lost, A full). Adapter authored from direct connector calculations; standalone Node execution not performed.
