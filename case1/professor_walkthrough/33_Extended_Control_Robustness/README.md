@@ -19,3 +19,6 @@ WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 p
 ![Matched physical uncertainty](figure_02_matched_uncertainty.svg)
 
 **Extended figure WP4-02.** All three cases reproduce the same qualitative sensitivity. Panel A counts strict failures; panel B retains magnitude-duration severity. M1/M3 independently qualified; compare with M2. [Numerical table](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/matched_summary.csv), [qualification](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/QUALIFICATION.md), [reproducible SVG rendering source](plot_matched_uncertainty.mjs). Generated directly from the three signed summary CSVs in JS; no course figure replaced. No field validation or failure probability claim.
+
+### Practical control entry screen
+[WP4.6c alarm sensitivity and practical comparator design](../../studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/README.md). Full sensing +.001 bias: existing .951 trigger detects 197/197 zero-P UV records; H01 lost detects26/197. Trigger only, not annual dispatch or implemented control. No course figure changed.
