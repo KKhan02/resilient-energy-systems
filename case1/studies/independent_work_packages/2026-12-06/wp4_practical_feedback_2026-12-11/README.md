@@ -19,3 +19,7 @@ With full coverage .951 catches all 197 zero-P UV records under +.001 bias (no f
 
 ### WP4.6c.1 maximum-support entry gate
 [New frozen-state numerical screen and chronological gate](ONE_SHOT_ENTRY_GATE.md). Full unbiased 73 alarms request 314.14 kWh vs79.98 kWh parent; 566/581 commands match archived strict-feasible points,15 missing. No annual trajectory or new control settings.
+
+
+### WP4.6c.2 approved chronological comparator
+[Bounded implementation and qualification gate](CHRONOLOGICAL_COMPARATOR_GATE.md). Candidate prepared; runtime and publication pending.

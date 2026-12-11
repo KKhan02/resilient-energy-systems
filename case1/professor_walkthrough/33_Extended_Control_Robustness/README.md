@@ -26,3 +26,6 @@ WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 p
 
 ### WP4.6c.1 maximum-support comparator
 [Entry screen, summary, event evidence and reproduction code](../../studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/ONE_SHOT_ENTRY_GATE.md). Under full unbiased sensing .950, maximum permitted dispatch requests 314.14 kWh across the same 73 trigger hours versus 79.98 kWh for the existing estimator. All 73 match archived feasible points. Under negative bias .951, 157.34 kWh is requested in 39 non-undervoltage hours. This is a frozen-state comparison, not chronological throughput or annual feasibility. No course figure changed.
+
+
+[WP4.6c.2 chronological comparator](../../studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/CHRONOLOGICAL_COMPARATOR_GATE.md) candidate prepared after owner approval. No annual results yet.
