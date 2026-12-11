@@ -1,0 +1,33 @@
+{
+  "status": "PASS_OFFLINE_CR08B_AUDIT",
+  "source_ref": "af8c34ee40aed8bf7a7c0894d459d02f6ce0ecf1",
+  "archives": 20,
+  "archive_sha256_match": 20,
+  "member_sha256_match": 100,
+  "trajectories": 100,
+  "hours": 876000,
+  "original_exceedances": 3447,
+  "strict_union_exceedances": 3467,
+  "original_feasible": 50,
+  "annual_summary_fingerprint": {
+    "method": "FNV-1a 32-bit over sorted keyed 12-column integer-quantized records; corroboration, not cryptographic proof",
+    "value": 2438205520,
+    "canonical_length": 11493,
+    "matching": true
+  },
+  "max_abs_residual": {
+    "soc_kwh": 4.440892098500626e-15,
+    "cyclic_kwh": 0,
+    "dc_kw": 1.3322676295501878e-15,
+    "proxy_kw": 1.3322676295501878e-15,
+    "ac_p_kw": 0.000028976820619530663,
+    "ac_q_kvar": 0.000026597795054345008
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "local_output_sha256": {
+    "hourly_threshold_counts.csv": "96bc0d2b9c28e3fbe1d2b9b4c19a188172d6e8476adf7e250838f53d8e37d180",
+    "independent_hourly_audit.csv": "f2dc87f13f7ebe138bd480df685d27aa81fa152c7ce93b74741a133b14cef3db"
+  },
+  "limitations": "Stored CR08B trajectories only; no independent model validation. CR08D optional archive audit not included. Source ZIPs not duplicated. Summary fingerprint uses rounded values; not exact floating-point parity. Counts not unique clock hours."
+}

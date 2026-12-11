@@ -26,3 +26,7 @@ Reviewer energy ceiling is an annual-average explanatory bound, not a universal 
 Second synthesis commit: F1 ten standalone SVGs and expanded draft; F7 sizing curves; F8 tariff figure and eight positive cases, distinguish zero-credit from 500-credit result. F3 hourly thresholds remain pending despite exceedance matrix. F9 independent full raw audit still open. No new scientific runs.
 
 Third synthesis: F02 input profiles published (8760 aligned timestamps, correct H08 exclusion); F8 priced-equipment subtotal with unknown installation and mixed taxes, no installed price; F3 annual signed extrema margins table (100 rows), alternate threshold hourly counts still open. F9 raw archive audit pending.
+
+
+### Fourth synthesis | F3 and F9
+F3 hourly threshold postprocessing complete, F9 independent offline frozen CR08B archive recomputation complete (20 ZIPs, 100 trajectories, 876000 rows); no new AC/LP. Strict union 3467 vs original 3447. F07 published. Applicable EPM/CREG and transformer thermal planning requirements remain unverified; CR08D optional raw audit remains separate. Integrated vulnerability synthesis added; final report and presentation remain.

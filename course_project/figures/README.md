@@ -21,3 +21,7 @@ Sources: CR03A annual summary, CR08C1 annual summary, CR08C3 portfolio monthly, 
 
 ### F02 source-derived input profiles
 [F02 demand and resource](F02_demand_resource.svg), all 8760 aligned timestamps, 34 mapped demand columns, raw NASA GHI. [Method and source tables](../results/course_synthesis_2026-12-11/INPUTS_MARGIN_COST_READBACK.md). 11 standalone SVGs now published; F07 hourly margins pending.
+
+
+## F07 | Operating margins from independent hourly readback
+[F07 hourly margins](F07_hourly_margins.svg) displays strict threshold durations by BESS export trajectory; all 100 cases in [CSV](../results/course_synthesis_2026-12-11/hourly_threshold_counts.csv). All 20 original CR08B ZIPs independently authenticated and read outside runner. No new solver calls. Thresholds not standards; counts overlap. 12 standalone figures now available.
