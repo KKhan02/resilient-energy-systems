@@ -1,0 +1,46 @@
+# Transformer-constrained community PV and battery storage in El Arenal
+
+Draft research synthesis | 11 December 2026 | Evidence freeze cf1834cac1cc497daa5c25bd46e7055858833c7b
+
+## Research question and boundary
+For El Arenal, San Rafael, assess whether shared PV and modular storage behind each existing transformer can reduce imports, maintain modeled network limits and provide conditional upstream-outage service at reasonable cost. Compare grid-only, PV-only and PV+BESS, not PV expansion or transformer reinforcement. Five independent territories; portfolio sums are bookkeeping, not a common electrical island. A0 is a provisional mapped assignment; A1 is a hypothetical nearest-transformer reassignment of three households, not a verified or approved connection. STAR and MST at 92395 are mutually exclusive proposed routes, not surveyed assets. Only three of 34 household attachments are definite per existing evidence. Reconnection work is unpriced, not free.
+
+## Data and method
+34 distinct synthetic hourly demand profiles, each normalized to 1,898 kWh/year (64,532 kWh total); H08 excluded. Hourly diversity is modeled, annual consumption heterogeneity is not. NASA POWER 2025 LST solar resource is modeled rather than measured on site. Existing transformer ratings/coordinates originate from EPM evidence; line routes, impedance and balanced phases are provisional. Reference PF .98 and route factor 1; severe PF .95 and route factor 1.6. Existing modeled PV: 12 × 435 W = 5.22 kWp per 5 kVA transformer, seven × 435 W = 3.045 kWp per 3 kVA transformer. Slight DC/AC oversizing is an inherited assumption, not new approval. In the export-enabled modeled trajectories curtailment/clipping was negligible; this does not prove that reducing PV nameplate would have no effect. 5.12 kWh battery modules; 20% physical SOC floor; R20/40/60, HOLD and RELEASE; causal PV-first, no grid charge or battery export, night Q disabled. Module power proxy 44.8 V × 50 A = 2.24 kW; 5 kVA inverter candidate battery current 120 A implies 5.376 kW at 44.8 V. Parallel current addition and constant low voltage are simplifying assumptions; real BMS, charge limits and exact three-phase vs split-phase equipment unresolved. See [hardware evidence](../studies/CR06D_HARDWARE_EVIDENCE_2026-12-09.md). The CR03A perfect-foresight energy screen is sizing evidence, not final AC qualification. CR08A selected historical candidates lexicographically by fewest exceedances, imports, then lower reserve; not a cost optimum. Different territories use HOLD R20 or RELEASE R60; report controller per candidate. Final CR08B uses causal dispatch and fresh balanced AC replay for all hours; controller and replay share the network assumptions. The 100% transformer and 0.95–1.05 pu voltage bands are research screens, not regulatory certification. No thermal aging, unbalanced field validation or dynamics.
+
+## Baseline network state
+![Peak transformer loading](../figures/F03_baseline_loading.svg)
+
+Before renewable generation, four cohort cases exceed the 100% nameplate loading screen: A0 106039 (123.87%), A1 106039 (113.88%), A1 113699 (109.14%), A0 94022 (102.55%). A1 shifts demand toward the 3 kVA transformer; it is not a load-balancing algorithm. Possible causes: provisional memberships, synthetic peak coincidence, genuine overload. Actual EPM loading and household connections are needed to distinguish them. Battery discharge serves both energy shifting and peak relief; it cannot be blamed for pre-existing loading. A1 94022 also has baseline voltage exceedances despite loading below 100%.
+
+## Annual energy and electrical comparison
+Reference, STAR; PCC energy in kWh/year. Last columns are territories meeting both modeled screens (not field feasibility).
+
+| Configuration | A0 import | A1 import | A0 export | A1 export | A0 screen | A1 screen |
+|---|---:|---:|---:|---:|---:|---:|
+| Grid only | 66720 | 66658 | 0 | 0 | 3/5 | 2/5 |
+| PV only, export | 46339 | 45763 | 7345 | 6829 | 3/5 | 2/5 |
+| PV + battery, export | 39710 | 39782 | 419 | 578 | 3/5 | 5/5 |
+| PV only, zero export | 46652 | 46078 | 0 | 0 | 3/5 | 2/5 |
+| PV + battery, zero export | 39730 | 39813 | 0 | 0 | 3/5 | 5/5 |
+
+![Annual imports](../figures/F05a_imports.svg)
+
+![Annual exports](../figures/F05b_exports.svg)
+
+PV-only lowers imports by 30.5% (A0) and 31.3% (A1); BESS by 40.5% and 40.3%. 876,000 AC hours converge across 100 trajectories; 50 meet all screens and 3,447 trajectory-hours exceed at least one screen. A1 reference BESS has essentially zero design margin, including 0.9499993 pu within numerical tolerance. No field feasibility claim. A0 reference BESS has 19 territory-hours of exceedances; severe A0/A1 have 187/5. These are counts summed over territories, not unique outage hours. CR04 historical perfect-foresight closeout is superseded by CR08B for final causal feasibility. Threshold sensitivity from hourly archives remains pending.
+
+## Conditional upstream outage vulnerability
+CR08C2a uses 8,737 non-wrapping 24h starts from actual pre-hour SOC, full household demand, no precharge or grid supply; mean ENS is an expectation under a uniform start-time weighting, not a prediction using observed outage probabilities. Ideal energized grid-forming source is conditional; grid-following only provides no island supply. STAR BESS mean energy served reference A0 46.19%, A1 47.19%; severe 44.915% and 47.039%. No full-community 24h starts in the frozen 2025 evaluation. Average 5.22 kWp PV AC energy is about 16.5 kWh/day, versus 5.20 kWh/day per household. This explains the energy deficit for large cohorts on average, not a proof of impossibility for every weather/SOC history. All 40 matched HOLD/RELEASE pairs show reduced connected exceedances but higher outage ENS with release. Conditional island checks are sampled, static, ideal-source only; no black-start/reconnection or real reliability proof.
+
+![Protected-reserve battery increments](../figures/F11_protected_reserve.svg)
+
+Optional CR08D sensitivity is closed at five completed territories without selecting a new final design. A0 94022 third module reduces mean ENS 32.184 to 28.390 kWh, but retains five reference and 104 severe screen exceedance hours per trajectory. Expanding port from 4.480 to 5.376 kW changes neither annual import nor mean ENS; no complete 24h starts. Additional battery alone does not remove all modeled constraints. Post-outage recovery, repeated outages and extra island AC are optional extensions, not new runs for this submission draft.
+
+## Economics
+Incremental battery versus matched PV-only, gross PCC imports and lost export credit, lifecycle module proxy 426,951 COP/year. See [tariff sensitivity](../results/course_synthesis_2026-12-11/tariff_sensitivity.csv): illustrative flat 454.2, 567.75 and 1062.8 COP/kWh, export 0/500 COP/kWh; not household subsidy eligibility or an adopted tariff. Comparison is not installed whole-system NPV; unknown LV works, BOS, protection, metering and O&M stay unknown. Mixed marginal/tiered tariff and actual procurement unresolved. No outage valuation. Screen-failing options are diagnostic, not candidates for implementation.
+
+## Discussion and limitations
+The key vulnerability is dependence on upstream supply and existing transformer/voltage stress. Exposure: conditional upstream interruptions and high-load/route/PF stresses. Sensitivity: household count per kVA, solar variability and SOC before interruption; consequences quantified by connected exceedances, conditional ENS and service fraction. Adaptive capacity: PV, reserve policies, storage, and potential coordinated demand response (not simulated). Governance and field checks are needed to determine affordability, priority service and approved sharing. Thirteen field/vendor gates remain open. No new physical or economic choices adopted. Main scientific comparison is complete, report/figure work in progress. Remaining: site map, resource/demand and sizing curves, full matrix/margin sensitivity, monthly outage and reserve graphics, economics figure, indicative CAPEX with unknowns, independent full archive audit, final vulnerability synthesis and review. Figures here are first publication, not final report.
+
+Sources: [CR08C annual tables](../results/cr08c_consolidation_2026-12-10/README.md), [CR08C3](../results/cr08c3_integrated_2026-12-10/README.md), [CR08C4](../results/cr08c4_reserve_2026-12-10/README.md), [CR08D](../handover/CR08D.md), [review](https://gitlab.com/KKhan02/context/-/blob/master/projects/seedexchange/COURSE_INDEPENDENT_REVIEW_2026-12-11.md).

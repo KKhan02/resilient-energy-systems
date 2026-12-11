@@ -1,0 +1,24 @@
+# Independent review disposition | 11 December 2026
+Review: https://gitlab.com/KKhan02/context/-/blob/master/projects/seedexchange/COURSE_INDEPENDENT_REVIEW_2026-12-11.md
+Reviewed full file at master. Preserve reviewer original and immutable science. Course effort drift accepted; no new model runs proposed. CR08D5 completed before review was retrieved; retain as optional evidence.
+
+| ID | Disposition | Remaining |
+|---|---|---|
+| F1 | Report draft and four standalone SVGs begun | Final report, remaining figures |
+| F2 | Baseline overload figure and competing causes documented | EPM actual loads/attachments |
+| F3 | Rename interpretation to screen exceedances; margins distinguished | Hourly threshold postprocessing, verify applicable standards and EPM rules |
+| F4 | A0 provisional, A1 hypothetical and STAR/MST uncosted | Field/topology/approval gates |
+| F5 | Computational vs physical model independence explained | Field controller margins and metering |
+| F6 | CR04 marked historical by report index | Preserve original |
+| F7 | Selection rule and controller differences described | Full sizing figure/controller table |
+| F8 | Flat-rate incremental tariff sensitivity generated, no claim of actual subsidy eligibility | Whole-system indicative CAPEX with unknowns and economic figure |
+| F9 | CR08D5 metadata and summary checked; ZIP audit not closed | Independent raw hourly recomputation |
+| F10 | No further new simulations for synthesis; CR08D complete | Reassess extensions after course deliverable |
+| F11 | Uniform start-weighted mean ENS wording corrected | Carry through final report |
+| F12 | Homogeneous annual synthetic demand clearly stated | Measured data outside course |
+| F13 | Legacy names and flags documented; don't edit scientific pins | Documentation-only cleanup pending |
+| F14 | DC/AC oversizing documented; no clipping observed does not mean smaller array identical | No new size choice |
+| F15 | 13 field/vendor gates remain open | No hardware field qualification claim |
+| F16 | Transport retry separated from science | Closed as infrastructure observation |
+
+Reviewer energy ceiling is an annual-average explanatory bound, not a universal proof against every 24h event. Published model shows no full-community 24h starts in the frozen study. Lower tariff reduces battery benefit holding credit fixed; do not assume negative benefit across all tariff/credit combinations without computing. CR08D5 was already running at previous turn and is now complete. No new AC/LP.
