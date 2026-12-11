@@ -1,0 +1,14 @@
+# P2.4 scope clarification | 11 December 2026
+Owner questioned why total synthetic demand was held at 3 kW and allocated between legs, stating houses are not generally split. Purpose was matched synthetic circuit verification of reviewer F02 (120 vs 240 V, explicit neutral), not a change to household demand, community grouping or a verified site model. Do not treat 75/25, 50/50 or all-on-one-leg cases as actual site appliance fractions; retain each full frozen household profile. No further arbitrary within-household splits; no site scenario expansion before connection evidence or explicitly agreed bounds. Synthetic findings remain methodological only. No new run authorized by this question.
+
+Direct read of case1/studies/epm_gis_pandapower_v1/data/epm_network_relevant_sanitized.geojson at 4025179e: 14 EPM transformer features and 54 EPM LV features. Selected transformer properties:
+| ID | FASES_CONN | TENSION_SECUNDARIA_CONN | LV features by NODO_TRANSFORM_CONN | LV voltage field | CALIBRE_NEUTRO values |
+|---|---|---|---:|---|---|
+|94022|T|240/120|6|110/220|77.4;123.3|
+|106039|T|240/120|15|110/220|77.4;48.69|
+|85398|T|240/120|1|240/120|2|
+|92395|T|240/120|0|not available|not available|
+|113699|T|240/120|6|110/220|48.69;77.4|
+|98380|S|240/120|2|110/220|48.69|
+Values are exact GIS labels, not verified wiring, nominal delivered voltage, neutral cross-section or measured values. T/S code interpretation and neutral numeric units require EPM clarification. The household candidate associations CSV has no service voltage or terminal mapping. 92395 zero refers to features matched by connection ID in this extract, not proof no physical LV network. Existing epm_topology.py does not consume neutral calibre, and original balanced solver has 240 V per-phase equivalent. Reconcile 110/220 vs 240/120 metadata and request actual secondary winding/household service terminals and conductor/neutral/grounding data before applying an unbalanced site model.
+P2.4c independent numerical validation needs installed DSS engine and equivalent circuit parameters. OpenDSSDirect.py (DSS-Extensions engine, not official EPRI binary) is suitable for Python automation without separate GUI; official EPRI OpenDSS Windows installer is alternate. Check availability under runner account first; isolate any approved installation in separate environment, record version and dependencies, do not modify validated research environment. Docs https://dss-extensions.org/OpenDSSDirect.py/notebooks/Installation.html and https://opendss.epri.com/ModelingSingle-phaseCenter-tappe.html. First benchmark same existing synthetic fixtures; then matched whole-household feeder comparison only after data or approved assumptions. Numerical solver agreement cannot validate field inputs. No installation, pipeline or physical parameter change made this turn.
