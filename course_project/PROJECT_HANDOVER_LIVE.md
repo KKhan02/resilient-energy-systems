@@ -64,3 +64,6 @@ Historical evidence synthesis: F12 plotted all 6820 solved historical tasks (20 
 
 
 Added F13 conceptual grid-connected/GFL outage/GFM island modes, conditional GFL/GFM energy and normalized cost break-even with explicit unknown premium/frequency/VOLL. No new AC/LP. Remaining: recover reduced-scope discrete candidate and AC screening evidence, produce matched cost/electrical/resilience trade-off for approved course domain, complete GFL/GFM installed-cost evidence or conditional bounds, add representative island operating traces; report/presentation remain open. No scope expansion or changes to main.
+
+
+F14 original conditional island witnesses: A0_85398 best-ENS reference start 4486, 24 h full service; A1_113699 reference first start 0, energy-only prefix 2 h versus AC 1 h; 48 source event rows with matched static metrics, post-first-failure values blank. Original Stage 13 AC feedback/sensitivity figures embedded with separate historical boundaries. Six appendix SHA-256 pairs independently verified. Next: approved-domain discrete candidate trade-off and matched backup lifecycle evidence, not repeat full campaign. No new AC/LP.
