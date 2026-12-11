@@ -29,3 +29,6 @@ WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 p
 
 
 [WP4.6c.2 chronological comparator](../../studies/independent_work_packages/2026-12-06/wp4_practical_feedback_2026-12-11/CHRONOLOGICAL_COMPARATOR_GATE.md) candidate prepared after owner approval. No annual results yet.
+
+
+WP4.6c.2 execution: [3186355114](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3186355114), pending at readback. No annual results yet.

@@ -23,3 +23,6 @@ With full coverage .951 catches all 197 zero-P UV records under +.001 bias (no f
 
 ### WP4.6c.2 approved chronological comparator
 [Bounded implementation and qualification gate](CHRONOLOGICAL_COMPARATOR_GATE.md). Candidate prepared; runtime and publication pending.
+
+
+[Chronological pipeline 3186355114](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3186355114) submitted; pending at readback. Results not yet qualified.
