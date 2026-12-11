@@ -9,3 +9,5 @@ Execution f73066eaac2eb9c9d82a81443425f69529ec724d, science source c29a252240237
 [Final comparison and cost gate](../studies/architecture_comparison/c1_selected_cost_gate_2026-12-06/README.md). No new run. Figures and cost/field gates open.
 
 11 Dec P2.2 physical sensitivity source prepared, fixed signed corrected P/Q, same C1b geometry, 25 variants and 2 modes incl DER-off with spur retained. Pending execution, no new claim.
+
+P2.2 submitted pipeline3186888864, source0e24839e, executionef6ebe33; source SHA/tap/baseline regression and sampled simulation pending. No new LP. Automatic publication registered. No course/main change.
