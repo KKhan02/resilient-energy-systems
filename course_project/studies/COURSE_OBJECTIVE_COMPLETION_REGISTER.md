@@ -32,3 +32,7 @@ Owner ruling 11 December: no research-complete claim merely because a simulation
 | Independent review disposition | F1–F16 and owner observations | OPEN | Reconcile objective-level evidence and unresolved findings |
 
 No new numerical or hardware design decisions are implied by this register. Explicitly excluded field/dynamic engineering is not a reason to expand the course scope; explain limitations and unresolved implementation evidence. Course closeout requires a reviewed scope checklist, appropriate evidence, interpretation, figures, report and group review; open field requirements may be disclosed as limits of the research rather than silently marked PASS. Do not equate complete research with real-world approval.
+
+
+## Candidate reconciliation checkpoint
+44 original energy cases and 96 sampled summaries recovered; 120 matched BESS reference/severe pairs (40 frozen/protected, 80 legacy reserve), 540 tariff/credit comparisons, 72 duration-frequency normalized economic sensitivities. Evidence-tiered sampled frontier now available; the complete discrete causal/AC design-domain frontier, protected-reserve raw audit, multi-duration island and recovery remain OPEN. No candidate selected or missing cost set to zero. See [candidate evidence](../results/course_candidate_tradeoff_2026-12-11/METHOD.md).

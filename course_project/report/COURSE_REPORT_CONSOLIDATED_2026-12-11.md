@@ -283,6 +283,37 @@ This is a PV-only to hybrid hardware/function difference, not a pure GFM control
 
 As an explicitly incomplete scale calculation using the existing 25-year/6%/15-year inverter replacement and linear salvage assumptions, the 5 kW listed equipment difference annualizes to approximately 505,044 COP/year per site, or 2,020,176 COP/year for four sites (excluding IVA normalization and O&M). Do not attribute this entire amount to GFM. The actual matched GFL/GFM incremental installed cost remains OPEN. For a duration mix, annual avoided ENS = sum over duration classes of (events/year × mean avoided ENS at that duration); multiply by value of lost load only if justified. Use existing 24-hour normalized results as one example, not the sole duration.
 
+### 6.5 Reconstructed discrete candidate trade-off, evidence-tiered
+
+The original reduced-scope sizing campaign contains 44 energy cases (41 optimal energy-screen, three infeasible), with 48 sampled geometry-specific cases (30 passing all 24 sampled points, 18 failing; two policies). The original candidate inventory explicitly records gaps in B0–B6; later protected-reserve and capacity-diagnosis stages are separate. A0_106039 reference analytical minimum usable window for the historical perfect-foresight correction is 11.722357 kWh: B1 and B2 are insufficient, B3 passes the certificate. This does not imply B3 meets causal or severe AC screens. [Energy inventory](../results/course_candidate_tradeoff_2026-12-11/energy_candidate_inventory.csv), [capacity certificate](../results/course_candidate_tradeoff_2026-12-11/A0_106039_capacity_certificate.csv), [coverage](../results/course_candidate_tradeoff_2026-12-11/candidate_coverage.csv).
+
+The BESS-only trade-off matches 40 frozen, 40 protected-reserve and 160 older reserve annual trajectories, yielding 120 candidate pairs across reference/severe (40 fresh frozen/protected pairs and 80 older reserve pairs). Each pair retains exact cohort, geometry, export policy, modules, control and port. The 40 protected-reserve baseline identities reconcile to frozen source SHA, original failure counts, PCC imports and ENS. The 540 tariff/credit combinations use the existing battery lifecycle proxy and grid energy expenditure. Both conditions, mean ENS and full-service counts are retained; all eight objectives are used for conservative sampled nondominance within the same cohort, geometry, policy and price. Older reserve rows have bounded PCC expenditure and are classified separately; protected-reserve raw archives still require independent audit. No installed optimum or hardware reselection.
+
+![Matched cost and resilience trade-offs for protected reserve candidates](../figures/F17_protected_reserve_cost_tradeoff.svg)
+
+| Territory | Modules | Additional partial cost (COP/y) | Reference ENS (kWh/event) | Ref / severe exceedance h | Full reference starts |
+|---|---:|---:|---:|---:|---:|
+| A1_113699 | 1 | 0 | 19.790 | 0 / 0 | 0 |
+| A1_113699 | 2 | 370692 | 17.756 | 0 / 0 | 0 |
+| A1_106039 | 1 | 0 | 39.121 | 0 / 4 | 0 |
+| A1_106039 | 2 | 325068 | 37.040 | 0 / 4 | 0 |
+| A1_94022 | 3 | 0 | 19.298 | 0 / 1 | 6 |
+| A1_94022 | 4 | 539095 | 14.109 | 0 / 1 | 88 |
+| A1_94022 | 5 | 812023 | 13.298 | 0 / 1 | 419 |
+| A0_106039 | 3 | 0 | 41.277 | 14 / 83 | 0 |
+| A0_106039 | 4 | 437490 | 35.612 | 14 / 83 | 0 |
+| A0_106039 | 5 | 852478 | 35.584 | 14 / 83 | 0 |
+| A0_94022 | 2 | 0 | 32.184 | 5 / 104 | 0 |
+| A0_94022 | 3 | 426951 | 28.390 | 5 / 104 | 0 |
+
+Reference zero export at 1062.8 COP/kWh, fixed-port alternatives only in table. Positive additional cost is relative to each site's frozen BESS (not PV-only). Only A1_113699 among the five protected-reserve sites passes both reference/severe original screens, both before and after the increment. Other four retain screen failures. A0_106039 B5 offers only 0.02736 kWh/event additional mean ENS improvement over B4 at approximately 415,000 COP/year further partial cost; a duration and VOLL sensitivity is needed before judging the investment. A1_94022 B3/B4/B5 improves outage adequacy but retains severe failure. Across the 20 fresh/protected zero-export pairs, seven satisfy both original screens (includes two port alternatives at A1_113699); this is a count of cases, not sites or approved designs. The older reserve tier has 13 of 40 zero-export pairs passing the original screens, not final independently qualified outcomes.
+
+[Matched candidate conditions](../results/course_candidate_tradeoff_2026-12-11/matched_bess_candidate_conditions.csv), [540 economic scenarios and conservative Pareto classification](../results/course_candidate_tradeoff_2026-12-11/matched_bess_cost_ac_resilience.csv), [reference zero-export comparison](../results/course_candidate_tradeoff_2026-12-11/reference_zero_export_tradeoff.csv), [method and evidence limits](../results/course_candidate_tradeoff_2026-12-11/METHOD.md). More discrete configurations require matched causal annual evidence before a complete reduced-domain frontier can be claimed.
+
+### 6.6 Duration-frequency economic sensitivity
+
+The six-duration frozen STAR PV+BESS energy replay supports normalized backup break-even calculations for both assignments and both conditions. The [72-row duration-frequency sensitivity](../results/course_candidate_tradeoff_2026-12-11/duration_frequency_break_even.csv) uses 1, 5 and 10 hypothetical independent isolated outages per year at each duration. No observed frequency or actual GFM installed premium is assumed. The annual avoided energy proxy is the per-event mean multiplied by hypothetical event count; repeated-event dependency and recovery are not included. Do not mix the six duration classes as if they were all observed. Actual outage value, duration distribution, installed cost and AC-constrained partial service remain open.
+
 ## 7. Integrated vulnerability and adaptive capacity
 
 | Exposure / stressor | Sensitivity and modeled impact | Adaptation and remaining evidence |

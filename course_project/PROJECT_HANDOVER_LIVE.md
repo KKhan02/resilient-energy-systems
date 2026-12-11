@@ -75,3 +75,7 @@ New [objective completion register](studies/COURSE_OBJECTIVE_COMPLETION_REGISTER
 
 ## Candidate reconciliation | first evidence layer
 Recovered all 44 CR03A/B energy cases, 96 CR04A sample summaries and 16 A0_106039 analytical capacity diagnostics. Published candidate inventory and coverage, preserving energy infeasible cases and sampled-only status; no implied full-year AC feasibility or missing candidate results. Next match final causal and protected reserve hardware/control variants and cost proxies. No new AC/LP.
+
+
+## Reduced-scope cost/AC/resilience checkpoint
+44 original sizing tasks (41 energy-screen pass/3 fail), 48 geometry sample cases (30 sample pass/18 fail) and 16 A0_106039 analytical capacity diagnostics recovered. 240 BESS annual trajectories paired into 120 reference/severe candidates, 540 tariff/credit comparisons: 40 frozen/protected pairs and 80 older reserve pairs, separate tiers and bounded legacy expenditures. All 40 protected baseline identities match frozen SHA, failures, imports, ENS. Zero-export 20 fresh/protected pairs, seven both-condition pass (case count, port alternatives included); 13/40 legacy pairs pass. F17 and report sections 6.5/6.6 published; 72 normalized duration-frequency sensitivity rows. No new AC/LP, no raw protected archive audit, no actual matched GFM installed costs, no design reselection. Next: protected archive qualification, extend duration replay to reserve alternatives, multi-duration island AC and recovery; reconcile omitted teaching and governance objectives. Course status OPEN.
