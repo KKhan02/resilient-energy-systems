@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Energy Community - San Rafael/EPM Data/a112-1037-2019.pdf",
+    "sha256": "5d1494a213220dc4d9cd8397e68454302c129660b2e6bed044d005b588c28e0d",
+    "status": "NO_PDF_TEXT_EXTRACTOR"
+  },
+  {
+    "path": "Energy Community - San Rafael/EPM Data/ET-TD-ME01-16.pdf",
+    "sha256": "aefe0ece16ad55fdf66f0156bc9283e49067b4c0ea80a83ba24f68d6947e3616",
+    "status": "NO_PDF_TEXT_EXTRACTOR"
+  },
+  {
+    "path": "Energy Community - San Rafael/EPM Data/GM-02-guia-metodologica-calculo-de-perdidas-de-energia-.pdf",
+    "sha256": "48e98e1cd5ba24dd340fcb97b7aa448d7f60332946e7c18ff64a9395fb00b4f1",
+    "status": "NO_PDF_TEXT_EXTRACTOR"
+  },
+  {
+    "path": "Energy Community - San Rafael/EPM Data/RA4_100.pdf",
+    "sha256": "179848700d094082be35d5ce5a4e66a88ca7827ff737ad5e0da91185eac02b32",
+    "status": "NO_PDF_TEXT_EXTRACTOR"
+  }
+]

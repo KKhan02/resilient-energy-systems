@@ -1,0 +1,34 @@
+{
+  "execution_commit": "e21ced0845caddaa509f9c18ccf4e84c12ae4e77",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/code_inventory.csv": {
+      "bytes": 62111,
+      "sha256": "bf947867940db9b55a9e9bd1481153baa255b32487b1dfecdf92275a5327fd0a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/parameter_candidates.csv": {
+      "bytes": 430586,
+      "sha256": "67980494cabcf5180d22672a529be90fde952276f82a23e92c750640fbd94578"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/pdf_extraction.json": {
+      "bytes": 844,
+      "sha256": "caf52f7af018fc9a96fe4c23403b7d84d0b9f650347f3038cdb03e2771c5eb47"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/receipt.json": {
+      "bytes": 1618,
+      "sha256": "bd70423a678e11d20fbbadce6161dd637f2beb9777e7d7a733b26c6cca7c1256"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/source_inventory.csv": {
+      "bytes": 4063,
+      "sha256": "dc048b9f2dbf458d04601083908ee888cd96c86a6a559014382b97efbe1e23f1"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/source_extraction/pipeline_3187200250/workbook_cells.csv": {
+      "bytes": 197690,
+      "sha256": "4250fc35b9e3f2c03e7f598ad7b23f2a7505d6d377527674b1aa77067d30e68b"
+    }
+  },
+  "mode": "foundation-source-audit",
+  "pipeline_id": "3187200250",
+  "producer_AC_case_hours": 0,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

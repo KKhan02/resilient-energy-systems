@@ -1,0 +1,39 @@
+{
+  "code_files": 396,
+  "limitations": "Candidate extraction is not exhaustive semantic verification. Nonmatching expressions, notebooks, JSON/configuration and historical paths need review. No source substitution or model execution.",
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "code_inventory.csv": "bf947867940db9b55a9e9bd1481153baa255b32487b1dfecdf92275a5327fd0a",
+    "parameter_candidates.csv": "67980494cabcf5180d22672a529be90fde952276f82a23e92c750640fbd94578",
+    "pdf_extraction.json": "caf52f7af018fc9a96fe4c23403b7d84d0b9f650347f3038cdb03e2771c5eb47",
+    "source_inventory.csv": "dc048b9f2dbf458d04601083908ee888cd96c86a6a559014382b97efbe1e23f1",
+    "workbook_cells.csv": "4250fc35b9e3f2c03e7f598ad7b23f2a7505d6d377527674b1aa77067d30e68b"
+  },
+  "parameter_candidates": 3677,
+  "parse_errors": 0,
+  "pdfs": [
+    {
+      "path": "Energy Community - San Rafael/EPM Data/a112-1037-2019.pdf",
+      "status": "NO_PDF_TEXT_EXTRACTOR"
+    },
+    {
+      "path": "Energy Community - San Rafael/EPM Data/ET-TD-ME01-16.pdf",
+      "status": "NO_PDF_TEXT_EXTRACTOR"
+    },
+    {
+      "path": "Energy Community - San Rafael/EPM Data/GM-02-guia-metodologica-calculo-de-perdidas-de-energia-.pdf",
+      "status": "NO_PDF_TEXT_EXTRACTOR"
+    },
+    {
+      "path": "Energy Community - San Rafael/EPM Data/RA4_100.pdf",
+      "status": "NO_PDF_TEXT_EXTRACTOR"
+    }
+  ],
+  "pipeline_id": "3187200250",
+  "source_commit": "9af36277479c14532cb7d4913b90cf4d86ec491e",
+  "source_files": 23,
+  "status": "STATIC_SOURCE_EXTRACTION_COMPLETE_NOT_PARAMETER_APPROVAL",
+  "workbook_cells": 1479,
+  "workbooks": 5
+}
