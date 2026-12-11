@@ -15,3 +15,7 @@ Original local Python SVG SHA-256 bce8c81fbfdf416eec8801fa5582d8c011454e8cc63dbc
 
 ## Matched physical uncertainty extension
 WP4.6b.7 extends the same six sensor-mask/bias cases to M1 and M3 with 105,120 planned new hourly records. [Design and retrospective evidence](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/README.md). [Pipeline 3185632574](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines/3185632574) submitted 11 December; chronological results and new figures pending independent qualification. No existing figure changed.
+
+![Matched physical uncertainty](figure_02_matched_uncertainty.svg)
+
+**Extended figure WP4-02.** All three cases reproduce the same qualitative sensitivity. Panel A counts strict failures; panel B retains magnitude-duration severity. M1/M3 independently qualified; compare with M2. [Numerical table](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/matched_summary.csv), [qualification](../../studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_matched/QUALIFICATION.md), [reproducible SVG rendering source](plot_matched_uncertainty.mjs). Generated directly from the three signed summary CSVs in JS; no course figure replaced. No field validation or failure probability claim.
