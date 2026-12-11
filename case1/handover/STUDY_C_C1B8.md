@@ -11,3 +11,5 @@ Execution f73066eaac2eb9c9d82a81443425f69529ec724d, science source c29a252240237
 11 Dec P2.2 physical sensitivity source prepared, fixed signed corrected P/Q, same C1b geometry, 25 variants and 2 modes incl DER-off with spur retained. Pending execution, no new claim.
 
 P2.2 submitted pipeline3186888864, source0e24839e, executionef6ebe33; source SHA/tap/baseline regression and sampled simulation pending. No new LP. Automatic publication registered. No course/main change.
+
+11 Dec P2.2 completed pipeline3186888864, 2500 converged points+3 fixtures, exact base regression. Signed household envelope .896–1.092pu, all-LV max1.113; original all-LV flags449 vs347 DER-off; no thermal/export failures. Source/tap dominate. [Findings](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_C1B_FINDINGS.md). No annual/field claim.
