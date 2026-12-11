@@ -18,3 +18,6 @@ Publish only from qualified course results.
 - [F09_reserve_tradeoff.svg](F09_reserve_tradeoff.svg)
 - [F10_tariff_economics.svg](F10_tariff_economics.svg)
 Sources: CR03A annual summary, CR08C1 annual summary, CR08C3 portfolio monthly, CR08C4 release_vs_hold, tariff sensitivity CSV, paired house assignments and transformer evidence. No new solver calls. Exact hourly margin figure and demand/resource figure pending.
+
+### F02 source-derived input profiles
+[F02 demand and resource](F02_demand_resource.svg), all 8760 aligned timestamps, 34 mapped demand columns, raw NASA GHI. [Method and source tables](../results/course_synthesis_2026-12-11/INPUTS_MARGIN_COST_READBACK.md). 11 standalone SVGs now published; F07 hourly margins pending.

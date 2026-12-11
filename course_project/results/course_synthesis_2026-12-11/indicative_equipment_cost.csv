@@ -1,0 +1,7 @@
+assignment,configuration,panel_count,known_5kva_inverters,battery_modules,listed_equipment_low_cop,listed_equipment_high_cop,excluded_3kva_inverter
+A0,GRID_ONLY,0,0,0,0,0,0
+A0,PV_ONLY,55,4,0,30969125,32152120,1
+A0,PV_BESS,55,4,13,112647005,113830000,1
+A1,GRID_ONLY,0,0,0,0,0,0
+A1,PV_ONLY,55,4,0,30969125,32152120,1
+A1,PV_BESS,55,4,11,103047005,104230000,1
