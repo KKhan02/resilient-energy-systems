@@ -1,3 +1,5 @@
+> **HOLD: legacy conditional reports, not current engineering recommendations.** See [foundation correction](../handover/FOUNDATION_CORRECTION_2026-12-11.md).
+
 # Course report
 
 [Consolidated course research report](COURSE_REPORT_CONSOLIDATED_2026-12-11.md) is the current report for team review. [Vulnerability synthesis](COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md), [scientific figures](../figures/README.md), [whole-system grid energy expenditure sensitivity](../results/course_synthesis_2026-12-11/whole_system_grid_energy_cost_sensitivity.csv).

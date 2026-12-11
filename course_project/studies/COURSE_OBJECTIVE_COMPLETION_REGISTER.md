@@ -1,3 +1,5 @@
+> **FOUNDATION HOLD:** All earlier network-dependent result/qualification statuses below are historical legacy results. Corrected 120 V service model, terminal/neutral/source data, rating-specific transformer and hardware inputs and matched corrected replay are prerequisites to closure. See [notice](../handover/FOUNDATION_CORRECTION_2026-12-11.md). No additional scientific runs pending validation.
+
 # Reduced-scope course objective register | OPEN
 
 Owner ruling 11 December: no research-complete claim merely because a simulation campaign has passed. This initial reconciled register is derived from the course bootstrap, HISTORY 01–04, CR05/06 and CR08 handovers, CR06C, closeout plan, CR08A frozen plan, original review dispositions and current owner requests. It is not proof every historic conversation objective has been recovered. Continue checking earlier source records and explicit decisions; no silent closure, no scope drift. Status distinguishes executed evidence, verification, interpretation and publication. Historical broader research is contextual; no new Study B/C, PV/transformer expansion, household earthing remediation, critical load fractions or unapproved hardware changes.
@@ -40,3 +42,7 @@ No new numerical or hardware design decisions are implied by this register. Expl
 
 ## Long-duration and bounded staggered resilience checkpoint
 Continuous energy-only duration sweep extended to 720h (100 frozen members, 5,957,500 events including 72h parity). Five equal-down-hour stagger patterns tested across 40 BESS trajectories, 1,733,080 primary events plus matched floor-gap counterfactuals, 4,400 scalar parity checks. Mean community improvements modest; retain bounded result and do not launch arbitrary further masks. Grid-restoration HOLD is not original AC-aware RELEASE recovery. Multi-duration island AC, post-outage original controller recovery, protected/legacy candidate extension, field and economic evidence remain OPEN. See [method](../results/course_extended_outages_2026-12-11/METHOD.md).
+
+
+## Legacy protected-reserve preservation
+[Independent audit and duration evidence](../results/course_protected_reserve_audit_2026-12-11/README.md) stored-data parity completed on earlier model. Corrected-model verification remains OPEN; do not treat original screen passes or legacy ENS as current recommendations.
