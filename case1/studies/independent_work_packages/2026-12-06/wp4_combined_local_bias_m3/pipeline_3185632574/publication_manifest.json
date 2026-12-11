@@ -1,0 +1,46 @@
+{
+  "execution_commit": "34db5fe43191e685e5139f39e8ee40d7e4430c49",
+  "files": {
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/FULL_NEG_annual.csv": {
+      "bytes": 4528148,
+      "sha256": "1551e72acf0d153ceb4566399baa7bd5aed4b43544d3a19c71a94bb2bcc50393"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/FULL_POS_annual.csv": {
+      "bytes": 4522165,
+      "sha256": "b08c13b207e70582b1b02ce8c6224434dbb4f6e78ebe06b8d288b870f5cfa508"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/FULL_ZERO_annual.csv": {
+      "bytes": 4505413,
+      "sha256": "a68b57b63875b404655256dd2b1c3eb0a03039d9e196d0daa6591dc48416ca7a"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/H01_LOST_NEG_annual.csv": {
+      "bytes": 4507128,
+      "sha256": "3d8e71c1a9f3085888acc8cdb0b2ddc4112b95ed6b3b55739bc137bb5d304a0e"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/H01_LOST_POS_annual.csv": {
+      "bytes": 4502438,
+      "sha256": "7d14e6f8dd3b1241c3ff1353836650e0212f0cdee1b8d807ea9d8cdd4744ec2d"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/H01_LOST_ZERO_annual.csv": {
+      "bytes": 4485046,
+      "sha256": "4a5738c07f10e3af02136a9d389969b11477db65c8e88e33ecfb5e20cf4fd712"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/new_points.csv": {
+      "bytes": 344466,
+      "sha256": "5b8fd472a12659e5133eef7195c8cfeb942048b50aa8205949f6ea5e6ceff084"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/receipt.json": {
+      "bytes": 1324,
+      "sha256": "c9c4c3503de38b5d8c38333946ebe1ec4a548749699abddb4f0d931f37f0912f"
+    },
+    "case1/studies/independent_work_packages/2026-12-06/wp4_combined_local_bias_m3/pipeline_3185632574/summary.csv": {
+      "bytes": 3490,
+      "sha256": "004b849bb2d9d6211bdabca39947382c4b760ac3bc2904736018be152c367480"
+    }
+  },
+  "mode": "wp4-combined-local-bias-m3",
+  "pipeline_id": "3185632574",
+  "producer_AC_case_hours": 1498,
+  "producer_LP_attempts": 0,
+  "schema": "registered_signed_publication_v1"
+}

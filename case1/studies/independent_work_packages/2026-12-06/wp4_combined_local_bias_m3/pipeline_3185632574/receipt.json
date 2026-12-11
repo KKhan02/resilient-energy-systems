@@ -1,0 +1,29 @@
+{
+  "annual_rows": 52560,
+  "factor": "M3",
+  "new_AC_case_hours": 1498,
+  "new_LP": 0,
+  "night_target": 0.951,
+  "output_sha256": {
+    "FULL_NEG_annual.csv": "1551e72acf0d153ceb4566399baa7bd5aed4b43544d3a19c71a94bb2bcc50393",
+    "FULL_POS_annual.csv": "b08c13b207e70582b1b02ce8c6224434dbb4f6e78ebe06b8d288b870f5cfa508",
+    "FULL_ZERO_annual.csv": "a68b57b63875b404655256dd2b1c3eb0a03039d9e196d0daa6591dc48416ca7a",
+    "H01_LOST_NEG_annual.csv": "3d8e71c1a9f3085888acc8cdb0b2ddc4112b95ed6b3b55739bc137bb5d304a0e",
+    "H01_LOST_POS_annual.csv": "7d14e6f8dd3b1241c3ff1353836650e0212f0cdee1b8d807ea9d8cdd4744ec2d",
+    "H01_LOST_ZERO_annual.csv": "4a5738c07f10e3af02136a9d389969b11477db65c8e88e33ecfb5e20cf4fd712",
+    "new_points.csv": "5b8fd472a12659e5133eef7195c8cfeb942048b50aa8205949f6ea5e6ceff084",
+    "summary.csv": "004b849bb2d9d6211bdabca39947382c4b760ac3bc2904736018be152c367480"
+  },
+  "pipeline_id": "3185632574",
+  "regression_AC": 2,
+  "requests": 284640,
+  "source_files_verified": 7,
+  "source_refs": [
+    "efc4a2cc1959924aaeb25ab460c256f2cd3e7d94",
+    "5ee4a478fc938b95d9dc7d4e0b04dde808b4caeb",
+    "ab4435b1c547236ee826f8f15b371f4cfb94ab4b",
+    "0404e8a50b67a978e5bb9e204ffaeee07c88c732",
+    "4eccdac2ce5e00ca01de9631fa197642beec06c5"
+  ],
+  "status": "WP4_COMBINED_LOCAL_BIAS_MATCHED_COMPLETE"
+}
