@@ -1,4 +1,4 @@
-# Owner-approved additive DSS installation, existing research environment.
+# Static foundation source extraction; zero scientific AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -26,7 +26,7 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '59846cae61f406a34ba095ff3ec335715b020125'
+      $source = '9af36277479c14532cb7d4913b90cf4d86ec491e'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,26 +38,26 @@ stages: [produce, publish]
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-p2_dss_install:
+foundation_source_audit:
   extends: .c1_common
   stage: produce
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/p2_dss_install_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'DSS installer syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.p2_dss_install_v1 produce
-      if ($LASTEXITCODE -ne 0) { throw 'DSS dependency or smoke gate failed; preserve receipt' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/foundation_source_audit_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Static audit syntax failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.foundation_source_audit_v1 produce
+      if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed; preserve artifacts' }
   artifacts:
     when: always
-    paths: [remote-research/p2-dss-install/]
+    paths: [remote-research/foundation-source-audit/]
     expire_in: 90 days
 
-p2_dss_install_publish:
+foundation_source_audit_publish:
   extends: .c1_common
   stage: publish
-  dependencies: [p2_dss_install]
+  dependencies: [foundation_source_audit]
   script:
     - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.p2_dss_install_v1 publish
-      if ($LASTEXITCODE -ne 0) { throw 'DSS install receipt publication failed' }
+      & $conda run --no-capture-output -n research python -m case1.workflows.foundation_source_audit_v1 publish
+      if ($LASTEXITCODE -ne 0) { throw 'Static audit receipt publication failed' }
