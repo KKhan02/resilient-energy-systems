@@ -1,0 +1,15 @@
+{
+  "status": "PASS_LEGACY_STORED_DATA_PARITY_ONLY",
+  "source_folders": [
+    "cr08d1_pipeline_3181146818",
+    "cr08d2_pipeline_3181573105",
+    "cr08d2_pipeline_3185643999",
+    "cr08d2_pipeline_3186267587",
+    "cr08d2_pipeline_3186525530"
+  ],
+  "rows": 40,
+  "summary_comparisons": 440,
+  "max_rounded_absolute_delta": 4.654793883673847e-8,
+  "source_event_and_baseline_hash_matches": 40,
+  "foundation_hold": true
+}

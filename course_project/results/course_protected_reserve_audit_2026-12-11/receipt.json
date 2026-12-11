@@ -1,0 +1,28 @@
+{
+  "status": "PASS_STORED_DATA_INDEPENDENT_AUDIT_AND_CONDITIONAL_ENERGY",
+  "archives": {
+    "A1_113699_REFERENCE": "aae92aabb1d22e2b24cad0ef17f626d6c10a6c1c47ebce233b175261a89eb65f",
+    "A1_113699_SEVERE": "fba6545c21d0ab310e08c0619b3ef400cde2f5270c4e09ac9d93b165109e0934",
+    "A1_106039_REFERENCE": "3ef81aa176d1aaff454d209100a7252371ed9831a92abb0e5f0d3f578c9c1efd",
+    "A1_106039_SEVERE": "ef058bbe3872c0d0c00ef0ed98384def31e5ad42363538a252f8e9c911dac2ea",
+    "A1_94022_REFERENCE": "673d0190f626f0491298cd091c87592f58cdcf815eacc888c8c0f4c670f74b18",
+    "A1_94022_SEVERE": "4aee3e869c0a59689046aefbb9440fcab282700be4f2feb55959ebffdff6752a",
+    "A0_106039_REFERENCE": "0a9cac64fc09d94112b8a67d16506a2ef9235ebfb41ec51128a0c7b005b0c564",
+    "A0_106039_SEVERE": "ee9a63a4a30490cc6ee2f4beb3302ecdec0d8d60d12fb285711aa7dba17b86fc",
+    "A0_94022_REFERENCE": "33b8a5bbe9652d0ca7b193423226b33d6306528cb99ab44c157cce0850f222ee",
+    "A0_94022_SEVERE": "19943d7eaa7ac43050f291dacc7b5dfd4e4f57ead11472ebb1ebdd6a4b108cb4"
+  },
+  "annual_rows": 350400,
+  "original_event_rows": 349480,
+  "inner_member_checks": 80,
+  "duration_events": 4131360,
+  "scalar_checks": 1912,
+  "duration_rows": 480,
+  "annual_feasible": 16,
+  "failed_hours": 844,
+  "outputs": {
+    "raw_audit.csv": "5c31e5e2c0508474dcbb6af3a340c7f31927e6bdae53cef0d6b26724b3f467d7",
+    "duration_comparison.csv": "a0a17f5b21c4eafc87dec66ae56982b8aecb7f9af9674da8ab647e8309fd24d0"
+  },
+  "limitations": "Stored AC result recomputation, not independent power-flow solve. Conditional ideal energized GFM energy-only, no AC island or field qualification."
+}
