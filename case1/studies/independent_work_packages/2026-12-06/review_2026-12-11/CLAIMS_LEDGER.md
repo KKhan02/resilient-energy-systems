@@ -1,0 +1,19 @@
+# Research questions and claims ledger | 11 December 2026
+Read approved scope, review response and evidence references. All claims conditional on synthetic hourly loads, NASA resource and provisional balanced feeder. No field-demonstrated claims.
+| RQ | Current defensible finding | Evidence level | Decision gap |
+|---|---|---|---|
+| RQ1 Study A existing EPM | Selected PV/BESS designs pass the assumed .95–1.05 screen; end-of-feeder voltage and transformer constraints matter | Executed, published, numerical replay; not field-demonstrated | MV voltage, tap, actual services/phases, load peaks, field names and costs |
+| RQ2 Study B 5–15 houses | Transformer rating and placement affect hosting envelope within tested STAR/MST assumptions | Selected 21 configurations /183960 rows replay-consistent | Uncertainty-bounded N envelope, real routes/conductors and nameplates |
+| RQ3 Study C Site A | Selected eight annual C1b trajectories pass modeled screen; new supply remains conditional | Published/replay-consistent selected cases; C1a.6 full raw missing | EPM route, actual equipment/transformer and upstream measurements, installed costs |
+| RQ4 architecture | Shared clusters can alter voltage/thermal/loss outcomes; ARCH03 historical $42.51/a saving and ARCH04a 0.14% mean ENS reduction not sufficient to establish robust ranking | Replay-consistent matched cases; no materiality threshold adopted | Real infrastructure cost, uncertainty and feasible islanding |
+| Cross-cut economics | Historical USD .29 basis does not establish household affordability; fixed archive repricing changes selection materially | Direct archive arithmetic, not fresh LP | Actual bills, subsidy block, FX, lifecycle/salvage, Colombian quotes, export regime |
+| Cross-cut control | Zero-margin bias response is analytical; max support can deplete SOC; lost remote sensing can hide undervoltage | Simulated replay-consistent, no physical dynamics/field validation | Absolute voltage bounds first; realistic error and command interface, margin and redundancy later |
+| Cross-cut resilience | Stored-energy availability can reduce modeled conditional ENS | Energy adequacy only | Approved intentional island, isolation, grid-forming, neutral/earthing/protection, backup port |
+## Field evidence requests (prepared, not sent)
+1. EPM 94022/106039 verified ratings, impedances, taps/no-load LV, upstream voltage range and actual household service type/phase/neutral; source circuit identification.
+2. Secondary and H01 far-end synchronized voltage logging for 2–4 weeks, timestamps, sampling method, load and relevant weather; operator/site authorization.
+3. Individual quarterly household bills/interval histories, strata, altitude/subsistence blocks, appliance and occupancy information with privacy safeguards.
+4. Two Colombian installed-cost quotations, PV/BESS/inverter/BOS, civil and LV works, protection, metering, replacements/O&M.
+5. EPM confirmation of collective generation/export remuneration and interconnection/intentional island permissions; protection and earthing field evidence.
+## Evidence language
+Executed = solver ran; published = results stored; hash-verified = actual byte hash (or explicitly metadata-only); replay-consistent = reproduced decisions/accounting on same physical states; physically cross-validated = separate tool/data/physical model; field-demonstrated = measured implementation. Do not equate any lower category with higher. 0.95–1.05 research band and 0.97–1.03 sensitivity retained; 0.90–1.10 regulatory reference not certified from hourly model. Numerical precision is not physical accuracy. Historical files retained.
