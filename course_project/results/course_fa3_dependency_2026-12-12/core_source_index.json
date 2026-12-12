@@ -1,0 +1,33 @@
+{
+  "course_ref": "6edf466d",
+  "source_paths": {
+    "E3A": "course_project/results/cr03a_pipeline_3165454978/annual_summary.csv",
+    "E3B": "course_project/results/cr03b_pipeline_3165663178/annual_summary.csv",
+    "HARDWARE": "course_project/results/course_foundation_audit_2026-12-11/foundation_hardware_screen.csv",
+    "A8B": "course_project/results/course_synthesis_2026-12-11/independent_hourly_audit.csv",
+    "A8D": "course_project/results/course_protected_reserve_audit_2026-12-11/raw_audit.csv",
+    "S4A": "course_project/results/cr04a_pipeline_3165694939/sample_summary.csv",
+    "A4B1": "course_project/results/cr04b1_pipeline_3165724022/annual_ac_summary.csv",
+    "A4B2": "course_project/results/cr04b2_pipeline_3166358024/annual_ac_summary.csv",
+    "C4C1": "course_project/results/cr04c1_pipeline_3168097395/correction_summary.csv",
+    "C4C2": "course_project/results/cr04c2_pipeline_3168151795/correction_summary.csv",
+    "PV4D": "course_project/results/cr04d_pipeline_3168216553/pv_only_summary.csv",
+    "S4E1": "course_project/results/cr04e1_pipeline_3168376406/sensitivity_summary.csv"
+  },
+  "source_counts": {
+    "E3A": 36,
+    "E3B": 8,
+    "HARDWARE": 140,
+    "A8B": 100,
+    "A8D": 40,
+    "S4A": 96,
+    "A4B1": 10,
+    "A4B2": 10,
+    "C4C1": 10,
+    "C4C2": 2,
+    "PV4D": 20,
+    "S4E1": 180
+  },
+  "ledger_rows": 512,
+  "scope": "summary row and SHA-string joins, not byte rehash; CR04 label only"
+}
