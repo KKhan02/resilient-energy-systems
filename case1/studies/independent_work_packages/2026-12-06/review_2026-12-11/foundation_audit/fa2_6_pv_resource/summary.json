@@ -1,0 +1,45 @@
+{
+  "pvlib": "0.15.0",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "raw_weather_sha256": "b8555ec0e89c2cff4909c70a0b02d78b9f770e9356e0904dba00599219db9736",
+  "frozen_csv_sha256": "276d3d782e3610196463704899c1026abc568a35cdbc32117a34367cd0c4b265",
+  "hours": 8760,
+  "frozen": {
+    "closure": 0.8919473928042153,
+    "poa_ghi": 0.8936756353632461,
+    "daylight_max_relative_error": 0.6111553456227105,
+    "dc_kwh": 6338.705210707929,
+    "ac_kwh": 6021.769950172533,
+    "peak_dc_kw": 4.8879495340286265,
+    "peak_ac_kw": 4.643552057327195,
+    "clipped_hours": 0
+  },
+  "corrected": {
+    "closure": 1.0,
+    "poa_ghi": 0.9996516472046122,
+    "daylight_max_relative_error": 2.1089047585073834e-16,
+    "dc_kwh": 7054.0032949933475,
+    "ac_kwh": 6701.30313024368,
+    "peak_dc_kw": 3.850082224869297,
+    "peak_ac_kw": 3.657578113625832,
+    "clipped_hours": 0
+  },
+  "raw_midpoint_closure": 0.8952004086906952,
+  "archive_max_abs_error": {
+    "poa_global_wm2": 7.958078640513122e-13,
+    "cell_temperature_c": 2.1316282072803006e-14,
+    "nasa_pv_dc_kw": 3.552713678800501e-15,
+    "nasa_pv_ac_kw_unclipped": 3.1086244689504383e-15,
+    "nasa_pv_ac_kw": 3.1086244689504383e-15
+  },
+  "max_gain_kw": 0.8102022130520399,
+  "max_loss_kw": -1.3424511063259574,
+  "max_gain_time": "2025-12-13 12:00:00",
+  "max_loss_time": "2025-09-04 12:00:00",
+  "increased_hours": 3302,
+  "decreased_hours": 1105,
+  "unchanged_hours": 4353,
+  "hourly_sha256": "98410b8783484ca5ae45bfb1d1183a467654f4e29f030e3b85690f898ac7094a",
+  "monthly_sha256": "0a411866304cae9d62743c02f557036732e87816535a24e8e4ae3d856272a00a"
+}

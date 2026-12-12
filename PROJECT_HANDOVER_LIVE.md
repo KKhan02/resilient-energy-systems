@@ -1,5 +1,5 @@
 # SEEDExchange | Live research handover
-Updated 12 December 2026. Read scope/execution/topic. [ci skip].
+Updated 12 December 2026.
 
 ## Research objective
 Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/San Rafael, 5–15 homes. RQ1 existing EPM territories A; RQ2 proposed LV groups B; RQ3 Site A integration C; RQ4 centralized/shared-cluster/hybrid comparison. [Claims ledger and field requests](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/CLAIMS_LEDGER.md). Research branch sync/seedexchange-local-2026-11-17; isolated protected execution ref execution/research-94022-stress-2026-11-26. Main91765f5c unchanged. No unapproved physical/economic settings.
@@ -12,11 +12,11 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - WP2 R20/R40/R60 causal reserve/retention comparisons and lifecycle sensitivity retained. [WP2](case1/handover/WP2_FINANCE.md).
 - A selected comparisons complete; field validation and infrastructure economics open. B4.9–B4.11 selected 183960 annual records across 21 configurations. ARCH02–05 selected comparisons complete; cost/ENS deltas conditional, no robust ranking. C1b.8 selected 8/8 annual trajectories pass research screen, C1a.6 full raw remains open; installed cost/field gates open; C2 conditional. 115 active course figures retained. Owner 9 Dec earthing extension only, no course remediation, full household demand.
 
-## Read next
+## Topic handovers
 - [Scope/rulings](case1/handover/SCOPE_AND_RULINGS.md) and [execution](case1/handover/EXECUTION_PROTOCOL.md) mandatory.
 - [Study A](case1/handover/STUDY_A.md) | [Study B](case1/handover/STUDY_B.md) | [Study C](case1/handover/STUDY_C.md)
 - [Architecture](case1/handover/ARCHITECTURE.md) | [Team integration](case1/handover/TEAM_INTEGRATION.md)
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec: [Electrical candidates](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md), [Source/terminal screen](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_4_COURSE_SOURCE_AND_TERMINALS_2026-12-12.md); 32 aggregate vs222 leg flags. [FA2.5 PV lineage blocker](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_5_DEMAND_PV_LINEAGE_2026-12-12.md): frozen POA/GHI .893676 vs corrected notebook .999652; AC6021.77 vs6701.30kWh. HOLD. No AC/LP.
+12 Dec: [Electrical candidates](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md), [terminal screen](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_4_COURSE_SOURCE_AND_TERMINALS_2026-12-12.md), [FA2.5 discrepancy](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_5_DEMAND_PV_LINEAGE_2026-12-12.md), [FA2.6 PV reproduction and affected studies](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/fa2_6_pv_resource/README.md). Original generator found. Frozen and corrected hourly profiles reproduced. AC 6021.77 vs 6701.30 kWh, peak 4.644 vs 3.658 kW. Selected A/B/C/ARCH and course inputs confirmed. Both holds continue.
