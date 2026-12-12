@@ -1,0 +1,75 @@
+{
+  "schema": "corrected_course_v1",
+  "approval": {
+    "contract_commit": "e27b1295",
+    "contract_sha256": "1508e65a42e1ace5789675fbf6ab73e50a07f1e4e4219fa15fa98eae17a55436",
+    "source_research_commit": "b46d51eb",
+    "scope": "component and OpenDSS fixtures only",
+    "annual_science_authorized": false
+  },
+  "frequency_hz": 60,
+  "primary_v": 7621,
+  "secondary_ln_v": 120,
+  "pf_reference": 0.98,
+  "pf_severe": 0.95,
+  "temperature_c": 75,
+  "spacing_factor": 1,
+  "acsr_spacing_m": 0.3,
+  "acsr_neutral": "ACSR2",
+  "aac_cap_a": 75,
+  "acsr_cap_a": 100,
+  "service_cap_a": 40,
+  "service_stub_m": 0.25,
+  "service_r20_ohm_km": 2.142,
+  "service_alpha": 0.00393,
+  "service_neutral_ratio": 1,
+  "service_xloop_ohm_km": 0.06436899988584169,
+  "beta": 0.8,
+  "source_pu": 1,
+  "tap": 0,
+  "inverter_current_a": 20.8,
+  "pv_port_kw": 6.5,
+  "battery_v_min": 44.8,
+  "module_current_a": 50,
+  "port_current_a": 120,
+  "module_kwh": 5.12,
+  "soc_floor": 0.2,
+  "eta_battery": 0.9746794344808963,
+  "eta_inverter": 0.95,
+  "pv_loss_factor": 0.8,
+  "terminal_hypothesis": "ID_ALTERNATE",
+  "strings": {
+    "3": [
+      7,
+      0
+    ],
+    "5": [
+      6,
+      6
+    ]
+  },
+  "pv_fit": [
+    14.25343849550822,
+    1.871201562901879e-12,
+    0.15253268430233258,
+    64.86580027938412,
+    1.3279101342587405
+  ],
+  "tolerances": {
+    "algebra_rel": 1e-8,
+    "algebra_abs": 1e-10,
+    "pv_fixture_kw": 5e-7,
+    "pv_power_pct": 3,
+    "pv_vmp_pct": 4,
+    "pv_gamma_pp": 0.05,
+    "voltage_v": 0.12,
+    "angle_deg": 0.05,
+    "current_a": 0.01,
+    "current_rel": 0.001,
+    "loss_w": 0.5,
+    "loss_rel": 0.005,
+    "balance_w": 2,
+    "geometry_m": 0.000001,
+    "energy_kwh": 1e-8
+  }
+}
