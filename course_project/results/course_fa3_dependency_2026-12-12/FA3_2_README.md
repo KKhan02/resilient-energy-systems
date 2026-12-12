@@ -8,3 +8,5 @@ CR08C3/C4 13 source manifest entries and extended recovery20 annual archive rece
 
 ## Implementation readiness decision
 Complete enough for a bounded corrected course implementation proposal. Extended research FA3 remains separate. Scientific execution and final report remain held until owner approves modelling assumptions and independent qualification passes. No field certification implied. See separate implementation contract.
+
+[Implementation and qualification contract](IMPLEMENTATION_CONTRACT.md) contains exact reference choices and proposed tolerances. Pending explicit approval; no production adoption.
