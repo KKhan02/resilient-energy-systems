@@ -30,15 +30,14 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa4_static_qualification:
+course_fa41_coupled_fixtures:
   extends: .course_cr00
   stage: qualify
   timeout: 30m
   dependencies: []
   script:
     - |
-      # Fixed fixture-only job; annual release is false in the versioned config.
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/kernel.py course_project/models/corrected_v1/geometry.py course_project/models/corrected_v1/qualify.py
-      if ($LASTEXITCODE -ne 0) { throw 'Static qualification syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4 static qualification failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/resource_consumer.py course_project/models/corrected_v1/dispatch_step.py course_project/models/corrected_v1/qualify_coupled.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.1 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_coupled.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.1 coupled fixture gate failed' }
