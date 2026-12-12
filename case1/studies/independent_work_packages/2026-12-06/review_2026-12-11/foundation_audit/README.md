@@ -16,3 +16,5 @@ AST pattern extraction is a discovery inventory, not semantic proof; review all 
 ## 12 December | Electrical inputs, PV and investment decisions
 
 [FA2.3 transformer and conductor candidates](FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md), [FA2.4 course source and terminal screen](FA2_4_COURSE_SOURCE_AND_TERMINALS_2026-12-12.md), [FA2.5 discrepancy](FA2_5_DEMAND_PV_LINEAGE_2026-12-12.md), [FA2.6 hourly reproduction](fa2_6_pv_resource/README.md) and [FA2.7 investment task audit and original PDF readback](fa2_7_investment_audit/README.md). The earlier PDF extraction limitation was resolved by reading the four original files. The 3 kVA transformer loss and leakage inputs remain open.
+
+[FA2.8 course PV-only bounds and first dependency triage](FA2_8_COURSE_BOUNDS_AND_DEPENDENCIES.md). All three CR03a B0 historical infeasibilities survive the resource-only correction; 32/32 violation hours at zero GHI. Both holds remain. Family-level dependency index not complete case-keyed FA3.
