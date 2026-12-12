@@ -38,3 +38,5 @@ Owner explicitly approved FA3.2 course assumptions and A–C fixture qualificati
 [Parts 2–3 review disposition](../REVIEW_RESPONSE_PART2_3.md). Course FA4.0 A/B/C static PASS at623ea140; receipt in course77326284. Source-qualified PV v2 distinct from device-specific output. Annual science and extended adoption held. Remaining actual consumer and chronological invariants, not broad source audit.
 
 Course FA4.1 coupled10/10 PASS but strict resource checkout hash FAIL (3190502691), original failed receipt preserved. Exact stored resource copy matched; probable Windows line endings, fixed -text attributes without hash relaxation. FA4.2 causal HOLD candidate and bounded synthetic chronology fixtures submitted at bdc50dcd, pipeline3190516135. No annual release or extended parameter adoption.
+
+FA4.2 chronology48/48 (576 retained states), geometry adapter30/30 PASS; resource hashes PASS but CSV timestamp ingestion FAIL. Full failed receipt preserved course fa690968. FA4.3 exact producer schema correction and110 synthetic geometry-based OpenDSS witnesses submitted at2b43705e, pipeline3190537845. Annual/extended holds remain; no actual time-series AC or LP.
