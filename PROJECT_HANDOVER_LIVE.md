@@ -19,6 +19,4 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec. [Foundation FA2.6–11](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): PV/task audit, course B0 bounds, loop/winding/source/terminal candidates; proposed course approval package. Both holds continue.
-
-12 Dec [FA2.12–13](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): conditional conductor/PV inputs. Course FA4.0 owner approved conditional course fixtures; corrected kernel submitted pipeline3190475746. See foundation register. Annual hold. Both holds remain.
+12 Dec [Parts 2–3 disposition](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART2_3.md): resource v2 source-qualified; course FA4.0 static PASS; annual/extended holds remain. Next course dispatch/invariant integration; separate extended C1b approval, field logging priority.

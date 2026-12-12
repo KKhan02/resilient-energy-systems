@@ -27,3 +27,5 @@ P2.3 N14 10kVA reinforcement retains thermal margin but sampled signed min .895p
 P2.4b radial synthetic verification passes sweep vs nodal Newton (shared circuit law); demonstrates hidden L-N drop despite near-nominal L-L, but no actual service assignments/neutral/transformer evidence or separate OpenDSS engine. See P2_RADIAL_SPLIT_PHASE_FINDINGS.md.
 
 11 Dec owner correction: all old AC feasibility and linked rankings legacy-conditional; hold new science pending source-to-model audit and corrected physical contract. Course notice1a15661f. No silent defaults or actual phase assignment. [Foundation audit](foundation_audit/README.md).
+
+12 Dec review H-01: every audited PV-dependent legacy conclusion remains conditional on superseded resource. Corrected resource v2 source-qualified, no annual corrected outcomes yet. G-04/H-02: direct 240V injection cannot cancel neutral current; indirect voltage/current effects require replay. Field request2 highest priority; all five still prepared/not sent. [Part2/3 disposition](REVIEW_RESPONSE_PART2_3.md).
