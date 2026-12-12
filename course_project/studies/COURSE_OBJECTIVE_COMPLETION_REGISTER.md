@@ -1,4 +1,4 @@
-> **FOUNDATION HOLD:** All earlier network-dependent result/qualification statuses below are historical legacy results. Corrected 120 V service model, terminal/neutral/source data, rating-specific transformer and hardware inputs and matched corrected replay are prerequisites to closure. See [notice](../handover/FOUNDATION_CORRECTION_2026-12-11.md). No additional scientific runs pending validation.
+> **PROGRAMME RELEASED, 12 December:** Earlier network-dependent results remain legacy-conditional. Corrected stage qualification required for dependent conclusions. Full course scope authorized; no repeated programme approval. [Release policy](../handover/PROGRAMME_RELEASE_2026-12-12.md).
 
 # Reduced-scope course objective register | OPEN
 

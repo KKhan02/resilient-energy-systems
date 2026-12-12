@@ -1,0 +1,23 @@
+{
+  "owner_approval": "COURSE PROJECT RELEASED",
+  "owner_instruction": "it needs to be released completely so it can reevaluate, run and complete its wokr",
+  "subsequent_clarification": "Then why is the extended research on hold. tf`? why treating them both different",
+  "scope": "FULL_APPROVED_COURSE_WORKSTREAM",
+  "approved_contract_commit": "e27b1295",
+  "qualification_commit": "76d73a3c",
+  "plan_sha256": "c0274bb8327cce308300c53031860d86c79d29c958ba8f62166de3ed152989a1",
+  "qualification_receipt_sha256": "a6481394ddd5dccaa891de8587ef082f5e6c7c0d69ee38077ace0ec8caf6982a",
+  "first_eligible_stage": "FA5.1",
+  "authorized_stages": [
+    "FA5.1 grid-only reference",
+    "FA5.2 approved sensitivities",
+    "FA5.3 corrected PV-only",
+    "FA5.4 corrected PV+BESS and sizing",
+    "FA5.5 conditional resilience",
+    "FA5.6 economics and comparisons",
+    "FA5.7 synthesis, teaching, report and group review"
+  ],
+  "technical_gates_required": true,
+  "extended_research_programme_released": true,
+  "field_or_procurement_authorized": false
+}

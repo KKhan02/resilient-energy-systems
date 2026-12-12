@@ -4,8 +4,8 @@
     "contract_commit": "e27b1295",
     "contract_sha256": "1508e65a42e1ace5789675fbf6ab73e50a07f1e4e4219fa15fa98eae17a55436",
     "source_research_commit": "b46d51eb",
-    "scope": "component and OpenDSS fixtures only",
-    "annual_science_authorized": false
+    "scope": "FULL_APPROVED_COURSE_WORKSTREAM",
+    "annual_science_authorized": true
   },
   "frequency_hz": 60,
   "primary_v": 7621,
