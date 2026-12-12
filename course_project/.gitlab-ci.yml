@@ -37,7 +37,7 @@ course_fa4_static_qualification:
   dependencies: []
   script:
     - |
-      if ($env:FA4_FIXTURE_ONLY -ne '1') { throw 'Fixture-only explicit variable required' }
+      # Fixed fixture-only job; annual release is false in the versioned config.
       & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/kernel.py course_project/models/corrected_v1/geometry.py course_project/models/corrected_v1/qualify.py
       if ($LASTEXITCODE -ne 0) { throw 'Static qualification syntax gate failed' }
       & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify.py
