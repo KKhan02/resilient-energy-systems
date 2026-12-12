@@ -18,7 +18,9 @@ def load_resource():
     weather=(SNAP/'case1/data/NASA_POWER_SanRafael_hourly_2025.csv').read_bytes()
     require(sha(weather)==meta['raw_weather_sha256'],'weather hash')
     w=pd.read_csv(io.BytesIO(weather),parse_dates=['timestamp_lst']).set_index('timestamp_lst')
-    a=pd.read_csv(io.BytesIO(raw),parse_dates=['timestamp']).set_index('timestamp')
+    header=pd.read_csv(io.BytesIO(raw),nrows=0).columns.tolist()
+    require(header[0]=='timestamp_lst','unexpected FA2.6 header '+str(header))
+    a=pd.read_csv(io.BytesIO(raw),parse_dates=['timestamp_lst']).set_index('timestamp_lst')
     expected=pd.date_range('2025-01-01',periods=8760,freq='h')
     require(a.index.equals(expected) and w.index.equals(expected),'resource clocks')
     poa=a.corrected_poa_global_wm2.to_numpy();ghi=w.ALLSKY_SFC_SW_DWN.to_numpy();t=w.T2M.to_numpy()+25/800*poa
