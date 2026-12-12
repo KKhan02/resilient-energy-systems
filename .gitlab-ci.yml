@@ -1,10 +1,10 @@
-# Static foundation source extraction; zero scientific AC/LP.
+# ER5.1 bounded C1b qualification; zero annual AC/LP.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [produce, publish]
+stages: [produce]
 .c1_common:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -26,38 +26,27 @@ stages: [produce, publish]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '9af36277479c14532cb7d4913b90cf4d86ec491e'
+      $source = 'e4470c7dc329398425d202b48488ebbbe8bf5b11'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
+      $env:ER51_SOURCE_SHA = $source
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
 
-foundation_source_audit:
+er51_c1b_network_witnesses:
   extends: .c1_common
   stage: produce
+  timeout: 45m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/workflows/foundation_source_audit_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Static audit syntax failed' }
-      & $conda run --no-capture-output -n research python -m case1.workflows.foundation_source_audit_v1 produce
-      if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed; preserve artifacts' }
-  artifacts:
-    when: always
-    paths: [remote-research/foundation-source-audit/]
-    expire_in: 90 days
-
-foundation_source_audit_publish:
-  extends: .c1_common
-  stage: publish
-  dependencies: [foundation_source_audit]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m case1.workflows.foundation_source_audit_v1 publish
-      if ($LASTEXITCODE -ne 0) { throw 'Static audit receipt publication failed' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/adapter.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/dss_retry.py case1/models/corrected_c1b_v1/qualify.py
+      if ($LASTEXITCODE -ne 0) { throw 'ER5.1 syntax failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/qualify.py
+      if ($LASTEXITCODE -ne 0) { throw 'ER5.1 C1b witness gate failed; retain trace' }
