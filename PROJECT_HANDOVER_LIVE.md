@@ -18,3 +18,5 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Architecture](case1/handover/ARCHITECTURE.md) | [Team integration](case1/handover/TEAM_INTEGRATION.md)
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [Exact pre-review root snapshot](case1/handover/archive/2026-12-11/ROOT_BEFORE_INDEPENDENT_REVIEW.md) (original pin 14e8b700; original root-relative links preserved) | [9 Dec archive](case1/handover/archive/2026-12-09/INDEX.md) | [10 Dec WP4 history](case1/handover/archive/2026-12-10/WP4_HARDWARE_2026-12-10.md) | [Older archive](case1/handover/archive/2026-12-03/INDEX.md).
+
+12 Dec owner permits 3kVA proxies; historical CENS Table10 Pc70/P0 21W/uk3%/i0 2.5% candidate, not adopted. See pending source authentication. Hold retained.
