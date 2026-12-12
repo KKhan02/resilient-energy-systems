@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [qualify]
+stages: [science, publish]
 .course_cr00:
   tags: [research-laptop]
   resource_group: research-laptop-science
@@ -30,14 +30,28 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa45_grid_only_io_fixtures:
+course_fa51_grid_only:
   extends: .course_cr00
-  stage: qualify
-  timeout: 30m
+  stage: science
+  timeout: 120m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/grid_only.py course_project/models/corrected_v1/qualify_grid_io.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.5 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_grid_io.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.5 grid-only fixture gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/grid_only.py course_project/workflows/publish_fa51.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.1 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/grid_only.py course_project/outputs/fa51_grid
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.1 producer failed' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [course_project/outputs/fa51_grid/]
+
+course_fa51_publish:
+  extends: .course_cr00
+  stage: publish
+  timeout: 120m
+  dependencies: [course_fa51_grid_only]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa51.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.1 publication failed; preserve producer artifacts' }
