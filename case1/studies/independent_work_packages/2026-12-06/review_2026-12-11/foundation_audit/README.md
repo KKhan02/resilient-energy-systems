@@ -28,3 +28,5 @@ AST pattern extraction is a discovery inventory, not semantic proof; review all 
 [FA2.12 conductor/service/geometry](FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md): 60 approximate gap records, six ACSR loop candidates; remaining actual route and device inputs conditional. Approval package extended, no release.
 
 [FA2.13 PV string contract](FA2_13_PV_STRING_CONTRACT.md): 40 static candidate fixtures, STC fit/NOCT holdout discrepancy, voltage/current envelope and integration proposal. No annual/LP/AC or production adoption.
+
+[Course FA3.1](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/9f4a4bd689d4783a320151fcb407a48d9ec6a1f6/course_project/results/course_fa3_dependency_2026-12-12/README.md): 3233 source records, 140 final annual members, 1300 duration summaries,1080 cost parent links. Partial coverage; no raw rehash or science release. FA2.13 same-model fixture reproduced. Extended research FA3 separate.
