@@ -19,4 +19,4 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec: [FA2.2 conductor/neutral](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_2_CONDUCTOR_NEUTRAL_2026-12-12.md) and [FA2.3 winding/temperature candidate](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md). Course HOLD; 3kVA CENS secondary proxy, no adoption; 5/5 algebra checks, no AC/LP.
+12 Dec: [FA2.2–3 electrical candidates](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md), [FA2.4 source/terminal screen](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_4_COURSE_SOURCE_AND_TERMINALS_2026-12-12.md). 35 profiles/8760h, NASA 52560 exact weather pairs; 32 aggregate vs222 nominal leg flags. Course HOLD, no AC/LP or adopted parameters.
