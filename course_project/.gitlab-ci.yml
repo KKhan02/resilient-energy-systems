@@ -30,14 +30,14 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa42_chronology_fixtures:
+course_fa43_network_witnesses:
   extends: .course_cr00
   stage: qualify
   timeout: 30m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/controller.py course_project/models/corrected_v1/qualify_chronology.py course_project/models/corrected_v1/resource_consumer.py course_project/models/corrected_v1/geometry.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.2 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_chronology.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.2 chronology fixture gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/qualify_network.py course_project/models/corrected_v1/resource_consumer.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.3 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_network.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.3 witness gate failed' }
