@@ -19,4 +19,4 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec [Parts 2–3 disposition](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART2_3.md): resource v2 source-qualified; course FA4.0 static PASS; annual/extended holds remain. Next course dispatch/invariant integration; separate extended C1b approval, field logging priority.
+12 Dec [Parts 2–3 disposition](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART2_3.md): resource v2 source-qualified; course FA4.0 static PASS; annual/extended holds remain. Course FA4.1 coupled10/10 PASS, resource checkout hash FAIL; FA4.2 bounded causal HOLD and strict resource retry3190516135. Separate extended C1b approval, field logging priority.
