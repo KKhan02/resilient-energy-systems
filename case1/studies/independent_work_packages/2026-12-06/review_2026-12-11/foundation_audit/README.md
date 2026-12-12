@@ -26,3 +26,5 @@ AST pattern extraction is a discovery inventory, not semantic proof; review all 
 [FA2.11](FA2_11_TERMINAL_HARDWARE.md): fixed terminals and hardware boundary; [course approval proposal](APPROVAL_FA2_COURSE.md), not released.
 
 [FA2.12 conductor/service/geometry](FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md): 60 approximate gap records, six ACSR loop candidates; remaining actual route and device inputs conditional. Approval package extended, no release.
+
+[FA2.13 PV string contract](FA2_13_PV_STRING_CONTRACT.md): 40 static candidate fixtures, STC fit/NOCT holdout discrepancy, voltage/current envelope and integration proposal. No annual/LP/AC or production adoption.

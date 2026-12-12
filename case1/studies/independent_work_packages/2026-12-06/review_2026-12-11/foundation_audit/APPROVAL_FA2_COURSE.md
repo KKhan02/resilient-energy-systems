@@ -10,3 +10,6 @@ Outstanding before full implementation: complete ACSR/service/geometry/thermal s
 
 ## FA2.12 addendum (PROPOSED ONLY)
 See [conductor/service/geometry proposal](FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md). Proposed Cu8 concentric service interface and explicit gap-as-distribution-extension versus all-Cu sensitivity; existing A0/A1 and route factors preserved. 85398 ACSR open-wire alternative neutral and geometry; catalogue-backed conditional thermal caps, not field ratings. 92395 preserve STAR/MST exact original geometry, separate trunk and service, no selection. Nominal 110/220 diagnostic separately approved. These replace the previous unspecified geometry candidates only if owner approves; no production adoption or scientific release. Remaining PV string electrical model and case-key dependency mapping.
+
+## FA2.13 addendum (PROPOSED ONLY)
+[PV string contract](FA2_13_PV_STRING_CONTRACT.md): 6+6 and7 series candidate reference; no 12-series adoption; 5+7 diagnostic. Use corrected POA and single temperature calculation, candidate tracker-limited I-V envelope, separate historical loss/efficiency proxies and coupled battery/AC constraints. NOCT and gamma discrepancies, low-voltage conversion and actual design extrema remain explicit. Static fixtures only; independent qualification and case-key dependencies required. No scientific release.
