@@ -19,3 +19,5 @@ H-06 ACCEPT: preserve old investment archive and comparison mechanics as legacy;
 H-07 ACCEPT: concise decision figure set on corrected results, retain historical walkthrough, no wholesale deletion. Course and extended audiences distinct. Proposed eight figures from review useful for extended synthesis, not forced into course.
 ## Immediate action
 Course static gate receipt published separately; implement chronological dispatch and physics-invariant integration before annual release. Extended priority prepare bounded C1b8HH release contract, not new audit. Request recipient/contact and permission for field requests; prioritize simultaneous voltage logging. No scientific runs launched by this response. No field-confirmed claims.
+
+12 Dec subsequent owner clarification: both full programmes released under common staged technical/claim gates, superseding separate programme release requests in this response. Extended C1b model-specific qualification and unapproved substantive assumptions remain necessary; no blanket hold. See case1/handover/PROGRAMME_RELEASE_2026-12-12.md.
