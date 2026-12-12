@@ -1,5 +1,5 @@
 # Course project | live handover
-Updated 12 December 2026 | FA2.8 | FOUNDATION HOLD
+Updated 12 December 2026 | FA2.12 | FOUNDATION HOLD
 
 ## Start here
 Course scope separate from extended research. Read [foundation correction](handover/FOUNDATION_CORRECTION_2026-12-11.md), [objective register](studies/COURSE_OBJECTIVE_COMPLETION_REGISTER.md), [standing rulings](../case1/handover/SCOPE_AND_RULINGS.md) and [execution protocol](../case1/handover/EXECUTION_PROTOCOL.md). Full previous handover (28,193 characters, all original history and numerical detail) is preserved at [0603a29c](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/0603a29c4d56e9ad01c608090c5b168a98e73833/course_project/PROJECT_HANDOVER_LIVE.md). Read only relevant sections. Earlier history links remain in that version. Do not treat historical pending statuses as current.
@@ -11,6 +11,9 @@ Course scope separate from extended research. Read [foundation correction](hando
 Owner 11 Dec: no new scientific LP/AC or final AC-dependent claims until correction; report HOLD. Extended research does not need to finish first. [FA2.8 bounds](results/course_fa2_8_pv_only_bounds_2026-12-12/README.md): 9 B0 cases, 78840 case-hours,45/45 scalar parity,32/32 legacy violation hours zero GHI; A0_106039,A1_106039,A1_113699 remain infeasible under old aggregate constraints with either PV resource. Other six not corrected-qualified. [Research foundation register](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/49aadf7d/case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md) indexes FA2.3–8. FA2.6 PV corrected annual AC6021.77→6701.30 kWh at5.22kWp; all 33 stored CR03a cases use legacy PV. FA2.7 metering current references 12.5/20.8A; GM02 below5kVA requires agreed parameters. 3kVA winding candidate, neutral/primitive matrices, branch leg availability, fixed whole-house terminal hypotheses, source/tap uncertainty and inverter asymmetry remain open. No numeric candidate adoption. Next close these inputs and case dependencies, then corrected fixtures/independent OpenDSS and explicit COURSE PROJECT RELEASED gate. Preserve all conditional evidence.
 
 [FA2.9–11](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/6203a4aa/case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): conditional electrical and terminal candidates; course approval proposal. HOLD.
+
+
+[FA2.12](https://gitlab.com/KKhan02/resilient-energy-systems/-/blob/255f7e5a6a34cf6ac6454d54499b1715ebe70299/case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md): 60 approximate mapped-service gaps,27>100m, six ACSR loop candidates; Cu8 concentric service and separate proposed distribution extension, STAR/MST retained. No adoption. Next PV electrical constraints, case-key dependencies and explicit approval. HOLD.
 
 ## Historical evidence (legacy conditional)
 - CR03A/B 44 energy cases (41 pass,3 fail); 96 CR04A sample summaries,48 geometry cases,16 capacity diagnostics. CR08B 100 trajectories,876000 hourly records,50 pass,3447 exceedances. [Independent archive audit](results/course_synthesis_2026-12-11/INDEPENDENT_HOURLY_AUDIT.md).
