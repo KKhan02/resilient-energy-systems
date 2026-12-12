@@ -1,0 +1,36 @@
+{
+  "course_ref": "6edf466d",
+  "source_paths": {
+    "A8B": "course_project/results/course_synthesis_2026-12-11/independent_hourly_audit.csv",
+    "A8D": "course_project/results/course_protected_reserve_audit_2026-12-11/raw_audit.csv",
+    "O6B": "course_project/results/cr06b_pipeline_3174857931/summary.csv",
+    "O6C": "course_project/results/cr06c_pipeline_3177473642/event_prefix_summary.csv",
+    "O8C": "course_project/results/cr08c2a_pipeline_3180845929/summary.csv",
+    "O8CB": "course_project/results/cr08c2b_pipeline_3180918602/source_readback.csv",
+    "DURATION": "course_project/results/course_duration_sweep_2026-12-11/territory_duration.csv",
+    "EXTENDED": "course_project/results/course_extended_outages_2026-12-11/territory_extended.csv",
+    "COST": "course_project/results/course_candidate_tradeoff_2026-12-11/matched_bess_cost_ac_resilience.csv"
+  },
+  "source_counts": {
+    "A8B": 100,
+    "A8D": 40,
+    "O6B": 160,
+    "O6C": 521,
+    "O8C": 100,
+    "O8CB": 100,
+    "DURATION": 600,
+    "EXTENDED": 700,
+    "COST": 540
+  },
+  "ledger_rows": 2181,
+  "cost_rows": 540,
+  "checks": {
+    "old_island_event_sha": 521,
+    "final_outage_annual_sha": 100,
+    "final_island_dual_sha": 100,
+    "duration_annual_sha": 600,
+    "extended_annual_sha": 700,
+    "cost_parent_refs": 1080
+  },
+  "scope": "summary row and SHA-string joins, not byte rehash or exhaustive historical dependency certification"
+}
