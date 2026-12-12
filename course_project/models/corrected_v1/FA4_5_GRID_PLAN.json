@@ -1,0 +1,23 @@
+{
+  "stage": "CORRECTED_GRID_ONLY_REFERENCE",
+  "scope": "GRID_ONLY_REFERENCE_10",
+  "annual_release": false,
+  "year": 2025,
+  "case_count": 10,
+  "case_hours": 87600,
+  "assignment": [
+    "A0",
+    "A1",
+    "SHARED"
+  ],
+  "terminal": "ID_ALTERNATE",
+  "pf": 0.98,
+  "source_pu": 1,
+  "tap": 0,
+  "route_factor": 1,
+  "der": "NONE",
+  "power_base": "W/VA in kernel; kW/kWh in outputs; 120/240 V",
+  "failure_rule": "Retain nonconvergent or zero terminal rows, no physical result imputation, complete annual energy metrics only with all hours converged. Unexpected exception aborts.",
+  "voltage_screen": "0.95-1.05 pu separately household LN, all-node LN, LL; no regulatory claim",
+  "annual_gate": "explicit owner approval plus passed integration receipt, annual flag false until separate release"
+}
