@@ -5,3 +5,7 @@ results/** -text
 
 models/corrected_v1/resource_v2/** -text
 models/corrected_v1/inputs/** -text
+
+models/corrected_v1/FA4_5_GRID_PLAN.json -text
+models/corrected_v1/FA4_5_RECEIPT.json -text
+models/corrected_v1/COURSE_RELEASE.json -text

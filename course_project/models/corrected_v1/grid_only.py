@@ -18,7 +18,7 @@ def release_check():
     require(g['scope']=='GRID_ONLY_REFERENCE_10' and g['owner_approval']=='COURSE PROJECT RELEASED' and g['plan_sha256']==sha(PLAN),'release scope/plan mismatch')
     require(g['qualification_receipt_sha256']==sha(HERE/'FA4_5_RECEIPT.json'),'qualification receipt identity')
     q=json.loads((HERE/'FA4_5_RECEIPT.json').read_text())
-    require(q['status']=='PASS','integration qualification')
+    require(q['status']=='PASS' and q['canonical_plan_sha256']==sha(PLAN),'integration qualification/plan identity')
     return g
 
 def reference_networks(networks):
