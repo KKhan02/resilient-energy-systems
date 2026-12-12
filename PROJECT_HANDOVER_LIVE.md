@@ -20,3 +20,5 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
 12 Dec. [Foundation FA2.6–11](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): PV/task audit, course B0 bounds, loop/winding/source/terminal candidates; proposed course approval package. Both holds continue.
+
+12 Dec FA2.12 [conductor/service/geometry proposal](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md). Next PV string model and case-key dependencies, approval and qualification. Both holds remain.

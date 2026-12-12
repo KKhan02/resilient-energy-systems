@@ -24,3 +24,5 @@ AST pattern extraction is a discovery inventory, not semantic proof; review all 
 [FA2.10 transformer/source candidate contract](FA2_10_TRANSFORMER_SOURCE.md): 9 winding matrices,3 excitation rows,9 source/tap cases; no adopted inputs or release.
 
 [FA2.11](FA2_11_TERMINAL_HARDWARE.md): fixed terminals and hardware boundary; [course approval proposal](APPROVAL_FA2_COURSE.md), not released.
+
+[FA2.12 conductor/service/geometry](FA2_12_CONDUCTOR_SERVICE_GEOMETRY.md): 60 approximate gap records, six ACSR loop candidates; remaining actual route and device inputs conditional. Approval package extended, no release.
