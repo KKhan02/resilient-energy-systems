@@ -1,0 +1,41 @@
+{
+  "pipeline_id": 3190537845,
+  "job_id": 18916098339,
+  "overall": "FAIL",
+  "stage": "FA4.3_NETWORK_WITNESS_FIXTURES",
+  "commit": "2b43705ee194418d4009267cf2a03a829161edb3",
+  "annual_release": false,
+  "new_annual_ac": 0,
+  "new_lp": 0,
+  "new_annual_dispatch": 0,
+  "gates": {
+    "resource": {
+      "status": "PASS",
+      "hours": 8760,
+      "poa_ghi": 0.9996516472046065,
+      "scalar_comparator_ac_kwh": 6701.303130243647,
+      "source_closure": 1,
+      "closure_evidence": "FA2.6 source reproduction receipt; not recomputed from DNI/DHI here",
+      "min_air_c": 15.58,
+      "sha256": "665ae994d631fd10a02332bfced20f79b588b36b6717c3911dd8a82285d31550"
+    },
+    "witnesses": {
+      "status": "FAIL",
+      "count": 110,
+      "passed": 102,
+      "geometry_count": 30,
+      "dss_version": "0.9.4",
+      "synthetic_only": true,
+      "max_errors": {
+        "v_error_v": 4.1837949993350776e-8,
+        "angle_error_deg": 4.102432792923661e-8,
+        "i_error_a": 1.2712801635726577e-7,
+        "loss_error_w": 1.9851173682639e-7,
+        "primary_error_va": 0.000015131027293722019,
+        "neutral_gauge_error_v": 1.1135401011314741e-8,
+        "balance_error_w": 6.038707311972757e-10
+      },
+      "adverse_witness_count": 10
+    }
+  }
+}

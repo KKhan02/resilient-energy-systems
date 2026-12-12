@@ -1,0 +1,41 @@
+{
+  "source_commit": "2b43705ee194418d4009267cf2a03a829161edb3",
+  "source_pipeline": 3190537845,
+  "exact_failed_cases": [
+    {
+      "key": "A0|94022|mapped|DISTANCE_ALTERNATE",
+      "case": "PV_ZERO"
+    },
+    {
+      "key": "A0|94022|mapped|DISTANCE_BLOCK",
+      "case": "PV_ZERO"
+    },
+    {
+      "key": "A0|94022|mapped|ID_ALTERNATE",
+      "case": "LOW_SOURCE_TAP"
+    },
+    {
+      "key": "A0|94022|mapped|ID_ALTERNATE",
+      "case": "PV_ZERO"
+    },
+    {
+      "key": "A1|106039|mapped|DISTANCE_ALTERNATE",
+      "case": "GRID"
+    },
+    {
+      "key": "A1|106039|mapped|DISTANCE_ALTERNATE",
+      "case": "PV_EXPORT"
+    },
+    {
+      "key": "A1|106039|mapped|ID_ALTERNATE",
+      "case": "GRID"
+    },
+    {
+      "key": "A1|94022|mapped|ID_ALTERNATE",
+      "case": "PV_EXPORT"
+    }
+  ],
+  "retained_pass_count": 102,
+  "annual_release": false,
+  "method": "Same physical inputs, OpenDSS Newton; alternate solver convergence controls explicitly recorded; unchanged approved output comparison tolerances"
+}
