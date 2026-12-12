@@ -12,3 +12,7 @@ FA0 freeze and communicate: completed documentation; course receipt not confirme
 AST pattern extraction is a discovery inventory, not semantic proof; review all relevant numeric expressions, imported defaults, CLI overrides, JSON, notebooks, input datasets and each active scenario. PDF text extractor availability unknown; extraction failure retains hash and status. Original workbooks have not yet been read in full. No actual model corrections completed in this turn. No assumption silently adopted. Next audit session must read extracted evidence and close per-parameter gates or explicitly block. No further course scientific run until its own correction gate. 
 
 11 Dec FA1 extraction passed, first FA2 source and static archive screen complete. [Readback](FA1_FA2_READBACK.md). No release of simulation hold. Original PDF text extraction blocked; 3kVA transformer and exact SKU/field data open.
+
+## 12 December | Electrical inputs, PV and investment decisions
+
+[FA2.3 transformer and conductor candidates](FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md), [FA2.4 course source and terminal screen](FA2_4_COURSE_SOURCE_AND_TERMINALS_2026-12-12.md), [FA2.5 discrepancy](FA2_5_DEMAND_PV_LINEAGE_2026-12-12.md), [FA2.6 hourly reproduction](fa2_6_pv_resource/README.md) and [FA2.7 investment task audit and original PDF readback](fa2_7_investment_audit/README.md). The earlier PDF extraction limitation was resolved by reading the four original files. The 3 kVA transformer loss and leakage inputs remain open.

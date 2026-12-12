@@ -1,0 +1,8 @@
+task,status,pv_disposition,count
+budget_max_SS,OPTIMAL_ENERGY_SCREEN_ONLY_NO_AC_FEEDER,positive-PV optimum exposed; re-evaluate before reuse,360
+epsilon_SS_min_cost,OPTIMAL_ENERGY_SCREEN_ONLY_NO_AC_FEEDER,positive-PV optimum exposed; re-evaluate before reuse,480
+fixed_BESS_economic,INFEASIBLE_MODEL,infeasibility proved for both profiles under archived assumptions,10
+fixed_BESS_economic,OPTIMAL_ENERGY_SCREEN_ONLY_NO_AC_FEEDER,positive-PV optimum exposed; re-evaluate before reuse,1010
+fixed_PV_economic,INFEASIBLE_MODEL,infeasibility proved for both profiles under archived assumptions,10
+fixed_PV_economic,OPTIMAL_ENERGY_SCREEN_ONLY_NO_AC_FEEDER,positive-PV optimum exposed; re-evaluate before reuse,4917
+fixed_PV_economic,OPTIMAL_ENERGY_SCREEN_ONLY_NO_AC_FEEDER,zero-PV control,53

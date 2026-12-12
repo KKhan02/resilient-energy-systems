@@ -1,0 +1,41 @@
+task_key,profile,test,start_inclusive,end_inclusive,required_ac_kwh,opening_battery_ac_ceiling_kwh,shortfall_kwh
+"[""9_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,0.00772243867061,0,0.00772243867061
+"[""9_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,0.00772243867061,0,0.00772243867061
+"[""9_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-11-01 18:00:00,2025-11-02 05:00:00,0.00772243867061,0,0.00772243867061
+"[""9_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-11-01 18:00:00,2025-11-02 05:00:00,0.00772243867061,0,0.00772243867061
+"[""10_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,1.99663663509,0,1.99663663509
+"[""10_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,1.99663663509,0,1.99663663509
+"[""10_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-24 18:00:00,2025-09-25 05:00:00,0.672131707931,0,0.672131707931
+"[""10_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-24 18:00:00,2025-09-25 05:00:00,0.672131707931,0,0.672131707931
+"[""11_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,11.7242170604,0,11.7242170604
+"[""11_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,11.7242170604,0,11.7242170604
+"[""11_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-24 18:00:00,2025-09-25 05:00:00,1.62499650799,0,1.62499650799
+"[""11_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-24 18:00:00,2025-09-25 05:00:00,1.62499650799,0,1.62499650799
+"[""12_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,53.2285844036,0,53.2285844036
+"[""12_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,53.2285844036,0,53.2285844036
+"[""12_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,2.9648160245,0,2.9648160245
+"[""12_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,2.9648160245,0,2.9648160245
+"[""13_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,162.29811284,0,162.29811284
+"[""13_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,162.29811284,0,162.29811284
+"[""13_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,4.72334278569,0,4.72334278569
+"[""13_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,4.72334278569,0,4.72334278569
+"[""13_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,4.72334278569,4.00471412642,0.718628659266
+"[""13_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,4.72334278569,4.00471412642,0.718628659266
+"[""14_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,366.916291131,0,366.916291131
+"[""14_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,366.916291131,0,366.916291131
+"[""14_homes"",5.0,""fixed_PV_economic"",1,null,null,82,null]",frozen,"interval net of all available PV, maximum battery",2025-09-01 18:00:00,2025-11-30 21:00:00,105.528390197,64.0754260228,41.4529641738
+"[""14_homes"",5.0,""fixed_PV_economic"",1,null,null,82,null]",corrected,"interval net of all available PV, maximum battery",2025-09-01 18:00:00,2025-11-30 21:00:00,92.9642699338,64.0754260228,28.888843911
+"[""14_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,6.72195615857,0,6.72195615857
+"[""14_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,6.72195615857,0,6.72195615857
+"[""14_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,6.72195615857,4.00471412642,2.71724203215
+"[""14_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,6.72195615857,4.00471412642,2.71724203215
+"[""15_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",frozen,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,671.371057091,0,671.371057091
+"[""15_homes"",5.0,""fixed_PV_economic"",0,null,null,82,null]",corrected,"zero PV, cyclic annual balance",2025-01-01 00:00:00,2025-12-31 23:00:00,671.371057091,0,671.371057091
+"[""15_homes"",5.0,""fixed_PV_economic"",1,null,null,82,null]",frozen,"interval net of all available PV, maximum battery",2025-09-01 17:00:00,2025-11-30 22:00:00,244.603063454,64.0754260228,180.527637431
+"[""15_homes"",5.0,""fixed_PV_economic"",1,null,null,82,null]",corrected,"interval net of all available PV, maximum battery",2025-09-01 17:00:00,2025-11-30 22:00:00,232.040155683,64.0754260228,167.96472966
+"[""15_homes"",5.0,""fixed_PV_economic"",2,null,null,82,null]",frozen,"interval net of all available PV, maximum battery",2025-09-01 17:00:00,2025-11-30 22:00:00,121.578593427,64.0754260228,57.5031674041
+"[""15_homes"",5.0,""fixed_PV_economic"",2,null,null,82,null]",corrected,"interval net of all available PV, maximum battery",2025-09-05 18:00:00,2025-11-30 22:00:00,97.2936047062,64.0754260228,33.2181786834
+"[""15_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,7.66625774662,0,7.66625774662
+"[""15_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,0]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,7.66625774662,0,7.66625774662
+"[""15_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",frozen,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,7.66625774662,4.00471412642,3.6615436202
+"[""15_homes"",5.0,""fixed_BESS_economic"",null,null,null,73,1]",corrected,"PV-free interval, fixed battery",2025-09-09 18:00:00,2025-09-10 05:00:00,7.66625774662,4.00471412642,3.6615436202
