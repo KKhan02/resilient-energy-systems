@@ -1,5 +1,5 @@
 # SEEDExchange | Live research handover
-Updated 11 December 2026. Read scope, execution and active topic. Update with [ci skip].
+Updated 12 December 2026. Read scope, execution and active topic. Update with [ci skip].
 
 ## Research objective
 Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/San Rafael, 5–15 homes. RQ1 existing EPM territories A; RQ2 proposed LV groups B; RQ3 Site A integration C; RQ4 centralized/shared-cluster/hybrid comparison. [Claims ledger and field requests](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/CLAIMS_LEDGER.md). Research branch sync/seedexchange-local-2026-11-17; isolated protected execution ref execution/research-94022-stress-2026-11-26. Main91765f5c unchanged. No unapproved physical/economic settings.
@@ -17,6 +17,6 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Study A](case1/handover/STUDY_A.md) | [Study B](case1/handover/STUDY_B.md) | [Study C](case1/handover/STUDY_C.md)
 - [Architecture](case1/handover/ARCHITECTURE.md) | [Team integration](case1/handover/TEAM_INTEGRATION.md)
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
-- [Pre-review snapshot](case1/handover/archive/2026-12-11/ROOT_BEFORE_INDEPENDENT_REVIEW.md) | [History](case1/handover/archive/2026-12-03/INDEX.md).
+- [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec owner permits 3kVA proxies; CENS candidate unauthenticated. [FA2.2 conductor/neutral audit and course release gates](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_2_CONDUCTOR_NEUTRAL_2026-12-12.md). Course HOLD until explicit corrected qualification; unrelated extended work excluded from release gate.
+12 Dec: [FA2.2 conductor/neutral](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_2_CONDUCTOR_NEUTRAL_2026-12-12.md) and [FA2.3 winding/temperature candidate](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_3_ELECTRICAL_CONTRACT_2026-12-12.md). Course HOLD; 3kVA CENS secondary proxy, no adoption; 5/5 algebra checks, no AC/LP.
