@@ -2,3 +2,6 @@ data/** -text
 models/reference/** -text
 source_snapshot/** -text
 results/** -text
+
+models/corrected_v1/resource_v2/** -text
+models/corrected_v1/inputs/** -text

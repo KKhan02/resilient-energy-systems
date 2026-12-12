@@ -6,7 +6,7 @@ import networkx as nx
 COURSE=HERE.parents[1]; SNAP=COURSE/'source_snapshot/v1'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load_json(p):return json.loads(p.read_bytes())
-def source_geometry():
+def source_geometry(include_networks=False):
     old=load_json(COURSE/'results/cr00_pipeline_3164664688/receipt.json')
     ext=load_json(COURSE/'data/SNAPSHOT_V1_ADDENDUM.json')
     records=old['copies']+ext['added_import_dependencies']
@@ -38,7 +38,7 @@ def source_geometry():
     star_dir=SNAP/'case1/studies/SEEDExchange_StudyA_92395_STAR_MST_v1'
     sys.path.insert(0,str(star_dir))
     from run_92395_star_mst import make_territory
-    output=[]
+    output=[]; networks={}
     for assignment in ('A0','A1'):
         groups=hist['groups'][assignment]
         flat=[h for t in ('94022','106039','113699','85398','92395') for h in groups[t]]
@@ -105,6 +105,10 @@ def source_geometry():
                     for h in hh:
                         leg={'L1':0,'L2':1}[labels[hypothesis,assignment,h]['leg']]
                         require(nodes['HOUSE_'+h]=={leg,2},'house leg path')
+                    if include_networks:
+                        key=(assignment if t!='92395' else 'SHARED',t,geo,hypothesis)
+                        networks[key]=dict(kva=3 if t=='113699' else 5,edges=edges,house_terminals={h:('HOUSE_'+h,{'L1':0,'L2':1}[labels[hypothesis,assignment,h]['leg']],mapping[h]) for h in sorted(hh)})
                     output.append(dict(assignment=assignment if t!='92395' else 'SHARED',territory=t,geometry=geo,hypothesis=hypothesis,houses=len(hh),edges=len(edges)))
     require(len(output)==30,'10 geometries times 3 terminal scenarios')
-    return dict(source_hashes=len(records),profiles=35,hours=8760,active_houses=34,geometry_cases=output)
+    report=dict(source_hashes=len(records),profiles=35,hours=8760,active_houses=34,geometry_cases=output)
+    return (report,networks,profiles) if include_networks else report

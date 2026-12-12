@@ -11,7 +11,8 @@ def load_resource():
     import json
     base=HERE/'resource_v2'
     z=(base/'hourly.csv.gz').read_bytes();s=(base/'summary.json').read_bytes()
-    require(sha(z)==PIN and sha(s)==SUMMARY,'resource artifact hash')
+    require(sha(z)==PIN,'compressed resource hash '+sha(z))
+    require(sha(s)==SUMMARY,'summary resource hash '+sha(s))
     meta=json.loads(s);raw=gzip.decompress(z)
     require(sha(raw)==meta['hourly_sha256'],'resource csv hash')
     weather=(SNAP/'case1/data/NASA_POWER_SanRafael_hourly_2025.csv').read_bytes()
