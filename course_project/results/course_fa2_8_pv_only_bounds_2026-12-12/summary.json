@@ -1,0 +1,493 @@
+{
+  "source": "8693d5d9ed214a1bbc560133774026b2ded5888e",
+  "results": [
+    {
+      "case": "A0_94022_B0",
+      "houses": 10,
+      "rating_kva": 5,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 4.857994575464301,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    },
+    {
+      "case": "A0_106039_B0",
+      "houses": 12,
+      "rating_kva": 5,
+      "legacy_fail_hours": 27,
+      "zero_ghi_fail_hours": 27,
+      "zero_ghi_deficit_kwh": 7.449163373179107,
+      "legacy_peak_kva": 5.888069001689224,
+      "peak_zero_ghi_witness": {
+        "case": "A0_106039_B0",
+        "timestamp": "2025-10-13 19:00:00",
+        "demand_kw": 5.770307621655439,
+        "q_kvar": 1.1717109370995398,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 5.888069001689224,
+        "rating_kva": 5,
+        "local_ac_deficit_kw": 0.9095367486476071
+      },
+      "first": {
+        "case": "A0_106039_B0",
+        "timestamp": "2025-03-18 20:00:00",
+        "demand_kw": 4.990714614286324,
+        "q_kvar": 1.013407825183532,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 5.092565932945228,
+        "rating_kva": 5,
+        "local_ac_deficit_kw": 0.09449111245792086
+      },
+      "disposition": "PROVEN_INFEASIBLE_PV_ONLY_CHANGE"
+    },
+    {
+      "case": "A0_113699_B0",
+      "houses": 4,
+      "rating_kva": 3,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 2.0859810317052507,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    },
+    {
+      "case": "A0_85398_B0",
+      "houses": 4,
+      "rating_kva": 5,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 2.075370415051179,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    },
+    {
+      "case": "A1_94022_B0",
+      "houses": 8,
+      "rating_kva": 5,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 3.9402292034456745,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    },
+    {
+      "case": "A1_106039_B0",
+      "houses": 11,
+      "rating_kva": 5,
+      "legacy_fail_hours": 3,
+      "zero_ghi_fail_hours": 3,
+      "zero_ghi_deficit_kwh": 0.620783293341507,
+      "legacy_peak_kva": 5.435384663298197,
+      "peak_zero_ghi_witness": {
+        "case": "A1_106039_B0",
+        "timestamp": "2025-10-13 19:00:00",
+        "demand_kw": 5.326676970032233,
+        "q_kvar": 1.081627891164741,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 5.435384663298197,
+        "rating_kva": 5,
+        "local_ac_deficit_kw": 0.4450705638320658
+      },
+      "first": {
+        "case": "A1_106039_B0",
+        "timestamp": "2025-10-13 19:00:00",
+        "demand_kw": 5.326676970032233,
+        "q_kvar": 1.081627891164741,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 5.435384663298197,
+        "rating_kva": 5,
+        "local_ac_deficit_kw": 0.4450705638320658
+      },
+      "disposition": "PROVEN_INFEASIBLE_PV_ONLY_CHANGE"
+    },
+    {
+      "case": "A1_113699_B0",
+      "houses": 6,
+      "rating_kva": 3,
+      "legacy_fail_hours": 2,
+      "zero_ghi_fail_hours": 2,
+      "zero_ghi_deficit_kwh": 0.18195731148659622,
+      "legacy_peak_kva": 3.106426203645121,
+      "peak_zero_ghi_witness": {
+        "case": "A1_113699_B0",
+        "timestamp": "2025-10-06 19:00:00",
+        "demand_kw": 3.0442976795722188,
+        "q_kvar": 0.6181710093851417,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 3.106426203645121,
+        "rating_kva": 3,
+        "local_ac_deficit_kw": 0.10867771044205998
+      },
+      "first": {
+        "case": "A1_113699_B0",
+        "timestamp": "2025-09-11 20:00:00",
+        "demand_kw": 3.0103429961252663,
+        "q_kvar": 0.6112762168421519,
+        "ghi_wh_m2": 0,
+        "pcc_kva": 3.0717785674747615,
+        "rating_kva": 3,
+        "local_ac_deficit_kw": 0.07327960104453624
+      },
+      "disposition": "PROVEN_INFEASIBLE_PV_ONLY_CHANGE"
+    },
+    {
+      "case": "A1_85398_B0",
+      "houses": 5,
+      "rating_kva": 5,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 2.526910753469178,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    },
+    {
+      "case": "SHARED_92395_B0",
+      "houses": 4,
+      "rating_kva": 5,
+      "legacy_fail_hours": 0,
+      "zero_ghi_fail_hours": 0,
+      "zero_ghi_deficit_kwh": 0,
+      "legacy_peak_kva": 2.072773244994583,
+      "peak_zero_ghi_witness": null,
+      "first": null,
+      "disposition": "CORRECTED_FEASIBILITY_UNTESTED"
+    }
+  ],
+  "witnesses": [
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-03-18 20:00:00",
+      "demand_kw": 4.990714614286324,
+      "q_kvar": 1.013407825183532,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.092565932945228,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.09449111245792086
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-04-20 20:00:00",
+      "demand_kw": 4.9392600990301565,
+      "q_kvar": 1.0029595402320426,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.040061325540976,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.04088565839604641
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-05-15 19:00:00",
+      "demand_kw": 4.934501308066605,
+      "q_kvar": 1.0019932265127467,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.035205416394495,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.03592911057654735
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-05-20 19:00:00",
+      "demand_kw": 5.064450070533373,
+      "q_kvar": 1.028380448170295,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.167806194421809,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.17134945294731452
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-04 19:00:00",
+      "demand_kw": 5.178502997947621,
+      "q_kvar": 1.0515398828524194,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.284186732599614,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.2903270728431737
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-10 20:00:00",
+      "demand_kw": 5.079964138096852,
+      "q_kvar": 1.0315307139507204,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.183636875609032,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.18752666929090722
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-11 19:00:00",
+      "demand_kw": 5.39778883056834,
+      "q_kvar": 1.096067770320395,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.507947786294224,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.5194043189841127
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-23 19:00:00",
+      "demand_kw": 5.25543664709376,
+      "q_kvar": 1.0671619266057208,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.362690456218123,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.3706474579471948
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-24 19:00:00",
+      "demand_kw": 5.008153956390362,
+      "q_kvar": 1.016949034633516,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.110361179990165,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.1126647406982304
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-25 19:00:00",
+      "demand_kw": 5.046510935776702,
+      "q_kvar": 1.0247377514936724,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.149500954874186,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.15264615008189342
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-09-28 21:00:00",
+      "demand_kw": 5.164990716871089,
+      "q_kvar": 1.0487960971549086,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.270398690684785,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.27622535672210446
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-05 19:00:00",
+      "demand_kw": 5.096530007866012,
+      "q_kvar": 1.0348945572782835,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.200540824353074,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.20480298611635384
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-05 20:00:00",
+      "demand_kw": 5.166532801743127,
+      "q_kvar": 1.0491092308436085,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.27197224667666,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.27783462924784263
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-06 20:00:00",
+      "demand_kw": 5.148992553973065,
+      "q_kvar": 1.0455475316242313,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.2540740346663934,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.259531401748367
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-13 19:00:00",
+      "demand_kw": 5.770307621655439,
+      "q_kvar": 1.1717109370995398,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.888069001689224,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.9095367486476071
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-13 20:00:00",
+      "demand_kw": 5.3211284854269,
+      "q_kvar": 1.0805012233122337,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.429722944313164,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.439272577432404
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-10-27 19:00:00",
+      "demand_kw": 4.955509898918556,
+      "q_kvar": 1.0062592028329516,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.056642753998527,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.05781223402395863
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-02 19:00:00",
+      "demand_kw": 5.10410559791514,
+      "q_kvar": 1.0364328464471717,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.2082710182807554,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.21270426958341027
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-06 19:00:00",
+      "demand_kw": 5.241346830006375,
+      "q_kvar": 1.0643008672193783,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.34831309184324,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.3559334734892339
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-06 20:00:00",
+      "demand_kw": 4.93116206775072,
+      "q_kvar": 1.001315164846668,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.031798028317062,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.032451222982671446
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-07 19:00:00",
+      "demand_kw": 5.3333086401274405,
+      "q_kvar": 1.0829745092120404,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.4421516735994295,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.4520008018122885
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-08 19:00:00",
+      "demand_kw": 5.291372309338934,
+      "q_kvar": 1.0744589740502217,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.399359499325443,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.40818299157918236
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-14 20:00:00",
+      "demand_kw": 5.102021265683112,
+      "q_kvar": 1.0360096047358196,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.206144148656237,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.2105302763328165
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-18 19:00:00",
+      "demand_kw": 4.964939702686876,
+      "q_kvar": 1.0081740061561881,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.06626500274171,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.06763583491320269
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-20 20:00:00",
+      "demand_kw": 5.367341797334295,
+      "q_kvar": 1.089885236531611,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.476879385034995,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.4875723180258271
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-25 19:00:00",
+      "demand_kw": 5.400448008994356,
+      "q_kvar": 1.0966077395299687,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.510661233667711,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.5221848482369369
+    },
+    {
+      "case": "A0_106039_B0",
+      "timestamp": "2025-11-27 20:00:00",
+      "demand_kw": 5.186888959016092,
+      "q_kvar": 1.053242724875112,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.292743835730707,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.299079658061558
+    },
+    {
+      "case": "A1_106039_B0",
+      "timestamp": "2025-10-13 19:00:00",
+      "demand_kw": 5.326676970032233,
+      "q_kvar": 1.081627891164741,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.435384663298197,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.4450705638320658
+    },
+    {
+      "case": "A1_106039_B0",
+      "timestamp": "2025-11-07 19:00:00",
+      "demand_kw": 5.04896153514554,
+      "q_kvar": 1.025235366919259,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.1520015664750405,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.15520097271321642
+    },
+    {
+      "case": "A1_106039_B0",
+      "timestamp": "2025-11-20 20:00:00",
+      "demand_kw": 4.919697858449429,
+      "q_kvar": 0.99898725786072,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 5.020099855560642,
+      "rating_kva": 5,
+      "local_ac_deficit_kw": 0.020511756796224745
+    },
+    {
+      "case": "A1_113699_B0",
+      "timestamp": "2025-09-11 20:00:00",
+      "demand_kw": 3.0103429961252663,
+      "q_kvar": 0.6112762168421519,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 3.0717785674747615,
+      "rating_kva": 3,
+      "local_ac_deficit_kw": 0.07327960104453624
+    },
+    {
+      "case": "A1_113699_B0",
+      "timestamp": "2025-10-06 19:00:00",
+      "demand_kw": 3.0442976795722188,
+      "q_kvar": 0.6181710093851417,
+      "ghi_wh_m2": 0,
+      "pcc_kva": 3.106426203645121,
+      "rating_kva": 3,
+      "local_ac_deficit_kw": 0.10867771044205998
+    }
+  ],
+  "checks": 45,
+  "hourly_case_rows": 78840,
+  "new_AC": 0,
+  "new_LP": 0
+}
