@@ -30,14 +30,14 @@ stages: [qualify]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa44_targeted_witness_retry:
+course_fa45_grid_only_io_fixtures:
   extends: .course_cr00
   stage: qualify
   timeout: 30m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/dss_retry.py course_project/models/corrected_v1/qualify_network_retry.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.4 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_network_retry.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA4.4 targeted witness gate failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/grid_only.py course_project/models/corrected_v1/qualify_grid_io.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.5 syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/qualify_grid_io.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA4.5 grid-only fixture gate failed' }
