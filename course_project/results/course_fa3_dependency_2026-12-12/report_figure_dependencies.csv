@@ -1,0 +1,22 @@
+report_line,caption,figure_path,claim_family,parent_family,disposition
+18,Figure 1. Original A0 versus A1 mapped LV territories,../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png,geographic assignment,original GIS,RETAIN_PROVISIONAL_MAP
+24,Research development and reduced course scope,../figures/F15_research_progression.svg,research progression,objective register,UPDATE_STATUS
+44,Figure 2. Frozen demand and solar resource,../figures/F02_demand_resource.svg,weather/demand retained; old PV series replaced,FA2.6; FA2.13,REGENERATE_PV_PANEL
+56,Figure 3. Baseline peak transformer loading,../figures/F03_baseline_loading.svg,baseline transformer loading,CR08B GRID_ONLY,REGENERATE
+60,Figure 4. Historical energy-envelope sizing curves,../figures/F04_sizing_curves.svg,historical energy-envelope sizing,CR03A/B,RETAIN_HISTORICAL_LABEL_OR_REGENERATE
+84,"Historical 6,840-task sampled Pareto evidence",../figures/F12_historical_joint_optimization_frontiers.svg,historical investment Pareto,6840 historical optimization tasks,RETAIN_HISTORICAL_ONLY
+91,Historical A1 original versus AC-aware corrected reference schedules,../../case1/professor_walkthrough/13_Annual_AC_Corrections_and_Conditional_Retrofit/01_A1_acaware_reference_comparison.png,historical AC correction,historical Study A,RETAIN_HISTORICAL_ONLY
+93,Historical nine-factor A1 AC-aware sensitivity,../../case1/professor_walkthrough/13_Annual_AC_Corrections_and_Conditional_Retrofit/02_A1_nine_factor_acaware_sensitivity.png,historical AC correction,historical Study A,RETAIN_HISTORICAL_ONLY
+144,Figure 5a. Annual imports,../figures/F05a_imports.svg,annual imports,CR08B/C,REGENERATE
+146,Figure 5b. Annual exports,../figures/F05b_exports.svg,annual exports,CR08B/C,REGENERATE
+150,Figure 6. Electrical screen exceedances,../figures/F06_screen_exceedances.svg,voltage and thermal exceedances,CR08B/C,REGENERATE
+156,Figure 7. Hourly threshold sensitivity,../figures/F07_hourly_margins.svg,hourly margin thresholds,CR08B independent audit,REGENERATE
+178,Figure 8. Monthly conditional outage adequacy,../figures/F08_monthly_outage.svg,monthly outage adequacy,CR08C2A/C3,REGENERATE
+184,Figure 9. HOLD versus RELEASE,../figures/F09_reserve_tradeoff.svg,HOLD/RELEASE,CR05/06B; CR08C4,REGENERATE_IF_RETAINED
+188,Figure 11. Optional protected-reserve sensitivity,../figures/F11_protected_reserve.svg,protected reserve,CR08D,REGENERATE_IF_RETAINED
+194,Grid-connected and islanded model configurations,../figures/F13_grid_connected_gfl_gfm_island.svg,conceptual grid/island configurations,CR06D/E,REVISE_TERMINALS_AND_LIMITATIONS
+202,Two selected conditional island operating witnesses,../figures/F14_island_operation_witnesses.svg,island operating witnesses,CR08C2B,RESELECT_AND_REGENERATE
+208,Conditional resilience across six interruption durations,../figures/F16_outage_duration_sweep.svg,duration sweep,course_duration_sweep,REGENERATE
+225,Extended outage duration and staggered recovery gaps,../figures/F18_extended_outages_and_recovery_gaps.svg,extended outages and recovery gaps,course_extended_outages,REGENERATE_IF_RETAINED
+288,Figure 10. Incremental battery economics,../figures/F10_tariff_economics.svg,tariff economics,CR08C3; candidate tradeoff,REPRICE
+326,Matched cost and resilience trade-offs for protected reserve candidates,../figures/F17_protected_reserve_cost_tradeoff.svg,cost/reserve tradeoff,course_candidate_tradeoff,RERANK_AFTER_CORRECTION

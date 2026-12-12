@@ -1,0 +1,32 @@
+{
+  "source_ref": "f4be2502",
+  "audit_path": "course_project/data/CR04E2_ATTACHMENT_AUDIT.json",
+  "original_pipeline": 3168508763,
+  "original_job": 18750010661,
+  "original_execution_commit": "6c383557f12ea8bc609a8c21114b99bd9acfc078",
+  "archive": {
+    "name": "artifacts(1).zip",
+    "bytes": 13736637,
+    "sha256": "2f7df6aed60beb9f5f01c7e3624006ce878b187e2f56b2040529bc8dd4a32383",
+    "receipt_sha256": "09c1ab7176c7e911243a92afe8cbff0adc701816c6b86db58043b791ef2a8c79",
+    "summary_sha256": "afaf88b29a33b2fa87d4e53be9dda4d40929e0b13e15a7f3ca3ad019891a9cb0"
+  },
+  "checks": {
+    "outer_crc": "PASS",
+    "original_member_hashes": 11,
+    "inner_csv_hashes": 10,
+    "annual_rows": 175200,
+    "converged_rows": 175200,
+    "policy_years": 20,
+    "exact_failed_timestamp_policy_pairs": 10,
+    "headroom_count_checks": 20,
+    "longest_violation_checks": 20,
+    "balance_residual_limit_kw": 0.002,
+    "failed_geometry_hours_per_policy": 727,
+    "night_failed_geometry_hours_per_policy": 724,
+    "new_AC": 0,
+    "new_LP": 0
+  },
+  "publication_status": "COMPACT_AUDIT_ONLY_ORIGINAL_BINARY_NOT_YET_IN_GIT",
+  "disposition": "RETAIN_COMPACT_HISTORICAL_AUDIT; original binary unavailable in repository per audit; do not rerun or require for corrected baseline; recover original only if needed for historical claim"
+}

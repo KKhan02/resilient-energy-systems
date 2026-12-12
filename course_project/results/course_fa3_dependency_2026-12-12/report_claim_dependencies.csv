@@ -1,0 +1,19 @@
+source_report,source_line,claim_group,parent_family,disposition
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,8,Abstract,CR08B/C/D; cost,REWRITE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,12,"1. Research question, objectives and boundaries",frozen course scope/GIS,RETAIN_SCOPE_UPDATE_BOUNDARIES
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,28,"2. Inputs, assumptions and reproducible methodology",FA2.6–13 approval package,REPLACE_PHYSICAL_INPUTS
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,54,3. Baseline network state and sizing,CR03/04; CR08B,REASSESS_SIZING
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,99,4. Annual connected performance,CR08B/C,REGENERATE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,160,5. Conditional outage adequacy and reserve trade-off,CR06B/C; CR08C/D; duration/recovery,REGENERATE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,255,6. Economic comparison,CR07; CR08C/D; cost dependencies,REPRICE_RERANK
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,351,7. Integrated vulnerability and adaptive capacity,vulnerability synthesis; corrected parent results,REWRITE_NUMERIC_IMPACTS_RETAIN_FRAMEWORK
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,366,8. Implementation evidence and limitations,CR06D/E; FA2 candidate limitations,UPDATE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,372,9. Conclusions and recommendations,all corrected results,HOLD_REWRITE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,381,Evidence and reproduction,source indices and review materials,UPDATE
+course_project/report/COURSE_REPORT_CONSOLIDATED_2026-12-11.md,393,Appendices for group review,source indices and review materials,UPDATE
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,7,"Upstream interruption, uniform 24 h starts",CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,8,Peak demand and constrained transformer,CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,9,Severe route/PF condition,CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,10,Low irradiation and seasonal demand,CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,11,Reserve depletion under grid-connected support,CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
+course_project/report/COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md,12,Economic and implementation constraints,CR08B/C/D; economic and field evidence,RETAIN_FRAMEWORK_REPLACE_NUMERIC_CONSEQUENCES
