@@ -19,4 +19,4 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 - [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md)
 - [History](case1/handover/archive/2026-12-03/INDEX.md).
 
-12 Dec. [FA2.6–8](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): corrected PV 6022→6701 kWh,6840 investment keys audited,32 course B0 violations zero GHI. [FA2.9](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/FA2_9_CONDUCTOR_GEOMETRY.md): 2023 utility duplex/triplex candidates,27 conditional loop matrices; no primitive/field approval. Both holds continue.
+12 Dec. [Foundation FA2.6–10](case1/studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md): PV/task audit, course B0 bounds, loop and winding/excitation/source candidates. Both holds continue.

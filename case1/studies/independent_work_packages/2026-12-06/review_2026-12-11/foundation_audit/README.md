@@ -20,3 +20,5 @@ AST pattern extraction is a discovery inventory, not semantic proof; review all 
 [FA2.8 course PV-only bounds and first dependency triage](FA2_8_COURSE_BOUNDS_AND_DEPENDENCIES.md). All three CR03a B0 historical infeasibilities survive the resource-only correction; 32/32 violation hours at zero GHI. Both holds remain. Family-level dependency index not complete case-keyed FA3.
 
 [FA2.9 conductor geometry candidates](FA2_9_CONDUCTOR_GEOMETRY.md): newer utility duplex/triplex table and 27 conditional metallic-loop matrices; explicit primitive/field and course release gates remain open.
+
+[FA2.10 transformer/source candidate contract](FA2_10_TRANSFORMER_SOURCE.md): 9 winding matrices,3 excitation rows,9 source/tap cases; no adopted inputs or release.
