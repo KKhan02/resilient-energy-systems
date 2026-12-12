@@ -1,0 +1,390 @@
+{
+  "pipeline_id": 3190475746,
+  "job_id": 18915752492,
+  "source": "GitLab job trace",
+  "stage": "FA4.0_STATIC_FIXTURE_ONLY",
+  "commit": "623ea140e66670d5988a763117e8c000ae2146c3",
+  "new_annual_ac": 0,
+  "new_lp": 0,
+  "new_annual_dispatch": 0,
+  "annual_release": false,
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "result": {
+        "source_hashes": 41,
+        "profiles": 35,
+        "hours": 8760,
+        "active_houses": 34,
+        "geometry_cases": [
+          {
+            "assignment": "A0",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 10,
+            "edges": 36
+          },
+          {
+            "assignment": "A0",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 10,
+            "edges": 36
+          },
+          {
+            "assignment": "A0",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 10,
+            "edges": 36
+          },
+          {
+            "assignment": "A0",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 12,
+            "edges": 51
+          },
+          {
+            "assignment": "A0",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 12,
+            "edges": 51
+          },
+          {
+            "assignment": "A0",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 12,
+            "edges": 51
+          },
+          {
+            "assignment": "A0",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 4,
+            "edges": 18
+          },
+          {
+            "assignment": "A0",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 4,
+            "edges": 18
+          },
+          {
+            "assignment": "A0",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 4,
+            "edges": 18
+          },
+          {
+            "assignment": "A0",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 4,
+            "edges": 13
+          },
+          {
+            "assignment": "A0",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 4,
+            "edges": 13
+          },
+          {
+            "assignment": "A0",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 4,
+            "edges": 13
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "star",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "star",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "star",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "mst",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "mst",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "SHARED",
+            "territory": "92395",
+            "geometry": "mst",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 4,
+            "edges": 8
+          },
+          {
+            "assignment": "A1",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 8,
+            "edges": 30
+          },
+          {
+            "assignment": "A1",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 8,
+            "edges": 30
+          },
+          {
+            "assignment": "A1",
+            "territory": "94022",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 8,
+            "edges": 30
+          },
+          {
+            "assignment": "A1",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 11,
+            "edges": 48
+          },
+          {
+            "assignment": "A1",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 11,
+            "edges": 48
+          },
+          {
+            "assignment": "A1",
+            "territory": "106039",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 11,
+            "edges": 48
+          },
+          {
+            "assignment": "A1",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 6,
+            "edges": 24
+          },
+          {
+            "assignment": "A1",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 6,
+            "edges": 24
+          },
+          {
+            "assignment": "A1",
+            "territory": "113699",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 6,
+            "edges": 24
+          },
+          {
+            "assignment": "A1",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "ID_ALTERNATE",
+            "houses": 5,
+            "edges": 16
+          },
+          {
+            "assignment": "A1",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_ALTERNATE",
+            "houses": 5,
+            "edges": 16
+          },
+          {
+            "assignment": "A1",
+            "territory": "85398",
+            "geometry": "mapped",
+            "hypothesis": "DISTANCE_BLOCK",
+            "houses": 5,
+            "edges": 16
+          }
+        ],
+        "algebra_cases": 51,
+        "weather_hours": 8760,
+        "fail_closed_checks": 3
+      }
+    },
+    "B": {
+      "status": "PASS",
+      "result": {
+        "fixtures": 40,
+        "max_published_error_kw": 4.918080973581596e-7,
+        "max_independent_error_kw": 1.199040866595169e-14,
+        "noct_power_w": 331.0006263234857,
+        "noct_power_error_pct": 1.8463465610725205,
+        "noct_vmp_error_pct": 3.372409484318628,
+        "gamma_pct_per_c": -0.2574260479773845,
+        "dc_fail_closed": 4
+      }
+    },
+    "C": {
+      "status": "PASS",
+      "result": {
+        "dss_version": "0.9.4",
+        "equivalent": "independent DSS linecode coil equivalent; primary excitation checked algebraically, not native transformer",
+        "cases": [
+          {
+            "case": "no_load",
+            "max_v_error_v": 2.842170943040401e-14,
+            "max_angle_deg": 2.9050191866178364e-8,
+            "max_i_error_a": 3.595093471822542e-13,
+            "loss_error_w": 3.2311742677852644e-27,
+            "balance_w": 0,
+            "violations": []
+          },
+          {
+            "case": "balanced_rated",
+            "max_v_error_v": 4.210576776131347e-8,
+            "max_angle_deg": 1.9231894665333778e-8,
+            "max_i_error_a": 7.171263962978183e-9,
+            "loss_error_w": 1.7058027879102156e-8,
+            "balance_w": -2.919023245340213e-9,
+            "violations": []
+          },
+          {
+            "case": "one_leg",
+            "max_v_error_v": 9.638483788876329e-9,
+            "max_angle_deg": 2.908901472350987e-8,
+            "max_i_error_a": 2.3478238590372636e-9,
+            "loss_error_w": 4.4077452798774175e-9,
+            "balance_w": -5.94081228655341e-10,
+            "violations": []
+          },
+          {
+            "case": "unequal_legs",
+            "max_v_error_v": 1.732072973936738e-8,
+            "max_angle_deg": 2.7376963504063155e-8,
+            "max_i_error_a": 2.9944955502427305e-9,
+            "loss_error_w": 7.0165881993489165e-9,
+            "balance_w": -1.0977458941852092e-9,
+            "violations": []
+          },
+          {
+            "case": "reverse_LL",
+            "max_v_error_v": 2.0001607481390238e-8,
+            "max_angle_deg": 3.383279723691919e-8,
+            "max_i_error_a": 5.23877694943521e-9,
+            "loss_error_w": 7.966434623085661e-9,
+            "balance_w": 2.1878676648157125e-10,
+            "violations": []
+          },
+          {
+            "case": "service_drop",
+            "max_v_error_v": 1.3043916169408476e-8,
+            "max_angle_deg": 2.66253954408003e-8,
+            "max_i_error_a": 2.792185634168827e-9,
+            "loss_error_w": 2.0946551160250237e-9,
+            "balance_w": -3.5780445273303485e-10,
+            "violations": []
+          },
+          {
+            "case": "tap_low",
+            "max_v_error_v": 4.5899923861725256e-9,
+            "max_angle_deg": 2.9057437132946298e-8,
+            "max_i_error_a": 1.3441502483890064e-9,
+            "loss_error_w": 5.397673419338389e-10,
+            "balance_w": -5.125411206563513e-11,
+            "violations": [
+              "VOLTAGE:far"
+            ]
+          },
+          {
+            "case": "tap_high",
+            "max_v_error_v": 4.042831847073103e-9,
+            "max_angle_deg": 2.724422607646475e-8,
+            "max_i_error_a": 1.900312953449295e-9,
+            "loss_error_w": 3.509628143660848e-10,
+            "balance_w": -1.0660805571660603e-11,
+            "violations": []
+          },
+          {
+            "case": "winding_overload",
+            "max_v_error_v": 1.8055430928143323e-8,
+            "max_angle_deg": 2.8298108265371145e-8,
+            "max_i_error_a": 3.7139714769582465e-9,
+            "loss_error_w": 1.0150024820632098e-8,
+            "balance_w": -4.931379748995823e-10,
+            "violations": [
+              "HALF_WINDING"
+            ]
+          },
+          {
+            "case": "zero_export_witness",
+            "max_v_error_v": 8.351435099029914e-10,
+            "max_angle_deg": 2.8844142371641058e-8,
+            "max_i_error_a": 6.9471533363441e-10,
+            "loss_error_w": 5.830058658062853e-13,
+            "balance_w": -2.199143644965318e-13,
+            "violations": []
+          }
+        ]
+      }
+    }
+  },
+  "maximum_errors": {
+    "max_v_error_v": 4.210576776131347e-8,
+    "max_angle_deg": 3.383279723691919e-8,
+    "max_i_error_a": 7.171263962978183e-9,
+    "loss_error_w": 1.7058027879102156e-8,
+    "balance_w": 2.919023245340213e-9
+  }
+}
