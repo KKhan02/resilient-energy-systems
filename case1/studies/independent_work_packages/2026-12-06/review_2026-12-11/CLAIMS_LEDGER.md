@@ -45,3 +45,5 @@ P2.4b radial synthetic verification passes sweep vs nodal Newton (shared circuit
 ER53i stress local feedback: ideal inhibit improves engineering passes but reduces delivery, no device firmware qualification or annual inference. Early V-W loses33% selected-fixture energy, no extra pass benefit. ER53j conditional continuous annual comparison only, source corners not measurements; no actual settings adopted.
 
 ER53j conditional cyclic8-year trajectories (one year per condition), zero protected reference engineering adverse; strict remains adverse. Ideal trip model not actual capability; annual DER energy unchanged in these corners only. ER53k energy-only outage upper bounds and historical cost headroom, no outage probabilities or actual bills. ER54a conditional direct Site A and existing A1 qualification, not field certification.
+
+ER53k conditional energy adequacy only; no probability or actual service claim. Owner requests expanded outage duration and staggered recovery. Overnight all-hour continuous, matched equal cumulative outage and six-hour start factorial, no grid charge or SOC reset; ER54b conditional A1/C1a annual fixed hardware, no field certification.

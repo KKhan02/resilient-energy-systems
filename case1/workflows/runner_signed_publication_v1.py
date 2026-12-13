@@ -25,6 +25,12 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode.startswith("wp1-night-") and mode.removeprefix("wp1-night-") in ("continuous-pv","continuous-no-pv","matched-24","matched-48","matched-72","factorial-1","factorial-2","factorial-4","factorial-6","factorial-8","factorial-12","factorial-24"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "wp1_overnight_outages/pipeline_" + pipeline + "/" + mode.removeprefix("wp1-night-") + "/"
+    if mode in ("er54b-annual-PF98_L10","er54b-annual-PF95_L16"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er54b_c1a_a1_annual/pipeline_" + pipeline + "/" + mode.removeprefix("er54b-annual-") + "/"
     if mode in ("er53k-resilience-cost","er54a-c1a-witness"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         folder={"er53k-resilience-cost":"er53k_resilience_cost","er54a-c1a-witness":"er54a_c1a_witnesses"}[mode]
@@ -210,6 +216,16 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode.startswith("wp1-night-") and mode.removeprefix("wp1-night-") in ("continuous-pv","continuous-no-pv","matched-24","matched-48","matched-72","factorial-1","factorial-2","factorial-4","factorial-6","factorial-8","factorial-12","factorial-24"):
+        common=("summary.csv","receipt.json","publication_manifest.json")
+        if mode.startswith("wp1-night-continuous-"):
+            names=("NOMINAL_R20.npz","NOMINAL_R40.npz","NOMINAL_R60.npz","J_2_S97_Tm1.npz","J_2_S103_T0.npz","J_1_0_S97_Tm1.npz","J_1_0_S103_T0.npz")
+        else:
+            names=tuple("R"+r+"_"+m+".npz" for r in ("20","40","60") for m in ("PV","NO_PV"))+("schedule_catalog.json",)
+        return {prefix+n for n in names+common}
+    if mode in ("er54b-annual-PF98_L10","er54b-annual-PF95_L16"):
+        names=tuple(h+"_AAC"+t+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for t in ("NONE","4","2","1_0"))
+        return {prefix+n for n in names+("summary.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "er53k-resilience-cost":
         return {prefix+n for n in ("annual_readback.csv","daily_protected.csv","outage_summary.csv","outage_events.csv.gz","conductor_cost_headroom.csv","reserve_cost_comparison.csv","reserve_break_even.csv","receipt.json","publication_manifest.json")}
     if mode == "er54a-c1a-witness":

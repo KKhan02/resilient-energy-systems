@@ -20,3 +20,5 @@
 13 Dec Part5 K05/K06: installed conductor/tap/BOS cost gate and household perspective retained; corrected PV v2 energy-only self-suff83.5/74.3/63.4% excludes network losses; AC meter imports separately. Selective ARCH04 corrected chronology after physical/control qualification, no blanket rerun.
 
 ER53j protected AAC2->AAC1/0 saves158.302/148.800kWh/a in two fixed severe source/tap cases, no installed price or actual tariff. ER53k no-solve cost and conditional outage/reserve tradeoffs; use signed nominal AC import, no new LP. Existing ownership/affordability/installed scope gates remain.
+
+ER53k PASS: annual historical import cost increments R20->R40 $402.50 and R20->R60 $874.01, ideal 24h mean ENS avoided1.492/2.432; no outage rate/VoLL adoption. Matched conductor energy-only ceiling586.85/551.63 USD. Overnight WP1 duration/recovery evidence before reserve selection.
