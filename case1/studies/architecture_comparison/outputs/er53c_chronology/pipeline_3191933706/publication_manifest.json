@@ -1,0 +1,35 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "e02ec832eecd083709da025e2f6d336bc5b615ae",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/coupled_samples.csv": {
+      "bytes": 398039,
+      "sha256": "f148d0b6f0db4010ce5489827729779f4f64041e73ffa74dd1941c5489927813"
+    },
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/coupled_summary.csv": {
+      "bytes": 4713,
+      "sha256": "98f566f81bda269ac9abf38637202ebd37f28ab0b5208852d0b56fedc0dd161f"
+    },
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/dss_witnesses.csv": {
+      "bytes": 2901,
+      "sha256": "4fb6ed4f337b1f19a646ed69cf269b88244662f29f46a9c9d2010f6a4fd264b4"
+    },
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/energy_hourly.csv": {
+      "bytes": 8635231,
+      "sha256": "6ee109712aa3954aa269aaa2f231a31fe5d9c2cddf8be8fc87476c29d7ca5638"
+    },
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/energy_summary.csv": {
+      "bytes": 2100,
+      "sha256": "3630ae394110f22040fbb1560665b2fc79aff7a755a6da323efb3415b7294000"
+    },
+    "case1/studies/architecture_comparison/outputs/er53c_chronology/pipeline_3191933706/receipt.json": {
+      "bytes": 1224,
+      "sha256": "3338032e183079e989add02836ec46b949337b3c7781d8087d575c6200eb9104"
+    }
+  },
+  "mode": "er53c-chronology",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3191933706",
+  "schema": "registered_signed_publication_v1"
+}

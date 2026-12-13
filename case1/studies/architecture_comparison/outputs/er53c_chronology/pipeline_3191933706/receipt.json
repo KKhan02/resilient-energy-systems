@@ -1,0 +1,35 @@
+{
+  "additional_native_witness_solves": 12,
+  "adopted_hardware": false,
+  "candidate_readback": {
+    "files": 5,
+    "manifest_sha256": "b60e5dc8b421a5ba9d63e2018a96ed57d8056397540e469e15ac9aa18a17f3da",
+    "rows": 35040
+  },
+  "dss_witnesses": 12,
+  "energy_rows": 52560,
+  "exact_parent_reuse": 984,
+  "new_AC": 54,
+  "new_LP": 0,
+  "nonconverged_sample_rows": 0,
+  "output_sha256": {
+    "coupled_samples.csv": "f148d0b6f0db4010ce5489827729779f4f64041e73ffa74dd1941c5489927813",
+    "coupled_summary.csv": "98f566f81bda269ac9abf38637202ebd37f28ab0b5208852d0b56fedc0dd161f",
+    "dss_witnesses.csv": "4fb6ed4f337b1f19a646ed69cf269b88244662f29f46a9c9d2010f6a4fd264b4",
+    "energy_hourly.csv": "6ee109712aa3954aa269aaa2f231a31fe5d9c2cddf8be8fc87476c29d7ca5638",
+    "energy_summary.csv": "3630ae394110f22040fbb1560665b2fc79aff7a755a6da323efb3415b7294000"
+  },
+  "parent_readback": {
+    "common_pass": 0,
+    "corner_summaries": 108,
+    "files": 9,
+    "points": 8370,
+    "selected_case_hours": 186
+  },
+  "pipeline": "3191933706",
+  "same_command_reuse": 78,
+  "sample_rows": 1116,
+  "source_commit": "16cc53e81975a1e6d1575d465f6016a73bc35779",
+  "stage": "ER53C_CONDITIONAL_CHRONOLOGY",
+  "synthetic_fixtures": 36
+}
