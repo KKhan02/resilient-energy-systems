@@ -22,3 +22,5 @@ Layout-only v2 generator prepared: 112/113 legends above axes, original data and
 12 Dec programme release supersedes blanket hold. [ER5.1 corrected C1b](ER5_1_CORRECTED_C1B.md) is next: signed graph, common components, corrected grid-only, then U1-specific DER gates. Prior results remain legacy-conditional. No further programme approval; stage-specific qualification only.
 
 12 Dec ER5.1: corrected model candidate e4470c7d, protected23a62323, pipeline3190616668, 24 geometries/72 synthetic witnesses; annual grid-only follows qualification. [Method](../models/corrected_c1b_v1/README.md).
+
+13 Dec ER53j corrected C1b annual conditional control complete; [ER54a](ER5_4A_C1A_A1_WITNESSES.md) direct C1a and original A1 eight-household witness qualification, same frozen roster and corrected split-phase components, no C2. No legacy annual repeats or field claims.

@@ -18,3 +18,5 @@
 13 Dec ER5.3e loss-only incremental AAC1/0 value higher with DER R20 (historical discounted USD375–397 reference/578–615 severe) than tap-only -1 (38–61/66–108); no installed cost or tariff adoption. Tap intervention is not assumed free. Joint mitigation conditional study ER5.3f before economics ranking.
 
 13 Dec Part5 K05/K06: installed conductor/tap/BOS cost gate and household perspective retained; corrected PV v2 energy-only self-suff83.5/74.3/63.4% excludes network losses; AC meter imports separately. Selective ARCH04 corrected chronology after physical/control qualification, no blanket rerun.
+
+ER53j protected AAC2->AAC1/0 saves158.302/148.800kWh/a in two fixed severe source/tap cases, no installed price or actual tariff. ER53k no-solve cost and conditional outage/reserve tradeoffs; use signed nominal AC import, no new LP. Existing ownership/affordability/installed scope gates remain.

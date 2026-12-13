@@ -25,6 +25,10 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode in ("er53k-resilience-cost","er54a-c1a-witness"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        folder={"er53k-resilience-cost":"er53k_resilience_cost","er54a-c1a-witness":"er54a_c1a_witnesses"}[mode]
+        return BASE + folder + "/pipeline_" + pipeline + "/"
     if mode in ("er53j-annual-2","er53j-annual-1_0"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53j_annual_inhibit/pipeline_" + pipeline + "/" + mode.removeprefix("er53j-annual-") + "/"
@@ -206,6 +210,10 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53k-resilience-cost":
+        return {prefix+n for n in ("annual_readback.csv","daily_protected.csv","outage_summary.csv","outage_events.csv.gz","conductor_cost_headroom.csv","reserve_cost_comparison.csv","reserve_break_even.csv","receipt.json","publication_manifest.json")}
+    if mode == "er54a-c1a-witness":
+        return {prefix+n for n in ("witnesses.csv","geometry.json","receipt.json","publication_manifest.json")}
     if mode in ("er53j-annual-2","er53j-annual-1_0"):
         names=tuple("sp"+s+"_tap"+t+"_"+p+".npz" for s,t in (("97","m1"),("103","0")) for p in ("UNCONTROLLED","WINDOW_ONLY"))
         return {prefix+n for n in names+("summary.csv","warmup.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
