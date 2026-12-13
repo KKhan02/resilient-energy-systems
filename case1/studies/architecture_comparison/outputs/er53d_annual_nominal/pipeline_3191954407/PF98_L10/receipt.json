@@ -1,0 +1,36 @@
+{
+  "additional_native_witness_solves": 18,
+  "adverse_case_hours": 2565,
+  "archive_reuse": 38688,
+  "case_hours": 157680,
+  "conditional_scope": "nominal source/tap, fixed causal P commands, Q=0, no network feedback, no hardware adoption",
+  "converged": 157680,
+  "dss_witnesses": 18,
+  "energy_replay": {
+    "comparisons": 420480,
+    "energy_rows": 52560,
+    "files": 7,
+    "identical_candidate_pairs": 3,
+    "max_policy_delta": 0.0
+  },
+  "label": "PF98_L10",
+  "new_AC": 50028,
+  "new_LP": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_AAC1_0.npz": "576577756a77b78ad76df1d2c7d7421c0c356a7954c4a35130ed775eafa103c5",
+    "DISTANCE_ALTERNATE_AAC2.npz": "ac9eb0c3256f54468a4aede3847e5218d9a1d14d47e874c9b0570eac33b55f31",
+    "DISTANCE_BLOCK_AAC1_0.npz": "0f5e902469741f8be8936d0ec9dca483491d167050ef4bf7090883893b35d47f",
+    "DISTANCE_BLOCK_AAC2.npz": "453dd7546c0ebbc83a9c2972b1a8fa3bb8b520b4c11b253891876d72989ae8f3",
+    "ID_ALTERNATE_AAC1_0.npz": "c7395f4386b5e2e9f52ef5a1521f73662addc0bee5e3c10b1351e1509cbaa1b6",
+    "ID_ALTERNATE_AAC2.npz": "0061aed52fa0da66383f3ac4e2bb916d1b62971b886c1ecbc94e817ab8d1a4b0",
+    "adverse.csv": "0123083a33a4c2383098cbdd623e863199ced3abbd0cdca79d14108b2cff8401",
+    "counts.json": "4790a9e54ca5cb56ac0e44de082666541e9a23a7efcc325fdec7fda88331a153",
+    "energy_replay.json": "2e0b05f765d60cba0fadb9a8858645c694988e596bb2feb0453c8296ff994f0e",
+    "summary.csv": "34fa7094a2b089166f9394e3942468ebd25e351979dfd67ae08cb52a75e408e5",
+    "witnesses.json": "4efc72ab4e5d29e39e4475966f3a0a7dd954bf9bb30f96dcded851cbb0dc54db"
+  },
+  "pipeline": "3191954407",
+  "same_command_reuse": 68964,
+  "source_commit": "cce344ffd0de8df15c0a9e9975f1d7e377f80e35",
+  "stage": "ER53D_ANNUAL_NOMINAL"
+}

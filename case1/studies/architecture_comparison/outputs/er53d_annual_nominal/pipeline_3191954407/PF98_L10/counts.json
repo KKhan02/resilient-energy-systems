@@ -1,0 +1,50 @@
+{
+  "DISTANCE_ALTERNATE_AAC1_0": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 51,
+    "witnesses": 3
+  },
+  "DISTANCE_ALTERNATE_AAC2": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 51,
+    "witnesses": 3
+  },
+  "DISTANCE_BLOCK_AAC1_0": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 45,
+    "witnesses": 3
+  },
+  "DISTANCE_BLOCK_AAC2": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 45,
+    "witnesses": 3
+  },
+  "ID_ALTERNATE_AAC1_0": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 45,
+    "witnesses": 3
+  },
+  "ID_ALTERNATE_AAC2": {
+    "archive": 6448,
+    "new": 8338,
+    "nonconverged": 0,
+    "same": 11494,
+    "sample_parity": 45,
+    "witnesses": 3
+  }
+}
