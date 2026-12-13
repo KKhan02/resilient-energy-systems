@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode in ("er53j-annual-2","er53j-annual-1_0"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53j_annual_inhibit/pipeline_" + pipeline + "/" + mode.removeprefix("er53j-annual-") + "/"
     if mode == "er53i-local-voltage":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53i_local_voltage_pilot/pipeline_" + pipeline + "/"
@@ -203,6 +206,9 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode in ("er53j-annual-2","er53j-annual-1_0"):
+        names=tuple("sp"+s+"_tap"+t+"_"+p+".npz" for s,t in (("97","m1"),("103","0")) for p in ("UNCONTROLLED","WINDOW_ONLY"))
+        return {prefix+n for n in names+("summary.csv","warmup.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "er53i-local-voltage":
         return {prefix+n for n in ("steps.csv.gz","fixtures.csv","summary.csv","dss_witnesses.csv","coverage.csv","control_parameters.json","receipt.json","publication_manifest.json")}
     if mode == "er53h-reclass":

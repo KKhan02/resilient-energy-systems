@@ -39,3 +39,5 @@ P0 dispositions and claims ledger; P1 field requests prepared not sent, need con
 13 Dec ER53g PASS; Part5 K01–08 response, [ER53h](ER5_3H_RECLASSIFICATION.md) no-solve reclassification, local measurement-based device/control comparator evidence next, no broad oracle expansion; all RQs/WPs remain active. Field/phase approval open.
 
 13 Dec ER53h PASS 630720 annual rows and28026 stress, no AC. K01/K04 reclassification and signed reverse-flow response; [ER53i](ER5_3I_LOCAL_VOLTAGE_PILOT.md) bounded local voltage R20 pilot, actual regional settings open. Full RQs/WPs retained; no course work.
+
+ER53i PASS bounded local feedback, early V-W costly and manual little extra benefit; [ER53j](ER5_3J_ANNUAL_INHIBIT.md) selective annual R20 ideal-inhibit chronology and conductor comparison, no broad tuning. All RQs/WPs retained, course untouched.
