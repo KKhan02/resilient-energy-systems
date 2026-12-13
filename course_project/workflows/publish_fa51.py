@@ -33,7 +33,7 @@ def gate():
     return pipeline
 
 def publish_exact(prefix,files,pipeline,stage='fa51'):
-    require(stage in ("fa51","fa52a","fa52b1","fa53a","fa53b","fa54a") and prefix=="course_project/results/"+stage+"_pipeline_"+pipeline+"/","destination root")
+    require(stage in ("fa51","fa52a","fa52b1","fa53a","fa53b","fa54a","fa54b") and prefix=="course_project/results/"+stage+"_pipeline_"+pipeline+"/","destination root")
     require(files and all(re.fullmatch(r"[A-Za-z0-9_./-]+",name) and name.startswith(prefix) and all(part not in ("",".","..") for part in name.split("/")) and len(data)<=MAX_FILE_BYTES for name,data in files.items()),"publication paths or sizes")
     token = os.environ.get("CI_JOB_TOKEN", "")
     require(bool(token), "CI_JOB_TOKEN unavailable")
