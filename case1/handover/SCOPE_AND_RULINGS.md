@@ -14,3 +14,5 @@ Research before coding. Discuss new substantive physical/economic choices before
 11 Dec owner mandates comprehensive input audit before further scientific simulations, no undocumented assumptions. Unknown mandatory inputs block release, no arbitrary replacements. Source research/extraction allowed. Preserve old conditional evidence. Course correction notice1a15661f. [Foundation register](../studies/independent_work_packages/2026-12-06/review_2026-12-11/foundation_audit/README.md).
 
 12 Dec owner clarification supersedes blanket hold: full course and extended workstreams released within their previously approved scopes. Stage-specific technical and claim gates remain. New substantive assumptions require discussion; do not extend course proxies automatically. [Programme release](PROGRAMME_RELEASE_2026-12-12.md).
+
+13 Dec owner clarification: ER continuation only, no course work. ER5.x is not scope reduction; maintain RQ1–4, independent WP1–4 and WP5 synthesis, and P0–P7 review priorities. [Full programme register](EXTENDED_PROGRAMME_REGISTER.md).

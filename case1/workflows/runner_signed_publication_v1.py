@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "er53a-candidate-screen":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53a_candidate_screen/pipeline_" + pipeline + "/"
     if mode in ("er52-grid-PF98_L10", "er52-grid-PF95_L16"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er52_corrected_c1b_grid/pipeline_" + pipeline + "/" + mode.removeprefix("er52-grid-") + "/"
@@ -176,6 +179,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53a-candidate-screen":
+        return {prefix+n for n in ("er52_readback.csv","pv_candidate_hourly.csv","pv_candidate_summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("er52-grid-PF98_L10", "er52-grid-PF95_L16"):
         names = tuple(h+"_AAC"+t+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for t in ("2","1_0"))
         return {prefix+n for n in names+("preflight.json","summary.csv","adverse.csv","geometry.json","receipt.json","publication_manifest.json")}
