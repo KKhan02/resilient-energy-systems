@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "er53b-source-tap":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53b_source_tap/pipeline_" + pipeline + "/"
     if mode == "er53a-candidate-screen":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53a_candidate_screen/pipeline_" + pipeline + "/"
@@ -179,6 +182,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53b-source-tap":
+        return {prefix+n for n in ("points.csv","selected_hours.csv","source_tap_summary.csv","common_fraction_screen.csv","dss_witnesses.csv","demand_diagnostics.csv","loss_value_proxy.csv","receipt.json","publication_manifest.json")}
     if mode == "er53a-candidate-screen":
         return {prefix+n for n in ("er52_readback.csv","pv_candidate_hourly.csv","pv_candidate_summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("er52-grid-PF98_L10", "er52-grid-PF95_L16"):
