@@ -51,3 +51,5 @@
 13 Dec ER5.3f PASS combined stress; unmodified R20+tap-1 high source0/235 pass, 201 device-window violations across reserve labels at that corner. ER5.3g discrete P-only oracle within gross and actual command bounds, not causal controller; source knowledge and physical mitigation separated. No new Q/GFM/protection capability assumed.
 
 13 Dec Part5 K02: ER53g oracle completed; no further broad oracle search. ER53h no-solve reclassification then exact regional SKU local voltage response/settings evidence and bounded measurement-based comparator, no protective trip/reconnect inferred from datasheet window. No new Q or hardware adoption.
+
+13 Dec ER53h K01/K04 completed no-solve; U1 LL can miss internal overvoltage. Exact SG05LP2-US-SM2 family manual supports adjustable rating-based V(W) and protection menus; no Colombia60Hz settings/firmware, measurement aggregation, actual timing or approval. [ER53i](ER5_3I_LOCAL_VOLTAGE_PILOT.md) 235 R20 fixtures with generic local LL feedback, ideal inhibit, SOC-consistent substeps, distinct trial/delivered states, no actual relay setting adoption or annual inference.

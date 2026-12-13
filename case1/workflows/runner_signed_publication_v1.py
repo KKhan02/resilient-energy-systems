@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "er53i-local-voltage":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53i_local_voltage_pilot/pipeline_" + pipeline + "/"
     if mode == "er53h-reclass":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53h_no_solve_reclassification/pipeline_" + pipeline + "/"
@@ -200,6 +203,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53i-local-voltage":
+        return {prefix+n for n in ("steps.csv.gz","fixtures.csv","summary.csv","dss_witnesses.csv","coverage.csv","control_parameters.json","receipt.json","publication_manifest.json")}
     if mode == "er53h-reclass":
         return {prefix+n for n in ("annual_summary.csv","house_terminal_summary.csv","high_voltage_leg_flow.csv","fixed_stress_flags.csv","oracle_stress_flags.csv","fixed_tap_reference.csv","corner_oracle_reference.csv","fixed_tap_oracle_reference.csv","receipt.json","publication_manifest.json")}
     if mode == "er53g-oracle":
