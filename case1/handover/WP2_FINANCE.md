@@ -14,3 +14,5 @@
 11 Dec review F-03: 6820 archived optimal energy tasks, fixed dispatch repriced using reviewer illustrative E1/E2/E3/E4 and FX3517, 60 groups x5 rates, E1/E2 all 60 hardware selections changed vs historical. No adopted tariff/FX, no LP or AC, no monthly blocks/salvage/infrastructure/export proof. [Response and 300-row output](../studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE.md). Prior historical finance results retained.
 
 13 Dec ER5.3d annual fixed hardware shows actual network losses increase vs grid-only in all selected cases; 8/10kW schedules exactly identical, no benefit from larger inverter in this policy. ER5.3e matched conductor and tap/DER mitigation with historical loss-value proxy, no installed price or tariff adoption. R20/40/60 reserve and future conditional outage tradeoffs retained.
+
+13 Dec ER5.3e loss-only incremental AAC1/0 value higher with DER R20 (historical discounted USD375–397 reference/578–615 severe) than tap-only -1 (38–61/66–108); no installed cost or tariff adoption. Tap intervention is not assumed free. Joint mitigation conditional study ER5.3f before economics ranking.

@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "er53f-combined":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53f_combined_stress/pipeline_" + pipeline + "/"
     if mode in ("er53e-tap-PF98_L10","er53e-tap-PF95_L16"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53e_tap_mitigation/pipeline_" + pipeline + "/" + mode.removeprefix("er53e-tap-") + "/"
@@ -191,6 +194,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53f-combined":
+        return {prefix+n for n in ("points.csv","selected_hours.csv","corner_summary.csv","fixed_tap_robustness.csv","tap_readback.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
     if mode in ("er53e-tap-PF98_L10","er53e-tap-PF95_L16"):
         names = tuple(h+"_AAC"+t+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for t in ("2","1_0"))
         return {prefix+n for n in names+("mitigation_summary.csv","tap_adverse.csv","er53d_readback.csv","conductor_value_proxy.csv","witnesses.json","counts.json","receipt.json","publication_manifest.json")}

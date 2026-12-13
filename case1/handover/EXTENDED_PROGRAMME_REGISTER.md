@@ -31,3 +31,5 @@ P0 dispositions and claims ledger; P1 field requests prepared not sent, need con
 13 Dec: ER5.3c PASS; [Part4 response](../studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART4.md) and [ER5.3d](ER5_3D_ANNUAL.md) annual per-leg fixed-command replay. Mitigation comparisons tap/conductor/DER and field evidence; proposed balanced reassignment awaiting owner. No reduction of programme.
 
 13 Dec ER5.3d PASS 315360 annual case-hours, all36 adverse; [ER5.3e](ER5_3E_TAP_MITIGATION.md) matched mitigation/independent archive audit. Extended group separation verified; full WP register unchanged. Phase reassignment and field permissions still open.
+
+13 Dec ER5.3e PASS, tap-only -1 strong nominal mitigation; [ER5.3f](ER5_3F_COMBINED.md) bounded actual DER + source/tap stress before combined annual expansion. All WP/RQ retained; no course work.
