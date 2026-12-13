@@ -1,0 +1,20 @@
+{
+  "kva": 3,
+  "strings": [
+    7,
+    0
+  ],
+  "resource": {
+    "hours": 8760,
+    "poa_ghi": 0.9996516472046065,
+    "scalar_comparator_ac_kwh": 6701.303130243647,
+    "source_closure": 1.0,
+    "closure_evidence": "FA2.6 source reproduction receipt; not recomputed from DNI/DHI here",
+    "min_air_c": 15.58,
+    "sha256": "665ae994d631fd10a02332bfced20f79b588b36b6717c3911dd8a82285d31550"
+  },
+  "tracker_dc_kwh": 5175.545173453683,
+  "available_dc_kwh": 4140.436138762947,
+  "max_dc_kw": 2.2509730446630307,
+  "zero_dc_hours": 4353
+}
