@@ -7,7 +7,7 @@ workflow:
 stages: [science, publish]
 .course_cr00:
   tags: [research-laptop]
-  resource_group: research-laptop-science
+  resource_group: course-science
   interruptible: false
   allow_failure: false
   timeout: 30m
