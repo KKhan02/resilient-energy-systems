@@ -43,3 +43,5 @@
 11 Dec external review Part 1 received and reconciled; stop further WP4.6b/c/d permutations pending physical uncertainty gate. Existing results replay-consistent, not physical validation. All 12 B hourly extrema within .90–1.10 reference; thermal separate. No gain, timing, threshold or equipment adoption. [Response](../studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE.md). [Claims ledger](../studies/independent_work_packages/2026-12-06/review_2026-12-11/CLAIMS_LEDGER.md).
 
 13 Dec ER5.3a extended candidate PV screen PASS, 35040 candidate hours; [ER5.3b](ER5_3B_SOURCE_TAP.md) physical source/tap U1 response before further control design. No named device adoption, no legacy WP4 bias rerun.
+
+13 Dec ER5.3b 8370/8370 convergence,0/186 common passing fraction across source/tap, [ER5.3c](ER5_3C_CHRONOLOGY.md) conditional candidate chronology and sampled coupling. No hardware adoption or legacy feedback tuning.
