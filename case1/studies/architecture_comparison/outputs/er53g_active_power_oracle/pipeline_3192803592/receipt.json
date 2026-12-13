@@ -1,0 +1,25 @@
+{
+  "archive_reuse": 9783,
+  "common_rows": 2820,
+  "dss_native_included_in_new_AC": true,
+  "dss_witnesses": 24,
+  "new_AC": 9783,
+  "new_LP": 0,
+  "nonconverged_rows": 0,
+  "oracle_rows": 8460,
+  "output_sha256": {
+    "corner_oracle.csv": "c30ec3bcb9f130d7529188e0b2c071a465ccee076cd7b297ee42315cf34b399e",
+    "corner_summary.csv": "e06ffcc3f8839784470baf56e28eb64d20026964421a3de8a89209fe4ff24075",
+    "dss_witnesses.csv": "98f65cf3bcd20b284ab9dee3d365188ae56eabd82c3357308cbd05f353dfdc7d",
+    "fixed_tap_oracle.csv": "c09287b9f3f55e15d70c0fd7e64e407abca4bae9e09c5003af42422e73bc5658",
+    "fixed_tap_summary.csv": "e13b124af4bf360dc11c38e675ce03bcbed3a20e9ea09f4fefa6597bf303e21f",
+    "points.csv": "fce97e0905ab687c5d9eab87a8fcd0e6d3a453ee3267b7b7ef78d926fd3f3017"
+  },
+  "parent_files_verified": 8,
+  "parent_points": 8460,
+  "pipeline": "3192803592",
+  "points": 19566,
+  "selected_case_hours": 235,
+  "source_commit": "c7067817bcecf3d6df9899d22910c268b1bffe1e",
+  "stage": "ER53G_DISCRETE_ACTIVE_POWER_ORACLE"
+}

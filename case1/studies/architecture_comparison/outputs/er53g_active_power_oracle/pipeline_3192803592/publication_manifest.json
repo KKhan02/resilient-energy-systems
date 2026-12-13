@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "f941c0d2e7a730d37388171d26a0b5473290ae7a",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/corner_oracle.csv": {
+      "bytes": 895989,
+      "sha256": "c30ec3bcb9f130d7529188e0b2c071a465ccee076cd7b297ee42315cf34b399e"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/corner_summary.csv": {
+      "bytes": 22542,
+      "sha256": "e06ffcc3f8839784470baf56e28eb64d20026964421a3de8a89209fe4ff24075"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/dss_witnesses.csv": {
+      "bytes": 6250,
+      "sha256": "98f65cf3bcd20b284ab9dee3d365188ae56eabd82c3357308cbd05f353dfdc7d"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/fixed_tap_oracle.csv": {
+      "bytes": 250988,
+      "sha256": "c09287b9f3f55e15d70c0fd7e64e407abca4bae9e09c5003af42422e73bc5658"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/fixed_tap_summary.csv": {
+      "bytes": 6831,
+      "sha256": "e13b124af4bf360dc11c38e675ce03bcbed3a20e9ea09f4fefa6597bf303e21f"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/points.csv": {
+      "bytes": 6808506,
+      "sha256": "fce97e0905ab687c5d9eab87a8fcd0e6d3a453ee3267b7b7ef78d926fd3f3017"
+    },
+    "case1/studies/architecture_comparison/outputs/er53g_active_power_oracle/pipeline_3192803592/receipt.json": {
+      "bytes": 1025,
+      "sha256": "b5026ae5edfc0537540de21ba8f38c279fd76ae3ec1a31037c910970989a3368"
+    }
+  },
+  "mode": "er53g-oracle",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192803592",
+  "schema": "registered_signed_publication_v1"
+}
