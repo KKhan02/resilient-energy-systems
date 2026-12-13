@@ -37,3 +37,5 @@ P2.4b radial synthetic verification passes sweep vs nodal Newton (shared circuit
 13 Dec ER5.3e: tap -1 grid-only at nominal source has 22/509 reference/severe adverse case-hours vs1860/9418 neutral;3/12 pass, no introduced flags, residual half overload under block. This conditional result does not authorize an EPM setting; upstream variation and DER joint response unresolved. [Combined stress](../../../../handover/ER5_3F_COMBINED.md). No field approval or new phase assignment.
 
 13 Dec ER5.3f combined stress:8460/8460 converge,235 hours; tap-1 nominal load-only benefit does not carry to unmodified DER, max1.162515pu high source. No fixed tap/policy passes all sample hours across three source corners. No annual robustness; active-P discrete feasibility next, field data and actual leg/tap unverified.
+
+13 Dec Part5 K01–08 disposition: ER53g finite-grid electrical feasibility only; no regulatory compliance, no device protective thresholds inferred from window, no causal curtailment or annual robustness. ER53h reclassifies reference/strict bands, internal bounds and signed leg flow without AC. Exact SKU regional settings, field and phase approvals open.

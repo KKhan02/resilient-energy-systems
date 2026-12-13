@@ -16,3 +16,5 @@
 13 Dec ER5.3d annual fixed hardware shows actual network losses increase vs grid-only in all selected cases; 8/10kW schedules exactly identical, no benefit from larger inverter in this policy. ER5.3e matched conductor and tap/DER mitigation with historical loss-value proxy, no installed price or tariff adoption. R20/40/60 reserve and future conditional outage tradeoffs retained.
 
 13 Dec ER5.3e loss-only incremental AAC1/0 value higher with DER R20 (historical discounted USD375–397 reference/578–615 severe) than tap-only -1 (38–61/66–108); no installed cost or tariff adoption. Tap intervention is not assumed free. Joint mitigation conditional study ER5.3f before economics ranking.
+
+13 Dec Part5 K05/K06: installed conductor/tap/BOS cost gate and household perspective retained; corrected PV v2 energy-only self-suff83.5/74.3/63.4% excludes network losses; AC meter imports separately. Selective ARCH04 corrected chronology after physical/control qualification, no blanket rerun.
