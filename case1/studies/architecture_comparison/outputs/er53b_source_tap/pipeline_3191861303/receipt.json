@@ -1,0 +1,38 @@
+{
+  "additional_native_witness_solves": 24,
+  "candidate_readback": {
+    "files": 5,
+    "manifest_sha256": "b60e5dc8b421a5ba9d63e2018a96ed57d8056397540e469e15ac9aa18a17f3da",
+    "rows": 35040
+  },
+  "common_pass_case_hours": 0,
+  "configurations": 12,
+  "corners": 9,
+  "dss_witnesses": 24,
+  "grid_only_common_pass_case_hours": 0,
+  "injection_fractions": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "new_AC": 8184,
+  "new_LP": 0,
+  "nominal_archive_reuse": 186,
+  "nonconverged": 0,
+  "output_sha256": {
+    "common_fraction_screen.csv": "8da6bf65255b991f132b955ccd37edd3254228deec0cf84a56315c1ff0c0ee09",
+    "demand_diagnostics.csv": "e98aa98d2d4ad14178de7f074fc0181db12bf9fb06333147f83f1cfd41752040",
+    "dss_witnesses.csv": "ded78fc90d4fb4e7df3152d821a3266397d8710877b5d865bdccd8fd277c067f",
+    "loss_value_proxy.csv": "3e6fb8ddfbc16be6fe8c1d01f8b4ef8f5492ded50bcda95f08e1cdbb856bae0d",
+    "points.csv": "2021c10bfec470d526daa23bc913bfff21df2ce673ae42dd25a924f55376285f",
+    "selected_hours.csv": "f87f975ef09338209cd28cdf5e751d8d7ed6a2bf56fdcaff67dff842380b9885",
+    "source_tap_summary.csv": "8129e61bb8ddce62b6fdf6eda25262260809fdc2c7bc5da267fe814e177b04a0"
+  },
+  "pipeline": "3191861303",
+  "points": 8370,
+  "sample_case_hours": 186,
+  "source_commit": "2e60990115055619fb19b10439c3c2c9308c38c0",
+  "stage": "ER53B_U1_SOURCE_TAP_SCREEN"
+}
