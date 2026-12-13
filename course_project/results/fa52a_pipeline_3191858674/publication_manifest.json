@@ -1,0 +1,339 @@
+{
+  "archives": [
+    {
+      "archive": "A0_106039_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 23088474,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A0_106039_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "5ebacd760a2e640f82a3e54fd75285706bc4f2e616d6f476556a2877646f8247"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A0_106039_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "6864d96055063727264042274328af427314fc19d7785a3b142987c3cd86e176"
+        },
+        {
+          "bytes": 6311258,
+          "name": "A0_106039_mapped_DISTANCE_ALTERNATE.npz.part002",
+          "sha256": "bc87a77bed46648ae27e76ccc3e0429c08db0e09b8dca6f89473df7f2b6e70e5"
+        }
+      ],
+      "sha256": "89169fd72f6d3ef6f99b72aa283018a994874fef7230c5ae49da1e6db989c4a5"
+    },
+    {
+      "archive": "A0_106039_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 22994959,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A0_106039_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "c37212e61dd7bab7d1cc1457c2dc0025905b224b08f723ffd8d559d5e439835c"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A0_106039_mapped_DISTANCE_BLOCK.npz.part001",
+          "sha256": "91ccc4e095f4d8b891dcac5aef001b946ff44d7a889458a4de802f204ee7d2eb"
+        },
+        {
+          "bytes": 6217743,
+          "name": "A0_106039_mapped_DISTANCE_BLOCK.npz.part002",
+          "sha256": "fddecf1796e5e89d170557f388c4bad133b122fc5b013594733038903359dee9"
+        }
+      ],
+      "sha256": "5e325d6bd9b63b8a6400435c6adc49f719edc94a1de5c155d1788d20bb31d464"
+    },
+    {
+      "archive": "A0_113699_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 8071354,
+      "parts": [
+        {
+          "bytes": 8071354,
+          "name": "A0_113699_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "79cd29eba310292bb3d1cbb6bbd4a27edb3a0348327372c61939a405b1564d31"
+        }
+      ],
+      "sha256": "79cd29eba310292bb3d1cbb6bbd4a27edb3a0348327372c61939a405b1564d31"
+    },
+    {
+      "archive": "A0_113699_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 8049437,
+      "parts": [
+        {
+          "bytes": 8049437,
+          "name": "A0_113699_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "0ec49bc7fc4b23d0044d077b0d8c355eca863928ae6b950272212ad3920d1f5c"
+        }
+      ],
+      "sha256": "0ec49bc7fc4b23d0044d077b0d8c355eca863928ae6b950272212ad3920d1f5c"
+    },
+    {
+      "archive": "A0_85398_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 7022525,
+      "parts": [
+        {
+          "bytes": 7022525,
+          "name": "A0_85398_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "51894f199b206488019c777ec93b57df32a1f1b58317a6efce429464117f6668"
+        }
+      ],
+      "sha256": "51894f199b206488019c777ec93b57df32a1f1b58317a6efce429464117f6668"
+    },
+    {
+      "archive": "A0_85398_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 6874267,
+      "parts": [
+        {
+          "bytes": 6874267,
+          "name": "A0_85398_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "45345b297ee2ec86b7b5d003a8602c4111f63599db78468f09f63bcd80f49c0d"
+        }
+      ],
+      "sha256": "45345b297ee2ec86b7b5d003a8602c4111f63599db78468f09f63bcd80f49c0d"
+    },
+    {
+      "archive": "A0_94022_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 18280842,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A0_94022_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "a6274d41f5d2fe2f22f648e03f411e609c250d7158ac242bc9f80a3ddf984fb1"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A0_94022_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "aed238155a29939c3c6ccb8f49789ec5bb16b9c628355a08f4aeccb4fbca9f21"
+        },
+        {
+          "bytes": 1503626,
+          "name": "A0_94022_mapped_DISTANCE_ALTERNATE.npz.part002",
+          "sha256": "d040f729d9959b91eb7e14b5d23b74bd8a449fa2e0ff1a57bc6bc454093badf8"
+        }
+      ],
+      "sha256": "47e23619927c8d7ebe7c40da7917a6d9a149e1967cd9f1badb68a661162fab6b"
+    },
+    {
+      "archive": "A0_94022_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 18249744,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A0_94022_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "ab7339d13d4e77eb0c7a32c12cfad3fdb040046c610a902d378b35c1916e2049"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A0_94022_mapped_DISTANCE_BLOCK.npz.part001",
+          "sha256": "a205687c4882b33cf89d5dea42e5cbab987d42156b6cf6899d4dad7b613e7865"
+        },
+        {
+          "bytes": 1472528,
+          "name": "A0_94022_mapped_DISTANCE_BLOCK.npz.part002",
+          "sha256": "db296e61b83489f9bf80c7f0f244cae6ed9024b6a487c10840b94063efd9a5cd"
+        }
+      ],
+      "sha256": "d298b08d816c3fdce823905c861e9699579a2d7036ffbbadf03dcc6617848c71"
+    },
+    {
+      "archive": "A1_106039_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 21486541,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_106039_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "d6ffe54222f335ac0890b0a268d725180d4d15e3948222d56264b257071caff8"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A1_106039_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "8495b969da9bad7974078d36cd2d531113ec2588a7ccebf72477fd4b17b70ef9"
+        },
+        {
+          "bytes": 4709325,
+          "name": "A1_106039_mapped_DISTANCE_ALTERNATE.npz.part002",
+          "sha256": "5e8faddf466ef088febadc63dcdddda5a9cacee221c702ab80fe560c0a33979f"
+        }
+      ],
+      "sha256": "e406198e26e105a76346511a6f773a5b8073c30146fa1ba4d529335bde514611"
+    },
+    {
+      "archive": "A1_106039_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 21469843,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_106039_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "e030542e3574469f7b0ab0439813fa3ed9c7c6b1e115f585172a72ef565b141c"
+        },
+        {
+          "bytes": 8388608,
+          "name": "A1_106039_mapped_DISTANCE_BLOCK.npz.part001",
+          "sha256": "21132ecb99cdf1acfe92d9c12690879790d9223d41356d1abec960a47cbfb8d3"
+        },
+        {
+          "bytes": 4692627,
+          "name": "A1_106039_mapped_DISTANCE_BLOCK.npz.part002",
+          "sha256": "c587132bdc283bdd59f7019da73d64c99b08a8f5a2439f9ed8241070361abcfe"
+        }
+      ],
+      "sha256": "f732f039debe44e25e7a14365b11192116cbd46b65150658ba942de8de114ad6"
+    },
+    {
+      "archive": "A1_113699_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 11306973,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_113699_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "0adbde0956f4a36fb1abaedb0b2feb4021c1f87a7723ebfe94b9ff31fc3de8b4"
+        },
+        {
+          "bytes": 2918365,
+          "name": "A1_113699_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "4c919b4ae9e9eb2c686e252b9b6e5293b310fc2e06ee26ce6a95ef2ac1c29044"
+        }
+      ],
+      "sha256": "7656ea4df6d9575f526144940e9b3906938d3d42348c4f05ce6d0d5e324e8a4d"
+    },
+    {
+      "archive": "A1_113699_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 10975545,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_113699_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "b020c22cf3c4bc0e3bb52823862beb40f4836f58457a92e600756ef9eabd340c"
+        },
+        {
+          "bytes": 2586937,
+          "name": "A1_113699_mapped_DISTANCE_BLOCK.npz.part001",
+          "sha256": "c845fb90a8fdc31512dc64049690723a07a72b3ca85edf04e117a2a654ac4d3e"
+        }
+      ],
+      "sha256": "7eeabf0bd4ce993d31dd9a0b34b218476e5ea4d7879188309c44e3e57f03d170"
+    },
+    {
+      "archive": "A1_85398_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 8556484,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_85398_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "c08fe4513cc29c762a764b98b737734af7b7c55e3feb52ea3fbe928f99829d51"
+        },
+        {
+          "bytes": 167876,
+          "name": "A1_85398_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "3d8f6f964abb67ffa784fcaf99f6d0cca37a229306ec92c88178b06de2ed548f"
+        }
+      ],
+      "sha256": "cf8071aa7d874d5e6bb817548cb63051644cf2832846383f7a00dcf0103cbfdd"
+    },
+    {
+      "archive": "A1_85398_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 8264501,
+      "parts": [
+        {
+          "bytes": 8264501,
+          "name": "A1_85398_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "0c902aa60340a362b69eb10cdc042f60c4cb22edecd754b77f633020ed0ede66"
+        }
+      ],
+      "sha256": "0c902aa60340a362b69eb10cdc042f60c4cb22edecd754b77f633020ed0ede66"
+    },
+    {
+      "archive": "A1_94022_mapped_DISTANCE_ALTERNATE.npz",
+      "bytes": 15079606,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_94022_mapped_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "21e9c8596510007fcfdb62b43cf15c5426732481df4f97717ba4e6ac89286f48"
+        },
+        {
+          "bytes": 6690998,
+          "name": "A1_94022_mapped_DISTANCE_ALTERNATE.npz.part001",
+          "sha256": "16142078e376fc5a4aa5a49cd413897f3f4279651aaa14772ace1183deff2baa"
+        }
+      ],
+      "sha256": "f7eed8a4c3dd2ed859e67abbaf50711b3caee5ee5ec44c9433d751e7dccd4142"
+    },
+    {
+      "archive": "A1_94022_mapped_DISTANCE_BLOCK.npz",
+      "bytes": 15074061,
+      "parts": [
+        {
+          "bytes": 8388608,
+          "name": "A1_94022_mapped_DISTANCE_BLOCK.npz.part000",
+          "sha256": "59866e364dfc3a895f4f77f6ebe3e5c5fa7c9f77731bc185e6ab3ec5a4756d22"
+        },
+        {
+          "bytes": 6685453,
+          "name": "A1_94022_mapped_DISTANCE_BLOCK.npz.part001",
+          "sha256": "8982d3aa52b7a7eb51b87009b47830be30b4bb164245d86e524cf0326996290e"
+        }
+      ],
+      "sha256": "abee7067066ea62667782b9d00f6b5c3015ddd4da5c7538eee36d2baacc4433f"
+    },
+    {
+      "archive": "SHARED_92395_mst_DISTANCE_ALTERNATE.npz",
+      "bytes": 5639419,
+      "parts": [
+        {
+          "bytes": 5639419,
+          "name": "SHARED_92395_mst_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "17a5e054ce884e93534acd2c88fe141fb1d23907485ccf71bfca790e21edb649"
+        }
+      ],
+      "sha256": "17a5e054ce884e93534acd2c88fe141fb1d23907485ccf71bfca790e21edb649"
+    },
+    {
+      "archive": "SHARED_92395_mst_DISTANCE_BLOCK.npz",
+      "bytes": 5529965,
+      "parts": [
+        {
+          "bytes": 5529965,
+          "name": "SHARED_92395_mst_DISTANCE_BLOCK.npz.part000",
+          "sha256": "47a1e970c799676a95ae1a63fc873d545fa713c5d8740a202043d6b5cbb921b4"
+        }
+      ],
+      "sha256": "47a1e970c799676a95ae1a63fc873d545fa713c5d8740a202043d6b5cbb921b4"
+    },
+    {
+      "archive": "SHARED_92395_star_DISTANCE_ALTERNATE.npz",
+      "bytes": 4668467,
+      "parts": [
+        {
+          "bytes": 4668467,
+          "name": "SHARED_92395_star_DISTANCE_ALTERNATE.npz.part000",
+          "sha256": "71789c22bfd750014e1efe41629cb76a012053c51e72a6f21aaea04ee155650a"
+        }
+      ],
+      "sha256": "71789c22bfd750014e1efe41629cb76a012053c51e72a6f21aaea04ee155650a"
+    },
+    {
+      "archive": "SHARED_92395_star_DISTANCE_BLOCK.npz",
+      "bytes": 4619942,
+      "parts": [
+        {
+          "bytes": 4619942,
+          "name": "SHARED_92395_star_DISTANCE_BLOCK.npz.part000",
+          "sha256": "1cc0b22c7990c85a84502327e4cc3b6557d93c8698efb4245d87265511699576"
+        }
+      ],
+      "sha256": "1cc0b22c7990c85a84502327e4cc3b6557d93c8698efb4245d87265511699576"
+    }
+  ],
+  "converged": 175200,
+  "independent_complete_pass": 20,
+  "manifest_sha256": "2864828cbb0219a195d17f48e7586d715f71f17941b7e18628fd2839804ec6a3",
+  "new_AC": 175200,
+  "new_LP": 0,
+  "pipeline_id": "3191858674",
+  "source_commit": "9e667633890de73c68ceda6c7acff58b8268e32e",
+  "source_hashes": 41,
+  "stage": "FA5.2a",
+  "unresolved": 0
+}
