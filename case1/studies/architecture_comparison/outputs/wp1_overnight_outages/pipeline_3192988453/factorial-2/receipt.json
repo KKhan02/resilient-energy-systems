@@ -1,0 +1,25 @@
+{
+  "events": 242178,
+  "fixture_checks": 6,
+  "job": "factorial-2",
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "R20_NO_PV.npz": "e1a929265d61da4931df45937e9917072e14dbe313d0f3779b9141fb875aa791",
+    "R20_PV.npz": "8903edc408644fb328d666b5783a05330c857c4f22fbf650302e7f26e5422862",
+    "R40_NO_PV.npz": "786506b571571bf7ca82d4fd4fe38c89a2bc05e62c3f979f408df697f7c2af24",
+    "R40_PV.npz": "33529f16e451e222284e2aa79c63e530f7d37f935574c7737d8a6de244b28474",
+    "R60_NO_PV.npz": "fc7c73456afc959bf511c65b8a7e888d31503b8e0bb24f85e79acfbff1bd5bd8",
+    "R60_PV.npz": "98e947ded416250ff4aa029031a51c78351012f0942e686de35064a3da536ba5",
+    "schedule_catalog.json": "b8be98c84b45f82e1d6c69068479fa195b7f671d9c39eb888f57b9ee9bcfc6fb",
+    "summary.csv": "405cc080c41314c3203e86da515fabe2ce91b646e4b9febebec105597d62c4a3"
+  },
+  "pipeline": "3192988453",
+  "regression_24h_rows": 0,
+  "scenario_count": 28,
+  "soc_sources": 3,
+  "source_commit": "87d6418ef7caee95a1615fb3f81c096a7a294c0a",
+  "stage": "WP1_OVERNIGHT_OUTAGE",
+  "start_stride_h": 6,
+  "tail_h": 48
+}
