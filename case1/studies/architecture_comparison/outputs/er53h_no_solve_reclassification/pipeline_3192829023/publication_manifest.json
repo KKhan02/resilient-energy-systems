@@ -1,0 +1,47 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "00673ead97b0ebcebe67ebd49154d4747678a000",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/annual_summary.csv": {
+      "bytes": 12632,
+      "sha256": "33f7f55e729a9f5ab62802f0c0637b6d7066e182e313c1831f7209ce35af1607"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/corner_oracle_reference.csv": {
+      "bytes": 2245124,
+      "sha256": "1514857c6cddc9274aba6ec011cf4174d017268e0bf7c890bcdacdcb1d01a7e2"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/fixed_stress_flags.csv": {
+      "bytes": 1067185,
+      "sha256": "f2bb07a0f5cb0524f964baae45af2e8a978c104a3cf3d9d775ed69cb9962e145"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/fixed_tap_oracle_reference.csv": {
+      "bytes": 706571,
+      "sha256": "a12615fe9064bb972dc0111177bfc3c41ed4cbb2f09680bf66bd89b63e3088b8"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/fixed_tap_reference.csv": {
+      "bytes": 28153,
+      "sha256": "d5ddcbe2c0ca70546e417b4cb58139004eb0e05afa3b4237dc6a890970fe44ec"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/high_voltage_leg_flow.csv": {
+      "bytes": 10255,
+      "sha256": "12c2a457d939d5597712c50eb07cd69c975d063e2f1c5e6cd7cf25b7b18f7f1c"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/house_terminal_summary.csv": {
+      "bytes": 36865,
+      "sha256": "767380dbb80cf52a2ec092525879c2963c215d7b38635078a1a3991ad4c6971e"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/oracle_stress_flags.csv": {
+      "bytes": 2367122,
+      "sha256": "aef08ddedb884dd3b1fa0f4440455f02e877f82e5623ea77de36dbc207e5f43f"
+    },
+    "case1/studies/architecture_comparison/outputs/er53h_no_solve_reclassification/pipeline_3192829023/receipt.json": {
+      "bytes": 1145,
+      "sha256": "aba23e36170d2869f92018e25df462065ca0f84f752475ff06af27f6b92fe1c9"
+    }
+  },
+  "mode": "er53h-reclass",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192829023",
+  "schema": "registered_signed_publication_v1"
+}
