@@ -23,7 +23,7 @@ SEQ_KEYS=('outage_demand_kwh','ens_kwh','unserved_hours','first_unserved_offset'
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def inputs(all_sources):
-    e=annual_energy();b=e[e.reserve==.2];clock=b.timestamp.to_numpy();pv=b.pv_available_dc_kw.to_numpy();dm=b.demand_kw.to_numpy()
+    e=annual_energy();b=e[e.reserve==.2];clock=b.timestamp.to_numpy(dtype=str);pv=b.pv_available_dc_kw.to_numpy();dm=b.demand_kw.to_numpy()
     require(len(clock)==8760 and np.isfinite(pv).all() and (pv>=0).all() and (dm>=0).all(),'signed year')
     starts={}
     for r in RESERVES:
@@ -63,6 +63,9 @@ def fixtures():
     end,serve,ch,dis,curt=step(np.array([FLOOR]),np.array([0.]),np.array([2.]),.6*CAP);near(serve,0.);near(end,FLOOR)
     return 6
 def npz(**kw):
+    # Never emit pickle-backed object arrays. Preserve timestamps as Unicode.
+    kw={k:np.asarray(v) for k,v in kw.items()}
+    require(all(v.dtype.kind!='O' for v in kw.values()),'unsafe object dtype in archive')
     b=io.BytesIO();np.savez_compressed(b,**kw);raw=b.getvalue()
     with np.load(io.BytesIO(raw),allow_pickle=False) as z:
         require(set(z.files)==set(kw),'NPZ members')
@@ -79,7 +82,7 @@ def stat(x,keys):
             ok=a[name]>=0;z[name+'_recovered_events']=int(ok.sum());z[name+'_median_if_recovered']=float(np.median(a[name][ok])) if ok.any() else np.nan
         for name in ('grid_recovery_import_kwh','curtail_kwh','battery_discharge_kwh','battery_charge_kwh'):z['mean_'+name]=float(a[name].mean())
     return z
-def continuous(mode):
+def continuous(mode,out):
     clock,pv,dm,starts,old=inputs(True);files={};summ=[];checks=0;events=0
     durations=tuple(d for d in DURATIONS if d!=24)
     for name in SOURCES:
@@ -102,7 +105,9 @@ def continuous(mode):
                     # No-island reference is analytic, independent of SOC and PV.
                     y=np.column_stack([demand,demand,np.full(n,k),np.zeros(n),np.full(n,k),np.full(n,np.nan)])
                     summ.append(dict(soc_source='ALL',pv_mode='NO_ISLAND',duration_h=k,**stat(y,CONT_KEYS)))
-        files[name.replace('-','m')+'.npz']=npz(data=data,durations=np.array(durations),valid_counts=np.array(lens),columns=np.array(CONT_KEYS),timestamp=clock,initial_soc=starts[name])
+        filename=name.replace('-','m')+'.npz'
+        files[filename]=npz(data=data,durations=np.array(durations),valid_counts=np.array(lens),columns=np.array(CONT_KEYS),timestamp=clock,initial_soc=starts[name])
+        (out/filename).write_bytes(files[filename]);print('WP1_SOURCE_COMPLETE '+name,flush=True)
     require(checks==7*8737,'24h original regression')
     return files,summ,dict(events=events,regression_24h_rows=checks,soc_sources=7,standalone_24h_repeated=False)
 def mask_for(lengths,gaps):
@@ -139,7 +144,7 @@ def sequence(s0,pv,dm,idx,mask,mode,reserve):
     require(endout is not None and (ens<=od+1e-8).all() and (grid>=-1e-8).all(),'sequence closure')
     near(s,initial+EB*chsum-dissum/EB)
     return np.column_stack([od,ens,un,first,long,endout,s,grid,recs,recr,curt,dissum,chsum,ep])
-def recurring(kind,num):
+def recurring(kind,num,out):
     clock,pv,dm,starts,old=inputs(False);spec=matched(num) if kind=='matched' else factorial(num)
     masks=[mask_for(d,g) for _,d,g in spec];stride=1 if kind=='matched' else 6
     common=np.arange(0,8761-max(map(len,masks)),stride) if kind=='matched' else None
@@ -161,18 +166,23 @@ def recurring(kind,num):
                 row=dict(soc_source=name,pv_mode=mode,scenario=sid,outage_lengths=json.dumps(d,separators=(',',':')),recovery_gaps=json.dumps(g,separators=(',',':')),total_outage_h=sum(d),span_to_last_outage_h=len(mask)-TAIL,recovery_tail_h=TAIL,start_stride_h=stride,**stat(x,SEQ_KEYS))
                 if base is not None:row.update(mean_ens_delta_vs_continuous=float((x[:,1]-base[:,1]).mean()),events_better_than_continuous=int((x[:,1]<base[:,1]-1e-8).sum()),events_worse_than_continuous=int((x[:,1]>base[:,1]+1e-8).sum()))
                 summ.append(row)
-            files['R'+str(round(r*100))+'_'+mode+'.npz']=npz(data=data,start_indices=starts_array,valid_counts=np.array(lens),columns=np.array(SEQ_KEYS),scenario_ids=np.array([x[0] for x in spec]),timestamp=clock,initial_soc=starts[name])
+            filename='R'+str(round(r*100))+'_'+mode+'.npz'
+            files[filename]=npz(data=data,start_indices=starts_array,valid_counts=np.array(lens),columns=np.array(SEQ_KEYS),scenario_ids=np.array([x[0] for x in spec]),timestamp=clock,initial_soc=starts[name])
+            (out/filename).write_bytes(files[filename]);print('WP1_SOURCE_COMPLETE '+filename,flush=True)
     files['schedule_catalog.json']=pub.canonical([dict(scenario=sid,outage_lengths=d,gaps=g,span_h=len(m)-TAIL,tail_h=TAIL,mask=m.astype(int).tolist()) for (sid,d,g),m in zip(spec,masks)])
     return files,summ,dict(events=events,regression_24h_rows=checks,scenario_count=len(spec),soc_sources=3,start_stride_h=stride,tail_h=TAIL)
 def main(job):
     pipeline=pub.gate();nf=fixtures()
-    if job.startswith('continuous-'):files,summ,meta=continuous('PV' if job.endswith('-pv') and not job.endswith('-no-pv') else 'NO_PV')
+    out=ROOT/'remote-research'/('wp1-'+job);out.mkdir(parents=True,exist_ok=False)
+    test_clock=pd.Series(['2025-01-01 00:00:00','2025-01-01 01:00:00']).to_numpy(dtype=str)
+    npz(timestamp=test_clock,data=np.array([1.,np.nan]),columns=np.array(['test']))
+    print('WP1_SAFE_NPZ_PREFLIGHT_PASS',flush=True)
+    if job.startswith('continuous-'):files,summ,meta=continuous('PV' if job.endswith('-pv') and not job.endswith('-no-pv') else 'NO_PV',out)
     else:
-        kind,num=job.split('-');files,summ,meta=recurring(kind,int(num))
+        kind,num=job.split('-');files,summ,meta=recurring(kind,int(num),out)
     files['summary.csv']=pd.DataFrame(summ).to_csv(index=False,lineterminator='\n').encode()
     rec=dict(stage='WP1_OVERNIGHT_OUTAGE',job=job,pipeline=pipeline,source_commit=os.environ.get('ER_OVERNIGHT_SOURCE_SHA'),fixture_checks=nf,new_AC=0,new_LP=0,**meta,output_sha256={k:pub.sha(v) for k,v in files.items()})
     files['receipt.json']=pub.canonical(rec)
-    out=ROOT/'remote-research'/('wp1-'+job);out.mkdir(parents=True,exist_ok=False)
     for n,b in files.items():(out/n).write_bytes(b)
     mode='wp1-night-'+job;prefix=pub.destination(mode,pipeline);result={prefix+n:b for n,b in files.items()}
     result[prefix+'publication_manifest.json']=pub.canonical(dict(schema='registered_signed_publication_v1',mode=mode,pipeline_id=pipeline,execution_commit=os.environ['CI_COMMIT_SHA'],destination=pub.DESTINATION,new_AC=0,new_LP=0,files={n:dict(bytes=len(b),sha256=pub.sha(b)) for n,b in result.items()}))
