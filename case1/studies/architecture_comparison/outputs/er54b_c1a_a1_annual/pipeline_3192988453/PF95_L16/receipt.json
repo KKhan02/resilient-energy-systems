@@ -1,0 +1,30 @@
+{
+  "annual_trajectories": 12,
+  "archive_requests": 3,
+  "dss_witnesses": 12,
+  "idle_base_reuse": 10764,
+  "label": "PF95_L16",
+  "new_AC": 94353,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_AAC1_0.npz": "8b8529cdd9bd4cc7be047c5e42e8668388c7f4eea3dec15930c0a093457838f5",
+    "DISTANCE_ALTERNATE_AAC2.npz": "5e0bd6592840408d73a230960bdb8d899bcc8031ebb033416a09a485c0e6cc8c",
+    "DISTANCE_ALTERNATE_AAC4.npz": "d440017e11c6807dcd455fa09f50cceb76f757af9d300d59825233f0ab3e72b4",
+    "DISTANCE_ALTERNATE_AACNONE.npz": "7def0ed18bf5e8d8d274b107b94e1efa28b9d296bd49d39b926e3d277d920f99",
+    "DISTANCE_BLOCK_AAC1_0.npz": "63eda44956ba76bbe8839498a81d2dc5f4e39ce16fa1ff7fdf65b1aadbe80d78",
+    "DISTANCE_BLOCK_AAC2.npz": "bb81dd2670057a8b0cca37f1229f1e716b94931e784877db159474f3ed18b195",
+    "DISTANCE_BLOCK_AAC4.npz": "af6b3e946e100256be2b9e8f4dfe53cbf7761c3c447a24f8fcb58ac63c5e5d30",
+    "DISTANCE_BLOCK_AACNONE.npz": "9a516ae0fba64c4b3ea51c7eea529f8b4a513c773c246bfe5aec6eb7bea5f2fc",
+    "ID_ALTERNATE_AAC1_0.npz": "82be9ef6d0610db80bfdac52a6ced14c958bee22c7dfa8f16d018c8b18791e1d",
+    "ID_ALTERNATE_AAC2.npz": "2988417781d0446d36f861fc2fa5fc010b0339f8a4c85bc46547bae4e2a60419",
+    "ID_ALTERNATE_AAC4.npz": "3f1c0d9c75c1a57b6cee63332edc0568f303dfdd54bc5c086500464ca6c7efe0",
+    "ID_ALTERNATE_AACNONE.npz": "fb7f1fdfcd70b026654a8b97ddf49909d7ffbbff8dd49eb55e433123eaf29dcb",
+    "dss_witnesses.csv": "aba681a1be16817234a95d849975ce1ef38aeecdf2d0f2f8d2e3d5ad65296f63",
+    "summary.csv": "333d720b5ab288ea6f1b27014fce9cd53cfbdcb1f29e4c5ec6652af5c5a3f11b"
+  },
+  "pipeline": "3192988453",
+  "retained_rows": 105120,
+  "source_commit": "87d6418ef7caee95a1615fb3f81c096a7a294c0a",
+  "stage": "ER54B_C1A_A1_ANNUAL"
+}
