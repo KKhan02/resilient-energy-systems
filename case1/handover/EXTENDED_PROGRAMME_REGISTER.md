@@ -27,3 +27,5 @@ P0 dispositions and claims ledger; P1 field requests prepared not sent, need con
 13 Dec continuation: ER5.3a PASS, [ER5.3b source/tap and U1 screen](ER5_3B_SOURCE_TAP.md) integrates P2, P4 demand, WP1 vulnerability and WP2 marginal loss value as bounded diagnostics. No reduction of any WP or course work. Subsequent actual device/dispatch, economics and resilience remain open.
 
 13 Dec ER5.3b PASS, sampled negative robustness retained. [ER5.3c](ER5_3C_CHRONOLOGY.md) conditional chronology/AC coupling across existing reserves and candidate devices, all WPs remain active. No course work.
+
+13 Dec: ER5.3c PASS; [Part4 response](../studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART4.md) and [ER5.3d](ER5_3D_ANNUAL.md) annual per-leg fixed-command replay. Mitigation comparisons tap/conductor/DER and field evidence; proposed balanced reassignment awaiting owner. No reduction of programme.
