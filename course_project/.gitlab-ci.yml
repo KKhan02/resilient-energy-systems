@@ -30,18 +30,28 @@ stages: [science, publish]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa51_independent_audit:
+course_fa52a_terminals:
   extends: .course_cr00
   stage: science
-  timeout: 30m
+  timeout: 120m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/audit_fa51.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.1 audit syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/audit_fa51.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.1 independent audit failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa52a.py course_project/workflows/publish_fa52a.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.2a syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa52a.py course_project/outputs/fa52a
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.2a producer failed' }
   artifacts:
     when: always
     expire_in: 90 days
-    paths: [course_project/outputs/fa51_independent_audit/]
+    paths: [course_project/outputs/fa52a/]
+
+course_fa52a_publish:
+  extends: .course_cr00
+  stage: publish
+  timeout: 120m
+  dependencies: [course_fa52a_terminals]
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa52a.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.2a exact publication failed' }

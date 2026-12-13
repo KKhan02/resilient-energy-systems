@@ -32,8 +32,8 @@ def gate():
             == os.environ["CI_COMMIT_SHA"], "Execution checkout mismatch")
     return pipeline
 
-def publish_exact(prefix,files,pipeline):
-    require(prefix=="course_project/results/fa51_pipeline_"+pipeline+"/","destination root")
+def publish_exact(prefix,files,pipeline,stage='fa51'):
+    require(stage in ("fa51","fa52a") and prefix=="course_project/results/"+stage+"_pipeline_"+pipeline+"/","destination root")
     require(files and all(re.fullmatch(r"[A-Za-z0-9_./-]+",name) and name.startswith(prefix) and all(part not in ("",".","..") for part in name.split("/")) and len(data)<=MAX_FILE_BYTES for name,data in files.items()),"publication paths or sizes")
     token = os.environ.get("CI_JOB_TOKEN", "")
     require(bool(token), "CI_JOB_TOKEN unavailable")
@@ -98,7 +98,7 @@ def publish_exact(prefix,files,pipeline):
                 git(["update-index","--add","--cacheinfo","100644",oid,path],index=index)
                 require(git(["show",":"+path],index=index)[0]==data,"staged bytes")
             tree=git(["write-tree"],index=index)[0].decode().strip()
-            commit=git(["commit-tree",tree,"-p",parent,"-m",f"[ci skip] FA5.1 grid-only pipeline {pipeline} batch {j}/{len(groups)}"])[0].decode().strip()
+            commit=git(["commit-tree",tree,"-p",parent,"-m",f"[ci skip] {stage.upper()} grid-only pipeline {pipeline} batch {j}/{len(groups)}"])[0].decode().strip()
             changed=git(["diff-tree","--no-commit-id","--name-only","-r","-z",parent,commit])[0]
             require(set(changed.decode().rstrip("\0").split("\0"))==set(group),"commit scope")
             parent=commit
