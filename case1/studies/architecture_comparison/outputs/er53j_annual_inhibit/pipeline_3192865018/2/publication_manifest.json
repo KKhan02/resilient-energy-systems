@@ -1,0 +1,44 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5e61fd9d4fdf8d44f7d1f758ca67bf1f38c67bb0",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/dss_witnesses.csv": {
+      "bytes": 629,
+      "sha256": "1c6cb9ce8fc80a6fdf6d889d1a5d9631d629fdcdaf9fab3253f605e6920f1e56"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/receipt.json": {
+      "bytes": 1270,
+      "sha256": "343bce82d7de9b52fbb2f255cca91b27c26ae9508f9a240ed90f5f502ad388b9"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/sp103_tap0_UNCONTROLLED.npz": {
+      "bytes": 1776546,
+      "sha256": "5a96fc4c2dcf46e9c3f4ff8995daa3aea326ea3778c1f3224be3f10e88f7e725"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/sp103_tap0_WINDOW_ONLY.npz": {
+      "bytes": 1777012,
+      "sha256": "6d3e5ab162b9b8eefbc7017748444eab1d8afb2a52f3c4b4f38b5f14dfac0d81"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/sp97_tapm1_UNCONTROLLED.npz": {
+      "bytes": 1777269,
+      "sha256": "a0a882cc33f6449f3caac1d8f7a5c12bb3e63a44b023c63d6229e02d41d233b3"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/sp97_tapm1_WINDOW_ONLY.npz": {
+      "bytes": 1777270,
+      "sha256": "4b0adfe9d27b781956bf74fdd0ee0d2ac10661814efef87e3b00986d5004cfa5"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/summary.csv": {
+      "bytes": 1708,
+      "sha256": "0716254d7ac6bd799e131061486a9ae665b92559fb590350154170b8e16a53fa"
+    },
+    "case1/studies/architecture_comparison/outputs/er53j_annual_inhibit/pipeline_3192865018/2/warmup.csv": {
+      "bytes": 1214,
+      "sha256": "3b6bbf2682d69da1b70e03f63493e7c1ae35a18d6383ee65323142dafc74660f"
+    }
+  },
+  "mode": "er53j-annual-2",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192865018",
+  "schema": "registered_signed_publication_v1",
+  "scientific_new_AC": 18624
+}

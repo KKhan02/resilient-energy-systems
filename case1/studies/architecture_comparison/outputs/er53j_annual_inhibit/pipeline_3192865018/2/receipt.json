@@ -1,0 +1,30 @@
+{
+  "archive_requests": 974,
+  "case": "DISTANCE_ALTERNATE_AAC2",
+  "cyclic_trajectories": 4,
+  "dss_native_included_in_new_AC": true,
+  "dss_witnesses": 2,
+  "fixture_tests": 864,
+  "label": "PF95_L16",
+  "new_AC": 18624,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "dss_witnesses.csv": "1c6cb9ce8fc80a6fdf6d889d1a5d9631d629fdcdaf9fab3253f605e6920f1e56",
+    "sp103_tap0_UNCONTROLLED.npz": "5a96fc4c2dcf46e9c3f4ff8995daa3aea326ea3778c1f3224be3f10e88f7e725",
+    "sp103_tap0_WINDOW_ONLY.npz": "6d3e5ab162b9b8eefbc7017748444eab1d8afb2a52f3c4b4f38b5f14dfac0d81",
+    "sp97_tapm1_UNCONTROLLED.npz": "a0a882cc33f6449f3caac1d8f7a5c12bb3e63a44b023c63d6229e02d41d233b3",
+    "sp97_tapm1_WINDOW_ONLY.npz": "4b0adfe9d27b781956bf74fdd0ee0d2ac10661814efef87e3b00986d5004cfa5",
+    "summary.csv": "0716254d7ac6bd799e131061486a9ae665b92559fb590350154170b8e16a53fa",
+    "warmup.csv": "3b6bbf2682d69da1b70e03f63493e7c1ae35a18d6383ee65323142dafc74660f"
+  },
+  "parent_I_fixtures": 5640,
+  "parent_I_steps": 33840,
+  "partial_trial_requests": 0,
+  "pipeline": "3192865018",
+  "retained_intervals": 210240,
+  "same_new_state_requests": 400896,
+  "source_commit": "7d14ba595996577dd9e65bac3ba87d434ae8034a",
+  "stage": "ER53J_ANNUAL_INHIBIT_PILOT",
+  "trajectories": 4
+}
