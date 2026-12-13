@@ -1,0 +1,31 @@
+{
+  "archive_reuse": 188,
+  "dss_native_included_in_new_AC": true,
+  "dss_witnesses": 24,
+  "grid_files_verified": 12,
+  "label": "PF98_L10",
+  "new_AC": 104932,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_AAC1_0.npz": "7d1236a043fc4b39208c84be08c5280cfe07c650ed03ee5fb593732ead911076",
+    "DISTANCE_ALTERNATE_AAC2.npz": "ad8cb90ecb65bd35b7bf90fa54aa3aa10f5bc8f37e46e769ec63f38478c74ff0",
+    "DISTANCE_BLOCK_AAC1_0.npz": "dc104f8b487b5fd331450ffa8f904b984bb3e6122a0b8ac5fe0a46a23f5f06ec",
+    "DISTANCE_BLOCK_AAC2.npz": "a1eecd54ec775da1eb358430dada13ce14938299f425ab020d9f602b0e15528f",
+    "ID_ALTERNATE_AAC1_0.npz": "2a1b78c024cead6dad3bf725e41a4da53b3d7295aa2703a067fac010f88bf797",
+    "ID_ALTERNATE_AAC2.npz": "b184505413d07197fc9d6a0cd30e4464cb85a6939e86791ab65da369bb41fe90",
+    "conductor_value_proxy.csv": "49c5eb73d4e49c11a8955e3f390251f754d95679f1fe3b86e0a7868a8224601c",
+    "counts.json": "dc2a8a1d400b3bd962a910c449fe51bb9b8aff2cb661fbd7ab7d64c1051ed4fe",
+    "er53d_readback.csv": "5ba73758e861ee2d19d5ca14e2176e549ace3bb7bfbd1aebe5eaf70fb07d90f6",
+    "mitigation_summary.csv": "ae1275d00b4f1f8fb20f828448ec857387821c41b73c413f5d7cb12a8fc16123",
+    "tap_adverse.csv": "02f700882199b2d4e872c83d52f44db245c35379abc24930a942927b7c7aad13",
+    "witnesses.json": "f31d7c24dec2ace1219c1aa37be26174cbfa2e302cb9b8bf9732582eacc2497a"
+  },
+  "parent_adverse_rows": 2565,
+  "parent_annual_rows": 157680,
+  "parent_files_verified": 13,
+  "pipeline": "3192105958",
+  "source_commit": "15f97ccea149dbe8ee6311f3e44968f80fd2aaf9",
+  "stage": "ER53E_TAP_MITIGATION",
+  "tap_case_hours": 105120
+}
