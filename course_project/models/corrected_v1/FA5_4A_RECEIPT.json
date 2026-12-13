@@ -1,0 +1,10 @@
+{
+  "pipeline_id": "3192940671",
+  "publication_commit": "e0fa2ba3",
+  "source_commit": "e9152e0a2f1a10b07275f854e4182e2b2edde4f2",
+  "manifest_sha256": "ca5f129f165b67e8fef769a6002c3b6e17efb03fcb095439471731e05d542c1f",
+  "files": {
+    "energy_screen.json": "19a9b807e8e5ebd6c397b923442723864852662c7152fbd6569d8e26533d1c93",
+    "voltage_decomposition.json": "45971b0f26fcc33fcd69f8236b3db7bc61c3666deae0ba2bb539f8397812b810"
+  }
+}
