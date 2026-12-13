@@ -1,0 +1,47 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "8b5ff27835d91998aa23e9b2e0115a27067f0bbb",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R20_NO_PV.npz": {
+      "bytes": 1773655,
+      "sha256": "1bfce363a621a02b11ab5d73e40b13872f8526227d1345b6f659dfe417be741d"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R20_PV.npz": {
+      "bytes": 1448346,
+      "sha256": "bfcc489b563446828549bc48bc3e7d31fd3de0cd568a5165df2cabed9f3c0f07"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R40_NO_PV.npz": {
+      "bytes": 1733876,
+      "sha256": "8f146d818c1df4adbd9d79ded38f1b174b18f40f1523b6052e2042abc71be651"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R40_PV.npz": {
+      "bytes": 1749945,
+      "sha256": "2f9b6e8cdc1963d23764d259bc6b5bbcc6ccbf6ccec42bbdc22fcc33f0bd8192"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R60_NO_PV.npz": {
+      "bytes": 1638990,
+      "sha256": "ef2a0a6e32f7e31057d41ff482344b4a060e719b4a7bf3a395179a9cb0c5793e"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/R60_PV.npz": {
+      "bytes": 1815540,
+      "sha256": "fbe874c041adb6a9339aaa3804c16d16bdf3fce95765a71867460244bcbb3211"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/receipt.json": {
+      "bytes": 1069,
+      "sha256": "526cff1a52b88e9da7b9ba2e7aab76f02b8dbb7e33d7f86384664960da1e821c"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/schedule_catalog.json": {
+      "bytes": 4800,
+      "sha256": "737b9f75eb853042492ad196bc22dcf8cbed77629b68bda47dc341a5f8b9c099"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/matched-48/summary.csv": {
+      "bytes": 8257,
+      "sha256": "6ebf54033b876cee133dbf143c6b92abe7e2aa63a48784190af3a0a2100a02f0"
+    }
+  },
+  "mode": "wp1-night-matched-48",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192988453",
+  "schema": "registered_signed_publication_v1"
+}
