@@ -1,0 +1,2834 @@
+[
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 8.765468351157324e-9,
+    "angle_error_deg": 2.828693983208412e-8,
+    "i_error_a": 9.200335063339508e-8,
+    "loss_error_w": 1.0468694997345693e-15,
+    "primary_error_va": 0.000003399170952326573,
+    "neutral_gauge_error_v": 5.1978709002665745e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8188558215115336e-8,
+    "angle_error_deg": 2.620899292875191e-8,
+    "i_error_a": 3.35039866469352e-8,
+    "loss_error_w": 5.061810526285626e-9,
+    "primary_error_va": 6.914615922626384e-7,
+    "neutral_gauge_error_v": 4.190567616632193e-10,
+    "balance_error_w": 1.4800960457250767e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.65531515809933,
+    "max_house_v": 118.24168315922797,
+    "max_half_a": 7.628187088313045,
+    "max_neutral_a": 2.106297478527216,
+    "primary_p_kw": 1.8025781894687085,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 3,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.9320196997796302e-8,
+    "angle_error_deg": 2.5867676483173874e-8,
+    "i_error_a": 2.8527117434065997e-8,
+    "loss_error_w": 6.406526864566331e-9,
+    "primary_error_va": 6.864036894457618e-7,
+    "neutral_gauge_error_v": 4.4026229621557683e-10,
+    "balance_error_w": 3.72974540141513e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.01512230085143,
+    "max_house_v": 111.69779441694652,
+    "max_half_a": 8.079421917533091,
+    "max_neutral_a": 2.234390375173312,
+    "primary_p_kw": 1.8047890610332085,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 10,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.880209303337324e-8,
+    "angle_error_deg": 2.163783552071844e-8,
+    "i_error_a": 4.767241235385462e-8,
+    "loss_error_w": 9.454296900912595e-8,
+    "primary_error_va": 0.0000017016678903964662,
+    "neutral_gauge_error_v": 1.0292549899056791e-9,
+    "balance_error_w": 3.5481662052916363e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 111.25727769116594,
+    "max_house_v": 115.43487781498149,
+    "max_half_a": 19.67492538375984,
+    "max_neutral_a": 5.556764458250253,
+    "primary_p_kw": 4.598096407222807,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.424127256352222e-9,
+    "angle_error_deg": 2.8208557741037225e-8,
+    "i_error_a": 6.201739768230566e-8,
+    "loss_error_w": 2.144904698297978e-9,
+    "primary_error_va": 3.495094583741952e-7,
+    "neutral_gauge_error_v": 4.442882906912969e-10,
+    "balance_error_w": 3.367972567502875e-12,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.6525005732231,
+    "max_house_v": 119.75280436043295,
+    "max_half_a": 3.614266885127804,
+    "max_neutral_a": 2.0788304442393124,
+    "primary_p_kw": 0.796144064206009,
+    "native_flags": [],
+    "u1_ll_v": 241.76091223447685,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 8,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.738133606631891e-9,
+    "angle_error_deg": 3.170501727170499e-8,
+    "i_error_a": 6.060415032411886e-8,
+    "loss_error_w": 5.232891453488264e-9,
+    "primary_error_va": 5.264513012471882e-7,
+    "neutral_gauge_error_v": 3.694410699765985e-10,
+    "balance_error_w": 3.346656285430072e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 118.96852080921546,
+    "max_house_v": 123.25311367052251,
+    "max_half_a": 4.761535329623206,
+    "max_neutral_a": 1.5424160973125,
+    "primary_p_kw": -1.0603145245466161,
+    "native_flags": [],
+    "u1_ll_v": 251.07574546453873,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 28,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.644215785745473e-8,
+    "angle_error_deg": 2.7873226425476213e-8,
+    "i_error_a": 1.209952871338928e-7,
+    "loss_error_w": 1.936617993332712e-15,
+    "primary_error_va": 0.000003024290927178165,
+    "neutral_gauge_error_v": 9.746553228039359e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8160136505684932e-8,
+    "angle_error_deg": 2.6209509161347548e-8,
+    "i_error_a": 3.8941764249408014e-8,
+    "loss_error_w": 4.914184614790429e-9,
+    "primary_error_va": 6.911831326853096e-7,
+    "neutral_gauge_error_v": 4.1906249015471904e-10,
+    "balance_error_w": 9.519851573713822e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.06928328481929,
+    "max_house_v": 118.26690985360433,
+    "max_half_a": 7.627204309098036,
+    "max_neutral_a": 2.1010126413798935,
+    "primary_p_kw": 1.8016927076337605,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 4,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.9285153030068614e-8,
+    "angle_error_deg": 2.586833749864294e-8,
+    "i_error_a": 3.115579644426062e-8,
+    "loss_error_w": 6.212221848045374e-9,
+    "primary_error_va": 6.860410322518075e-7,
+    "neutral_gauge_error_v": 4.402595599750776e-10,
+    "balance_error_w": 2.391047360106313e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.45500531647666,
+    "max_house_v": 111.72637571794934,
+    "max_half_a": 8.078259389946586,
+    "max_neutral_a": 2.228055930808179,
+    "primary_p_kw": 1.8037886430986165,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 24,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.856150326304487e-8,
+    "angle_error_deg": 2.1641993826559553e-8,
+    "i_error_a": 4.8239434092570595e-8,
+    "loss_error_w": 9.119466426454892e-8,
+    "primary_error_va": 0.0000016974617544951833,
+    "neutral_gauge_error_v": 1.0292874504799425e-9,
+    "balance_error_w": 1.5441514733538497e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 112.37569983688117,
+    "max_house_v": 115.56498349083039,
+    "max_half_a": 19.668626270441205,
+    "max_neutral_a": 5.515764434127485,
+    "primary_p_kw": 4.591587813006224,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 6,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.388628541273647e-9,
+    "angle_error_deg": 2.8216346398598935e-8,
+    "i_error_a": 5.73813779186811e-8,
+    "loss_error_w": 1.825906537078481e-9,
+    "primary_error_va": 3.483031113202981e-7,
+    "neutral_gauge_error_v": 4.4466187096894205e-10,
+    "balance_error_w": 6.843130506695161e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.65433124416043,
+    "max_house_v": 119.69208532480343,
+    "max_half_a": 3.5985498049267086,
+    "max_neutral_a": 2.078798183880341,
+    "primary_p_kw": 0.7919382483225677,
+    "native_flags": [],
+    "u1_ll_v": 240.7177339792495,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.948226882741437e-9,
+    "angle_error_deg": 3.175712782643412e-8,
+    "i_error_a": 2.9003744028967316e-8,
+    "loss_error_w": 4.214513182887458e-9,
+    "primary_error_va": 5.402680125070707e-7,
+    "neutral_gauge_error_v": 3.7014316521395e-10,
+    "balance_error_w": 6.783977823943133e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.9798255909068,
+    "max_house_v": 122.54440127706366,
+    "max_half_a": 4.866236348542595,
+    "max_neutral_a": 1.542269829164275,
+    "primary_p_kw": -1.0865270116741483,
+    "native_flags": [],
+    "u1_ll_v": 248.24766132355958,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 4,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 3.329030562326807e-8,
+    "angle_error_deg": 2.667113721791283e-8,
+    "i_error_a": 1.178922825632488e-7,
+    "loss_error_w": 3.3550002006489358e-15,
+    "primary_error_va": 0.000008677490984005543,
+    "neutral_gauge_error_v": 1.014308728717065e-8,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8220902120447136e-8,
+    "angle_error_deg": 2.614523376665314e-8,
+    "i_error_a": 6.831501011404897e-8,
+    "loss_error_w": 5.53166401573435e-9,
+    "primary_error_va": 6.956972120939942e-7,
+    "neutral_gauge_error_v": 4.1840273161905047e-10,
+    "balance_error_w": 2.8459723466767173e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.69479720728475,
+    "max_house_v": 118.79070574813798,
+    "max_half_a": 7.797905574997094,
+    "max_neutral_a": 3.853191250890625,
+    "primary_p_kw": 1.8054952296990527,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 3,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.93587084140745e-8,
+    "angle_error_deg": 2.5796470365056932e-8,
+    "i_error_a": 4.3918640177347936e-8,
+    "loss_error_w": 7.021775161319965e-9,
+    "primary_error_va": 6.90812146376072e-7,
+    "neutral_gauge_error_v": 4.3951483502903714e-10,
+    "balance_error_w": 7.200284812824975e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.05647516219128,
+    "max_house_v": 112.2807834717749,
+    "max_half_a": 8.258737455065965,
+    "max_neutral_a": 4.086405767899288,
+    "primary_p_kw": 1.8080829821567939,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 7,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.904617867396155e-8,
+    "angle_error_deg": 2.1476557845530548e-8,
+    "i_error_a": 5.740914246532599e-8,
+    "loss_error_w": 1.0514276027606684e-7,
+    "primary_error_va": 0.0000017217389389393523,
+    "neutral_gauge_error_v": 1.0298136725588915e-9,
+    "balance_error_w": 9.039808901434299e-10,
+    "near_boundary_comparisons": 3,
+    "min_house_v": 111.34251048788427,
+    "max_house_v": 116.90298264865125,
+    "max_half_a": 20.099300129392407,
+    "max_neutral_a": 10.126086426523251,
+    "primary_p_kw": 4.619353534272571,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.442430837225402e-9,
+    "angle_error_deg": 2.814773351945702e-8,
+    "i_error_a": 7.423911708460018e-8,
+    "loss_error_w": 2.319012537554954e-9,
+    "primary_error_va": 3.53465275140141e-7,
+    "neutral_gauge_error_v": 4.4348393272244494e-10,
+    "balance_error_w": 5.894662535865791e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.64248056267319,
+    "max_house_v": 120.09271741951663,
+    "max_half_a": 3.7725801462606587,
+    "max_neutral_a": 3.8246110278870256,
+    "primary_p_kw": 0.7989790714202821,
+    "native_flags": [],
+    "u1_ll_v": 241.75595511923808,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 4,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.727049139954033e-9,
+    "angle_error_deg": 3.166174108085905e-8,
+    "i_error_a": 6.71529367899843e-8,
+    "loss_error_w": 5.388599788602733e-9,
+    "primary_error_va": 5.237822644223782e-7,
+    "neutral_gauge_error_v": 3.689236608475607e-10,
+    "balance_error_w": 3.381899205123773e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.96159465457801,
+    "max_house_v": 124.00430697432813,
+    "max_half_a": 4.8542995431284215,
+    "max_neutral_a": 2.818097291302719,
+    "primary_p_kw": -1.0588172344937872,
+    "native_flags": [],
+    "u1_ll_v": 251.07312650079524,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 19,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.072618260877789e-8,
+    "angle_error_deg": 3.024406254018205e-8,
+    "i_error_a": 8.396705384038458e-8,
+    "loss_error_w": 2.906017529731014e-16,
+    "primary_error_va": 0.000007064567711998636,
+    "neutral_gauge_error_v": 1.4443773297661282e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8186597117164638e-8,
+    "angle_error_deg": 2.6148248046457004e-8,
+    "i_error_a": 3.9032026682427794e-8,
+    "loss_error_w": 5.387736479178784e-9,
+    "primary_error_va": 6.953635356578828e-7,
+    "neutral_gauge_error_v": 4.184366717160534e-10,
+    "balance_error_w": 2.859152914425067e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.69431595414594,
+    "max_house_v": 118.79231613973455,
+    "max_half_a": 7.791853063468348,
+    "max_neutral_a": 3.8581895685779557,
+    "primary_p_kw": 1.804631913407788,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 7,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.9318179056426743e-8,
+    "angle_error_deg": 2.5800243994320427e-8,
+    "i_error_a": 2.1460894028906973e-8,
+    "loss_error_w": 6.838000388142973e-9,
+    "primary_error_va": 6.903799231128844e-7,
+    "neutral_gauge_error_v": 4.3957154662615873e-10,
+    "balance_error_w": 7.225580134218035e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.05590159223614,
+    "max_house_v": 112.28270158952215,
+    "max_half_a": 8.251530012982151,
+    "max_neutral_a": 4.092354998573758,
+    "primary_p_kw": 1.8071107932244423,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 3,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.880135406892805e-8,
+    "angle_error_deg": 2.1498473564279837e-8,
+    "i_error_a": 2.229861750397657e-8,
+    "loss_error_w": 1.0214020562671067e-7,
+    "primary_error_va": 0.0000017174005740976955,
+    "neutral_gauge_error_v": 1.029992749752696e-9,
+    "balance_error_w": 8.822382824291708e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 111.33907261670636,
+    "max_house_v": 116.91439908072064,
+    "max_half_a": 20.056506494148497,
+    "max_neutral_a": 10.16117715512742,
+    "primary_p_kw": 4.613308012130902,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.40644895308651e-9,
+    "angle_error_deg": 2.8156498606862946e-8,
+    "i_error_a": 2.1674563597962023e-8,
+    "loss_error_w": 2.0048709359343775e-9,
+    "primary_error_va": 3.5187993245947823e-7,
+    "neutral_gauge_error_v": 4.435880028785062e-10,
+    "balance_error_w": 6.322409262793371e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.6443256327257,
+    "max_house_v": 120.06230608496817,
+    "max_half_a": 3.7564786700227675,
+    "max_neutral_a": 3.8249734856700206,
+    "primary_p_kw": 0.794775085171976,
+    "native_flags": [],
+    "u1_ll_v": 240.7117066892868,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 8,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.937312946320162e-9,
+    "angle_error_deg": 3.171232851038377e-8,
+    "i_error_a": 4.1850940246452676e-8,
+    "loss_error_w": 4.32507363257173e-9,
+    "primary_error_va": 5.375358371089934e-7,
+    "neutral_gauge_error_v": 3.6961925658124404e-10,
+    "balance_error_w": 6.943139396753395e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.97263078140914,
+    "max_house_v": 123.29319745776199,
+    "max_half_a": 4.963403798274492,
+    "max_neutral_a": 2.8127937337445847,
+    "primary_p_kw": -1.0850448681468492,
+    "native_flags": [],
+    "u1_ll_v": 248.24454417506726,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 8,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 8.841936960379826e-9,
+    "angle_error_deg": 2.9693644212502776e-8,
+    "i_error_a": 1.0717232810888583e-7,
+    "loss_error_w": 3.4643777225374915e-16,
+    "primary_error_va": 0.0000022785627769708422,
+    "neutral_gauge_error_v": 1.460945162275717e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8281269831277314e-8,
+    "angle_error_deg": 2.6985115910322296e-8,
+    "i_error_a": 6.090639496385977e-8,
+    "loss_error_w": 5.96255134155399e-9,
+    "primary_error_va": 6.475819312693417e-7,
+    "neutral_gauge_error_v": 4.766412055522128e-10,
+    "balance_error_w": 1.4274448290052533e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.91663529602164,
+    "max_house_v": 118.12485174584147,
+    "max_half_a": 9.555590739419957,
+    "max_neutral_a": 3.992345360906238,
+    "primary_p_kw": 1.8058570710542263,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.9423708863541833e-8,
+    "angle_error_deg": 2.673544304758944e-8,
+    "i_error_a": 3.535674182653145e-8,
+    "loss_error_w": 7.547910740868247e-9,
+    "primary_error_va": 6.428108471693984e-7,
+    "neutral_gauge_error_v": 5.042926933561121e-10,
+    "balance_error_w": 3.5844038848154014e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.29337768060657,
+    "max_house_v": 111.57410357407527,
+    "max_half_a": 10.123578293330649,
+    "max_neutral_a": 4.229181849685449,
+    "primary_p_kw": 1.808482284163855,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.925018970425299e-8,
+    "angle_error_deg": 2.3608495204667136e-8,
+    "i_error_a": 3.26412141782945e-8,
+    "loss_error_w": 1.1271959010628052e-7,
+    "primary_error_va": 0.0000016441860717104036,
+    "neutral_gauge_error_v": 1.2091482789751527e-9,
+    "balance_error_w": 2.106617102981545e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 111.9840114155132,
+    "max_house_v": 115.13587293775842,
+    "max_half_a": 24.742772602305433,
+    "max_neutral_a": 10.321844596327482,
+    "primary_p_kw": 4.6211422397653745,
+    "native_flags": [
+      "HALF_WINDING",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 510,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.519084187559201e-9,
+    "angle_error_deg": 2.8984115470185177e-8,
+    "i_error_a": 5.053036010189364e-8,
+    "loss_error_w": 2.7140316660734243e-9,
+    "primary_error_va": 3.0898519059418343e-7,
+    "neutral_gauge_error_v": 4.866993178074051e-10,
+    "balance_error_w": 9.08073616301408e-12,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.69522376239732,
+    "max_house_v": 119.45134522670246,
+    "max_half_a": 5.49912460895617,
+    "max_neutral_a": 3.993111733015968,
+    "primary_p_kw": 0.7993103010400421,
+    "native_flags": [],
+    "u1_ll_v": 241.75397004651072,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.683080755465198e-9,
+    "angle_error_deg": 3.228659393797785e-8,
+    "i_error_a": 3.367913001468445e-8,
+    "loss_error_w": 5.22487653142889e-9,
+    "primary_error_va": 5.593359003611012e-7,
+    "neutral_gauge_error_v": 3.765585453083312e-10,
+    "balance_error_w": 3.448406005190918e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 119.00054594529773,
+    "max_house_v": 123.45281815255946,
+    "max_half_a": 6.061694769472563,
+    "max_neutral_a": 2.97885063739801,
+    "primary_p_kw": -1.0586447374432382,
+    "native_flags": [],
+    "u1_ll_v": 251.07219367110275,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.0249095794279128e-8,
+    "angle_error_deg": 2.94872216476427e-8,
+    "i_error_a": 7.84116943340866e-8,
+    "loss_error_w": 6.325232201454674e-16,
+    "primary_error_va": 0.0000029359410249754252,
+    "neutral_gauge_error_v": 5.720500717902227e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 1.8244577404402662e-8,
+    "angle_error_deg": 2.699121812173284e-8,
+    "i_error_a": 4.4449553954338566e-8,
+    "loss_error_w": 5.777504696879987e-9,
+    "primary_error_va": 6.468688231613144e-7,
+    "neutral_gauge_error_v": 4.2801838411732035e-10,
+    "balance_error_w": 1.2727596754302795e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.00280386740616,
+    "max_house_v": 118.1239556788232,
+    "max_half_a": 9.555656816796178,
+    "max_neutral_a": 4.00478103174705,
+    "primary_p_kw": 1.8043534636553726,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 1.9380252069822745e-8,
+    "angle_error_deg": 2.6743146927027057e-8,
+    "i_error_a": 2.7477961949877312e-8,
+    "loss_error_w": 7.311726335501589e-9,
+    "primary_error_va": 6.420109923115418e-7,
+    "neutral_gauge_error_v": 4.50343152717823e-10,
+    "balance_error_w": 3.1963764968168107e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 110.38441417156365,
+    "max_house_v": 111.57303293470785,
+    "max_half_a": 10.123666983399245,
+    "max_neutral_a": 4.2440280184674535,
+    "primary_p_kw": 1.806786342290844,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 657,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 4.8988965772878146e-8,
+    "angle_error_deg": 2.3653588796037966e-8,
+    "i_error_a": 4.295694812339582e-8,
+    "loss_error_w": 1.0873873179662041e-7,
+    "primary_error_va": 0.0000016371930263976073,
+    "neutral_gauge_error_v": 1.0394604864760623e-9,
+    "balance_error_w": 2.1526602722587995e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 112.19780911614151,
+    "max_house_v": 115.13664815192948,
+    "max_half_a": 24.744105847736126,
+    "max_neutral_a": 10.413112345522542,
+    "primary_p_kw": 4.610362192826246,
+    "native_flags": [
+      "HALF_WINDING",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 9.477872708885116e-9,
+    "angle_error_deg": 2.8994962183060155e-8,
+    "i_error_a": 5.680988371192506e-8,
+    "loss_error_w": 2.3893136358310585e-9,
+    "primary_error_va": 3.0724119549200124e-7,
+    "neutral_gauge_error_v": 4.5494530511851026e-10,
+    "balance_error_w": 2.7814195391329122e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 117.69724520325883,
+    "max_house_v": 119.54631411176351,
+    "max_half_a": 5.481833428337502,
+    "max_neutral_a": 3.996419187427508,
+    "primary_p_kw": 0.7945161642710888,
+    "native_flags": [],
+    "u1_ll_v": 240.7124885578637,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF98_L10",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 6.895703563714051e-9,
+    "angle_error_deg": 3.233719399746127e-8,
+    "i_error_a": 5.402457627421035e-8,
+    "loss_error_w": 4.154131261202565e-9,
+    "primary_error_va": 5.731821546638583e-7,
+    "neutral_gauge_error_v": 3.7725325961737025e-10,
+    "balance_error_w": 7.003109203651547e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 119.01208854897783,
+    "max_house_v": 122.86614466903794,
+    "max_half_a": 6.167689511506183,
+    "max_neutral_a": 2.97041692126942,
+    "primary_p_kw": -1.085163547584632,
+    "native_flags": [],
+    "u1_ll_v": 248.24494158346798,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.739664412525599e-8,
+    "angle_error_deg": 3.3466933032508826e-8,
+    "i_error_a": 8.295659202391781e-8,
+    "loss_error_w": 1.391079275543021e-15,
+    "primary_error_va": 0.000012333510218655433,
+    "neutral_gauge_error_v": 3.686129325422256e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.020937017732649e-8,
+    "angle_error_deg": 2.6678400331992745e-8,
+    "i_error_a": 2.588714521102455e-8,
+    "loss_error_w": 7.542713120756162e-9,
+    "primary_error_va": 7.354044462022121e-7,
+    "neutral_gauge_error_v": 7.140967038360564e-10,
+    "balance_error_w": 3.495159717203933e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 115.79350334464321,
+    "max_house_v": 118.08578096238936,
+    "max_half_a": 7.9214437047452835,
+    "max_neutral_a": 2.1869252594201316,
+    "primary_p_kw": 1.81322831133508,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 4,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.148533440049505e-8,
+    "angle_error_deg": 2.6395618319311315e-8,
+    "i_error_a": 3.9089798211287687e-8,
+    "loss_error_w": 9.573838610776875e-9,
+    "primary_error_va": 7.334020873571474e-7,
+    "neutral_gauge_error_v": 7.53930179802295e-10,
+    "balance_error_w": 1.0056311339212698e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.09749472943287,
+    "max_house_v": 111.53162800212083,
+    "max_half_a": 8.397116720417216,
+    "max_neutral_a": 2.3219141051610186,
+    "primary_p_kw": 1.8168277593812714,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.501252076101082e-8,
+    "angle_error_deg": 2.293852573093914e-8,
+    "i_error_a": 4.48291221454581e-8,
+    "loss_error_w": 1.5012952303550264e-7,
+    "primary_error_va": 0.0000019624975663827277,
+    "neutral_gauge_error_v": 1.922754979318015e-9,
+    "balance_error_w": 6.469633717642864e-10,
+    "near_boundary_comparisons": 2,
+    "min_house_v": 108.85637208099392,
+    "max_house_v": 114.99377571206884,
+    "max_half_a": 20.68467567589566,
+    "max_neutral_a": 5.8465794101935025,
+    "primary_p_kw": 4.677033377914223,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 6,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.1421491308283294e-8,
+    "angle_error_deg": 2.8651013567773567e-8,
+    "i_error_a": 3.161845473308742e-8,
+    "loss_error_w": 4.2153800450250856e-9,
+    "primary_error_va": 4.109807884890092e-7,
+    "neutral_gauge_error_v": 7.536742539265424e-10,
+    "balance_error_w": 3.561950734365382e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.38153739950161,
+    "max_house_v": 119.70435708572666,
+    "max_half_a": 4.155924632822968,
+    "max_neutral_a": 2.166026901448264,
+    "primary_p_kw": 0.8118031582503598,
+    "native_flags": [],
+    "u1_ll_v": 243.12091199064517,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 6,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 4.9718380523700034e-9,
+    "angle_error_deg": 3.1958426031453825e-8,
+    "i_error_a": 5.236033771136874e-8,
+    "loss_error_w": 5.3383644171844935e-9,
+    "primary_error_va": 5.360616727261861e-7,
+    "neutral_gauge_error_v": 6.190851193498764e-10,
+    "balance_error_w": 4.625917426892556e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.01589140013368,
+    "max_house_v": 124.22977638687804,
+    "max_half_a": 4.808670732981578,
+    "max_neutral_a": 1.6029778449899386,
+    "primary_p_kw": -1.0152786237165787,
+    "native_flags": [],
+    "u1_ll_v": 255.29494447058366,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 8,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 2.6063332825287944e-8,
+    "angle_error_deg": 3.386846583428182e-8,
+    "i_error_a": 1.7203719362379784e-7,
+    "loss_error_w": 2.0262251881769782e-15,
+    "primary_error_va": 0.000013587871308897366,
+    "neutral_gauge_error_v": 5.170556326850145e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.0162445935056894e-8,
+    "angle_error_deg": 2.6679353237761943e-8,
+    "i_error_a": 4.0592436504379285e-8,
+    "loss_error_w": 7.3011108270293334e-9,
+    "primary_error_va": 7.350375310435118e-7,
+    "neutral_gauge_error_v": 7.145818022975666e-10,
+    "balance_error_w": 7.29031057744578e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 115.9342659405911,
+    "max_house_v": 118.0887100258213,
+    "max_half_a": 7.91982634775082,
+    "max_neutral_a": 2.1779101725754026,
+    "primary_p_kw": 1.811689862853911,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 5,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.1425307750178035e-8,
+    "angle_error_deg": 2.6396712809675382e-8,
+    "i_error_a": 3.2895520467234085e-8,
+    "loss_error_w": 9.203397155488346e-9,
+    "primary_error_va": 7.327840783873951e-7,
+    "neutral_gauge_error_v": 7.539525140314182e-10,
+    "balance_error_w": 6.107825356593821e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.24750198786975,
+    "max_house_v": 111.53514654505426,
+    "max_half_a": 8.395204548827166,
+    "max_neutral_a": 2.311062236499842,
+    "primary_p_kw": 1.8150849383428014,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 5,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.4550696404476184e-8,
+    "angle_error_deg": 2.2945709057704026e-8,
+    "i_error_a": 3.6344109411429634e-8,
+    "loss_error_w": 1.429191627266846e-7,
+    "primary_error_va": 0.0000019530791106375437,
+    "neutral_gauge_error_v": 1.9226716068567193e-9,
+    "balance_error_w": 2.858939751604339e-10,
+    "near_boundary_comparisons": 7,
+    "min_house_v": 109.25464768632835,
+    "max_house_v": 115.01732298604809,
+    "max_half_a": 20.674447387610822,
+    "max_neutral_a": 5.77206350774011,
+    "primary_p_kw": 4.665242233017376,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.1363397334207548e-8,
+    "angle_error_deg": 2.866305166954894e-8,
+    "i_error_a": 4.018306034867926e-8,
+    "loss_error_w": 3.5456189095839363e-9,
+    "primary_error_va": 4.087526529324462e-7,
+    "neutral_gauge_error_v": 7.542677696464087e-10,
+    "balance_error_w": 2.233200291357207e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.38446679607395,
+    "max_house_v": 119.60873663794112,
+    "max_half_a": 4.133625194082258,
+    "max_neutral_a": 2.1659726248305695,
+    "primary_p_kw": 0.8051271030238669,
+    "native_flags": [],
+    "u1_ll_v": 241.47244310594573,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 16,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "ID_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 5.291639126880909e-9,
+    "angle_error_deg": 3.203809335778165e-8,
+    "i_error_a": 3.133943236061481e-8,
+    "loss_error_w": 4.2447823034308385e-9,
+    "primary_error_va": 5.554461622142538e-7,
+    "neutral_gauge_error_v": 6.204901946996509e-10,
+    "balance_error_w": 3.9692338305030717e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 118.03307301465827,
+    "max_house_v": 123.13077034955442,
+    "max_half_a": 4.96110015281609,
+    "max_neutral_a": 1.602745253305867,
+    "primary_p_kw": -1.0549546269251069,
+    "native_flags": [],
+    "u1_ll_v": 250.89351215165067,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 16,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.0915428561020235e-8,
+    "angle_error_deg": 3.005354234754359e-8,
+    "i_error_a": 8.731416198143574e-8,
+    "loss_error_w": 1.2706542075092412e-15,
+    "primary_error_va": 0.000002992452652829734,
+    "neutral_gauge_error_v": 1.1872309943676837e-8,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.0265417788323248e-8,
+    "angle_error_deg": 2.662308106006106e-8,
+    "i_error_a": 6.949635935085924e-8,
+    "loss_error_w": 8.17829715060725e-9,
+    "primary_error_va": 7.402900618380595e-7,
+    "neutral_gauge_error_v": 7.138093896517724e-10,
+    "balance_error_w": 1.102840485600609e-9,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 115.9222211549749,
+    "max_house_v": 118.64419404491552,
+    "max_half_a": 8.103056719746457,
+    "max_neutral_a": 3.9788881952072925,
+    "primary_p_kw": 1.8163328999463129,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 5,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.1546753714574152e-8,
+    "angle_error_deg": 2.6333516152924553e-8,
+    "i_error_a": 5.2803852717590127e-8,
+    "loss_error_w": 1.0301178576810344e-8,
+    "primary_error_va": 7.3821256687439e-7,
+    "neutral_gauge_error_v": 7.531390655780916e-10,
+    "balance_error_w": 9.698908343125368e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.23450162374479,
+    "max_house_v": 112.12481377922856,
+    "max_half_a": 8.589932676578847,
+    "max_neutral_a": 4.220292868176702,
+    "primary_p_kw": 1.8203333353188098,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.531356350729766e-8,
+    "angle_error_deg": 2.2789685315981955e-8,
+    "i_error_a": 2.839873912260112e-8,
+    "loss_error_w": 1.6305307326547336e-7,
+    "primary_error_va": 0.0000019872162053479637,
+    "neutral_gauge_error_v": 1.9291692674509285e-9,
+    "balance_error_w": 5.160529781278456e-10,
+    "near_boundary_comparisons": 1,
+    "min_house_v": 109.21414356358628,
+    "max_house_v": 116.49618365707563,
+    "max_half_a": 21.173608152932378,
+    "max_neutral_a": 10.479876330300158,
+    "primary_p_kw": 4.6996165211480125,
+    "native_flags": [
+      "HALF_WINDING",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.144022121479793e-8,
+    "angle_error_deg": 2.8600166735793998e-8,
+    "i_error_a": 8.318192926543886e-8,
+    "loss_error_w": 4.3680685735125735e-9,
+    "primary_error_va": 4.1500022526317157e-7,
+    "neutral_gauge_error_v": 7.526495971056644e-10,
+    "balance_error_w": 1.5834444866413833e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.37087600070774,
+    "max_house_v": 119.96995298288566,
+    "max_half_a": 4.314206499611986,
+    "max_neutral_a": 3.9569555064832858,
+    "primary_p_kw": 0.8148545102082289,
+    "native_flags": [],
+    "u1_ll_v": 243.11742148313763,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 14,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 4.959218813382904e-9,
+    "angle_error_deg": 3.1923646218283476e-8,
+    "i_error_a": 6.947530926496203e-8,
+    "loss_error_w": 5.636536570818862e-9,
+    "primary_error_va": 5.336925356384991e-7,
+    "neutral_gauge_error_v": 6.184315563935546e-10,
+    "balance_error_w": 4.6404124987020623e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.00899384244074,
+    "max_house_v": 124.99574833839854,
+    "max_half_a": 4.882085557960413,
+    "max_neutral_a": 2.9219912509886643,
+    "primary_p_kw": -1.013646661135284,
+    "native_flags": [],
+    "u1_ll_v": 255.29294537578872,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 17,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 7.68221752878162e-9,
+    "angle_error_deg": 3.271554732679881e-8,
+    "i_error_a": 7.489158296493927e-8,
+    "loss_error_w": 6.065348892180946e-16,
+    "primary_error_va": 0.0000062912750450282335,
+    "neutral_gauge_error_v": 4.9828251188372504e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.020090050791623e-8,
+    "angle_error_deg": 2.662826393526474e-8,
+    "i_error_a": 3.7482179389967357e-8,
+    "loss_error_w": 7.893355302712735e-9,
+    "primary_error_va": 7.39601047510857e-7,
+    "neutral_gauge_error_v": 7.138954013288554e-10,
+    "balance_error_w": 1.0834995123332192e-9,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 115.92313583173386,
+    "max_house_v": 118.64700710570503,
+    "max_half_a": 8.09280240721275,
+    "max_neutral_a": 3.9874008926042412,
+    "primary_p_kw": 1.8148343046772588,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 25,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.1470299316206365e-8,
+    "angle_error_deg": 2.6340093866479142e-8,
+    "i_error_a": 3.811021383670943e-8,
+    "loss_error_w": 9.936094613749447e-9,
+    "primary_error_va": 7.373745112639836e-7,
+    "neutral_gauge_error_v": 7.532588784494515e-10,
+    "balance_error_w": 9.57314227889583e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.23559906331818,
+    "max_house_v": 112.12817532519806,
+    "max_half_a": 8.57768050699395,
+    "max_neutral_a": 4.230465840004951,
+    "primary_p_kw": 1.8186415870159147,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.4835055607327376e-8,
+    "angle_error_deg": 2.2828436233965748e-8,
+    "i_error_a": 4.308587116200702e-8,
+    "loss_error_w": 1.56598133571606e-7,
+    "primary_error_va": 0.000001977982018106178,
+    "neutral_gauge_error_v": 1.929211191171999e-9,
+    "balance_error_w": 5.154561222298071e-10,
+    "near_boundary_comparisons": 3,
+    "min_house_v": 109.22135291346518,
+    "max_house_v": 116.5170938556631,
+    "max_half_a": 21.0974865786988,
+    "max_neutral_a": 10.543208143603044,
+    "primary_p_kw": 4.688738688080738,
+    "native_flags": [
+      "HALF_WINDING",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.1383008313714527e-8,
+    "angle_error_deg": 2.8613919848096564e-8,
+    "i_error_a": 8.6992337178746e-8,
+    "loss_error_w": 3.773273249407794e-9,
+    "primary_error_va": 4.1284748181078646e-7,
+    "neutral_gauge_error_v": 7.53303661401384e-10,
+    "balance_error_w": 3.6132519198872615e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.37383633954403,
+    "max_house_v": 119.92911944137849,
+    "max_half_a": 4.291527948707401,
+    "max_neutral_a": 3.9576455866354254,
+    "primary_p_kw": 0.8081823686668959,
+    "native_flags": [],
+    "u1_ll_v": 241.4671148656873,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 9,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 5.279332526697544e-9,
+    "angle_error_deg": 3.20016810895557e-8,
+    "i_error_a": 5.0236757251321426e-8,
+    "loss_error_w": 4.435406708580558e-9,
+    "primary_error_va": 5.53023805745292e-7,
+    "neutral_gauge_error_v": 6.197645879744327e-10,
+    "balance_error_w": 4.007318921139813e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.02573865582151,
+    "max_house_v": 123.8928820927781,
+    "max_half_a": 5.040447031510901,
+    "max_neutral_a": 2.913665443001518,
+    "primary_p_kw": -1.0533466669028828,
+    "native_flags": [],
+    "u1_ll_v": 250.8907067813302,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 14,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 1.3880566029911279e-8,
+    "angle_error_deg": 2.9641678135733613e-8,
+    "i_error_a": 6.58526009565986e-8,
+    "loss_error_w": 4.819692898888213e-16,
+    "primary_error_va": 0.000005450261494594556,
+    "neutral_gauge_error_v": 3.6250674601729556e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.0331469841039507e-8,
+    "angle_error_deg": 2.7323306078455177e-8,
+    "i_error_a": 4.7710963731361566e-8,
+    "loss_error_w": 8.802956585896027e-9,
+    "primary_error_va": 6.922082216318259e-7,
+    "neutral_gauge_error_v": 7.309569416576215e-10,
+    "balance_error_w": 3.710454166139243e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 115.77715082689363,
+    "max_house_v": 117.96417116711034,
+    "max_half_a": 9.90711274591411,
+    "max_neutral_a": 4.120310440292218,
+    "primary_p_kw": 1.8178506406376582,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.1621559653794975e-8,
+    "angle_error_deg": 2.7114969635275546e-8,
+    "i_error_a": 3.979870916657463e-8,
+    "loss_error_w": 1.1179508874192834e-8,
+    "primary_error_va": 6.909499255839517e-7,
+    "neutral_gauge_error_v": 7.731657527523082e-10,
+    "balance_error_w": 1.0556533425187808e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.08065895929437,
+    "max_house_v": 111.40320868287755,
+    "max_half_a": 10.502704732159897,
+    "max_neutral_a": 4.364900671697602,
+    "primary_p_kw": 1.8220435855779056,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.5588458280908526e-8,
+    "angle_error_deg": 2.4515660292745376e-8,
+    "i_error_a": 3.960604688358936e-8,
+    "loss_error_w": 1.7678485164651647e-7,
+    "primary_error_va": 0.000001928726042267161,
+    "neutral_gauge_error_v": 1.878508621538062e-9,
+    "balance_error_w": 6.278639830270549e-10,
+    "near_boundary_comparisons": 3,
+    "min_house_v": 108.83186343704128,
+    "max_house_v": 114.69556629980642,
+    "max_half_a": 25.891858625947044,
+    "max_neutral_a": 10.653182354026393,
+    "primary_p_kw": 4.710394639083784,
+    "native_flags": [
+      "HALF_WINDING",
+      "PRIMARY_CURRENT",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.152397999248933e-8,
+    "angle_error_deg": 2.9299268173367487e-8,
+    "i_error_a": 2.9754981292491377e-8,
+    "loss_error_w": 4.927017016598256e-9,
+    "primary_error_va": 3.73727816542182e-7,
+    "neutral_gauge_error_v": 7.667656077827731e-10,
+    "balance_error_w": 1.4765078049094882e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.50839664854202,
+    "max_house_v": 119.1466070463154,
+    "max_half_a": 6.070070238872623,
+    "max_neutral_a": 4.136308188843132,
+    "primary_p_kw": 0.8162246508150709,
+    "native_flags": [],
+    "u1_ll_v": 243.10895078058783,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "2",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 4.913147222396219e-9,
+    "angle_error_deg": 3.2456843089792e-8,
+    "i_error_a": 3.7522213017212214e-8,
+    "loss_error_w": 5.45136913387978e-9,
+    "primary_error_va": 5.661570116872483e-7,
+    "neutral_gauge_error_v": 6.290994769956248e-10,
+    "balance_error_w": 4.759215244121151e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.11149443090933,
+    "max_house_v": 124.23616890454666,
+    "max_half_a": 5.985675399575095,
+    "max_neutral_a": 3.098680671229471,
+    "primary_p_kw": -1.0129775493785367,
+    "native_flags": [],
+    "u1_ll_v": 255.28901929306983,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "NO_LOAD",
+    "status": "PASS",
+    "v_error_v": 3.326567821204662e-8,
+    "angle_error_deg": 3.169092118470448e-8,
+    "i_error_a": 1.777822753038016e-7,
+    "loss_error_w": 2.076124896222085e-15,
+    "primary_error_va": 0.000012710433114586781,
+    "neutral_gauge_error_v": 8.028153478175662e-9,
+    "balance_error_w": 0,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 120,
+    "max_house_v": 120,
+    "max_half_a": 0,
+    "max_neutral_a": 0,
+    "primary_p_kw": 0.03,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Normal",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "UNEQUAL_GRID",
+    "status": "PASS",
+    "v_error_v": 2.0262376665414195e-8,
+    "angle_error_deg": 2.7333891670272755e-8,
+    "i_error_a": 3.2270552200201565e-8,
+    "loss_error_w": 8.481066515741986e-9,
+    "primary_error_va": 6.912211969237839e-7,
+    "neutral_gauge_error_v": 7.247217639135029e-10,
+    "balance_error_w": 8.084839464572724e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.0610540877288,
+    "max_house_v": 117.96260509343603,
+    "max_half_a": 9.907232362772254,
+    "max_neutral_a": 4.141427542116362,
+    "primary_p_kw": 1.8152249165396928,
+    "native_flags": [],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 610,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "LOW_TAP",
+    "status": "PASS",
+    "v_error_v": 2.1537744032684714e-8,
+    "angle_error_deg": 2.712832753661291e-8,
+    "i_error_a": 2.5659598891740346e-8,
+    "loss_error_w": 1.0701178609906492e-8,
+    "primary_error_va": 6.894900857580067e-7,
+    "neutral_gauge_error_v": 7.64988897668428e-10,
+    "balance_error_w": 6.694733656331664e-11,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 109.38214525605393,
+    "max_house_v": 111.40133107796014,
+    "max_half_a": 10.502865917656223,
+    "max_neutral_a": 4.390205516086727,
+    "primary_p_kw": 1.8190721489259674,
+    "native_flags": [
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H02",
+      "VOLTAGE:HOUSE_H26",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "HEAVY_GRID",
+    "status": "PASS",
+    "v_error_v": 5.5056545988918515e-8,
+    "angle_error_deg": 2.4596335300859695e-8,
+    "i_error_a": 2.8786689773618698e-8,
+    "loss_error_w": 1.677361751717399e-7,
+    "primary_error_va": 0.0000019137941528946914,
+    "neutral_gauge_error_v": 1.880030797244047e-9,
+    "balance_error_w": 2.998206127813319e-10,
+    "near_boundary_comparisons": 6,
+    "min_house_v": 109.59484167558021,
+    "max_house_v": 114.68330218990673,
+    "max_half_a": 25.89442031631585,
+    "max_neutral_a": 10.817140418427536,
+    "primary_p_kw": 4.690595287186071,
+    "native_flags": [
+      "HALF_WINDING",
+      "VOLTAGE:HOUSE_H01",
+      "VOLTAGE:HOUSE_H27",
+      "VOLTAGE:HOUSE_H28",
+      "VOLTAGE:HOUSE_H29",
+      "VOLTAGE:HOUSE_H34",
+      "VOLTAGE:HOUSE_H35"
+    ],
+    "u1_ll_v": null,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 58,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "U1_INJECTION",
+    "status": "PASS",
+    "v_error_v": 1.1457899518063641e-8,
+    "angle_error_deg": 2.9316754117435544e-8,
+    "i_error_a": 4.3209877151978183e-8,
+    "loss_error_w": 4.318998492180981e-9,
+    "primary_error_va": 3.713643193562598e-7,
+    "neutral_gauge_error_v": 7.675946646043047e-10,
+    "balance_error_w": 2.6626878479873994e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 116.51193356016591,
+    "max_house_v": 119.30267204824922,
+    "max_half_a": 6.044590052362024,
+    "max_neutral_a": 4.1420377041531244,
+    "primary_p_kw": 0.8085400931591562,
+    "native_flags": [],
+    "u1_ll_v": 241.464850631886,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  },
+  {
+    "label": "PF95_L16",
+    "hypothesis": "DISTANCE_BLOCK",
+    "trunk": "1/0",
+    "case": "U1_REVERSE",
+    "status": "PASS",
+    "v_error_v": 5.2372683967405465e-9,
+    "angle_error_deg": 3.253537964707598e-8,
+    "i_error_a": 4.444982586320718e-8,
+    "loss_error_w": 4.217156401864486e-9,
+    "primary_error_va": 5.858184998369131e-7,
+    "neutral_gauge_error_v": 6.304828638939422e-10,
+    "balance_error_w": 4.0890313357522245e-10,
+    "near_boundary_comparisons": 0,
+    "min_house_v": 118.12827450753318,
+    "max_house_v": 123.33340684979058,
+    "max_half_a": 6.144874654006335,
+    "max_neutral_a": 3.085420336784929,
+    "primary_p_kw": -1.0531599020349556,
+    "native_flags": [],
+    "u1_ll_v": 250.88963790654907,
+    "dss_attempts": [
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-10,
+        "iterations": 1000,
+        "converged": false
+      },
+      {
+        "algorithm": "Newton",
+        "internal_tolerance": 1e-8,
+        "iterations": 2,
+        "converged": true
+      }
+    ]
+  }
+]
