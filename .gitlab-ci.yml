@@ -1,4 +1,4 @@
-# ER5.3h independent review Part5 no-solve reclassification.
+# ER5.3i bounded local measured voltage pilot.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -26,14 +26,14 @@ stages: [produce]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'ebe81e86c4f75f7e5f45e58b050dfd593be668f2'
+      $source = '957fe07620ea06cc4df6612bbf249148ceb0749f'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
       $actual = git rev-parse HEAD
       if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
-      $env:ER53H_SOURCE_SHA = $source
+      $env:ER53I_SOURCE_SHA = $source
       $env:MPLBACKEND = 'Agg'
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
@@ -48,19 +48,20 @@ stages: [produce]
 
 
 
-er53h_no_solve_reclassification:
+
+er53i_local_voltage_pilot:
   extends: .c1_common
   stage: produce
   timeout: 45m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er53h_reclassification.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'ER5.3h syntax failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er53h_reclassification.py
-      if ($LASTEXITCODE -ne 0) { throw 'ER5.3h readback or publication failed; retain trace' }
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er53i_local_voltage.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'ER5.3i syntax failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er53i_local_voltage.py
+      if ($LASTEXITCODE -ne 0) { throw 'ER5.3i qualification or publication failed; retain trace' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er53h/
+      - remote-research/er53i/
