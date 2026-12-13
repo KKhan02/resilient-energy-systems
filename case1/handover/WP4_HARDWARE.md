@@ -47,3 +47,5 @@
 13 Dec ER5.3b 8370/8370 convergence,0/186 common passing fraction across source/tap, [ER5.3c](ER5_3C_CHRONOLOGY.md) conditional candidate chronology and sampled coupling. No hardware adoption or legacy feedback tuning.
 
 13 Dec ER5.3c conditional chronology PASS; ER5.3d annual per-leg fixed command qualification next, no actual device adoption. [Part4 response](../studies/independent_work_packages/2026-12-06/review_2026-12-11/REVIEW_RESPONSE_PART4.md). Native and DSS retry counts separate.
+
+13 Dec ER5.3f PASS combined stress; unmodified R20+tap-1 high source0/235 pass, 201 device-window violations across reserve labels at that corner. ER5.3g discrete P-only oracle within gross and actual command bounds, not causal controller; source knowledge and physical mitigation separated. No new Q/GFM/protection capability assumed.

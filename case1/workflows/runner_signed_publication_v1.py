@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode == "er53g-oracle":
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er53g_active_power_oracle/pipeline_" + pipeline + "/"
     if mode == "er53f-combined":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er53f_combined_stress/pipeline_" + pipeline + "/"
@@ -194,6 +197,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode == "er53g-oracle":
+        return {prefix+n for n in ("points.csv","corner_oracle.csv","fixed_tap_oracle.csv","corner_summary.csv","fixed_tap_summary.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "er53f-combined":
         return {prefix+n for n in ("points.csv","selected_hours.csv","corner_summary.csv","fixed_tap_robustness.csv","tap_readback.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
     if mode in ("er53e-tap-PF98_L10","er53e-tap-PF95_L16"):

@@ -33,3 +33,5 @@ P0 dispositions and claims ledger; P1 field requests prepared not sent, need con
 13 Dec ER5.3d PASS 315360 annual case-hours, all36 adverse; [ER5.3e](ER5_3E_TAP_MITIGATION.md) matched mitigation/independent archive audit. Extended group separation verified; full WP register unchanged. Phase reassignment and field permissions still open.
 
 13 Dec ER5.3e PASS, tap-only -1 strong nominal mitigation; [ER5.3f](ER5_3F_COMBINED.md) bounded actual DER + source/tap stress before combined annual expansion. All WP/RQ retained; no course work.
+
+13 Dec ER5.3f PASS, fixed tap/DER schedules not robust on235 stress hours; [ER5.3g](ER5_3G_ACTIVE_POWER_ORACLE.md) discrete active-P feasibility and curtailment/source-observation bounds before controller/annual expansion. Full RQs/WPs retained, no course work.
