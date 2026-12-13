@@ -30,28 +30,28 @@ stages: [science, publish]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa52b1_source:
+course_fa53a_pv_reference:
   extends: .course_cr00
   stage: science
   timeout: 120m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa52b1.py course_project/workflows/publish_fa52b1.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.2b1 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa52b1.py course_project/outputs/fa52b1
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.2b1 producer failed' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa53a.py course_project/workflows/publish_fa53a.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.3a syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa53a.py course_project/outputs/fa53a
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.3a producer failed' }
   artifacts:
     when: always
     expire_in: 90 days
-    paths: [course_project/outputs/fa52b1/]
+    paths: [course_project/outputs/fa53a/]
 
-course_fa52b1_publish:
+course_fa53a_publish:
   extends: .course_cr00
   stage: publish
   timeout: 120m
-  dependencies: [course_fa52b1_source]
+  dependencies: [course_fa53a_pv_reference]
   script:
     - |
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa52b1.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.2b1 exact publication failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa53a.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.3a exact publication failed' }
