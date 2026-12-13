@@ -1,0 +1,14 @@
+{
+  "pipeline_id": 3192101972,
+  "publication_commit": "e7ba79f9",
+  "annual_states": 175200,
+  "independent_complete_pass": 20,
+  "resources": {
+    "resource_3.json": "b7c1cf559dd19edfebd43bf41296772cbe38bd8d4d32275fcc6801ca333fb6ef",
+    "resource_3.npz": "82b2f117cdaa1a21b2cec1c922add300980d5b534270887b5e308ca30991c808",
+    "resource_5.json": "5e2c4e6a272029cbae8bfb8cd11e77300c219f3c69d9728e672a7eaf61755858",
+    "resource_5.npz": "67a64f64c33999208b828567d5ba79e4e968a6fd5819af9e7bc5e8c1198d0841"
+  },
+  "new_AC_calls": 186918,
+  "reused_zero_output_states": 87060
+}
