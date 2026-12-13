@@ -1,0 +1,52 @@
+{
+  "blocked_pv": "all curtailed, SOC unchanged, no islanding or DC charge asserted",
+  "control_timing": "generic 10-minute held inputs, ideal post-trial inhibit, zero trial energy, not manufacturer trip or response timing",
+  "generic_early_rating_curve": [
+    [
+      1.03,
+      1.0
+    ],
+    [
+      1.05,
+      0.0
+    ]
+  ],
+  "manual_example_rating_curve": [
+    [
+      1.09,
+      1.0
+    ],
+    [
+      1.1,
+      0.2
+    ]
+  ],
+  "model": "SUN-8K-SG05LP2-US-SM2",
+  "policies": [
+    "UNCONTROLLED",
+    "WINDOW_ONLY",
+    "MANUAL_EXAMPLE_VW",
+    "EARLY_VW_HYPOTHESIS"
+  ],
+  "reconnect_band_v": [
+    216.0,
+    259.2
+  ],
+  "reconnect_dwell_observations": 2,
+  "reserve": 0.2,
+  "sources": [
+    0.97,
+    1.0,
+    1.03
+  ],
+  "step_h": 0.16666666666666666,
+  "steps": 6,
+  "taps": [
+    -1,
+    0
+  ],
+  "window_v": [
+    211.2,
+    264.0
+  ]
+}

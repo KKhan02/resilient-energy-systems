@@ -1,0 +1,40 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "dc31edd6326eb60ef3d3d450f074e38ab62b82b2",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/control_parameters.json": {
+      "bytes": 863,
+      "sha256": "0420ac0c8e3c529a4ef2098b59d51c015c0c8f545953b59374d6983617fe1b24"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/coverage.csv": {
+      "bytes": 547,
+      "sha256": "58f3aab55a779b39bdf7ff9d703bef8fed51b166b094c00d09cf1d07d402a000"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/dss_witnesses.csv": {
+      "bytes": 5135,
+      "sha256": "86fb52fc602184d3f88d4d2a4e65f7b7744ffa35c90183657fc0caaaacde00c8"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/fixtures.csv": {
+      "bytes": 1409779,
+      "sha256": "17c99101f3ff27f05da5e57d04198ba294fae6f0ac998ff07d9fc6a42e8d82bb"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/receipt.json": {
+      "bytes": 1031,
+      "sha256": "e1c56a6d679fa5633d23e9d48c2026270203374996bbac48e76b1d777e8c0bf4"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/steps.csv.gz": {
+      "bytes": 579334,
+      "sha256": "ed7ee923f470110bc204bbd8a21520641d795a73fdef138cff7391cb7fe12d5c"
+    },
+    "case1/studies/architecture_comparison/outputs/er53i_local_voltage_pilot/pipeline_3192849844/summary.csv": {
+      "bytes": 42625,
+      "sha256": "070614a7bf84b3386e8945ab520b8c6c0b5835596d51657076c353de57adb976"
+    }
+  },
+  "mode": "er53i-local-voltage",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192849844",
+  "schema": "registered_signed_publication_v1",
+  "scientific_new_AC": 160
+}

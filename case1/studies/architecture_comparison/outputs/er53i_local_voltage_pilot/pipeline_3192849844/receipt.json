@@ -1,0 +1,26 @@
+{
+  "archive_requests": 34098,
+  "dss_native_included_in_new_AC": true,
+  "dss_witnesses": 21,
+  "fixture_tests": 864,
+  "fixtures": 5640,
+  "new_AC": 160,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "control_parameters.json": "0420ac0c8e3c529a4ef2098b59d51c015c0c8f545953b59374d6983617fe1b24",
+    "coverage.csv": "58f3aab55a779b39bdf7ff9d703bef8fed51b166b094c00d09cf1d07d402a000",
+    "dss_witnesses.csv": "86fb52fc602184d3f88d4d2a4e65f7b7744ffa35c90183657fc0caaaacde00c8",
+    "fixtures.csv": "17c99101f3ff27f05da5e57d04198ba294fae6f0ac998ff07d9fc6a42e8d82bb",
+    "steps.csv.gz": "ed7ee923f470110bc204bbd8a21520641d795a73fdef138cff7391cb7fe12d5c",
+    "summary.csv": "070614a7bf84b3386e8945ab520b8c6c0b5835596d51657076c353de57adb976"
+  },
+  "pipeline": "3192849844",
+  "same_new_state_requests": 320,
+  "selected_case_hours": 235,
+  "signed_energy_files": 7,
+  "signed_parent_files": 26,
+  "source_commit": "957fe07620ea06cc4df6612bbf249148ceb0749f",
+  "stage": "ER53I_LOCAL_VOLTAGE_PILOT",
+  "steps": 33840
+}
