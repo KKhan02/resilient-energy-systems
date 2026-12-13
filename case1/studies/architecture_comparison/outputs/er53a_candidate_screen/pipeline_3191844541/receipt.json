@@ -1,0 +1,40 @@
+{
+  "adopted_hardware": false,
+  "annual_archive": {
+    "adverse_case_hours": 11278,
+    "bytes": 87144610,
+    "case_hours": 105120,
+    "files": 24,
+    "new_AC": 0,
+    "new_LP": 0
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "er52_readback.csv": "4f5b2085cb910a075e335526640ae31033fb59b91bae03aa0d7da6e71edf553a",
+    "pv_candidate_hourly.csv": "042f1827fa1c9287d02d376098f18b11cec3c60a432768d21285f0016de59c15",
+    "pv_candidate_summary.csv": "2d99501d76ee51206003f936184038c88e95656caec776f770b5ce49157e0c93"
+  },
+  "pipeline": "3191844541",
+  "pv_screen": {
+    "candidate_hours": 35040,
+    "cell_temperature_range_c": [
+      15.58,
+      57.263131320625
+    ],
+    "fit_parameters": [
+      14.253438495508215,
+      1.8712015629082347e-12,
+      0.15253268430230577,
+      64.8658002793916,
+      1.3279101342588926
+    ],
+    "iv_fixture_sha256": "614b15a7ea37e5c51a740e0ef88d1c9c7a7e79433ba37d913b74bb15b652bad9",
+    "new_AC": 0,
+    "new_LP": 0,
+    "resource_sha256": "98410b8783484ca5ae45bfb1d1183a467654f4e29f030e3b85690f898ac7094a",
+    "weather_sha256": "b8555ec0e89c2cff4909c70a0b02d78b9f770e9356e0904dba00599219db9736"
+  },
+  "source_commit": "7833df20ac7e8422456ce5ca8aa8682d44b9f5c4",
+  "stage": "ER53A_CONDITIONAL_SCREEN"
+}
