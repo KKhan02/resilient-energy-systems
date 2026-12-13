@@ -1,0 +1,16 @@
+{
+  "base_geometries": 6,
+  "geometry_source_sha256": "08ec9fff458abacf6fe17c15fa0d8156d6343ea87560f0fb0e5e50d9c633a449",
+  "new_AC": 60,
+  "new_LP": 0,
+  "new_annual_AC": 0,
+  "output_sha256": {
+    "geometry.json": "2eeee8b97a497471d730281bf9e8b89414db3cdf93408e418ed3aee76b91e649",
+    "witnesses.csv": "4b226fcaf004d4fc74575846a62b63271910e03ab4adcd612cb18d2e026b5a2a"
+  },
+  "pipeline": "3192930019",
+  "site_geometries": 18,
+  "source_commit": "4134a7fd4cba3440b59f4fd67687dfe29d9acc85",
+  "stage": "ER54A_C1A_A1_WITNESSES",
+  "witnesses": 60
+}

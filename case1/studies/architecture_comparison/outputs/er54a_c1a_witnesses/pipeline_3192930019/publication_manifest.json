@@ -1,0 +1,24 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "78bfb31c9a46818ab9d7fc1a84dafc40f191df49",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er54a_c1a_witnesses/pipeline_3192930019/geometry.json": {
+      "bytes": 220300,
+      "sha256": "2eeee8b97a497471d730281bf9e8b89414db3cdf93408e418ed3aee76b91e649"
+    },
+    "case1/studies/architecture_comparison/outputs/er54a_c1a_witnesses/pipeline_3192930019/receipt.json": {
+      "bytes": 551,
+      "sha256": "4e0f9d7cae5c5a872f6dd934381558708f0320632ec8a501e1310325292c4976"
+    },
+    "case1/studies/architecture_comparison/outputs/er54a_c1a_witnesses/pipeline_3192930019/witnesses.csv": {
+      "bytes": 27452,
+      "sha256": "4b226fcaf004d4fc74575846a62b63271910e03ab4adcd612cb18d2e026b5a2a"
+    }
+  },
+  "mode": "er54a-c1a-witness",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192930019",
+  "schema": "registered_signed_publication_v1",
+  "scientific_new_AC": 60
+}
