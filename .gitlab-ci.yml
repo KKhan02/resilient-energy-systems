@@ -7,7 +7,7 @@ workflow:
 stages: [produce]
 .c1_common:
   tags: [research-laptop]
-  resource_group: research-laptop-science
+  resource_group: extended-research-science
   interruptible: false
   allow_failure: false
   timeout: 90m
