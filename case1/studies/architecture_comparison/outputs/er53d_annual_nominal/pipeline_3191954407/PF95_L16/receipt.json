@@ -1,0 +1,36 @@
+{
+  "additional_native_witness_solves": 18,
+  "adverse_case_hours": 25729,
+  "archive_reuse": 38688,
+  "case_hours": 157680,
+  "conditional_scope": "nominal source/tap, fixed causal P commands, Q=0, no network feedback, no hardware adoption",
+  "converged": 157680,
+  "dss_witnesses": 18,
+  "energy_replay": {
+    "comparisons": 420480,
+    "energy_rows": 52560,
+    "files": 7,
+    "identical_candidate_pairs": 3,
+    "max_policy_delta": 0.0
+  },
+  "label": "PF95_L16",
+  "new_AC": 50028,
+  "new_LP": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_AAC1_0.npz": "67cc2e8e0f611b1dc2bb856001571a39449b2f40e313d4a17b7dc72cdc708084",
+    "DISTANCE_ALTERNATE_AAC2.npz": "2a0d87b966c9848e0098461b83629d2c0b5e6ef2bb422808e960afaae4e3880a",
+    "DISTANCE_BLOCK_AAC1_0.npz": "da5deb16323f7d12a5817dd4f8b08628b479f5b6787994a01a48e6b2fabf4c09",
+    "DISTANCE_BLOCK_AAC2.npz": "440baf64b51bc3f5c4149026aabf17eaacc2f3de0400fc008f780ecaee42488c",
+    "ID_ALTERNATE_AAC1_0.npz": "670367f147d2089947b0a2d1486a53635693958da1ec28658df11fbfda5176e3",
+    "ID_ALTERNATE_AAC2.npz": "a098e1935f32500825f2107cf5d3bc798b61df35cb98a4569de1d646c48142a9",
+    "adverse.csv": "680ab54d4ba688bd41951033c840f55638f417bf22f8dc02c24876eac513efa6",
+    "counts.json": "84ed7dba4a8e7993fc1001ae3c479cdc0f4340641797e2acaac187ab7eb4ee6c",
+    "energy_replay.json": "2e0b05f765d60cba0fadb9a8858645c694988e596bb2feb0453c8296ff994f0e",
+    "summary.csv": "d033f8c83daba249c7df48b6eb860318c089267203ba180ace79b51f907cd8f5",
+    "witnesses.json": "917781e7a68679ce11a9011961e33cea6c497d328f94bd7558041065344d94b1"
+  },
+  "pipeline": "3191954407",
+  "same_command_reuse": 68964,
+  "source_commit": "cce344ffd0de8df15c0a9e9975f1d7e377f80e35",
+  "stage": "ER53D_ANNUAL_NOMINAL"
+}

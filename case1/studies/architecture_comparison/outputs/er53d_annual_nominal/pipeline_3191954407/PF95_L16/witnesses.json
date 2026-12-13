@@ -1,0 +1,230 @@
+{
+  "DISTANCE_ALTERNATE_AAC1_0": [
+    {
+      "angle_error_deg": 3.121335149837324e-08,
+      "balance_error_w": 1.0687699614209123e-09,
+      "i_error_a": 5.855515423011095e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 3.076570465054829e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.007132328825848e-09,
+      "primary_error_va": 6.223391771000703e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.2987527497898554e-08
+    },
+    {
+      "angle_error_deg": 3.0859529594133683e-08,
+      "balance_error_w": 1.3008616406295914e-09,
+      "i_error_a": 6.862619418649272e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 3.305842710688012e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.053078899623681e-09,
+      "primary_error_va": 6.642291342944495e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.3535441212297883e-08
+    },
+    {
+      "angle_error_deg": 3.062704993392734e-08,
+      "balance_error_w": 8.869278644851875e-10,
+      "i_error_a": 3.963158870334772e-08,
+      "injection_kw": 3.6228799367653677,
+      "loss_error_w": 3.548194627001067e-08,
+      "near_boundary_comparisons": 1,
+      "neutral_gauge_error_v": 2.8392374566740772e-09,
+      "primary_error_va": 6.317388970243159e-07,
+      "timestamp": "2025-11-01 19:00:00",
+      "v_error_v": 1.2963539575139293e-08
+    }
+  ],
+  "DISTANCE_ALTERNATE_AAC2": [
+    {
+      "angle_error_deg": 3.105965199054393e-08,
+      "balance_error_w": 1.914145286718849e-09,
+      "i_error_a": 7.6997346191444e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 3.96096879740071e-08,
+      "near_boundary_comparisons": 1,
+      "neutral_gauge_error_v": 1.9956414763445263e-09,
+      "primary_error_va": 6.323273904272401e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.3658763009516406e-08
+    },
+    {
+      "angle_error_deg": 3.068130767788635e-08,
+      "balance_error_w": 2.6204816094832495e-10,
+      "i_error_a": 6.597191585392703e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 4.246663820595131e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.041042724068341e-09,
+      "primary_error_va": 6.782891362159704e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.4248797697291593e-08
+    },
+    {
+      "angle_error_deg": 3.0468896735981554e-08,
+      "balance_error_w": 2.2322410586639307e-10,
+      "i_error_a": 7.257592771140507e-08,
+      "injection_kw": 3.6228799367653677,
+      "loss_error_w": 4.344792614574544e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.831368806787413e-09,
+      "primary_error_va": 6.453577841974551e-07,
+      "timestamp": "2025-11-01 19:00:00",
+      "v_error_v": 1.3606410220745602e-08
+    }
+  ],
+  "DISTANCE_BLOCK_AAC1_0": [
+    {
+      "angle_error_deg": 3.254208316774265e-08,
+      "balance_error_w": 1.0446683518239297e-09,
+      "i_error_a": 4.633275653203897e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 3.787613422900904e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.075463054619156e-09,
+      "primary_error_va": 6.546296115550793e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.3704877233067236e-08
+    },
+    {
+      "angle_error_deg": 3.185994775854719e-08,
+      "balance_error_w": 1.529883775219787e-09,
+      "i_error_a": 3.446581922957076e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 3.3578089642105624e-08,
+      "near_boundary_comparisons": 1,
+      "neutral_gauge_error_v": 2.0983358059129587e-09,
+      "primary_error_va": 6.483562914985401e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.3660979902851977e-08
+    },
+    {
+      "angle_error_deg": 3.199205159480753e-08,
+      "balance_error_w": 7.626113074366003e-10,
+      "i_error_a": 3.702792716561556e-08,
+      "injection_kw": 3.6228799367653677,
+      "loss_error_w": 3.532898062985623e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.9229435320915548e-09,
+      "primary_error_va": 6.151443942404524e-07,
+      "timestamp": "2025-11-01 19:00:00",
+      "v_error_v": 1.3141544741301914e-08
+    }
+  ],
+  "DISTANCE_BLOCK_AAC2": [
+    {
+      "angle_error_deg": 2.5061705290330067e-08,
+      "balance_error_w": 5.606750619335799e-10,
+      "i_error_a": 3.091583561185915e-08,
+      "injection_kw": 0.0,
+      "loss_error_w": 4.9037566896004137e-08,
+      "near_boundary_comparisons": 2,
+      "neutral_gauge_error_v": 2.1719256281205767e-09,
+      "primary_error_va": 1.1793317770166508e-06,
+      "timestamp": "2025-03-28 21:00:00",
+      "v_error_v": 3.342140075801581e-08
+    },
+    {
+      "angle_error_deg": 3.237947732433701e-08,
+      "balance_error_w": 2.062165549432393e-09,
+      "i_error_a": 3.230000204524335e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 4.717782076113508e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.0622857659721026e-09,
+      "primary_error_va": 6.583559272485475e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.4097778944233141e-08
+    },
+    {
+      "angle_error_deg": 3.1659969247142086e-08,
+      "balance_error_w": 3.5640823625726625e-10,
+      "i_error_a": 3.6740504343469695e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 4.325926283854642e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.66847207563023e-09,
+      "primary_error_va": 6.588760366542765e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.4432998796110041e-08
+    }
+  ],
+  "ID_ALTERNATE_AAC1_0": [
+    {
+      "angle_error_deg": 3.1638214512229084e-08,
+      "balance_error_w": 9.612222129362635e-10,
+      "i_error_a": 4.332372081495192e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 2.9568354875664227e-08,
+      "near_boundary_comparisons": 1,
+      "neutral_gauge_error_v": 2.0265617523452943e-09,
+      "primary_error_va": 6.150413653866665e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.2897231727038161e-08
+    },
+    {
+      "angle_error_deg": 3.1348886083429954e-08,
+      "balance_error_w": 1.8590640138427261e-09,
+      "i_error_a": 4.613681675708582e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 3.4056483855238184e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.07410446612957e-09,
+      "primary_error_va": 6.518875161543472e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.350352363260754e-08
+    },
+    {
+      "angle_error_deg": 3.1218617430369695e-08,
+      "balance_error_w": 8.364509085367899e-10,
+      "i_error_a": 3.9753868302208654e-08,
+      "injection_kw": 3.6228799367653677,
+      "loss_error_w": 3.4325296383030945e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.8710399875958895e-09,
+      "primary_error_va": 6.099862741034217e-07,
+      "timestamp": "2025-11-01 19:00:00",
+      "v_error_v": 1.2945434946232126e-08
+    }
+  ],
+  "ID_ALTERNATE_AAC2": [
+    {
+      "angle_error_deg": 3.148382327824987e-08,
+      "balance_error_w": 1.92477500604582e-09,
+      "i_error_a": 2.3704850821726132e-08,
+      "injection_kw": 3.7089570448290905,
+      "loss_error_w": 3.8553935155505314e-08,
+      "near_boundary_comparisons": 1,
+      "neutral_gauge_error_v": 2.014875122401703e-09,
+      "primary_error_va": 6.236172592294228e-07,
+      "timestamp": "2025-05-11 19:00:00",
+      "v_error_v": 1.3565625067712972e-08
+    },
+    {
+      "angle_error_deg": 3.119722569519266e-08,
+      "balance_error_w": 3.3594460546737537e-10,
+      "i_error_a": 3.5272236266010904e-08,
+      "injection_kw": 3.8614246193767605,
+      "loss_error_w": 4.433627509570215e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.0634724485579637e-09,
+      "primary_error_va": 6.65348438280325e-07,
+      "timestamp": "2025-09-24 20:00:00",
+      "v_error_v": 1.4220887578630936e-08
+    },
+    {
+      "angle_error_deg": 3.106636543466201e-08,
+      "balance_error_w": 2.2146195988170803e-10,
+      "i_error_a": 3.540184311548044e-08,
+      "injection_kw": 3.6228799367653677,
+      "loss_error_w": 4.2841122649406316e-08,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.8632292001267993e-09,
+      "primary_error_va": 6.228439194011441e-07,
+      "timestamp": "2025-11-01 19:00:00",
+      "v_error_v": 1.35879929530347e-08
+    }
+  ]
+}
