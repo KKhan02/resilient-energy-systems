@@ -1,0 +1,2794 @@
+{
+  "stage": "FA5.2b1 source voltage sensitivity",
+  "commit": "a319319bc28d23593747368fe2145c45a865163b",
+  "source_hashes": 41,
+  "new_AC": 175200,
+  "new_LP": 0,
+  "witnesses": [
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 2.132367171725491e-08,
+      "angle_error_deg": 2.5636900029738018e-08,
+      "i_error_a": 2.594710950032885e-08,
+      "loss_error_w": 6.664780727305697e-09,
+      "primary_error_va": 7.705431080894713e-07,
+      "neutral_gauge_error_v": 2.1188885866103945e-10,
+      "balance_error_w": 2.817088784468069e-10,
+      "near_boundary_comparisons": 3
+    },
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.998336074393592e-08,
+      "angle_error_deg": 2.603390738635371e-08,
+      "i_error_a": 3.4123600836824585e-08,
+      "loss_error_w": 5.1753126228959445e-09,
+      "primary_error_va": 7.774078322671404e-07,
+      "neutral_gauge_error_v": 1.997066594084986e-10,
+      "balance_error_w": 1.0322764865122736e-10,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.834312671344378e-09,
+      "angle_error_deg": 2.7988664454167835e-08,
+      "i_error_a": 1.0490114255849612e-08,
+      "loss_error_w": 4.72370587090154e-10,
+      "primary_error_va": 2.682048505656209e-07,
+      "neutral_gauge_error_v": 2.261226790181555e-10,
+      "balance_error_w": 4.594813418634658e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.417536724256934e-09,
+      "angle_error_deg": 2.8110392386770557e-08,
+      "i_error_a": 1.600228446268465e-08,
+      "loss_error_w": 3.7244562989258156e-10,
+      "primary_error_va": 2.6912508126818304e-07,
+      "neutral_gauge_error_v": 2.1344222262206936e-10,
+      "balance_error_w": 1.9480417279282847e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.815923825342907e-09,
+      "angle_error_deg": 2.797875909842344e-08,
+      "i_error_a": 1.275059304412588e-08,
+      "loss_error_w": 6.245013395300703e-10,
+      "primary_error_va": 2.6891085830187956e-07,
+      "neutral_gauge_error_v": 4.2124254697645863e-10,
+      "balance_error_w": 3.2798652682686225e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.402302688002237e-09,
+      "angle_error_deg": 2.8101908903178268e-08,
+      "i_error_a": 2.5647856927359364e-08,
+      "loss_error_w": 4.846105738920414e-10,
+      "primary_error_va": 2.697063610921737e-07,
+      "neutral_gauge_error_v": 3.975223886531685e-10,
+      "balance_error_w": 1.2079226507921703e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.7612450164961047e-08,
+      "angle_error_deg": 2.6267511584927036e-08,
+      "i_error_a": 2.1665000270688654e-08,
+      "loss_error_w": 4.949477272475633e-09,
+      "primary_error_va": 6.471803929451179e-07,
+      "neutral_gauge_error_v": 3.780571080745037e-10,
+      "balance_error_w": 2.1660895299646654e-10,
+      "near_boundary_comparisons": 4
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.6505680378031684e-08,
+      "angle_error_deg": 2.6590150516124644e-08,
+      "i_error_a": 3.50092203956722e-08,
+      "loss_error_w": 3.836035489257483e-09,
+      "primary_error_va": 6.522839831009643e-07,
+      "neutral_gauge_error_v": 3.579901634632158e-10,
+      "balance_error_w": 7.919354061414197e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.9314029486849904e-08,
+      "angle_error_deg": 2.616665357471488e-08,
+      "i_error_a": 3.0242030961329995e-08,
+      "loss_error_w": 5.413365755657651e-09,
+      "primary_error_va": 6.955394578256286e-07,
+      "neutral_gauge_error_v": 3.6524603474307545e-10,
+      "balance_error_w": 2.1590906840174284e-10,
+      "near_boundary_comparisons": 6
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.811002903195913e-08,
+      "angle_error_deg": 2.650101041372643e-08,
+      "i_error_a": 1.917451630495297e-08,
+      "loss_error_w": 4.350399152031059e-09,
+      "primary_error_va": 7.01645180648853e-07,
+      "neutral_gauge_error_v": 3.464141942277328e-10,
+      "balance_error_w": 7.881162389367091e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.0652058790583396e-08,
+      "angle_error_deg": 2.7311811450386194e-08,
+      "i_error_a": 1.9574918715579904e-08,
+      "loss_error_w": 1.8139214574830476e-09,
+      "primary_error_va": 4.101295798704583e-07,
+      "neutral_gauge_error_v": 2.700426793689806e-10,
+      "balance_error_w": 4.5350390109888394e-11,
+      "near_boundary_comparisons": 6
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 9.983381232814281e-09,
+      "angle_error_deg": 2.7512997745837304e-08,
+      "i_error_a": 1.949375699162745e-08,
+      "loss_error_w": 1.4102354839451436e-09,
+      "primary_error_va": 4.1207783343361644e-07,
+      "neutral_gauge_error_v": 2.5498461154997154e-10,
+      "balance_error_w": 1.6688872506165353e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 8.580201438235235e-09,
+      "angle_error_deg": 2.729679693979875e-08,
+      "i_error_a": 1.3741292980772064e-08,
+      "loss_error_w": 1.176157837790015e-09,
+      "primary_error_va": 3.5384285270962675e-07,
+      "neutral_gauge_error_v": 5.387664276721527e-10,
+      "balance_error_w": 2.2708945834892802e-11,
+      "near_boundary_comparisons": 2
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 8.055508260440547e-09,
+      "angle_error_deg": 2.7499520467924006e-08,
+      "i_error_a": 3.15196347245913e-08,
+      "loss_error_w": 9.293508185237442e-10,
+      "primary_error_va": 3.551944455193636e-07,
+      "neutral_gauge_error_v": 5.09112232576411e-10,
+      "balance_error_w": 4.3158721041436365e-10,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.3933487252870691e-08,
+      "angle_error_deg": 2.679659032501814e-08,
+      "i_error_a": 2.9752400165429637e-08,
+      "loss_error_w": 2.5455264562879165e-09,
+      "primary_error_va": 5.266470517130757e-07,
+      "neutral_gauge_error_v": 3.276870769201377e-10,
+      "balance_error_w": 5.4999560461510555e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 1.307168417952198e-08,
+      "angle_error_deg": 2.7056344756588306e-08,
+      "i_error_a": 4.425209318512779e-08,
+      "loss_error_w": 1.978715857831048e-09,
+      "primary_error_va": 5.302372656845042e-07,
+      "neutral_gauge_error_v": 3.1023994177138334e-10,
+      "balance_error_w": 2.006927957154403e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.883993819428724e-09,
+      "angle_error_deg": 2.7962667878705256e-08,
+      "i_error_a": 1.3799768057810346e-09,
+      "loss_error_w": 4.3941206229192176e-10,
+      "primary_error_va": 2.691360473997559e-07,
+      "neutral_gauge_error_v": 6.218068476720497e-10,
+      "balance_error_w": 2.0899992847489557e-10,
+      "near_boundary_comparisons": 1
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.4603682403685525e-09,
+      "angle_error_deg": 2.8089338352832014e-08,
+      "i_error_a": 1.3013838974615166e-09,
+      "loss_error_w": 4.157652000458256e-10,
+      "primary_error_va": 2.6989714765130457e-07,
+      "neutral_gauge_error_v": 5.853976450039326e-10,
+      "balance_error_w": 7.679812341621073e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE",
+      "source": "SOURCE_LOW",
+      "source_pu": 0.97,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.796227580707637e-09,
+      "angle_error_deg": 2.797858109933365e-08,
+      "i_error_a": 1.3762802891441038e-09,
+      "loss_error_w": 4.883453641468805e-10,
+      "primary_error_va": 2.6903676964220144e-07,
+      "neutral_gauge_error_v": 5.593413466865965e-10,
+      "balance_error_w": 1.227373758183603e-11,
+      "near_boundary_comparisons": 0
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE",
+      "source": "SOURCE_HIGH",
+      "source_pu": 1.03,
+      "tap": 0,
+      "status": "PASS",
+      "v_error_v": 6.387210760294693e-09,
+      "angle_error_deg": 2.81021445939132e-08,
+      "i_error_a": 1.2987582372053831e-09,
+      "loss_error_w": 8.15039591373079e-10,
+      "primary_error_va": 2.6990758328050373e-07,
+      "neutral_gauge_error_v": 5.277413070233858e-10,
+      "balance_error_w": 2.4289104061381295e-10,
+      "near_boundary_comparisons": 0
+    }
+  ],
+  "baseline_margins_sha256": "5e7756bb19dfed272c48dcfaf9a34e6bb1eb6f986f91e73272df92510736a681",
+  "cases": [
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 22775.999999999993,
+      "converged_demand_kwh": 22775.999999999996,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 23632.888122840443,
+      "known_loss_kwh": 856.8881228435546,
+      "violation_hours": {
+        "household_ln": 8615,
+        "all_node_ln": 8615,
+        "all_node_ll": 4680,
+        "half_winding": 306,
+        "primary_current": 156,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8615,
+      "min_house_v": 104.44228293749697,
+      "max_house_v": 116.88877200872017,
+      "max_half_a": 28.621108590843747,
+      "max_neutral_a": 13.272958998384288,
+      "max_balance_kw": 2.4461266345809918e-12,
+      "annual_import_kwh": 23632.888122840443,
+      "annual_loss_kwh": 856.8881228435546,
+      "archive": "A0_106039_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "fadf83c0900da7e592bb6fa75a2cb4629ab0d6fa1d236f201f8487a861797b63",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 22775.999999999993,
+      "converged_demand_kwh": 22775.999999999996,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 23590.861457154366,
+      "known_loss_kwh": 814.8614571572724,
+      "violation_hours": {
+        "household_ln": 29,
+        "all_node_ln": 29,
+        "all_node_ll": 0,
+        "half_winding": 151,
+        "primary_current": 47,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 161,
+      "min_house_v": 112.48271191675373,
+      "max_house_v": 124.05292108235439,
+      "max_half_a": 26.700918285716472,
+      "max_neutral_a": 12.324334556195428,
+      "max_balance_kw": 2.203404125822317e-12,
+      "annual_import_kwh": 23590.861457154366,
+      "annual_loss_kwh": 814.8614571572724,
+      "archive": "A0_106039_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "474d1e66c5286272f1f23ba1645a501300cee3c27b6a1069c82e36f5a2cbe713",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 7916.969169783363,
+      "known_loss_kwh": 324.9691697846951,
+      "violation_hours": {
+        "household_ln": 5120,
+        "all_node_ln": 5120,
+        "all_node_ll": 822,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 5120,
+      "min_house_v": 108.87882882207958,
+      "max_house_v": 116.56754712829245,
+      "max_half_a": 10.770034491424969,
+      "max_neutral_a": 6.510114987164543,
+      "max_balance_kw": 1.2577716645978398e-12,
+      "annual_import_kwh": 7916.969169783363,
+      "annual_loss_kwh": 324.9691697846951,
+      "archive": "A0_113699_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "86b8e99e17f9f0059eaf058e46083646434718147162b8adfbeb3cffceb8d013",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": true,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 7921.108202764033,
+      "known_loss_kwh": 329.1082027652883,
+      "violation_hours": {
+        "household_ln": 0,
+        "all_node_ln": 0,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 0,
+      "min_house_v": 116.57568027890824,
+      "max_house_v": 123.75726024569464,
+      "max_half_a": 10.082830599142984,
+      "max_neutral_a": 6.086249345000662,
+      "max_balance_kw": 1.2683604166952023e-12,
+      "annual_import_kwh": 7921.108202764033,
+      "annual_loss_kwh": 329.1082027652883,
+      "archive": "A0_113699_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "3beb45af502732dd8885cad31939ee3668e59b651fd51dd6bcbedba8a394955b",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8028.254925709552,
+      "known_loss_kwh": 436.25492571088546,
+      "violation_hours": {
+        "household_ln": 7853,
+        "all_node_ln": 7853,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 7853,
+      "min_house_v": 103.8198530480797,
+      "max_house_v": 116.61342424320841,
+      "max_half_a": 11.460383475526472,
+      "max_neutral_a": 9.575474144851793,
+      "max_balance_kw": 1.4617473897970967e-12,
+      "annual_import_kwh": 8028.254925709552,
+      "annual_loss_kwh": 436.25492571088546,
+      "archive": "A0_85398_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "01dbf261752db2d3fb3284b3ca476dc476e19f910dd3a63a032a8691afe38519",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8037.0662529148085,
+      "known_loss_kwh": 445.0662529160122,
+      "violation_hours": {
+        "household_ln": 10,
+        "all_node_ln": 10,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 10,
+      "min_house_v": 111.93178741652225,
+      "max_house_v": 123.80037523991786,
+      "max_half_a": 10.724527804764914,
+      "max_neutral_a": 8.951556458410154,
+      "max_balance_kw": 1.2911754998512492e-12,
+      "annual_import_kwh": 8037.0662529148085,
+      "annual_loss_kwh": 445.0662529160122,
+      "archive": "A0_85398_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "cca576958344fa06450a4541752c4107a69ad0265fb9383af37e9418dc658482",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 18979.999999999996,
+      "converged_demand_kwh": 18979.999999999993,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 19813.054714289512,
+      "known_loss_kwh": 833.0547142918408,
+      "violation_hours": {
+        "household_ln": 8704,
+        "all_node_ln": 8704,
+        "all_node_ll": 4731,
+        "half_winding": 39,
+        "primary_current": 9,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8704,
+      "min_house_v": 99.7551364472321,
+      "max_house_v": 116.2162674616859,
+      "max_half_a": 24.420584887149587,
+      "max_neutral_a": 14.93449892331442,
+      "max_balance_kw": 2.465860848843704e-12,
+      "annual_import_kwh": 19813.054714289512,
+      "annual_loss_kwh": 833.0547142918408,
+      "archive": "A0_94022_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "89c77d4285a11f53412ff6381a2460a908cf030c6824f865a4528eabd18a62d7",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 18979.999999999996,
+      "converged_demand_kwh": 18979.999999999993,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 19773.399896715,
+      "known_loss_kwh": 793.3998967171328,
+      "violation_hours": {
+        "household_ln": 177,
+        "all_node_ln": 177,
+        "all_node_ll": 0,
+        "half_winding": 15,
+        "primary_current": 1,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 179,
+      "min_house_v": 108.22126818276776,
+      "max_house_v": 123.42354524433478,
+      "max_half_a": 22.765742943775162,
+      "max_neutral_a": 13.860995132144279,
+      "max_balance_kw": 2.315814207065614e-12,
+      "annual_import_kwh": 19773.399896715,
+      "annual_loss_kwh": 793.3998967171328,
+      "archive": "A0_94022_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "a4ca57bd2a5c80e7c1de1e483a7bfad3bf077bd218b3e51317b137ecb0cd4d62",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 20877.999999999996,
+      "converged_demand_kwh": 20877.999999999993,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 21690.737000856407,
+      "known_loss_kwh": 812.7370008598706,
+      "violation_hours": {
+        "household_ln": 8676,
+        "all_node_ln": 8676,
+        "all_node_ll": 2776,
+        "half_winding": 210,
+        "primary_current": 40,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8676,
+      "min_house_v": 103.67267058661191,
+      "max_house_v": 116.22427441097116,
+      "max_half_a": 28.643772619383515,
+      "max_neutral_a": 15.97613818724852,
+      "max_balance_kw": 2.793071329776353e-12,
+      "annual_import_kwh": 21690.737000856407,
+      "annual_loss_kwh": 812.7370008598706,
+      "archive": "A1_106039_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "07629ade20293ad42203b0fa171c49ece9e4a9344fa71ef2cdf8fa6992cac242",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 20877.999999999996,
+      "converged_demand_kwh": 20877.999999999993,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 21653.747788519744,
+      "known_loss_kwh": 775.7477885229919,
+      "violation_hours": {
+        "household_ln": 70,
+        "all_node_ln": 70,
+        "all_node_ll": 0,
+        "half_winding": 90,
+        "primary_current": 11,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 115,
+      "min_house_v": 111.77105175623502,
+      "max_house_v": 123.43475759409539,
+      "max_half_a": 26.71905609093089,
+      "max_neutral_a": 14.836627968399371,
+      "max_balance_kw": 2.483652172813322e-12,
+      "annual_import_kwh": 21653.747788519744,
+      "annual_loss_kwh": 775.7477885229919,
+      "archive": "A1_106039_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "4fcbfb8f39bdcc8f5444d1e7c5efe301a432613fd90588f4f28e29c28581e4b9",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 11387.999999999996,
+      "converged_demand_kwh": 11387.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 11907.803318604276,
+      "known_loss_kwh": 519.8033186060477,
+      "violation_hours": {
+        "household_ln": 8362,
+        "all_node_ln": 8362,
+        "all_node_ll": 5556,
+        "half_winding": 80,
+        "primary_current": 19,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8362,
+      "min_house_v": 104.58540994545484,
+      "max_house_v": 116.20917990076316,
+      "max_half_a": 15.663281426456857,
+      "max_neutral_a": 11.436812735811564,
+      "max_balance_kw": 2.271544063958686e-12,
+      "annual_import_kwh": 11907.803318604276,
+      "annual_loss_kwh": 519.8033186060477,
+      "archive": "A1_113699_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "1c1e0abb1520be5dd5a80cfb647a7aaffeffd0ae2684c82e2ae9f8051b38de8c",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 11387.999999999996,
+      "converged_demand_kwh": 11387.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 11887.991104393695,
+      "known_loss_kwh": 499.9911043953552,
+      "violation_hours": {
+        "household_ln": 10,
+        "all_node_ln": 10,
+        "all_node_ll": 0,
+        "half_winding": 35,
+        "primary_current": 4,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 38,
+      "min_house_v": 112.6295825828519,
+      "max_house_v": 123.41892486251278,
+      "max_half_a": 14.60295748418236,
+      "max_neutral_a": 10.62233467799252,
+      "max_balance_kw": 1.6403267633080532e-12,
+      "annual_import_kwh": 11887.991104393695,
+      "annual_loss_kwh": 499.9911043953552,
+      "archive": "A1_113699_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "22d15c4987b05a1ce222de0b3e663b27714b1a465688410292cfe5ce5b624669",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 9489.999999999996,
+      "converged_demand_kwh": 9489.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 9999.576696596034,
+      "known_loss_kwh": 509.5766965977424,
+      "violation_hours": {
+        "household_ln": 8246,
+        "all_node_ln": 8246,
+        "all_node_ll": 2,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8246,
+      "min_house_v": 104.11436627581979,
+      "max_house_v": 116.77390502469814,
+      "max_half_a": 15.490317984488774,
+      "max_neutral_a": 13.803730129322807,
+      "max_balance_kw": 1.5237533457224117e-12,
+      "annual_import_kwh": 9999.576696596034,
+      "annual_loss_kwh": 509.5766965977424,
+      "archive": "A1_85398_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "78f903c362a269153c4ef2904e3ade7922b841052a69e8d237c48c60c78d5309",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 9489.999999999996,
+      "converged_demand_kwh": 9489.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 9999.504751826087,
+      "known_loss_kwh": 509.5047518276279,
+      "violation_hours": {
+        "household_ln": 11,
+        "all_node_ln": 11,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 11,
+      "min_house_v": 112.2023991024331,
+      "max_house_v": 123.95075458550181,
+      "max_half_a": 14.464524068253974,
+      "max_neutral_a": 12.88902447187629,
+      "max_balance_kw": 1.6135981439902025e-12,
+      "annual_import_kwh": 9999.504751826087,
+      "annual_loss_kwh": 509.5047518276279,
+      "archive": "A1_85398_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "22a3b93903cca9a36291e9875346a3130c3eb2189e6a5a729829477571ce76f9",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 15183.999999999996,
+      "converged_demand_kwh": 15183.999999999996,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 15813.828568887613,
+      "known_loss_kwh": 629.8285688894969,
+      "violation_hours": {
+        "household_ln": 8388,
+        "all_node_ln": 8388,
+        "all_node_ll": 1856,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8388,
+      "min_house_v": 101.51525736048465,
+      "max_house_v": 116.37758740524565,
+      "max_half_a": 19.80913679716101,
+      "max_neutral_a": 13.011065614539756,
+      "max_balance_kw": 1.7793266859911228e-12,
+      "annual_import_kwh": 15813.828568887613,
+      "annual_loss_kwh": 629.8285688894969,
+      "archive": "A1_94022_mapped_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "930ece192035a5bd8288e302db5abb5e5aedbef8110a16bc2f65560c4195928e",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 15183.999999999996,
+      "converged_demand_kwh": 15183.999999999996,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 15799.403430016026,
+      "known_loss_kwh": 615.4034300177293,
+      "violation_hours": {
+        "household_ln": 67,
+        "all_node_ln": 67,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 67,
+      "min_house_v": 109.81735984357097,
+      "max_house_v": 123.57658121254029,
+      "max_half_a": 18.503832184776602,
+      "max_neutral_a": 12.116035443922069,
+      "max_balance_kw": 1.7285062270389062e-12,
+      "annual_import_kwh": 15799.403430016026,
+      "annual_loss_kwh": 615.4034300177293,
+      "archive": "A1_94022_mapped_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "745b86f1e8028233bacdf305e4da5d21ae15058657f035bd73fdb22e84edb000",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8020.057996195191,
+      "known_loss_kwh": 428.0579961964931,
+      "violation_hours": {
+        "household_ln": 8081,
+        "all_node_ln": 8081,
+        "all_node_ll": 3614,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 8081,
+      "min_house_v": 99.61530791738683,
+      "max_house_v": 120.82545283282221,
+      "max_half_a": 11.72360998871135,
+      "max_neutral_a": 10.086256373168967,
+      "max_balance_kw": 1.2057577158941513e-12,
+      "annual_import_kwh": 8020.057996195191,
+      "annual_loss_kwh": 428.0579961964931,
+      "archive": "SHARED_92395_mst_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "6deef85ee836cce2dd9bb71ef2612b11e4d612144e913952b91ffa01ae4b3c31",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8029.404661808599,
+      "known_loss_kwh": 437.4046618097775,
+      "violation_hours": {
+        "household_ln": 119,
+        "all_node_ln": 154,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 154,
+      "min_house_v": 108.11427426868919,
+      "max_house_v": 127.67495087754854,
+      "max_half_a": 10.873720426722365,
+      "max_neutral_a": 9.312103850039449,
+      "max_balance_kw": 1.1996792448343285e-12,
+      "annual_import_kwh": 8029.404661808599,
+      "annual_loss_kwh": 437.4046618097775,
+      "archive": "SHARED_92395_mst_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "0cb382795e933aa8235a34db1c4e716aa0df42065105c9a8c763a7f84a87e37f",
+      "source_pu": 1.03,
+      "tap": 0
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE|SOURCE_LOW",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8020.668291484814,
+      "known_loss_kwh": 428.6682914862121,
+      "violation_hours": {
+        "household_ln": 7822,
+        "all_node_ln": 7822,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 7822,
+      "min_house_v": 102.00313834724292,
+      "max_house_v": 116.28324005031875,
+      "max_half_a": 11.679743100222215,
+      "max_neutral_a": 7.75864852543876,
+      "max_balance_kw": 1.2111839309270067e-12,
+      "annual_import_kwh": 8020.668291484814,
+      "annual_loss_kwh": 428.6682914862121,
+      "archive": "SHARED_92395_star_ID_ALTERNATE_SOURCE_LOW.npz",
+      "sha256": "632874dcf9d019cc053a2381ae3c30651043bdefc2a7b56b5215b0411fad7c7b",
+      "source_pu": 0.97,
+      "tap": 0
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE|SOURCE_HIGH",
+      "fixture": false,
+      "hours": 8760,
+      "converged": 8760,
+      "unresolved": 0,
+      "complete": true,
+      "annual_feasible": false,
+      "scheduled_demand_kwh": 7591.999999999998,
+      "converged_demand_kwh": 7591.999999999998,
+      "unresolved_demand_kwh": 0.0,
+      "known_import_kwh": 8030.344298480639,
+      "known_loss_kwh": 438.34429848192036,
+      "violation_hours": {
+        "household_ln": 16,
+        "all_node_ln": 16,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "any_violation_hours": 16,
+      "min_house_v": 110.27858699838382,
+      "max_house_v": 123.49013344002,
+      "max_half_a": 10.92319030761067,
+      "max_neutral_a": 7.1764294453606015,
+      "max_balance_kw": 1.2482931355251026e-12,
+      "annual_import_kwh": 8030.344298480639,
+      "annual_loss_kwh": 438.34429848192036,
+      "archive": "SHARED_92395_star_ID_ALTERNATE_SOURCE_HIGH.npz",
+      "sha256": "8a62c870b1d74116b329730c41758acbf0e7abda335a68f5d3776ce9aed6994c",
+      "source_pu": 1.03,
+      "tap": 0
+    }
+  ],
+  "audits": [
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8615,
+      "flags": {
+        "household_ln": 8615,
+        "all_node_ln": 8615,
+        "all_node_ll": 4680,
+        "half_winding": 306,
+        "primary_current": 156,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8615,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 150,
+      "both_windings_over_hours": 49,
+      "winding_over_hours_by_leg": [
+        201,
+        154
+      ],
+      "loss_components_kwh": [
+        338.18429012037564,
+        271.4353127231794,
+        247.26852000005152
+      ],
+      "worst_house": "H16",
+      "worst_timestamp": "2025-11-01 19:00:00",
+      "minimum_house_v": 104.44228293749697,
+      "monthly_violation_hours": [
+        736,
+        668,
+        740,
+        720,
+        737,
+        681,
+        710,
+        714,
+        719,
+        741,
+        718,
+        731
+      ],
+      "monthly_voltage_low_hours": [
+        736,
+        668,
+        740,
+        720,
+        737,
+        681,
+        710,
+        714,
+        719,
+        741,
+        718,
+        731
+      ],
+      "max_kcl_a": 9.936387622722114e-12,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 3.552713678800501e-15,
+      "max_complex_balance_kva": 2.9075492438952985e-12,
+      "margins": {
+        "winding_loading_pct": 137.38132123605,
+        "primary_loading_pct": 129.85631561889107,
+        "winding_above_pct": {
+          "90": 669,
+          "95": 476,
+          "100": 306,
+          "110": 101
+        },
+        "primary_above_pct": {
+          "90": 441,
+          "95": 269,
+          "100": 156,
+          "110": 27
+        },
+        "voltage_below_pu": {
+          "0.95": 8615,
+          "0.93": 3630,
+          "0.9": 246
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 161,
+      "flags": {
+        "household_ln": 29,
+        "all_node_ln": 29,
+        "all_node_ll": 0,
+        "half_winding": 151,
+        "primary_current": 47,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 29,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 131,
+      "winding_while_primary_ok": 105,
+      "both_windings_over_hours": 14,
+      "winding_over_hours_by_leg": [
+        85,
+        80
+      ],
+      "loss_components_kwh": [
+        297.1138752382705,
+        238.94306191900284,
+        278.8045199999623
+      ],
+      "worst_house": "H16",
+      "worst_timestamp": "2025-11-01 19:00:00",
+      "minimum_house_v": 112.48271191675374,
+      "monthly_violation_hours": [
+        8,
+        2,
+        10,
+        18,
+        14,
+        0,
+        0,
+        0,
+        33,
+        32,
+        42,
+        2
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        5,
+        8,
+        10,
+        0
+      ],
+      "max_kcl_a": 9.408037205598529e-12,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 3.580361673049448e-15,
+      "max_complex_balance_kva": 2.4571926417956485e-12,
+      "margins": {
+        "winding_loading_pct": 128.16440777143907,
+        "primary_loading_pct": 121.53096039725584,
+        "winding_above_pct": {
+          "90": 438,
+          "95": 267,
+          "100": 151,
+          "110": 33
+        },
+        "primary_above_pct": {
+          "90": 244,
+          "95": 130,
+          "100": 47,
+          "110": 9
+        },
+        "voltage_below_pu": {
+          "0.95": 29,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 5120,
+      "flags": {
+        "household_ln": 5120,
+        "all_node_ln": 5120,
+        "all_node_ll": 822,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 5120,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        86.24374019556723,
+        65.63746558912793,
+        173.08796399997502
+      ],
+      "worst_house": "H04",
+      "worst_timestamp": "2025-09-16 19:00:00",
+      "minimum_house_v": 108.8788288220796,
+      "monthly_violation_hours": [
+        423,
+        391,
+        500,
+        443,
+        483,
+        282,
+        248,
+        252,
+        562,
+        571,
+        527,
+        438
+      ],
+      "monthly_voltage_low_hours": [
+        423,
+        391,
+        500,
+        443,
+        483,
+        282,
+        248,
+        252,
+        562,
+        571,
+        527,
+        438
+      ],
+      "max_kcl_a": 9.51778725694257e-12,
+      "max_kvl_v": 7.550332863779065e-15,
+      "max_metallic_a": 0.0,
+      "max_complex_balance_kva": 1.3288309995739548e-12,
+      "margins": {
+        "winding_loading_pct": 86.16027593139975,
+        "primary_loading_pct": 76.01144007777617,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 5120,
+          "0.93": 272,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 0,
+      "flags": {
+        "household_ln": 0,
+        "all_node_ln": 0,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 0,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        76.0408694360774,
+        57.904169329210944,
+        195.1631640000249
+      ],
+      "worst_house": "H04",
+      "worst_timestamp": "2025-09-16 19:00:00",
+      "minimum_house_v": 116.57568027890825,
+      "monthly_violation_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_kcl_a": 6.62767758954714e-12,
+      "max_kvl_v": 7.328312992309294e-15,
+      "max_metallic_a": 0.0,
+      "max_complex_balance_kva": 1.2943145773308148e-12,
+      "margins": {
+        "winding_loading_pct": 80.66264479314387,
+        "primary_loading_pct": 71.36291804131176,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 0,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 7853,
+      "flags": {
+        "household_ln": 7853,
+        "all_node_ln": 7853,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 7853,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        158.38623250590206,
+        30.60017320498351,
+        247.26852000005152
+      ],
+      "worst_house": "H14",
+      "worst_timestamp": "2025-11-13 19:00:00",
+      "minimum_house_v": 103.8198530480797,
+      "monthly_violation_hours": [
+        664,
+        632,
+        691,
+        667,
+        683,
+        551,
+        577,
+        602,
+        693,
+        718,
+        704,
+        671
+      ],
+      "monthly_voltage_low_hours": [
+        664,
+        632,
+        691,
+        667,
+        683,
+        551,
+        577,
+        602,
+        693,
+        718,
+        704,
+        671
+      ],
+      "max_kcl_a": 9.479618272560073e-12,
+      "max_kvl_v": 7.993605777301127e-15,
+      "max_metallic_a": 1.807312143953211e-15,
+      "max_complex_balance_kva": 1.4908289171924528e-12,
+      "margins": {
+        "winding_loading_pct": 55.00984068252707,
+        "primary_loading_pct": 46.06056556992075,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 7853,
+          "0.93": 1952,
+          "0.9": 77
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 10,
+      "flags": {
+        "household_ln": 10,
+        "all_node_ln": 10,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 10,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        139.3020700955554,
+        26.95966282045666,
+        278.8045199999623
+      ],
+      "worst_house": "H14",
+      "worst_timestamp": "2025-11-13 19:00:00",
+      "minimum_house_v": 111.93178741652225,
+      "monthly_violation_hours": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        2,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        2,
+        0
+      ],
+      "max_kcl_a": 8.646786118352829e-12,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 1.790180836524724e-15,
+      "max_complex_balance_kva": 1.3175311917363233e-12,
+      "margins": {
+        "winding_loading_pct": 51.47773346287159,
+        "primary_loading_pct": 43.25881659661877,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 10,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8704,
+      "flags": {
+        "household_ln": 8704,
+        "all_node_ln": 8704,
+        "all_node_ll": 4731,
+        "half_winding": 39,
+        "primary_current": 9,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8704,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 30,
+      "both_windings_over_hours": 2,
+      "winding_over_hours_by_leg": [
+        23,
+        18
+      ],
+      "loss_components_kwh": [
+        395.4072171023937,
+        190.37897718944683,
+        247.26852000005152
+      ],
+      "worst_house": "H01",
+      "worst_timestamp": "2025-09-29 20:00:00",
+      "minimum_house_v": 99.75513644723209,
+      "monthly_violation_hours": [
+        741,
+        668,
+        740,
+        720,
+        742,
+        706,
+        728,
+        737,
+        720,
+        742,
+        720,
+        740
+      ],
+      "monthly_voltage_low_hours": [
+        741,
+        668,
+        740,
+        720,
+        742,
+        706,
+        728,
+        737,
+        720,
+        742,
+        720,
+        740
+      ],
+      "max_kcl_a": 1.2764451114182353e-11,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 5.329070518200751e-15,
+      "max_complex_balance_kva": 2.742636695204915e-12,
+      "margins": {
+        "winding_loading_pct": 117.21880745831803,
+        "primary_loading_pct": 108.73853759433587,
+        "winding_above_pct": {
+          "90": 169,
+          "95": 91,
+          "100": 39,
+          "110": 11
+        },
+        "primary_above_pct": {
+          "90": 51,
+          "95": 26,
+          "100": 9,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 8704,
+          "0.93": 5267,
+          "0.9": 677
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 179,
+      "flags": {
+        "household_ln": 177,
+        "all_node_ln": 177,
+        "all_node_ll": 0,
+        "half_winding": 15,
+        "primary_current": 1,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 177,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 2,
+      "winding_while_primary_ok": 14,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        11,
+        4
+      ],
+      "loss_components_kwh": [
+        347.1706011785578,
+        167.42477553857518,
+        278.8045199999623
+      ],
+      "worst_house": "H01",
+      "worst_timestamp": "2025-09-29 20:00:00",
+      "minimum_house_v": 108.22126818276776,
+      "monthly_violation_hours": [
+        8,
+        8,
+        17,
+        20,
+        15,
+        1,
+        3,
+        0,
+        35,
+        32,
+        36,
+        4
+      ],
+      "monthly_voltage_low_hours": [
+        8,
+        8,
+        17,
+        20,
+        15,
+        1,
+        3,
+        0,
+        35,
+        31,
+        35,
+        4
+      ],
+      "max_kcl_a": 1.093867594132298e-11,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 5.3475422218306674e-15,
+      "max_complex_balance_kva": 2.5797436244446134e-12,
+      "margins": {
+        "winding_loading_pct": 109.2755661301208,
+        "primary_loading_pct": 101.60960544124207,
+        "winding_above_pct": {
+          "90": 73,
+          "95": 32,
+          "100": 15,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 24,
+          "95": 5,
+          "100": 1,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 177,
+          "0.93": 21,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8676,
+      "flags": {
+        "household_ln": 8676,
+        "all_node_ln": 8676,
+        "all_node_ll": 2776,
+        "half_winding": 210,
+        "primary_current": 40,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8676,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 170,
+      "both_windings_over_hours": 6,
+      "winding_over_hours_by_leg": [
+        204,
+        12
+      ],
+      "loss_components_kwh": [
+        335.9653700708409,
+        229.5031107890306,
+        247.26852000005152
+      ],
+      "worst_house": "H16",
+      "worst_timestamp": "2025-10-13 19:00:00",
+      "minimum_house_v": 103.67267058661191,
+      "monthly_violation_hours": [
+        739,
+        669,
+        740,
+        719,
+        739,
+        694,
+        730,
+        726,
+        719,
+        742,
+        717,
+        742
+      ],
+      "monthly_voltage_low_hours": [
+        739,
+        669,
+        740,
+        719,
+        739,
+        694,
+        730,
+        726,
+        719,
+        742,
+        717,
+        742
+      ],
+      "max_kcl_a": 8.528710891472496e-12,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 3.580361673049448e-15,
+      "max_complex_balance_kva": 2.8478021491863334e-12,
+      "margins": {
+        "winding_loading_pct": 137.49010857304089,
+        "primary_loading_pct": 120.11161797551522,
+        "winding_above_pct": {
+          "90": 495,
+          "95": 340,
+          "100": 210,
+          "110": 66
+        },
+        "primary_above_pct": {
+          "90": 204,
+          "95": 94,
+          "100": 40,
+          "110": 5
+        },
+        "voltage_below_pu": {
+          "0.95": 8676,
+          "0.93": 4497,
+          "0.9": 419
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 115,
+      "flags": {
+        "household_ln": 70,
+        "all_node_ln": 70,
+        "all_node_ll": 0,
+        "half_winding": 90,
+        "primary_current": 11,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 70,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 45,
+      "winding_while_primary_ok": 79,
+      "both_windings_over_hours": 1,
+      "winding_over_hours_by_leg": [
+        88,
+        3
+      ],
+      "loss_components_kwh": [
+        294.9426504485963,
+        202.00061807439673,
+        278.8045199999623
+      ],
+      "worst_house": "H16",
+      "worst_timestamp": "2025-10-13 19:00:00",
+      "minimum_house_v": 111.77105175623502,
+      "monthly_violation_hours": [
+        4,
+        2,
+        11,
+        11,
+        9,
+        0,
+        0,
+        0,
+        26,
+        24,
+        27,
+        1
+      ],
+      "monthly_voltage_low_hours": [
+        1,
+        1,
+        6,
+        6,
+        7,
+        0,
+        0,
+        0,
+        18,
+        13,
+        17,
+        1
+      ],
+      "max_kcl_a": 7.506434991227303e-12,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 1.831026719408895e-15,
+      "max_complex_balance_kva": 2.6546145941255886e-12,
+      "margins": {
+        "winding_loading_pct": 128.2514692364683,
+        "primary_loading_pct": 112.39328623781569,
+        "winding_above_pct": {
+          "90": 307,
+          "95": 173,
+          "100": 90,
+          "110": 25
+        },
+        "primary_above_pct": {
+          "90": 78,
+          "95": 32,
+          "100": 11,
+          "110": 1
+        },
+        "voltage_below_pu": {
+          "0.95": 70,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8362,
+      "flags": {
+        "household_ln": 8362,
+        "all_node_ln": 8362,
+        "all_node_ll": 5556,
+        "half_winding": 80,
+        "primary_current": 19,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8362,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 61,
+      "both_windings_over_hours": 4,
+      "winding_over_hours_by_leg": [
+        46,
+        38
+      ],
+      "loss_components_kwh": [
+        197.5345269144192,
+        149.1808276916282,
+        173.08796399997502
+      ],
+      "worst_house": "H03",
+      "worst_timestamp": "2025-09-12 20:00:00",
+      "minimum_house_v": 104.58540994545486,
+      "monthly_violation_hours": [
+        714,
+        650,
+        727,
+        700,
+        729,
+        633,
+        654,
+        668,
+        717,
+        743,
+        716,
+        711
+      ],
+      "monthly_voltage_low_hours": [
+        714,
+        650,
+        727,
+        700,
+        729,
+        633,
+        654,
+        668,
+        717,
+        743,
+        716,
+        711
+      ],
+      "max_kcl_a": 1.0057839389946882e-11,
+      "max_kvl_v": 7.552781223416605e-15,
+      "max_metallic_a": 9.155133597044475e-16,
+      "max_complex_balance_kva": 2.317575241779419e-12,
+      "margins": {
+        "winding_loading_pct": 125.30625141165486,
+        "primary_loading_pct": 115.20443313894222,
+        "winding_above_pct": {
+          "90": 243,
+          "95": 147,
+          "100": 80,
+          "110": 27
+        },
+        "primary_above_pct": {
+          "90": 93,
+          "95": 46,
+          "100": 19,
+          "110": 3
+        },
+        "voltage_below_pu": {
+          "0.95": 8362,
+          "0.93": 2431,
+          "0.9": 87
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 38,
+      "flags": {
+        "household_ln": 10,
+        "all_node_ln": 10,
+        "all_node_ll": 0,
+        "half_winding": 35,
+        "primary_current": 4,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 10,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 28,
+      "winding_while_primary_ok": 31,
+      "both_windings_over_hours": 2,
+      "winding_over_hours_by_leg": [
+        18,
+        19
+      ],
+      "loss_components_kwh": [
+        173.59888673534113,
+        131.229053660014,
+        195.1631640000249
+      ],
+      "worst_house": "H03",
+      "worst_timestamp": "2025-09-12 20:00:00",
+      "minimum_house_v": 112.6295825828519,
+      "monthly_violation_hours": [
+        0,
+        0,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        5,
+        15,
+        11,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        2,
+        0
+      ],
+      "max_kcl_a": 7.546363087695651e-12,
+      "max_kvl_v": 7.552781223416605e-15,
+      "max_metallic_a": 9.155133597044475e-16,
+      "max_complex_balance_kva": 1.7463333159382947e-12,
+      "margins": {
+        "winding_loading_pct": 116.82365987345888,
+        "primary_loading_pct": 107.75690529581298,
+        "winding_above_pct": {
+          "90": 129,
+          "95": 67,
+          "100": 35,
+          "110": 9
+        },
+        "primary_above_pct": {
+          "90": 38,
+          "95": 13,
+          "100": 4,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 10,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8246,
+      "flags": {
+        "household_ln": 8246,
+        "all_node_ln": 8246,
+        "all_node_ll": 2,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8246,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        213.5329696707771,
+        48.77520692696555,
+        247.26852000005152
+      ],
+      "worst_house": "H14",
+      "worst_timestamp": "2025-11-13 19:00:00",
+      "minimum_house_v": 104.1143662758198,
+      "monthly_violation_hours": [
+        703,
+        649,
+        723,
+        698,
+        721,
+        617,
+        630,
+        652,
+        707,
+        732,
+        712,
+        702
+      ],
+      "monthly_voltage_low_hours": [
+        703,
+        649,
+        723,
+        698,
+        721,
+        617,
+        630,
+        652,
+        707,
+        732,
+        712,
+        702
+      ],
+      "max_kcl_a": 1.0905313535337668e-11,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 3.5596458096434965e-15,
+      "max_complex_balance_kva": 1.6496547886053565e-12,
+      "margins": {
+        "winding_loading_pct": 74.35352632554611,
+        "primary_loading_pct": 56.52522337009983,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 8246,
+          "0.93": 2425,
+          "0.9": 93
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 11,
+      "flags": {
+        "household_ln": 11,
+        "all_node_ln": 11,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 11,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        187.76032385632047,
+        42.939907971307804,
+        278.8045199999623
+      ],
+      "worst_house": "H14",
+      "worst_timestamp": "2025-11-13 19:00:00",
+      "minimum_house_v": 112.20239910243312,
+      "monthly_violation_hours": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        4,
+        2,
+        2,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        4,
+        2,
+        2,
+        0
+      ],
+      "max_kcl_a": 8.305615251752284e-12,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 3.552713678800501e-15,
+      "max_complex_balance_kva": 1.7170773468134956e-12,
+      "margins": {
+        "winding_loading_pct": 69.42971552761907,
+        "primary_loading_pct": 52.96688503540494,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 11,
+          "0.93": 0,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8388,
+      "flags": {
+        "household_ln": 8388,
+        "all_node_ln": 8388,
+        "all_node_ll": 1856,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8388,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        261.81978751623086,
+        120.74026137326614,
+        247.26852000005152
+      ],
+      "worst_house": "H01",
+      "worst_timestamp": "2025-09-24 20:00:00",
+      "minimum_house_v": 101.51525736048464,
+      "monthly_violation_hours": [
+        721,
+        641,
+        721,
+        709,
+        723,
+        634,
+        683,
+        685,
+        713,
+        730,
+        710,
+        718
+      ],
+      "monthly_voltage_low_hours": [
+        721,
+        641,
+        721,
+        709,
+        723,
+        634,
+        683,
+        685,
+        713,
+        730,
+        710,
+        718
+      ],
+      "max_kcl_a": 1.0076692905650572e-11,
+      "max_kvl_v": 7.549720649807456e-15,
+      "max_metallic_a": 4.463041323674983e-15,
+      "max_complex_balance_kva": 2.0023878880910366e-12,
+      "margins": {
+        "winding_loading_pct": 95.08385662637285,
+        "primary_loading_pct": 87.87139159863256,
+        "winding_above_pct": {
+          "90": 8,
+          "95": 1,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 8388,
+          "0.93": 3495,
+          "0.9": 290
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 67,
+      "flags": {
+        "household_ln": 67,
+        "all_node_ln": 67,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 67,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        230.24493238484555,
+        106.35397763288383,
+        278.8045199999623
+      ],
+      "worst_house": "H01",
+      "worst_timestamp": "2025-09-24 20:00:00",
+      "minimum_house_v": 109.81735984357097,
+      "monthly_violation_hours": [
+        4,
+        1,
+        6,
+        4,
+        4,
+        0,
+        2,
+        0,
+        14,
+        14,
+        18,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        4,
+        1,
+        6,
+        4,
+        4,
+        0,
+        2,
+        0,
+        14,
+        14,
+        18,
+        0
+      ],
+      "max_kcl_a": 9.52149486949133e-12,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 3.5596458096434965e-15,
+      "max_complex_balance_kva": 1.8940369635824435e-12,
+      "margins": {
+        "winding_loading_pct": 88.8183944869277,
+        "primary_loading_pct": 82.18952218217719,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 67,
+          "0.93": 5,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 8081,
+      "flags": {
+        "household_ln": 8081,
+        "all_node_ln": 8081,
+        "all_node_ll": 3614,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 8081,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        150.18308739506028,
+        30.606388801432754,
+        247.26852000005152
+      ],
+      "worst_house": "H33",
+      "worst_timestamp": "2025-09-11 20:00:00",
+      "minimum_house_v": 99.61530791738682,
+      "monthly_violation_hours": [
+        677,
+        625,
+        697,
+        685,
+        706,
+        619,
+        633,
+        658,
+        689,
+        711,
+        696,
+        685
+      ],
+      "monthly_voltage_low_hours": [
+        677,
+        625,
+        697,
+        685,
+        706,
+        619,
+        633,
+        658,
+        689,
+        711,
+        696,
+        685
+      ],
+      "max_kcl_a": 8.664967474779543e-12,
+      "max_kvl_v": 7.549720649807456e-15,
+      "max_metallic_a": 1.790180836524724e-15,
+      "max_complex_balance_kva": 1.2295989848033102e-12,
+      "margins": {
+        "winding_loading_pct": 56.273327945814486,
+        "primary_loading_pct": 45.990733508812795,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 8081,
+          "0.93": 3739,
+          "0.9": 423
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 154,
+      "flags": {
+        "household_ln": 119,
+        "all_node_ln": 154,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 118,
+      "voltage_high_hours": 9,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        131.6335774801967,
+        26.966564329580894,
+        278.8045199999623
+      ],
+      "worst_house": "H33",
+      "worst_timestamp": "2025-09-11 20:00:00",
+      "minimum_house_v": 108.11427426868917,
+      "monthly_violation_hours": [
+        7,
+        13,
+        10,
+        17,
+        16,
+        2,
+        2,
+        2,
+        25,
+        31,
+        18,
+        11
+      ],
+      "monthly_voltage_low_hours": [
+        5,
+        9,
+        9,
+        10,
+        11,
+        1,
+        2,
+        0,
+        21,
+        28,
+        14,
+        8
+      ],
+      "max_kcl_a": 9.0438822974438e-12,
+      "max_kvl_v": 7.993605777301127e-15,
+      "max_metallic_a": 1.7763568394002505e-15,
+      "max_complex_balance_kva": 1.2235324442050452e-12,
+      "margins": {
+        "winding_loading_pct": 52.19385804826735,
+        "primary_loading_pct": 43.18245872150201,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 118,
+          "0.93": 12,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 9,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE|SOURCE_LOW",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 7822,
+      "flags": {
+        "household_ln": 7822,
+        "all_node_ln": 7822,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 7822,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        150.81279192968196,
+        30.586979556530824,
+        247.26852000005152
+      ],
+      "worst_house": "H33",
+      "worst_timestamp": "2025-10-27 20:00:00",
+      "minimum_house_v": 102.00313834724292,
+      "monthly_violation_hours": [
+        661,
+        618,
+        668,
+        680,
+        689,
+        546,
+        588,
+        601,
+        686,
+        721,
+        697,
+        667
+      ],
+      "monthly_voltage_low_hours": [
+        661,
+        618,
+        668,
+        680,
+        689,
+        546,
+        588,
+        601,
+        686,
+        721,
+        697,
+        667
+      ],
+      "max_kcl_a": 1.0489847161723312e-11,
+      "max_kvl_v": 7.993605777301127e-15,
+      "max_metallic_a": 0.0,
+      "max_complex_balance_kva": 1.245959487604014e-12,
+      "margins": {
+        "winding_loading_pct": 56.062766881066636,
+        "primary_loading_pct": 45.85713497856749,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 7822,
+          "0.93": 2204,
+          "0.9": 116
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE|SOURCE_HIGH",
+      "hours": 8760,
+      "converged": 8760,
+      "any_violation_hours": 16,
+      "flags": {
+        "household_ln": 16,
+        "all_node_ln": 16,
+        "all_node_ll": 0,
+        "half_winding": 0,
+        "primary_current": 0,
+        "conductor_current": 0
+      },
+      "voltage_low_hours": 16,
+      "voltage_high_hours": 0,
+      "winding_only_hours": 0,
+      "winding_while_primary_ok": 0,
+      "both_windings_over_hours": 0,
+      "winding_over_hours_by_leg": [
+        0,
+        0
+      ],
+      "loss_components_kwh": [
+        132.5840567027561,
+        26.955721779164897,
+        278.8045199999623
+      ],
+      "worst_house": "H33",
+      "worst_timestamp": "2025-10-27 20:00:00",
+      "minimum_house_v": 110.27858699838382,
+      "monthly_violation_hours": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        5,
+        5,
+        1,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        5,
+        5,
+        1,
+        0
+      ],
+      "max_kcl_a": 7.61619722232051e-12,
+      "max_kvl_v": 7.549516567451064e-15,
+      "max_metallic_a": 0.0,
+      "max_complex_balance_kva": 1.2818536794034977e-12,
+      "margins": {
+        "winding_loading_pct": 52.431313476531216,
+        "primary_loading_pct": 43.08487696991087,
+        "winding_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "primary_above_pct": {
+          "90": 0,
+          "95": 0,
+          "100": 0,
+          "110": 0
+        },
+        "voltage_below_pu": {
+          "0.95": 16,
+          "0.93": 2,
+          "0.9": 0
+        },
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        }
+      },
+      "status": "PASS"
+    }
+  ]
+}
