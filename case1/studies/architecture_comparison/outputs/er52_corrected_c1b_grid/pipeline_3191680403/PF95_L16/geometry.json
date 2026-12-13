@@ -1,0 +1,3134 @@
+{
+  "DISTANCE_ALTERNATE_AAC1_0": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        1,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        0,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        1,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        0,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        1,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  },
+  "DISTANCE_ALTERNATE_AAC2": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        1,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        0,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        1,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        0,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        1,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  },
+  "DISTANCE_BLOCK_AAC1_0": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        1,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        1,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        0,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        0,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        0,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  },
+  "DISTANCE_BLOCK_AAC2": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        1,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        1,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        0,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        0,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        0,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  },
+  "ID_ALTERNATE_AAC1_0": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        0,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        1,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        0,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        1,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        1,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  },
+  "ID_ALTERNATE_AAC2": {
+    "edge_audit": [
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "sec",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 391.17860181657807,
+        "parent": "T_47053070_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H29",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H29",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 313.55522771027063,
+        "parent": "T_47053070_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H34",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H34",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053070_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.000999955225885408,
+        "parent": "T_47053070_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 465.7781913070112,
+        "parent": "T_47053070_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H35",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 0.25,
+        "parent": "EXT_H35",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732693",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053070",
+        "length_m": 66.99700013432235,
+        "parent": "T_47053070_2",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "T_47053086_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 83.17276169946147,
+        "parent": "N91732693",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.5396086303469114,
+        "parent": "T_47053086_0",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H26",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 0.25,
+        "parent": "EXT_H26",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "1/0",
+        "cap_a": 75,
+        "child": "N91732698",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053086",
+        "length_m": 2.827238300538529,
+        "parent": "T_47053086_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732704",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053100",
+        "length_m": 50.0,
+        "parent": "N91732698",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732714",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053118",
+        "length_m": 29.0,
+        "parent": "N91732704",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053143_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 0.0009999655184303989,
+        "parent": "N91732714",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H02_EXTENSION",
+        "length_m": 118.56655704479999,
+        "parent": "N91732714",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732715",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053143",
+        "length_m": 28.99900003448157,
+        "parent": "T_47053143_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H02_SERVICE",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_A",
+        "length_m": 8.547188064,
+        "parent": "J_H02",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_0",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 26.9970003332963,
+        "parent": "N91732715",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_U1_TAP",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_B",
+        "length_m": 304.4410177824,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 29.232590938,
+        "parent": "J_H02_SERVICE",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H02",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "H02_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H02",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_0",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "J_H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "H01_C",
+        "length_m": 132.8221509088,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "U1",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "U1_SPUR",
+        "length_m": 213.2420492624,
+        "parent": "J_U1_TAP",
+        "role": "conditional_proposed_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H27",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 84.27361342639766,
+        "parent": "T_47053144_1",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H27",
+        "conductors": [
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H27",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "T_47053144_2",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_1",
+        "role": "retained_GIS_triplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H01",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 29.718864738,
+        "parent": "J_H01",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H01",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "H01_DROP",
+        "length_m": 0.25,
+        "parent": "EXT_H01",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 75,
+        "child": "EXT_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 102.64310238747771,
+        "parent": "T_47053144_2",
+        "role": "conditional_AAC4_duplex"
+      },
+      {
+        "calibre": "4",
+        "cap_a": 40,
+        "child": "HOUSE_H28",
+        "conductors": [
+          0,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.25,
+        "parent": "EXT_H28",
+        "role": "conditional_Cu8_stub"
+      },
+      {
+        "calibre": "2",
+        "cap_a": 75,
+        "child": "N91732752",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "fid": "47053144",
+        "length_m": 0.0009998889012331964,
+        "parent": "T_47053144_2",
+        "role": "retained_GIS_triplex"
+      }
+    ],
+    "pf": 0.95,
+    "route": 1.6,
+    "terms": {
+      "H01": [
+        "HOUSE_H01",
+        0,
+        8
+      ],
+      "H02": [
+        "HOUSE_H02",
+        1,
+        9
+      ],
+      "H26": [
+        "HOUSE_H26",
+        0,
+        3
+      ],
+      "H27": [
+        "HOUSE_H27",
+        1,
+        4
+      ],
+      "H28": [
+        "HOUSE_H28",
+        0,
+        5
+      ],
+      "H29": [
+        "HOUSE_H29",
+        1,
+        31
+      ],
+      "H34": [
+        "HOUSE_H34",
+        0,
+        6
+      ],
+      "H35": [
+        "HOUSE_H35",
+        1,
+        7
+      ]
+    }
+  }
+}

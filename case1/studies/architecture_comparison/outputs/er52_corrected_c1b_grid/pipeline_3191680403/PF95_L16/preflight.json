@@ -1,0 +1,212 @@
+{
+  "DISTANCE_ALTERNATE_AAC1_0": [
+    {
+      "angle_error_deg": 2.7143188671989735e-08,
+      "balance_error_w": 1.2848389019382012e-10,
+      "hour": 0,
+      "i_error_a": 4.5164843883052964e-08,
+      "loss_error_w": 2.961531464507061e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 6.945431425834729e-10,
+      "primary_error_va": 5.545463637789509e-07,
+      "v_error_v": 1.4545719295711024e-08
+    },
+    {
+      "angle_error_deg": 2.8320961551772386e-08,
+      "balance_error_w": 2.05764294491928e-11,
+      "hour": 5451,
+      "i_error_a": 7.190847325302853e-08,
+      "loss_error_w": 3.5979841328526163e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.2195583266948103e-10,
+      "primary_error_va": 2.6632099657859093e-07,
+      "v_error_v": 7.100254606484668e-09
+    },
+    {
+      "angle_error_deg": 2.3374818124882492e-08,
+      "balance_error_w": 1.5304237876989646e-09,
+      "hour": 6404,
+      "i_error_a": 3.6881214079451287e-08,
+      "loss_error_w": 1.1562443091861496e-07,
+      "near_boundary_comparisons": 4,
+      "neutral_gauge_error_v": 1.824219378662055e-09,
+      "primary_error_va": 1.7253121216655037e-06,
+      "v_error_v": 4.843721512770571e-08
+    }
+  ],
+  "DISTANCE_ALTERNATE_AAC2": [
+    {
+      "angle_error_deg": 2.713858945258007e-08,
+      "balance_error_w": 1.716777831006766e-10,
+      "hour": 0,
+      "i_error_a": 4.7483551523369796e-08,
+      "loss_error_w": 3.149750682496233e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 6.944804387200156e-10,
+      "primary_error_va": 5.551502418638913e-07,
+      "v_error_v": 1.459471832276904e-08
+    },
+    {
+      "angle_error_deg": 2.832070881692198e-08,
+      "balance_error_w": 2.0617285656499007e-11,
+      "hour": 5451,
+      "i_error_a": 4.316971902953501e-08,
+      "loss_error_w": 3.6479086418239604e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.2193420652998893e-10,
+      "primary_error_va": 2.663698937252102e-07,
+      "v_error_v": 7.105768418114167e-09
+    },
+    {
+      "angle_error_deg": 2.3285478129536917e-08,
+      "balance_error_w": 1.6970602700894233e-10,
+      "hour": 6404,
+      "i_error_a": 2.9585050823801652e-08,
+      "loss_error_w": 1.2843165109188703e-07,
+      "near_boundary_comparisons": 2,
+      "neutral_gauge_error_v": 1.8209549266494953e-09,
+      "primary_error_va": 1.742388938636849e-06,
+      "v_error_v": 4.915889917356253e-08
+    }
+  ],
+  "DISTANCE_BLOCK_AAC1_0": [
+    {
+      "angle_error_deg": 2.7502471768077577e-08,
+      "balance_error_w": 1.651869752095081e-10,
+      "hour": 0,
+      "i_error_a": 5.2209814421410574e-08,
+      "loss_error_w": 2.980218738457552e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 7.004836493314117e-10,
+      "primary_error_va": 5.311242628343345e-07,
+      "v_error_v": 1.4578318996427697e-08
+    },
+    {
+      "angle_error_deg": 2.8672945254099075e-08,
+      "balance_error_w": 2.5575097595265106e-11,
+      "hour": 5451,
+      "i_error_a": 2.7987596033724904e-08,
+      "loss_error_w": 5.161728822145051e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.1905697966413014e-10,
+      "primary_error_va": 2.410409104833826e-07,
+      "v_error_v": 7.134190127544571e-09
+    },
+    {
+      "angle_error_deg": 2.4366531560662022e-08,
+      "balance_error_w": 4.3021941564802546e-10,
+      "hour": 6404,
+      "i_error_a": 6.594259959514298e-08,
+      "loss_error_w": 1.1796396393037867e-07,
+      "near_boundary_comparisons": 9,
+      "neutral_gauge_error_v": 1.7991076725485778e-09,
+      "primary_error_va": 1.672530589519989e-06,
+      "v_error_v": 4.857020030613057e-08
+    }
+  ],
+  "DISTANCE_BLOCK_AAC2": [
+    {
+      "angle_error_deg": 2.749401146179451e-08,
+      "balance_error_w": 3.9483438740717247e-10,
+      "hour": 0,
+      "i_error_a": 6.845565420746208e-08,
+      "loss_error_w": 3.259557956880599e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 7.207689869389654e-10,
+      "primary_error_va": 5.321920379363454e-07,
+      "v_error_v": 1.4637265621786355e-08
+    },
+    {
+      "angle_error_deg": 2.8672317294289513e-08,
+      "balance_error_w": 2.5544011350575602e-11,
+      "hour": 5451,
+      "i_error_a": 4.7901078390030394e-08,
+      "loss_error_w": 5.207665410011941e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.190388706949243e-10,
+      "primary_error_va": 2.4111484984676177e-07,
+      "v_error_v": 7.140329216781538e-09
+    },
+    {
+      "angle_error_deg": 2.4230588299014262e-08,
+      "balance_error_w": 2.1447021936182864e-10,
+      "hour": 6404,
+      "i_error_a": 4.635906469496429e-08,
+      "loss_error_w": 1.356731615942408e-07,
+      "near_boundary_comparisons": 2,
+      "neutral_gauge_error_v": 2.6326878641584325e-09,
+      "primary_error_va": 1.698274684454359e-06,
+      "v_error_v": 4.9411113423047937e-08
+    }
+  ],
+  "ID_ALTERNATE_AAC1_0": [
+    {
+      "angle_error_deg": 2.750646808288289e-08,
+      "balance_error_w": 1.4766854405934282e-10,
+      "hour": 0,
+      "i_error_a": 5.5052545872875705e-08,
+      "loss_error_w": 2.9031106407728657e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 7.005594989372542e-10,
+      "primary_error_va": 5.307162221011292e-07,
+      "v_error_v": 1.4551176263921661e-08
+    },
+    {
+      "angle_error_deg": 2.8540903713767288e-08,
+      "balance_error_w": 2.3870683207860566e-11,
+      "hour": 5451,
+      "i_error_a": 3.467726565013356e-08,
+      "loss_error_w": 4.383897689308469e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.2011830503986929e-10,
+      "primary_error_va": 2.508029086864673e-07,
+      "v_error_v": 7.117620270946645e-09
+    },
+    {
+      "angle_error_deg": 2.3938525103165706e-08,
+      "balance_error_w": 1.1361294127709698e-09,
+      "hour": 6404,
+      "i_error_a": 2.9049236398033322e-08,
+      "loss_error_w": 1.1479886552479002e-07,
+      "near_boundary_comparisons": 3,
+      "neutral_gauge_error_v": 1.8092228955631893e-09,
+      "primary_error_va": 1.6923300328811158e-06,
+      "v_error_v": 4.841399459110107e-08
+    }
+  ],
+  "ID_ALTERNATE_AAC2": [
+    {
+      "angle_error_deg": 2.7505948428323278e-08,
+      "balance_error_w": 2.6616575610205473e-10,
+      "hour": 0,
+      "i_error_a": 9.187894155737898e-08,
+      "loss_error_w": 3.0941578188503627e-09,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 7.005394805721717e-10,
+      "primary_error_va": 5.312244157998685e-07,
+      "v_error_v": 1.4585282315238146e-08
+    },
+    {
+      "angle_error_deg": 2.8540828298823968e-08,
+      "balance_error_w": 2.517452912798035e-11,
+      "hour": 5451,
+      "i_error_a": 8.4578889470581e-08,
+      "loss_error_w": 4.445270818109748e-10,
+      "near_boundary_comparisons": 0,
+      "neutral_gauge_error_v": 2.2009905563061362e-10,
+      "primary_error_va": 2.508400205066848e-07,
+      "v_error_v": 7.12077508069342e-09
+    },
+    {
+      "angle_error_deg": 2.3934508930546995e-08,
+      "balance_error_w": 2.601154847070575e-10,
+      "hour": 6404,
+      "i_error_a": 4.5632968568641254e-08,
+      "loss_error_w": 1.3038672364018566e-07,
+      "near_boundary_comparisons": 2,
+      "neutral_gauge_error_v": 1.8090071116173992e-09,
+      "primary_error_va": 1.7100340776689241e-06,
+      "v_error_v": 4.914053874927049e-08
+    }
+  ]
+}
