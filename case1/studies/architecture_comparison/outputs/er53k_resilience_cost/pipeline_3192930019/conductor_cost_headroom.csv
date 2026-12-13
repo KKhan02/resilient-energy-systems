@@ -1,0 +1,3 @@
+source_pu,tap,annual_kwh_saved,historical_usd_per_kwh,annual_usd_saved,discounted_energy_only_headroom_usd,years,discount_rate,capex_adopted,installed_cost_known
+0.97,-1,158.30245350601672,0.29,45.90771151674485,586.85462672959,25,0.06,False,False
+1.03,0,148.80044939960862,0.29,43.152130325886496,551.6290509438223,25,0.06,False,False

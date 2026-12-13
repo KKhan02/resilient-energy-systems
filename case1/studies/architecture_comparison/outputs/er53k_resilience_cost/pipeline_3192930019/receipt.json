@@ -1,0 +1,24 @@
+{
+  "J_signed_files": 18,
+  "annual_intervals": 420480,
+  "annual_trajectories": 8,
+  "energy_signed_files": 7,
+  "event_starts": 8737,
+  "events": 183477,
+  "new_AC": 0,
+  "new_LP": 0,
+  "nominal_D_signed_files": 13,
+  "output_sha256": {
+    "annual_readback.csv": "b8baff7d7e8897569a23e6c9e3aabfaa99a28820a5643d57a09c817568d0cf96",
+    "conductor_cost_headroom.csv": "c57303492d042260736bd4d9dad9c3b0414a7d9d7ddea7b72dd5a00143acc19e",
+    "daily_protected.csv": "30360e1499ad8425264c44d7166081347e15567c77d546f8c46ed5e6aafdeaf7",
+    "outage_events.csv.gz": "4f6780924c2367986b75b2c4e70acd93d9844be991aad32997c69b4a254bfb8b",
+    "outage_summary.csv": "f66bcad56ad757fde7325cdb524a7bb02a27f8f50883eb5696869cf1c17d06d2",
+    "reserve_break_even.csv": "17f4e1088e6c0cd38d11d41db3e726844f11bff4177f527e8899325665c1a6c7",
+    "reserve_cost_comparison.csv": "04f037e54232c69e267809d3d4b95abaa0f15c3040b07e70d8c451502c491bc4"
+  },
+  "pipeline": "3192930019",
+  "soc_sources": 7,
+  "source_commit": "4134a7fd4cba3440b59f4fd67687dfe29d9acc85",
+  "stage": "ER53K_CONDITIONAL_RESILIENCE_COST"
+}
