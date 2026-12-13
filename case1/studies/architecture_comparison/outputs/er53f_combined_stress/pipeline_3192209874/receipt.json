@@ -1,0 +1,26 @@
+{
+  "archive_reuse": 6468,
+  "dss_native_included_in_new_AC": true,
+  "dss_witnesses": 24,
+  "new_AC": 1158,
+  "new_LP": 0,
+  "nonconverged_rows": 0,
+  "output_sha256": {
+    "corner_summary.csv": "baa0c6a4d39dce8b9428b72e6b848ceb46b3f7b604701cef875eb1e1b6cc9ebf",
+    "dss_witnesses.csv": "402d05f5226c8e02345618233407a91f3c2e42ff67ab195235e209973d558beb",
+    "fixed_tap_robustness.csv": "8901ebbe4723bfd4a0316bf6606b408089597feb3ae42d4e6a1cae01fc3bfcf0",
+    "points.csv": "85bd5868e8e540a82fe81555c5e2f5c17897677c0c83f65d1cc2193c09c46306",
+    "selected_hours.csv": "6a694c1b7f13ffba3dbeec07780d19e4285f21bbb9ac9bcdff31502f711da7ae",
+    "tap_readback.csv": "da002950b6dd209dab62d73bb30422be2beb27efc8485bffd4bcbbf9c172ee94"
+  },
+  "pipeline": "3192209874",
+  "points": 8460,
+  "prior_DER_files": 26,
+  "prior_grid_files": 24,
+  "same_command_reuse": 834,
+  "selected_case_hours": 235,
+  "source_commit": "17daa5099b925661b3500e21020881f28df02f5f",
+  "stage": "ER53F_COMBINED_STRESS",
+  "tap_archive_files": 28,
+  "tap_archive_rows": 210240
+}

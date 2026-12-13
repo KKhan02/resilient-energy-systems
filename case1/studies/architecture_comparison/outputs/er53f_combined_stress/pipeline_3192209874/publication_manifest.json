@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "76b09db33d1b794ad73c9948c970c70ff4e9cd38",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/corner_summary.csv": {
+      "bytes": 43296,
+      "sha256": "baa0c6a4d39dce8b9428b72e6b848ceb46b3f7b604701cef875eb1e1b6cc9ebf"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/dss_witnesses.csv": {
+      "bytes": 6512,
+      "sha256": "402d05f5226c8e02345618233407a91f3c2e42ff67ab195235e209973d558beb"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/fixed_tap_robustness.csv": {
+      "bytes": 7579,
+      "sha256": "8901ebbe4723bfd4a0316bf6606b408089597feb3ae42d4e6a1cae01fc3bfcf0"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/points.csv": {
+      "bytes": 3030100,
+      "sha256": "85bd5868e8e540a82fe81555c5e2f5c17897677c0c83f65d1cc2193c09c46306"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/receipt.json": {
+      "bytes": 1047,
+      "sha256": "2c4beeb1e2d36c154c6c7e4f652b06d1aab96cd87fbd723a8a83620c007dfb28"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/selected_hours.csv": {
+      "bytes": 24091,
+      "sha256": "6a694c1b7f13ffba3dbeec07780d19e4285f21bbb9ac9bcdff31502f711da7ae"
+    },
+    "case1/studies/architecture_comparison/outputs/er53f_combined_stress/pipeline_3192209874/tap_readback.csv": {
+      "bytes": 609,
+      "sha256": "da002950b6dd209dab62d73bb30422be2beb27efc8485bffd4bcbbf9c172ee94"
+    }
+  },
+  "mode": "er53f-combined",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192209874",
+  "schema": "registered_signed_publication_v1"
+}
