@@ -1,0 +1,47 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "8b5ff27835d91998aa23e9b2e0115a27067f0bbb",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/J_1_0_S103_T0.npz": {
+      "bytes": 1877581,
+      "sha256": "af06b6d9f0b5ad6f10cb7a98ebc29d802ea92e737d755bdaf12e08b2ac7932d6"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/J_1_0_S97_Tm1.npz": {
+      "bytes": 1877581,
+      "sha256": "af06b6d9f0b5ad6f10cb7a98ebc29d802ea92e737d755bdaf12e08b2ac7932d6"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/J_2_S103_T0.npz": {
+      "bytes": 1877846,
+      "sha256": "c81784c2d52213a81afb3716c4189bb9dca4f89800fc3fff5caf29292d849b4c"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/J_2_S97_Tm1.npz": {
+      "bytes": 1877581,
+      "sha256": "af06b6d9f0b5ad6f10cb7a98ebc29d802ea92e737d755bdaf12e08b2ac7932d6"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/NOMINAL_R20.npz": {
+      "bytes": 1851611,
+      "sha256": "b0e9a38175795ea1d5085b96f04eeaa86897f46b10eb29bed73a4a33128c21a7"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/NOMINAL_R40.npz": {
+      "bytes": 1837285,
+      "sha256": "f5e390970bf1507a28f63890ccb6b9550838e187c7ffdbfcbdf06850f4eb8a07"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/NOMINAL_R60.npz": {
+      "bytes": 1799599,
+      "sha256": "31567edb85f92f2d34b40352ecdb5095a0e087ce7ec5548d0528da2df82edb3e"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/receipt.json": {
+      "bytes": 1069,
+      "sha256": "a63997946b720332c5f9f0de4b82bf364b775f16d83f03bb1f93c238da831880"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_outages/pipeline_3192988453/continuous-pv/summary.csv": {
+      "bytes": 15140,
+      "sha256": "8cdd7cf136cd2457c40eda5bfc2c09fe2250226ca2beacabbf48d1ebdadde83e"
+    }
+  },
+  "mode": "wp1-night-continuous-pv",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3192988453",
+  "schema": "registered_signed_publication_v1"
+}
