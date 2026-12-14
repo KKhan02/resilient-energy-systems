@@ -1,0 +1,32 @@
+{
+  "calendar_rows": 2592,
+  "event_rows": 1459626,
+  "group": "continuous",
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_event_runs": 0,
+  "output_sha256": {
+    "calendar.csv": "5ae1c8cbc0d3a9f612b0a14b60a427ae6973762858aa29ec9399b0ff4d864971",
+    "reserve_break_even.csv": "8947290cba7763d18d928dab5e1f341ca70789eaacb83c36abde089fab365037",
+    "summary.csv": "68431171f4cb26810e8f61bcc29943699a02ab416d2b0089c361457f2c777408",
+    "worst_month.csv": "bcdd24715936fcc4b98ccea69a5b63258ff6fa8d64f84ecebaf65bc5693d083b"
+  },
+  "parent_files": 20,
+  "parents": [
+    {
+      "job": "continuous-pv",
+      "rows": 729813,
+      "source_manifest_sha256": "19f917edb7c77d0785b9f57b8dac370c259d2532080a83ff5b25b2e97d2610a0"
+    },
+    {
+      "job": "continuous-no-pv",
+      "rows": 729813,
+      "source_manifest_sha256": "4732df1aa435f320df71b44673f2c31662e43e3c8984f7413b42abf54342abcd"
+    }
+  ],
+  "pipeline": "3194794898",
+  "reserve_comparisons": 72,
+  "source_commit": "b41f559e7a6988d1770af6fa3fbf257dd02b8a7f",
+  "stage": "WP1_OVERNIGHT_INDEPENDENT_READBACK",
+  "summary_comparisons": 1980
+}

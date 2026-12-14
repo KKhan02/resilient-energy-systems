@@ -1,0 +1,31 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "34f3d8d70e5e74a474eac653e831a9be1f7704fb",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_readback/pipeline_3194794898/continuous/calendar.csv": {
+      "bytes": 304458,
+      "sha256": "5ae1c8cbc0d3a9f612b0a14b60a427ae6973762858aa29ec9399b0ff4d864971"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_readback/pipeline_3194794898/continuous/receipt.json": {
+      "bytes": 1092,
+      "sha256": "be0a4c3b9556c67c4d62b2ab19296b902d5cf5081d63616d17803e7b92b093c5"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_readback/pipeline_3194794898/continuous/reserve_break_even.csv": {
+      "bytes": 8114,
+      "sha256": "8947290cba7763d18d928dab5e1f341ca70789eaacb83c36abde089fab365037"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_readback/pipeline_3194794898/continuous/summary.csv": {
+      "bytes": 31311,
+      "sha256": "68431171f4cb26810e8f61bcc29943699a02ab416d2b0089c361457f2c777408"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_overnight_readback/pipeline_3194794898/continuous/worst_month.csv": {
+      "bytes": 5064,
+      "sha256": "bcdd24715936fcc4b98ccea69a5b63258ff6fa8d64f84ecebaf65bc5693d083b"
+    }
+  },
+  "mode": "wp1-audit-continuous",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3194794898",
+  "schema": "registered_signed_publication_v1"
+}
