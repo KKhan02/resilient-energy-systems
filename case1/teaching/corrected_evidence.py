@@ -24,51 +24,58 @@ def get(stage):
     data=raw(root+"manifest.json");assert digest(data)==pub["manifest_sha256"]
     return json.loads(data)["cases"]
 def frame(stage):return pd.DataFrame(get(stage))
-def lesson(chapter):
-    if chapter==0:
-        f=frame("grid");print("Corrected baseline cases:",len(f),"hours:",f.hours.sum());assert len(f)==10 and f.hours.sum()==87600
-    elif chapter==1:
-        f=frame("pv");print(f.groupby(f.case.str.contains("113699")).annual_pv_dc_kwh.agg(["min","max"]))
-        print("Device DC availability, not raw irradiation or AC generation. True grouping = 3 kVA.")
-    elif chapter==2:
-        f=frame("pv");print(f[["case","annual_pv_dc_kwh","annual_ac_kwh","annual_import_kwh"]].to_string(index=False))
-    elif chapter==3:
-        f=frame("release");assert (abs(f.soc_initial_kwh-f.soc_final_kwh)<1e-8).all()
-        print(f[["case","modules","soc_initial_kwh","soc_final_kwh","annual_charge_dc_kwh","annual_discharge_dc_kwh"]].to_string(index=False))
-        print("Physical SOC = E/(5.12*n), not historical shifted coordinate.")
-    elif chapter==4:
-        f=frame("size");old=frame("release");t=f.merge(old,on=["condition","case"],suffixes=("_new","_old"))
-        t["additional_import_savings"]=t.annual_import_kwh_old-t.annual_import_kwh_new
-        print(t[["case","condition","modules_old","modules_new","additional_import_savings"]].to_string(index=False))
-    elif chapter==5:
-        print("Worked terminal-current example at unity PF: 1200 W / 120 V = 10 A; /240 V = 5 A.")
-        assert 1200/120==10
-        f=frame("grid");print(f[["case","min_house_v","max_half_a","max_neutral_a"]].to_string(index=False))
-    elif chapter==6:
-        f=frame("grid");t=f[f.case.str.startswith("SHARED|92395")];print(t[["case","min_house_v","any_violation_hours"]].to_string(index=False))
-    elif chapter in (7,8,10):
-        f=frame("release");h=frame("hold");t=f.merge(h,on=["condition","case"],suffixes=("_release","_hold"))
-        t=t[(t.condition=="REFERENCE")&t.case.str.endswith("SURPLUS_EXPORT")]
-        print(t[["case","any_violation_hours_hold","any_violation_hours_release","night_support_hours","below_reserve_support_hours"]].to_string(index=False))
-        if chapter==7:
-            t.set_index("case")[["any_violation_hours_hold","any_violation_hours_release"]].plot.bar(figsize=(10,4));plt.ylabel("Exceedance hours");plt.tight_layout();plt.show()
-    elif chapter in (9,12):
-        g=frame("grid");v=frame("pv");h=frame("hold");r=frame("release")
-        m=pd.concat([h[~h.set_index(["condition","case"]).index.isin(r.set_index(["condition","case"]).index)],r])
-        out=[]
-        for a in ("A0","A1"):
-            def pick(f,der):
-                b=f.case.str.startswith(a+"|")|f.case.str.startswith("SHARED|92395|star|")
-                if der:b=b&f.case.str.endswith("SURPLUS_EXPORT")
-                if "condition" in f:b=b&(f.condition=="REFERENCE")
-                t=f[b];assert len(t)==5
-                return t.annual_import_kwh.sum()
-            out.append([a,pick(g,False),pick(v,True),pick(m,True)])
-        t=pd.DataFrame(out,columns=["Assignment","Grid only","PV only","Mixed BESS"]).set_index("Assignment")
-        print(t);t.plot.bar(rot=0);plt.ylabel("Annual imported energy, kWh");plt.tight_layout();plt.show()
-    elif chapter==11:
-        e=5.12*.6;floor=5.12*.2;eta=.95**.5
-        ac=(e-floor)*eta*.95
-        print("At 60% physical SOC, one 5.12 kWh module, usable AC energy above 20% floor:",round(ac,4),"kWh before network loss.")
-        print("GFL without local source supplies zero; ideal GFM energy adequacy is conditional. Corrected 24h results pending.")
-    else:raise ValueError(chapter)
+
+import io
+import numpy as np
+MODEL=ROOT/"course_project/models/corrected_v1"
+def check(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def annual(stage,case,condition=None):
+    root=BASE+ROOTS[stage]+"/";pub=json.loads(raw(root+"publication_manifest.json"))
+    matches=[]
+    if "batches" in pub:
+        for b in pub["batches"]:
+            data=raw(root+b["batch"]+"/manifest.json");check(digest(data)==b["sha256"],"manifest hash")
+            m=json.loads(data)
+            for s in m["cases"]:
+                if s["case"]==case and (condition is None or s["condition"]==condition):
+                    rec=next(x for x in pub["archives"] if x["batch"]==b["batch"] and x["archive"]==s["archive"])
+                    matches.append((s,rec))
+    else:
+        data=raw(root+"manifest.json");check(digest(data)==pub["manifest_sha256"],"manifest hash")
+        for s in json.loads(data)["cases"]:
+            if s["case"]==case:
+                rec=next(x for x in pub["archives"] if x["archive"]==s["archive"]);matches.append((s,rec))
+    check(len(matches)==1,"unique annual case")
+    s,r=matches[0];parts=[]
+    for part in r["parts"]:
+        name=part["name"]
+        if "batch" in r and not name.startswith(r["batch"]+"/"):name=r["batch"]+"/"+name
+        b=raw(root+name);check(len(b)==part["bytes"] and digest(b)==part["sha256"],"archive part")
+        parts.append(b)
+    data=b"".join(parts);check(len(data)==r["bytes"] and digest(data)==r["sha256"]==s["sha256"],"archive hash")
+    with np.load(io.BytesIO(data),allow_pickle=False) as a:return {k:a[k] for k in a.files}
+def timebase(clock):
+    idx=pd.DatetimeIndex(pd.to_datetime(clock))
+    check(len(idx)>1 and idx.is_unique and idx.is_monotonic_increasing,"invalid clock")
+    d=np.diff(idx.asi8)/3.6e12
+    check((d>0).all() and np.all(d==d[0]),"nonuniform clock")
+    return float(d[0])
+def resource(kva):
+    root=BASE+ROOTS["pv"]+"/";name=f"resource_{kva}.npz"
+    receipt=json.loads(raw("course_project/models/corrected_v1/FA5_3A_RECEIPT.json"))
+    data=raw(root+name);check(digest(data)==receipt["resources"][name],"PV resource hash")
+    with np.load(io.BytesIO(data),allow_pickle=False) as a:return a["available_dc_kw"].copy()
+def outage_rows():
+    root=BASE+"fa55a_pipeline_3196497196/";p=json.loads(raw(root+"publication_manifest.json"))
+    data=raw(root+"summary.json");check(digest(data)==p["summary_sha256"] and p["logical_battery_events"]==489272 and p["pv_only_events"]==174740,"outage receipt")
+    f=pd.DataFrame(json.loads(data)["rows"]);check(len(f)==56,"outage rows");return f
+def current_portfolio():
+    p=json.loads(raw(BASE+"course_team_review_2026-12-14/connected_summary.json"));return pd.DataFrame(p["portfolio"])
+def grid_case():
+    return annual("grid","A0|94022|mapped|ID_ALTERNATE")
+def battery_case():
+    return annual("release","A0|94022|mapped|ID_ALTERNATE|SURPLUS_EXPORT","REFERENCE")
+def plot_day(clock,series,title,ylabel):
+    idx=pd.to_datetime(clock[:24]);f=pd.DataFrame({k:np.asarray(v)[:24] for k,v in series.items()},index=idx)
+    f.plot(figsize=(10,4));plt.title(title);plt.ylabel(ylabel);plt.tight_layout();plt.show()
