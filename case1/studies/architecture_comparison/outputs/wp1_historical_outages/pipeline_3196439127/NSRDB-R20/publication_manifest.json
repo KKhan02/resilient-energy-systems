@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "a7d69cce79b9e6181d8c95b897c4aa71c4fdd021",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/annual.csv": {
+      "bytes": 1997,
+      "sha256": "14b028a48bb6564661702f827d29ec094fbe09246797e262a3bca71824d5a4d5"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/chronology.npz": {
+      "bytes": 3360839,
+      "sha256": "ec85f63d6b2c0838adcbbcfcb10fcb9c873ea1e308a04334b64817ac9d7a04a4"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/events_168.npz": {
+      "bytes": 1991646,
+      "sha256": "35672f6cdc819cf845c4568a9db5a38a0738700319f201f003c86f84250e0c74"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/events_24.npz": {
+      "bytes": 2008658,
+      "sha256": "1fbd2ba5ce35ca1494bc3313b527f095261e33cff28b50285bf242418aa021f6"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/events_336.npz": {
+      "bytes": 1976502,
+      "sha256": "25dbae403ed748e29b585028e7f423363e25b0a75e65a700cc2d17cc0df5873e"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/events_72.npz": {
+      "bytes": 2005785,
+      "sha256": "45ecb720c9b03534e923e715d3127a4d3a39421745a605c43a7e8a7e97c627f0"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/outage_summary.csv": {
+      "bytes": 6743,
+      "sha256": "4b8b67494695fe1c81565af059af294dda587580ab5978d09eb1acbc369f9889"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NSRDB-R20/receipt.json": {
+      "bytes": 1237,
+      "sha256": "08952e7cc3f5eef7fabced2db897d8136888146abd5e1473785aafe514f7c38a"
+    }
+  },
+  "mode": "wp1-history-NSRDB-R20",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3196439127",
+  "schema": "registered_signed_publication_v1"
+}
