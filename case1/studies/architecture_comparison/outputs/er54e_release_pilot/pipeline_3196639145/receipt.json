@@ -1,0 +1,23 @@
+{
+  "actual_controller_claim": false,
+  "annual_policy_claim": false,
+  "cache_queries": 19569,
+  "course_commit": "9883ac5fb7dc250a0f83a38166b56707dac1ee6f",
+  "course_source": "course_project/models/corrected_v1/fa54c.py",
+  "decisions": 1764,
+  "dss_witnesses": 12,
+  "fixtures": 5,
+  "new_AC": 810,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "oracle_rows": 19566,
+  "output_sha256": {
+    "decisions.csv": "5ee16b8409df0a4f03ef80808656751a4035da84a761fdb4525f5a6ab725090a",
+    "new_points.csv": "15a1a1ccf6e3dd176153ebed65505965ca8e9cd293e1aeedd7d40f44b6535e62",
+    "summary.csv": "7dd43597671a2be29b41708d4f59633a8677a5d4177e44f30cf910f70b0fc94e",
+    "witnesses.csv": "f6c296ca4c3d2d65c5b45f8f0ee2df228a8e24d2796d914bb2020a0379330df8"
+  },
+  "pipeline": "3196639145",
+  "source_commit": "a25759ef1da9faa314d84e1ddb7a8e7bbd892938",
+  "stage": "ER54E_COURSE_RELEASE_TRANSFER_PILOT"
+}
