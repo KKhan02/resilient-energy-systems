@@ -1,0 +1,31 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "65df914cfa1ef0650712085e0dfea2ce609ecb0a",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp3_historical_dc/pipeline_3195104995/NASA-2020/hourly_2020.csv.gz": {
+      "bytes": 342286,
+      "sha256": "00be5f3afbd47a2bd88d0d0af64b8a421f7bf2fa30e847179006e5cc0c63bc57"
+    },
+    "case1/studies/architecture_comparison/outputs/wp3_historical_dc/pipeline_3195104995/NASA-2020/hourly_2021.csv.gz": {
+      "bytes": 341673,
+      "sha256": "f33ed2139b2633e35fd856555a28c5abba807c66baec569e8d866d6c525df01f"
+    },
+    "case1/studies/architecture_comparison/outputs/wp3_historical_dc/pipeline_3195104995/NASA-2020/hourly_2022.csv.gz": {
+      "bytes": 340382,
+      "sha256": "ccdb709928be361736bb78d3bad97a034ea56272ac7def5646a853f06107229e"
+    },
+    "case1/studies/architecture_comparison/outputs/wp3_historical_dc/pipeline_3195104995/NASA-2020/receipt.json": {
+      "bytes": 1323,
+      "sha256": "852bd4239d9e61382a75c870ab16a4af4d679be41334da2d159d6360a4616d90"
+    },
+    "case1/studies/architecture_comparison/outputs/wp3_historical_dc/pipeline_3195104995/NASA-2020/summary.csv": {
+      "bytes": 697,
+      "sha256": "aecbcedd915a5ebc0923793846b8b340284ea127cc1ff7121a9d96da86aca379"
+    }
+  },
+  "mode": "wp3-history-NASA-2020",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3195104995",
+  "schema": "registered_signed_publication_v1"
+}
