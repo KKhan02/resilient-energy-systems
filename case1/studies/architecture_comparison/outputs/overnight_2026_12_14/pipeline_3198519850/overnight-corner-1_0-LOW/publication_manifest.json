@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "60e6c9e2baea20988a5f9a3d0d80ae8222b80743",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/R20.npz": {
+      "bytes": 1000127,
+      "sha256": "5bdc10a578b1f4999ed4536b093a18c4365c1e27a2f33390d1bbbab2e43082a1"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/R40.npz": {
+      "bytes": 965563,
+      "sha256": "6cf3432d01de08d60b0b3e1cedc8ba595190cdb04debea3f066f2f6c67b3bf87"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/R60.npz": {
+      "bytes": 938968,
+      "sha256": "4dc4d93edc2ea8ab42761ee3ea9441893de5bdeebd630f5903b6174385dfb7b4"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/probes.npz": {
+      "bytes": 242295,
+      "sha256": "f81e2cb0acce9a2660eea4a69066fe68ef2e0886808a2037f7e1a9f5e9ebcd47"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/receipt.json": {
+      "bytes": 1017,
+      "sha256": "efb130324907c6629bf0ac77629952935dd2ec45e589d8c6eb926dc9c1c107a0"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/summary.csv": {
+      "bytes": 705,
+      "sha256": "967e69823acb4eb7bd9d9ce9c0815e045e9b6e384837026c1eba972514974cab"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-LOW/witnesses.csv": {
+      "bytes": 507,
+      "sha256": "895c8743982adfc8f1ca295994a39a6562f02b27827d4daaa66620e3cae4fa8e"
+    }
+  },
+  "mode": "overnight-corner-1_0-LOW",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3198519850",
+  "schema": "registered_signed_publication_v1"
+}
