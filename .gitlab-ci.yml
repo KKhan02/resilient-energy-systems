@@ -1,10 +1,10 @@
-# Authenticate and publish recovered severe case before three unstarted HOLD-first jobs.
+# Overnight independent Study B and source sensitivity, then signed HOLD-first audit.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [recover, annual]
+stages: [qualify, batch, audit]
 .c1_common:
   tags: [research-laptop]
   resource_group: extended-research-science
@@ -26,7 +26,7 @@ stages: [recover, annual]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '0072c7e8fe04ca2c15faa4f90e2fca61dc508679'
+      $source = '1222493e971311619d832e10c05808a5f0b70ec6'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,70 +38,177 @@ stages: [recover, annual]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-er54j_recovery_audit:
+overnight_b_n14_ref:
   extends: .c1_common
-  stage: recover
+  stage: qualify
   when: on_success
+  timeout: 120m
   dependencies: []
-  timeout: 30m
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54j_recovery_audit.py case1/models/corrected_c1b_v1/er54j_annual_hold_first.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_b_hybrid.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54j_recovery_audit.py
-      if ($LASTEXITCODE -ne 0) { throw 'Recovered archive qualification/publication failed; durable backup retained' }
-
-er54j_pf95_l16_2:
-  extends: .c1_common
-  stage: annual
-  when: on_success
-  dependencies: []
-  timeout: 90m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/hold_first_controller.py case1/models/corrected_c1b_v1/er54j_annual_hold_first.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54j_annual_hold_first.py 'PF95_L16' '2'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_b_hybrid.py 'N14' 'PF98_L10'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er54j-annual-PF95_L16-2/
+      - remote-research/overnight-b-N14-PF98_L10/
 
-er54j_pf98_l10_1_0:
+overnight_c_aac10_low:
   extends: .c1_common
-  stage: annual
+  stage: qualify
   when: on_success
+  timeout: 120m
   dependencies: []
-  timeout: 90m
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/hold_first_controller.py case1/models/corrected_c1b_v1/er54j_annual_hold_first.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_corner.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54j_annual_hold_first.py 'PF98_L10' '1/0'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_corner.py '1/0' 'LOW'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er54j-annual-PF98_L10-1_0/
+      - remote-research/overnight-corner-1_0-LOW/
 
-er54j_pf98_l10_2:
+overnight_b_n12_ref:
   extends: .c1_common
-  stage: annual
+  stage: batch
   when: on_success
-  dependencies: []
-  timeout: 90m
+  timeout: 120m
+  needs:
+    - job: overnight_b_n14_ref
+      artifacts: false
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/hold_first_controller.py case1/models/corrected_c1b_v1/er54j_annual_hold_first.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_b_hybrid.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54j_annual_hold_first.py 'PF98_L10' '2'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_b_hybrid.py 'N12' 'PF98_L10'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er54j-annual-PF98_L10-2/
+      - remote-research/overnight-b-N12-PF98_L10/
+
+overnight_b_n12_severe:
+  extends: .c1_common
+  stage: batch
+  when: on_success
+  timeout: 120m
+  needs:
+    - job: overnight_b_n14_ref
+      artifacts: false
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_b_hybrid.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_b_hybrid.py 'N12' 'PF95_L16'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-b-N12-PF95_L16/
+
+overnight_b_n14_severe:
+  extends: .c1_common
+  stage: batch
+  when: on_success
+  timeout: 120m
+  needs:
+    - job: overnight_b_n14_ref
+      artifacts: false
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_b_hybrid.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_b_hybrid.py 'N14' 'PF95_L16'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-b-N14-PF95_L16/
+
+overnight_c_aac10_high:
+  extends: .c1_common
+  stage: batch
+  when: on_success
+  timeout: 120m
+  needs:
+    - job: overnight_c_aac10_low
+      artifacts: false
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_corner.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_corner.py '1/0' 'HIGH'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-corner-1_0-HIGH/
+
+overnight_c_aac2_low:
+  extends: .c1_common
+  stage: batch
+  when: on_success
+  timeout: 120m
+  needs:
+    - job: overnight_c_aac10_low
+      artifacts: false
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_corner.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_corner.py '2' 'LOW'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-corner-2-LOW/
+
+overnight_c_aac2_high:
+  extends: .c1_common
+  stage: batch
+  when: on_success
+  timeout: 120m
+  needs:
+    - job: overnight_c_aac10_low
+      artifacts: false
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_corner.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_corner.py '2' 'HIGH'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-corner-2-HIGH/
+
+overnight_hold_first_outage_audit:
+  extends: .c1_common
+  stage: audit
+  when: always
+  timeout: 120m
+  dependencies: []
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/overnight_common.py case1/models/corrected_c1b_v1/overnight_hold_first_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/overnight_hold_first_outages.py 
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; durable checkpoint retained' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/overnight-hold-first-outages/
 
