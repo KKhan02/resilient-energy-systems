@@ -1,0 +1,38 @@
+{
+  "first_year": 2014,
+  "fit_parameters": [
+    14.253438495508215,
+    1.8712015629082347e-12,
+    0.15253268430230577,
+    64.8658002793916,
+    1.3279101342588926
+  ],
+  "hours": 26304,
+  "iv_fixture_sha256": "614b15a7ea37e5c51a740e0ef88d1c9c7a7e79433ba37d913b74bb15b652bad9",
+  "last_year": 2016,
+  "max_daylight_closure_error": 2.324313823225712e-16,
+  "model": "SUN-8K-SG05LP2-US-SM2",
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_dispatch": 0,
+  "output_sha256": {
+    "hourly_2014.csv.gz": "a9962d577d6533d926a2f3ae10869b6491a6b08691f7601de61d5f8b537880a3",
+    "hourly_2015.csv.gz": "726321763ab1173352742653375818eba9c1bf7054115e4a1de0e469f43fb179",
+    "hourly_2016.csv.gz": "d7c1944a050ed7a49c75a68cc08d1db04f37c617be0d271ae696ee2aec82c809",
+    "summary.csv": "3a914cb8de82f00911e9552d545e1916bfee6b387eebf150abeb9fd82152b545"
+  },
+  "panel_count": 27,
+  "pipeline": "3195104995",
+  "post_loss_proxy": 0.8,
+  "pvlib": "0.15.0",
+  "reference_2025_poa_max_delta_wm2": 4.529397301666904e-09,
+  "source_commit": "c50e890c05b50b7fd2f99fdc74324559e83e3531",
+  "stage": "WP3_HISTORICAL_DC_RESOURCE",
+  "tracker_strings": [
+    2,
+    1
+  ],
+  "weather_commit": "91765f5ce6952dde81c66017cdaccd511acac92d",
+  "weather_sha256": "254d5b925e1b58823d363fa921ef484ea071fe599aaa7ca8869ec4f18f2387a8",
+  "weather_source": "NASA"
+}
