@@ -1,0 +1,27 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "34f3d8d70e5e74a474eac653e831a9be1f7704fb",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er54b_matched_readback/pipeline_3194794898/annual_readback.csv": {
+      "bytes": 3770,
+      "sha256": "34a79148d5d109a98b31dfcb36e2eddf5810af0e56a304d305598425a8b813f0"
+    },
+    "case1/studies/architecture_comparison/outputs/er54b_matched_readback/pipeline_3194794898/matched_transitions.csv": {
+      "bytes": 7282,
+      "sha256": "6088351d40d6f1ff64166b2828a2c4706e9de858e05a141290812a43b2b11a0b"
+    },
+    "case1/studies/architecture_comparison/outputs/er54b_matched_readback/pipeline_3194794898/monthly_c1a_c1b.csv": {
+      "bytes": 22678,
+      "sha256": "1c11e5eea6ad721f11566aa6546972f48b1e7ec67b02653d2f4750d5ab39cf33"
+    },
+    "case1/studies/architecture_comparison/outputs/er54b_matched_readback/pipeline_3194794898/receipt.json": {
+      "bytes": 599,
+      "sha256": "1c0510ea7dffeaa93049a7fc9deb3026c09e0743f4ea22a0137924ee0016c06f"
+    }
+  },
+  "mode": "er54b-readback",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3194794898",
+  "schema": "registered_signed_publication_v1"
+}

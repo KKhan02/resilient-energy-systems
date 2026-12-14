@@ -1,0 +1,16 @@
+{
+  "annual_records": 210240,
+  "matched_case_hours": 105120,
+  "matched_trajectories": 12,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "annual_readback.csv": "34a79148d5d109a98b31dfcb36e2eddf5810af0e56a304d305598425a8b813f0",
+    "matched_transitions.csv": "6088351d40d6f1ff64166b2828a2c4706e9de858e05a141290812a43b2b11a0b",
+    "monthly_c1a_c1b.csv": "1c11e5eea6ad721f11566aa6546972f48b1e7ec67b02653d2f4750d5ab39cf33"
+  },
+  "parent_files": 58,
+  "pipeline": "3194794898",
+  "source_commit": "b41f559e7a6988d1770af6fa3fbf257dd02b8a7f",
+  "stage": "ER54B_INDEPENDENT_MATCHED_READBACK"
+}
