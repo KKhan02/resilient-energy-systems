@@ -1,0 +1,28 @@
+{
+  "baseline_regression_hours": 8760,
+  "conditional_ideal_pool": true,
+  "demand_mapping": "2025 month-day-hour; Feb29 average adjacent same hour; added day retained",
+  "first_year_closure": true,
+  "fixture_count": 42,
+  "initial_warmup_years": 1,
+  "model": "SUN-8K-SG05LP2-US-SM2",
+  "new_AC": 0,
+  "new_LP": 0,
+  "normal_hours": 78888,
+  "outage_events": 314956,
+  "output_sha256": {
+    "annual.csv": "916b11eb6b55c450e78033f95f8749b17733199751cea6b08756157f84962249",
+    "chronology.npz": "c34e01994fa42e07e9431f6aba7a2a817030273e068ace55c862d4f913da9443",
+    "events_168.npz": "94851f1c6f851c740a6372fc175614b1d5970a24a9a61e0a314450cee0e99a7b",
+    "events_24.npz": "9bcf6d572ff2b2a5a863ac5698035527a7ce09089a654162c0bc979f3c09251c",
+    "events_336.npz": "25d98718a719d23eebb448f5c569600a98a99c59e6f22547906d40c55c181e18",
+    "events_72.npz": "51e706ee050f782f32aacf356a502edaf19ad2538b91f6205697e2bcb1c38b16",
+    "outage_summary.csv": "f5fea5350401be6c72fa36debd14705bed641b83d26a6f4514b9981d8ecf4718"
+  },
+  "pipeline": "3196439127",
+  "reserve": 0.4,
+  "source_commit": "04e498ce77023049ae202e3a9994d9b660f3b088",
+  "stage": "WP1_HISTORICAL_CAUSAL_OUTAGE",
+  "weather_source": "NSRDB",
+  "whole_period_cyclic": false
+}
