@@ -49,3 +49,5 @@ ER53j conditional cyclic8-year trajectories (one year per condition), zero prote
 ER53k conditional energy adequacy only; no probability or actual service claim. Owner requests expanded outage duration and staggered recovery. Overnight all-hour continuous, matched equal cumulative outage and six-hour start factorial, no grid charge or SOC reset; ER54b conditional A1/C1a annual fixed hardware, no field certification.
 
 14 Dec R2 PASS14/14; 3.82M conditional outage evaluations and210240 corrected annual A1/C1a rows. No actual island/probability, C1a severe adverse and no final architecture ranking. ER54c conditional 10kVA rating-specific candidate and B hypothetical routes, no adoption or actual phase/connection evidence.
+
+14 Dec ER54c numerical witness qualification, not annual feasibility; 10kVA rating-specific historical candidate, no asset confirmation. WP3 historical raw GHI/temp source conversion retains uncertainty and no actual measured PV/dispatch; no AC-yield substitution. ER54d annual conditional proposed B geometry, peak compact exact reuse, no actual phase assignment or service certification.

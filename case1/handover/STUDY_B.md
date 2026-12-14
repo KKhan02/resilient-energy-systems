@@ -34,3 +34,5 @@ P2.3 submitted pipeline3186954233, source41c930da, execution94583012; source/bas
 11 Dec P2.3 passed pipeline3186954233, 2800 points+3 fixtures, no nonconvergence or LP; signed min .894663, off .885240, peak transformer53.367/74.790%, source/tap dominate. All-LV sampled flags420/405. [P2 synthesis](../studies/independent_work_packages/2026-12-06/review_2026-12-11/P2_SYNTHESIS_AND_SPLIT_PHASE_ENTRY.md). No annual/field claim.
 
 14 Dec [ER54c](ER_NEXT_2026-12-14.md) corrected B N12/N14 grid-only entry, exact B1 geometry replay, existing fixed A0 leg labels carried over as conditional, rating-specific 10kVA candidate and independent component gate. No DER until corrected device contract, no new service routes or field claims.
+
+14 Dec ER54c PASS148/148 witnesses, 10kVA candidate beta .8 numerical qualification. Severe 10kVA STAR0/9 reference-engineering adverse N12/N14, MST6/9 and4/9. [ER54d](ER5_4D_WP3_HISTORY_2026-12-14.md) 48 annual load-only trajectories, signed peak reuse, no DER or field claim.

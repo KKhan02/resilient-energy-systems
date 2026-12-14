@@ -25,6 +25,12 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er54d-(N12|N14)-(PF98_L10|PF95_L16)-(STAR|MST)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er54d_studyb_annual/pipeline_" + pipeline + "/" + mode.removeprefix("er54d-") + "/"
+    if re.fullmatch(r"wp3-history-(NASA|NSRDB)-(2014|2017|2020)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "wp3_historical_dc/pipeline_" + pipeline + "/" + mode.removeprefix("wp3-history-") + "/"
     if mode in ("wp1-audit-continuous","wp1-audit-matched","wp1-audit-recurring","er54b-readback","er54c-studyb"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         if mode.startswith("wp1-audit-"):
@@ -222,6 +228,12 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er54d-(N12|N14)-(PF98_L10|PF95_L16)-(STAR|MST)",mode):
+        names=tuple(h+"_T"+r+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for r in ("5","10"))
+        return {prefix+n for n in names+("summary.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
+    if re.fullmatch(r"wp3-history-(NASA|NSRDB)-(2014|2017|2020)",mode):
+        first=int(mode.rsplit("-",1)[1]);names=tuple("hourly_"+str(y)+".csv.gz" for y in range(first,first+3))
+        return {prefix+n for n in names+("summary.csv","receipt.json","publication_manifest.json")}
     if mode in ("wp1-audit-continuous","wp1-audit-matched","wp1-audit-recurring"):
         return {prefix+n for n in ("summary.csv","calendar.csv","worst_month.csv","reserve_break_even.csv","receipt.json","publication_manifest.json")}
     if mode == "er54b-readback":

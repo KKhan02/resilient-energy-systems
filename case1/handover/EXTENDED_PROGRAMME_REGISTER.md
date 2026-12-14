@@ -47,3 +47,5 @@ ER53j PASS8 cyclic trajectories; [ER53k](ER5_3K_RESILIENCE_COST.md) WP1/2 indepe
 13 Dec ER53k/ER54a PASS. Owner requested independent staged overnight campaigns. [WP1 overnight and ER54b](WP1_OVERNIGHT_2026-12-13.md) 12 energy-only jobs and2 corrected physical jobs, no dependence on previous batch values, all four RQs and five WPs remain active.
 
 14 Dec R2 PASS14/14; [next batch](ER_NEXT_2026-12-14.md) WP1 full numerical readback and seasonal/reserve economics, matched A1/C1a/C1b readback and B N12/N14 corrected grid-only witnesses. All RQs/WPs remain active, no course work.
+
+14 Dec WP1 audit/ER54b comparison/ER54c PASS5/5. [ER54d/WP3 history](ER5_4D_WP3_HISTORY_2026-12-14.md) eight annual Study B jobs plus six raw-weather source conversion jobs, all independent, no course work. All RQs/WPs remain active.

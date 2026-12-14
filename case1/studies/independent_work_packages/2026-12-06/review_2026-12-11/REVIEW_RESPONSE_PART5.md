@@ -21,3 +21,5 @@ ER53i PASS K02 conditional local comparator,5640 fixtures; reference engineering
 ER53k PASS conditional outage and cost headroom; 24h mean ENS6.863/5.371/4.431 kWh for R20/40/60; historical AC import cost increments402.50/874.01 USD vs R20. Not actual islanding or VoLL. ER54a PASS60 witnesses. Overnight expanded duration/recovery and corrected A1/C1a annual; no new review beyond Part5, no adopted field settings.
 
 14 Dec overnight R2 PASS14/14; long outage initial reserve benefit falls with duration, staggered recovery material at higher reserve. Conditional only. ER54b corrected A1/C1a complete. Next readback/seasonal and reserve economics plus corrected N12/N14 load-only qualification, Part5 remains latest, field and hardware gates open.
+
+14 Dec PASS5/5, 3.82M verified outage rows and matched C1a/C1b transition counts; corrected B 148/148 witnesses. R20 seven-day full23/8593 corrected. Next B annual and raw historical resource source conversion, no probability, field or actual protection claims.
