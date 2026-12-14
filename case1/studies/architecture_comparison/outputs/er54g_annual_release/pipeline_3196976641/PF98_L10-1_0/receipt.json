@@ -1,0 +1,31 @@
+{
+  "annual_trajectories": 6,
+  "cache_queries": 159340,
+  "case": "DISTANCE_ALTERNATE_AAC1_0",
+  "dss_witnesses": 2,
+  "hold_archive_rows": 26280,
+  "label": "PF98_L10",
+  "local_firmware": false,
+  "new_AC": 4452,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "ENGINEERING_RELEASE_R20.npz": "97740f148b8f9421ededf3b4aa863233d7771fd490001a76d8e75a3e6819d317",
+    "ENGINEERING_RELEASE_R40.npz": "97740f148b8f9421ededf3b4aa863233d7771fd490001a76d8e75a3e6819d317",
+    "ENGINEERING_RELEASE_R60.npz": "3cbc37b9dd0798b5a59406495e512819683da9226c83dbd64b51b4ba043de89a",
+    "STRICT_RELEASE_R20.npz": "1d3634a18e354047d74847a6dc061fa3063fa9c00bcefdbaf500ce744f5ef265",
+    "STRICT_RELEASE_R40.npz": "1d3634a18e354047d74847a6dc061fa3063fa9c00bcefdbaf500ce744f5ef265",
+    "STRICT_RELEASE_R60.npz": "bd734a528575da30f9236894a8676acd1a63793047a116fdb95d32c89e7b381a",
+    "probes_1.npz": "20b22194af7f2562c7ff2810ac8b6aa1c0f9b61b3a511d1cd6fc368cc7975283",
+    "probes_2.npz": "ac3cc115e329a7a0cc74ea3d57edcee09ee5e8bd5ad5c7c686044d0c28549ae9",
+    "summary.csv": "8992e7a1be2b4605c740a82ce02f39c1df660671265d4429f9c6548bf175f0ea",
+    "witnesses.csv": "f7d8b688a8e51419010f0eb1a48f0687fc45174a19eb0bf7cac2e9e73a3fc7c4"
+  },
+  "pilot_parity": 114,
+  "pipeline": "3196976641",
+  "retained_rows": 52560,
+  "source_commit": "5389b48710baf826d6275d1f94737a57ebb2b766",
+  "source_pu": 1.0,
+  "stage": "ER54G_ANNUAL_RELEASE",
+  "tap": 0
+}
