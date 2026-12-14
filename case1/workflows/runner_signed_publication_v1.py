@@ -25,7 +25,7 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
-    if mode in ("wp1-history-audit","er54e-release-pilot"):
+    if mode in ("wp1-history-audit","er54e-release-pilot","er54f-engineering-release"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + mode.replace("-","_") + "/pipeline_" + pipeline + "/"
     if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
@@ -236,7 +236,7 @@ def folder_for(mode, label):
 def allowed_paths(mode, prefix):
     if mode == "wp1-history-audit":
         return {prefix+n for n in ("annual.csv","outage_summary.csv","reserve_tradeoff.csv","receipt.json","publication_manifest.json")}
-    if mode == "er54e-release-pilot":
+    if mode in ("er54e-release-pilot","er54f-engineering-release"):
         return {prefix+n for n in ("decisions.csv","summary.csv","new_points.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
         return {prefix+n for n in ("chronology.npz","events_24.npz","events_72.npz","events_168.npz","events_336.npz","annual.csv","outage_summary.csv","receipt.json","publication_manifest.json")}
