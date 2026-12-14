@@ -19,5 +19,5 @@ FA5.5a3196497196 PASS6/6, pubf6301b29,489272 battery events +174740 PV-only,4193
 ## Execution
 Protected course ref, course-science, restricted API runner/session gates, exact-byte guarded publication. No edits while producer/publisher active; no main/extended changes; no duplicate runs or settings changes. Preserve completed scientific archives if teaching fails. 
 
-## FA5.6 timeout recovery
-Pipeline3197209898 low source job18959291410 hit180m timeout after four printed complete annual cases. No archives uploaded. Native no-checkout recovery first, exact source SHA and four trace SHA256 checks, then independent source-aware readback and partial exact publication (35040 states,0 AC/LP). No rerun completed cases. Remaining 8 geometry/source pairs pending, isolate each pair and add progress/time budget. Runtime stall cause not established. Do not start clone until recovery copies exist.
+## FA5.6 overnight completion
+Original3197209898 timeout. Recovery3198348104 PASS2/2, pub5946fcd5,4 annual archives/35040 states independently audited,0 AC/LP. Eight independent remaining pairs/16 annual trajectories140160 states. Low A1 94022/MST/STAR; high all five. Serial jobs, progress every168h,40m cooperative science budget,50m script,70m job; preserve PV/BESS separately after audit, artifacts always. Later jobs continue if earlier pair fails; final publisher preserves qualified subset, fails if total<20. No repeated recovered cases. No additional science scope. [Plan](studies/FA56_OVERNIGHT_PLAN.md).
