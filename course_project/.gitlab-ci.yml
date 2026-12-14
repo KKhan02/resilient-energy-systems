@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [reference_release, severe_release, publish]
+stages: [reference_size, severe_size, publish]
 .course_cr00:
   tags: [research-laptop]
   resource_group: course-science
@@ -30,44 +30,44 @@ stages: [reference_release, severe_release, publish]
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa54c_reference_release:
+course_fa54d_reference_size:
   extends: .course_cr00
-  stage: reference_release
+  stage: reference_size
   timeout: 180m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa54c.py course_project/models/corrected_v1/audit_fa54c.py course_project/workflows/publish_fa54c.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.4c syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa54c.py reference_release course_project/outputs/fa54c/reference_release
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.4c batch failed: reference_release' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa54d.py course_project/models/corrected_v1/audit_fa54c.py course_project/workflows/publish_fa54d.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.4d syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa54d.py reference_size course_project/outputs/fa54d/reference_size
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.4d batch failed: reference_size' }
   artifacts:
     when: always
     expire_in: 90 days
-    paths: [course_project/outputs/fa54c/reference_release/]
+    paths: [course_project/outputs/fa54d/reference_size/]
 
-course_fa54c_severe_release:
+course_fa54d_severe_size:
   extends: .course_cr00
-  stage: severe_release
+  stage: severe_size
   timeout: 180m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa54c.py course_project/models/corrected_v1/audit_fa54c.py course_project/workflows/publish_fa54c.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.4c syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa54c.py severe_release course_project/outputs/fa54c/severe_release
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.4c batch failed: severe_release' }
+      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa54d.py course_project/models/corrected_v1/audit_fa54c.py course_project/workflows/publish_fa54d.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.4d syntax gate failed' }
+      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa54d.py severe_size course_project/outputs/fa54d/severe_size
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.4d batch failed: severe_size' }
   artifacts:
     when: always
     expire_in: 90 days
-    paths: [course_project/outputs/fa54c/severe_release/]
+    paths: [course_project/outputs/fa54d/severe_size/]
 
-course_fa54c_publish:
+course_fa54d_publish:
   extends: .course_cr00
   stage: publish
   timeout: 180m
-  dependencies: [course_fa54c_reference_release, course_fa54c_severe_release]
+  dependencies: [course_fa54d_reference_size, course_fa54d_severe_size]
   script:
     - |
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa54c.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.4c exact publication failed' }
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa54d.py
+      if ($LASTEXITCODE -ne 0) { throw 'FA5.4d exact publication failed' }
