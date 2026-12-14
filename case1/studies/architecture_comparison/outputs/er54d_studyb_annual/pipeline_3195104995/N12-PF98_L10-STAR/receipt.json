@@ -1,0 +1,25 @@
+{
+  "annual_trajectories": 6,
+  "compact_reuse": 6,
+  "dss_witnesses": 6,
+  "label": "PF98_L10",
+  "new_AC": 52554,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_T10.npz": "b2ea0545a18e1c6e006a34925326fcd9fb75dad350b90a5802684d5634ba99cc",
+    "DISTANCE_ALTERNATE_T5.npz": "c02487e4e9f3a2aeb5c2acd1562553b3fa5d59c97dfd00b68d40d242c466ec38",
+    "DISTANCE_BLOCK_T10.npz": "bf46d2a06d3a82dd54a33e86fe6b4c1e782c9b1de062060af1d0cc3bdb718131",
+    "DISTANCE_BLOCK_T5.npz": "35e0f01c7855fef237219602515aaaafa2ec3f711a8ad8830b38d551068cc8f3",
+    "ID_ALTERNATE_T10.npz": "1ef16ef1a2fbc0c26fe44cabbd26f32f41aa676994014ad71022267fc7d61f12",
+    "ID_ALTERNATE_T5.npz": "1c90ee6ddb278bc71f054464e1c0c7bf643bf1b56a8daab15d5d9a988337ab53",
+    "dss_witnesses.csv": "84002c798ac534cd1f7c6f940f29b6875e61613fb46d89a6a8988c48290ccd36",
+    "summary.csv": "de4056304015180750fc5a55d4e96ac532e819b543efbe94e26726a0b04e2f94"
+  },
+  "pipeline": "3195104995",
+  "retained_rows": 52560,
+  "site": "N12",
+  "source_commit": "c50e890c05b50b7fd2f99fdc74324559e83e3531",
+  "stage": "ER54D_STUDYB_ANNUAL_GRID",
+  "topology": "STAR"
+}
