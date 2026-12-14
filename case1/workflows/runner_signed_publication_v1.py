@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er54j-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er54j_annual_hold_first/pipeline_" + pipeline + "/" + mode.removeprefix("er54j-annual-") + "/"
     if mode == "er54h-release-outages":
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er54h_release_outages/pipeline_" + pipeline + "/"
@@ -240,6 +243,9 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er54j-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
+        names=tuple("HOLD_FIRST_R"+r+".npz" for r in ("20","40","60"))
+        return {prefix+n for n in names+("probes_1.npz","probes_2.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "er54h-release-outages":
         return {prefix+n for n in tuple(m+"_"+str(k)+".npz" for m in ("PV","NO_PV") for k in (24,72,168,336))+("annual.csv","soc_mapping.csv","soc_vectors.npz","outage_summary.csv","tradeoff.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"er54g-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
