@@ -1,0 +1,83 @@
+{
+  "stage": "FA5.5b conditional island and recovery",
+  "batch": "severe_fixed",
+  "condition": "SEVERE",
+  "commit": "ab5f62835d2db327f08097c264ef06bdf4d5fdca",
+  "entries": [
+    {
+      "case": "A0|106039|mapped|ID_ALTERNATE",
+      "name": "A0_106039_mapped_ID_ALTERNATE.json",
+      "sha256": "ae854c3dd18e858cf0772ce140b41ff32a4da3e619b3fd0eaba84a9776d70c8f",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A0|113699|mapped|ID_ALTERNATE",
+      "name": "A0_113699_mapped_ID_ALTERNATE.json",
+      "sha256": "339d10d33a82279646c5569de3f90a8b89e7fad5126724b7e75b232c0cbef4eb",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A0|85398|mapped|ID_ALTERNATE",
+      "name": "A0_85398_mapped_ID_ALTERNATE.json",
+      "sha256": "01d5435a0076d6bfa1fc5900b4f8aa8e8f60c633fb0dbda89018bda0c2eca28e",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE",
+      "name": "A0_94022_mapped_ID_ALTERNATE.json",
+      "sha256": "894fbe28ac81275f645420d75bfdfdee57af0215b8f8feab9e37322098dd5466",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE",
+      "name": "A1_106039_mapped_ID_ALTERNATE.json",
+      "sha256": "698a1433d1b6ea4af23fa2163cd7b1efca2bd7541aae2dfca597e577626d2f99",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE",
+      "name": "A1_113699_mapped_ID_ALTERNATE.json",
+      "sha256": "88617aa911c1760407657af9e184109616b1cd187bc5b1e5b3f39d341bf1c1b0",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A1|85398|mapped|ID_ALTERNATE",
+      "name": "A1_85398_mapped_ID_ALTERNATE.json",
+      "sha256": "4e4a48fe3c4a2b11a6197284f734aa452c075b4570352a68a53129be9b592c36",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE",
+      "name": "A1_94022_mapped_ID_ALTERNATE.json",
+      "sha256": "18e60f2b1b73057d666dc4c0571eeadd6dfd44f15c4d03d86ea23e7b386f652a",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "SHARED|92395|mst|ID_ALTERNATE",
+      "name": "SHARED_92395_mst_ID_ALTERNATE.json",
+      "sha256": "ba95405cca73787e1f1feba21d9658ef62c76cd74802134b2d450b53147940ba",
+      "island_unique_points": 72,
+      "events": 3
+    },
+    {
+      "case": "SHARED|92395|star|ID_ALTERNATE",
+      "name": "SHARED_92395_star_ID_ALTERNATE.json",
+      "sha256": "949943ff094e084fcdb4d515e41e835fd7dff92e0ce8708de3e2d8c0e2051e40",
+      "island_unique_points": 72,
+      "events": 3
+    }
+  ],
+  "events": 30,
+  "island_hours": 720,
+  "recovery_hours": 2160,
+  "new_annual_AC": 0,
+  "new_LP": 0
+}
