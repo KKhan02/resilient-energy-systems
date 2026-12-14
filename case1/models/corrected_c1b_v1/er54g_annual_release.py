@@ -55,7 +55,7 @@ def main(label,trunk):
     hi,vi,ui,ni,uii,vb,lim=ix;dm=kw.sum(axis=1);clock=np.asarray(clock,dtype=str)
     mode='er54g-annual-'+label+'-'+trunk.replace('/','_')
     out=ROOT/'remote-research'/mode;out.mkdir(parents=True,exist_ok=False)
-    grid,gr=archive(BASE+label+'/',MANIFESTS[label],10)
+    grid,gr=archive(BASE+label+'/',MANIFESTS[label],11)
     der,dr=archive(D+label+'/',DH[label],12)
     check(gr['converged']==52560 and dr['converged']==157680,'parent scope')
     ba,h0,bad0=baseline(grid,case,kw,clock,ix,vp,ip)
