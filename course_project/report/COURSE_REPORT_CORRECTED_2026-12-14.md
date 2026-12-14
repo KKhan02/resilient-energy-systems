@@ -1,11 +1,11 @@
 # Transformer-constrained community solar PV and battery storage in El Arenal, San Rafael
 
 **SEEDExchange | Resilient Energy Systems | Consolidated course report for team review**
-14 December 2026 | Qualified corrected numerical evidence through ec897e62 | Working edition, not final submission.
+14 December 2026 | Qualified corrected numerical evidence through f6301b29 | WORKING REPORT — NOT FINALIZED.
 
 ## Abstract
 
-We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. Corrected outage adequacy and actual-SOC resilience remain under investigation. Economics is supporting context.
+We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Island electrical feasibility and recovery remain under investigation. Economics is supporting context.
 
 ## 1. Research question and boundaries
 
@@ -32,9 +32,9 @@ A0 is provisional mapped assignment; A1 is hypothetical nearest-transformer reas
 
 Battery energy: E_next = E_start + eta_bat × P_charge × dt − P_discharge × dt / eta_bat. eta_bat = sqrt(.95), eta_inv = .95. DC balance: PV + discharge = charge + AC/.95 + curtailment. PCC power equals household demand plus network losses minus inverter injection. Transformer LL injection does not directly inject neutral current; constant-power loads still change branch currents indirectly. The independent audit reconstructs complex currents, KCL/KVL, winding, losses and chronological energy from stored states.
 
-The historical PyPSA/pandapower methodology remains valuable as a teaching baseline, not a current electrical result. The prior 240 V equivalent applied household power incorrectly for actual LN connections. The 6,840 historical investment tasks, 6,820 energy optima, prior AC-aware redispatch and original diagrams are retained in the [11 December historical report](COURSE_REPORT_CONSOLIDATED_2026-12-11.md), sections 2–3.2. They explain research progression but do not determine the corrected optimum.
+The energy optimization method determines power and SOC subject to energy balance, while the corrected split-phase AC model checks individual household voltage, neutral and winding constraints. A scalar kVA constraint cannot establish electrical feasibility. The current report uses only corrected numerical findings. The earlier optimization campaign is research provenance, not a current sizing recommendation.
 
-![Historical source demand and solar](../figures/F02_demand_resource.svg)
+![Frozen source demand and solar](../figures/F02_demand_resource.svg)
 
 Figure uses frozen demand and raw resource; not corrected device PV yield.
 
@@ -79,11 +79,24 @@ All counts are territory-hours, not unique outage hours. None of the evaluated f
 | A1 113699 | 1 → 2 | 63.12 | 42.12 | 440 / 418 | 956 / 909 |
 | A1 94022 | 3 → 4 | 48.89 | 62.48 | 733 / 715 | 2778 / 2772 |
 
-Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted pending resilience comparison. [HOLD](FA54B_FIXED_HOLD.md), [RELEASE and candidate rule](FA54C_RELEASE_AND_CANDIDATES.md), [FA5.4d publication](../results/fa54d_pipeline_3196093362/publication_manifest.json).
+Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; corrected resilience comparisons are in Section 6. [HOLD](FA54B_FIXED_HOLD.md), [RELEASE and candidate rule](FA54C_RELEASE_AND_CANDIDATES.md), [FA5.4d publication](../results/fa54d_pipeline_3196093362/publication_manifest.json).
 
 ## 6. Resilience and outage adequacy
 
-Upstream grid loss is the defined stressor. Grid-following without local voltage source provides no intentional island supply. A hypothetical grid-forming source may support loads subject to actual starting SOC, available PV, energy and power limits; no actual GFM hardware, transfer or protection approved. FA5.5a compares all 8,737 non-wrapping 24-hour starts from each corrected actual-SOC trajectory, fixed and larger candidates, plus PV-only. No precharge or critical-load selection. Corrected results pending; historical CR06/CR08 outage estimates in the prior report cannot be reused as corrected findings. Conditional static island AC and rejoin/recovery remain bounded separate checks. No actual outage frequency or probability inferred. [Execution plan](../studies/FA55A_OUTAGE_EXECUTION_PLAN.md).
+Upstream grid loss is the defined stressor. Grid-following without a local voltage source provides no intentional island supply. A hypothetical ideal energized grid-forming source is an energy-only comparator, using actual pre-hour physical SOC, available device PV, DC port and nominal-voltage active-power limits. No precharge, selective household load shedding, network loss or reactive-power feasibility in this energy comparator. Each territory is a separate island; no common LV interconnection is assumed.
+
+FA5.5a pipeline 3196497196 qualified 489,272 logical battery outage events (56 annual trajectories × 8,737 non-wrapping 24-hour starts), 174,740 PV-only events and 419,376 independent scalar event audits. No additional annual AC/LP. All results are conditional on the frozen 2025 resource and demand, not measured outage probability.
+
+| Condition | Portfolio | GFL ENS kWh | Ideal GFM PV-only ENS | Fixed BESS ENS | Larger candidate ENS | Fixed energy served | Larger candidate energy served |
+|---|---|---:|---:|---:|---:|---:|---:|
+| REFERENCE | A0 STAR | 176.81 | 119.29 | 93.05 | 92.43 | 47.37% | 47.73% |
+| REFERENCE | A1 STAR | 176.81 | 118.03 | 89.95 | 86.28 | 49.13% | 51.20% |
+| SEVERE | A0 STAR | 176.81 | 119.29 | 93.25 | 92.35 | 47.26% | 47.77% |
+| SEVERE | A1 STAR | 176.81 | 118.03 | 89.70 | 86.26 | 49.27% | 51.21% |
+
+ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. Actual island AC, bounded recovery and DER source sensitivity remain open. No backup capability, grid transfer, protection or procurement claim.
+
+[Outage publication](../results/fa55a_pipeline_3196497196/publication_manifest.json) · [Territory results](../results/fa55a_pipeline_3196497196/summary.json) · [Portfolio summary](../results/course_team_review_2026-12-14/outage_portfolios.json).
 
 ## 7. Vulnerability, adaptation and implementation
 
@@ -93,10 +106,10 @@ Upstream grid loss is the defined stressor. Grid-following without local voltage
 | Peak demand and constrained windings | 454 reference half-winding overload case-hours; primary alone misses many | Verify EPM transformer data and actual attachments; battery support limited |
 | Long feeders and source variation | 91.09 V severe MST; source sensitivity spans two orders of magnitude in counts | Measure source voltage/tap, routes, terminal wiring and loading |
 | Resource and demand mismatch | Evening demand when PV unavailable; variable solar availability | PV-first control, measured load profiles and demand coordination as proposals |
-| Reserve depletion | Night RELEASE reduces grid-connected exceedances but may consume backup energy | Compare actual-SOC outage adequacy before adopting reserve or module count |
+| Reserve depletion | Night RELEASE reduces grid-connected exceedances but may consume backup energy | Actual-SOC outage comparison shows modest gains; assess bounded recovery before adoption |
 | Social/institutional constraints | Affordability, responsibilities, actual outage history and member preferences unmeasured | Engage households and EPM; agree fair allocation, maintenance, protection and cost responsibility |
 
-Social adaptive capacity is not quantified; no composite vulnerability score. Historical [vulnerability synthesis](COURSE_VULNERABILITY_SYNTHESIS_2026-12-11.md) retained with superseded numeric outcomes. Thirteen implementation gates remain open.
+Social adaptive capacity is not quantified; no composite vulnerability score. Thirteen implementation gates remain open.
 
 ## 8. Supporting economic context
 
@@ -104,12 +117,38 @@ Social adaptive capacity is not quantified; no composite vulnerability score. Hi
 
 ## 9. Conclusions and remaining work
 
-Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. Finish corrected outage/recovery and bounded DER source checks, then synthesize trade-offs, uncertainty, vulnerability, figures and group review. Do not equate converged power flow with a feasible design. Shareable for review, not final submission.
+Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. Finish conditional island AC, recovery and bounded DER source checks, then synthesize trade-offs, uncertainty, vulnerability, figures and group review. Do not equate converged power flow with a feasible design. Shareable for review, not final submission.
 
 ## Evidence and group review
 
 - [Current connected result table](../results/course_team_review_2026-12-14/connected_summary.json) and qualified stage reports linked above.
-- [Corrected assumptions review](appendices/CORRECTED_ASSUMPTIONS_REVIEW_2026-12-14.csv); editable reviewer columns, not model inputs.
+- Appendix A contains the complete current assumptions register; [editable CSV](appendices/CORRECTED_ASSUMPTIONS_REVIEW_2026-12-14.csv) for team review.
 - [Teaching sequence](../../case1/teaching/README.md).
 - [Objective register](../studies/COURSE_OBJECTIVE_COMPLETION_REGISTER.md).
-- [Original consolidated report](COURSE_REPORT_CONSOLIDATED_2026-12-11.md) for historical methodology, maps, figures and supporting evidence; outdated AC/outage numbers not current.
+
+## Appendix A. Current assumptions register
+
+This appendix reproduces all 20 current review entries. The editable CSV has identical parameter, value, status, source and verification columns plus reviewer value/source/notes. Values classified as conditional or sensitivity are not verified field data. Source paths are relative to the course_project directory. No executable parameter is changed by a review comment.
+
+| Parameter | Current value / method | Evidence status | Source | Verification required |
+|---|---|---|---|---|
+| Demand population | 34 matched; H08 excluded; 64,532 kWh/y | FROZEN_SOURCE | `config/CR08A_PLAN.json` | Verify actual attachments and survey population |
+| Annual household demand | 1898 kWh synthetic; survey 1891 separate | FROZEN_SOURCE | `results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md` | Request measured hourly demand |
+| Clock and weather | 2025 hourly LST; NASA POWER; 8760 | FROZEN_SOURCE | `models/corrected_v1/FA5_3A_RECEIPT.json` | Not local metered irradiance |
+| Household terminals | 120 V LN, fixed ID alternating; distance alternating/block sensitivities | APPROVED_CONDITIONAL | `models/corrected_v1/OWNER_APPROVAL.md` | EPM actual terminal assignment |
+| Inverter | 240 V LL equal opposing currents; 3/5 kVA, 20.8 A, Q=0 | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Exact split-phase device and BMS, no island claim |
+| Transformer | 7621 V primary; 3/5 kVA; vk 3%; i0 2.5%; beta .8 | APPROVED_CONDITIONAL | `results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md` | Authenticated losses, impedances, half winding data |
+| Transformer losses | 5 kVA Pc90/P0 30 W; 3 kVA Pc70/P0 21 W proxy | APPROVED_CONDITIONAL | `results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md` | 3 kVA authenticated source unresolved |
+| Source voltage and tap | 1.0 pu, tap0; .97/1.03 source sensitivity; ±2.5% tap conditional | SENSITIVITY | `report/FA52B1_SOURCE_AND_MARGINS.md` | EPM measured source voltage/tap |
+| Line and service | 75 C; AAC/AAAC 75 A; ACSR 100 A; service 40 A; 0.25 m Cu stub | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Actual gauge, material, spacing, neutral and capacity |
+| Route and PF | Reference 1/.98; severe 1.6/.95; mapped length unchanged | SENSITIVITY | `models/corrected_v1/geometry_severe.py` | Verify service routes and PF |
+| PV correction | POA/GHI .999652; 0.8 post-envelope availability; 7 or 6+6 strings | APPROVED_CONDITIONAL | `models/corrected_v1/FA5_3A_RECEIPT.json` | Exact SKU, roof geometry, measured resource |
+| Physical SOC | 5.12 kWh/module; floor 1.024 kWh/module; cap 5.12; eta_bat sqrt(.95) | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Supersedes historical shifted SOC coordinate |
+| Battery port | min(2.24*n,5.376,3 for 3kVA) kW | APPROVED_CONDITIONAL | `models/corrected_v1/kernel.py` | Actual battery voltage/current and BMS limits |
+| Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | APPROVED_CONDITIONAL | `report/FA54C_RELEASE_AND_CANDIDATES.md` | Reserve not adopted; compare outage performance |
+| Capacity candidates | 0–4 scalar screen; four changed module counts qualified | SCREENING_RULE | `models/corrected_v1/FA5_4D_CANDIDATES.json` | 95% scalar benefit rule not optimum; no adoption |
+| Voltage and loading | 114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps | RESEARCH_SCREEN | `models/corrected_v1/grid_only.py` | Applicable EPM service rules unresolved |
+| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_ENERGY_ONLY | `results/fa55a_pipeline_3196497196/publication_manifest.json` | Conditional energy qualified; island AC, recovery, actual transfer and protection open |
+| Economics | Historical tariffs and partial battery proxy, supplementary | SUPPORTING_ONLY | `report/FA54_FIXED_TARIFF_CREDIT.md` | No actual tariff, complete installation price, optimum |
+| Execution | Course released subject to technical gates; course-science | VERIFIED_EXECUTION | `models/corrected_v1/COURSE_RELEASE.json` | Legacy course.json execution block not live authority |
+| Field evidence | Actual wiring, source/tap, meter, service, exact hardware, isolation, governance | OPEN | `config/CR06E_EVIDENCE_GATES.csv` | 13 implementation gates unresolved |
