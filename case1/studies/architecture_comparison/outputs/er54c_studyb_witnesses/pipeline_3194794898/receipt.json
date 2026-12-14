@@ -1,0 +1,23 @@
+{
+  "B1_tables": 7,
+  "annual_AC": 0,
+  "component_witnesses": 4,
+  "converged_witnesses": 148,
+  "geometries": 24,
+  "native_nonconverged": 0,
+  "network_witnesses": 144,
+  "new_AC": 148,
+  "new_AC_attempts": 148,
+  "new_LP": 0,
+  "output_sha256": {
+    "b1_replay_hashes.json": "901913371578a529ffd13240475b652db0f576d38400f858f9066dfe680121b8",
+    "geometry.json": "7c14aa90ad9c9d63893664b69a41cae011eea3b0d812570112e06fd0ac6a983b",
+    "transformer_parameters.csv": "dced1b21fd1f8abc249cb535d2a41f1020778a050d3f31041cc7cc3981463c33",
+    "witnesses.csv": "2ef494f98c4c9ed14a00a0738e8db9bf8534c2b69b3dd39092a8be7357cfc45d"
+  },
+  "pipeline": "3194794898",
+  "rating_geometry_pairs": 48,
+  "sites": 2,
+  "source_commit": "b41f559e7a6988d1770af6fa3fbf257dd02b8a7f",
+  "stage": "ER54C_STUDYB_LOAD_ONLY_WITNESSES"
+}
