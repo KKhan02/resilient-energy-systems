@@ -20,8 +20,8 @@ import traceback
 
 TEACHING = Path(__file__).resolve().parent
 ROOT = TEACHING.parents[1]
-NOTEBOOKS = sorted(TEACHING.glob("0[0-9]_*.ipynb"))
-EXPECTED_PREFIXES = [f"{i:02d}" for i in range(10)]
+NOTEBOOKS = sorted(TEACHING.glob("[01][0-9]_*.ipynb"))
+EXPECTED_PREFIXES = [f"{i:02d}" for i in range(13)]
 PACKAGES = ("numpy", "pandas", "pypsa", "pandapower", "highspy",
             "matplotlib", "networkx", "xarray")
 REFERENCE = {"numpy":"2.3.4", "pandas":"2.3.3", "pypsa":"1.2.4",
@@ -160,11 +160,11 @@ def main():
         check(args.one.resolve() in NOTEBOOKS,"Unknown notebook")
         return run_one(args.one.resolve(),output)
 
-    check([x.name[:2] for x in NOTEBOOKS]==EXPECTED_PREFIXES,"Exactly ten active lessons")
+    check([x.name[:2] for x in NOTEBOOKS]==EXPECTED_PREFIXES,"Exactly thirteen active lessons")
     check(not output.exists(),"Use a new output directory")
     output.mkdir(parents=True)
     counts={p.name:len(list(notebook_cells(p))) for p in NOTEBOOKS}
-    check(sum(counts.values())==32,"Default code-cell scope")
+    check(sum(counts.values())==45,"Default code-cell scope")
     versions={}
     for name in (*PACKAGES, "IPython"):
         try:versions[name]=importlib.metadata.version(name)
@@ -172,7 +172,7 @@ def main():
     report={"scope":"STATIC_AND_TIME_FIXTURES" if args.static_only else "DEFAULT_PYTHON_CELL_EXECUTION",
             "python":sys.version,"packages":versions,"reference_versions":REFERENCE,
             "notebooks":counts,"notebook_sha256":{p.name:sha(p) for p in NOTEBOOKS},
-            "source_helper_sha256":sha(TEACHING/"lesson_data.py"),"runs":[]}
+            "source_helper_sha256":sha(TEACHING/"lesson_data.py"),"corrected_helper_sha256":sha(TEACHING/"corrected_evidence.py"),"runs":[]}
     try:
         report["time_fixtures"]=time_fixtures()
         if not args.static_only:
@@ -197,7 +197,7 @@ def main():
                 detail=json.loads(receipt.read_bytes()) if receipt.is_file() else {}
                 report["runs"].append({"notebook":path.name,"exit_code":code,"detail":detail})
                 dump(output/"qualification.json",report)
-            check(len(report["runs"])==10 and all(r["exit_code"]==0 and
+            check(len(report["runs"])==13 and all(r["exit_code"]==0 and
                   r["detail"].get("status")=="PASS" and
                   not r["detail"].get("optional_annual_correction_enabled") and
                   not r["detail"].get("optional_short_lp_enabled") and
@@ -207,6 +207,7 @@ def main():
               "Notebook source changed during validation")
         check(sha(TEACHING/"lesson_data.py")==report["source_helper_sha256"],
               "Teaching helper changed during validation")
+        check(sha(TEACHING/"corrected_evidence.py")==report["corrected_helper_sha256"],"Corrected helper changed during validation")
         report["status"]="PASS_STATIC_ONLY" if args.static_only else "PASS_DEFAULT_CELLS"
     except Exception:
         report["status"]="FAIL"

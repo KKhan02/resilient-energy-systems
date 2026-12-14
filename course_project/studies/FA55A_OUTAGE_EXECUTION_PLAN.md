@@ -1,3 +1,7 @@
+# Release update, 14 December 2026
+
+FA5.4d qualified (pipeline 3196093362, publication ec897e62); exact receipt added. Four planned outage batches eligible; native final teaching readback added after scientific publication so teaching failure cannot erase qualified science. Original preparation plan below retained.
+
 # FA5.5a prepared serial corrected 24-hour outage energy campaign
 
 Preparation only; FA5.4d protected publisher active. Do not execute staging ref or mutate active branch. Release after FA5.4d both batches and publisher qualify, create FA5_4D_RECEIPT.json with actual pipeline ID, publication SHA-256 from guarded publisher trace and publication commit. Verify exact 16 archives and 64 witnesses, no failed jobs, branch unchanged during promotion. No result-based capacity selection: compare both frozen and changed candidates regardless of ranking. This can be batched in one native GitLab pipeline after the prerequisite passes.

@@ -11,7 +11,7 @@
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred pending course requirement |
 | Report and figures | Corrected working edition and two corrected figures | Integrate outage, final visual/group review |
 | Assumptions | Current review overlay published | Team comments and field confirmation |
-| Teaching | Original lessons 00–09 qualified on prior bytes | Corrected evidence and fresh qualification |
+| Teaching | Updated 00–09, new 10–12; 13 lessons/45 cells | Fresh runtime qualification; integrate corrected outage evidence into 11 |
 | Final presentation/poster | Open | Consolidate after corrected resilience |
 
 Historical objective register below retains all earlier decisions and evidence. This checkpoint does not silently close unfulfilled objectives; prioritizes reduced course deliverables after owner questioned economic scope. No field implementation approval.

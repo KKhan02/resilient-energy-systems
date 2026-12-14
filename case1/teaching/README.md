@@ -1,3 +1,9 @@
+# SEEDExchange | Course teaching series, corrected evidence edition
+
+13 lessons, with original 00–09 exercises retained as historical conditional methodology, each followed by a corrected authenticated evidence exercise. New lessons [10 reserve and RELEASE](10_Causal_Reserve_and_Release.ipynb), [11 conditional outage](11_Conditional_Outage_and_Resilience.ipynb), [12 synthesis and assumptions](12_Course_Synthesis_and_Assumptions.ipynb). The new lesson 11 is an energy-bound exercise while FA5.5a is pending. [Current report](../../course_project/report/COURSE_REPORT_CORRECTED_2026-12-14.md). Original 10/32-cell headless qualification still applies only to original bytes; revised 13/45-cell runtime qualification pending. No new research solves; old default small LP/AC exercises remain. Run from repository checkout using existing qualification command. No student runner credentials required.
+
+## Original series description (historical context)
+
 # SEEDExchange | Study A course teaching series
 
 **Active replacement series.** This replaces the earlier three teaching notebooks; their original versions remain in Git history, not as alternative active lessons. The course uses the exact frozen Study A source and course dispatch implementation. No new research engine.

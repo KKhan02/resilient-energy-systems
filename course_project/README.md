@@ -1,3 +1,7 @@
+# Current course project | 14 December 2026
+
+[Corrected consolidated report](report/COURSE_REPORT_CORRECTED_2026-12-14.md) · [Current assumptions register](report/appendices/CORRECTED_ASSUMPTIONS_REVIEW_2026-12-14.csv) · [Teaching notebooks](../case1/teaching/README.md) · [Live handover](PROJECT_HANDOVER_LIVE.md). Programme released subject to technical gates; earlier hold superseded by 12 December release. Historical README below preserved.
+
 # SEEDExchange | course project
 
 > **HOLD: owner-mandated foundation correction (11 December).** Read [urgent correction notice](handover/FOUNDATION_CORRECTION_2026-12-11.md) before any work. No new scientific runs or final AC-dependent claims on legacy 240 V proxy; audit and corrected model validation first. Historical statuses below are conditional. OpenDSS installed in existing research env.
