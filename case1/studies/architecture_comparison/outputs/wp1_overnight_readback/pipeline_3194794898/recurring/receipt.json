@@ -1,0 +1,57 @@
+{
+  "calendar_rows": 18240,
+  "event_rows": 1637394,
+  "group": "recurring",
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_event_runs": 0,
+  "output_sha256": {
+    "calendar.csv": "3c46061caf20bce649609cd31277bae075c66d34d514c8ee184cc8538b93f3f5",
+    "reserve_break_even.csv": "911c9557583e7ad99ee29353a403b4a5beac9dacbc9d710cd5919752633998f2",
+    "summary.csv": "94669be0da2f52b7a85e64624b55649f085de04001ed518dc0c900ba77907c67",
+    "worst_month.csv": "af860133e89ae85597d169f0d611e753d46f8db9817125d33a591bba4a1384b9"
+  },
+  "parent_files": 70,
+  "parents": [
+    {
+      "job": "factorial-1",
+      "rows": 242304,
+      "source_manifest_sha256": "08fce04b681173bfd907d06bcc6155d9df2d30884759c3d4e26db29a2fcd3e0a"
+    },
+    {
+      "job": "factorial-2",
+      "rows": 242178,
+      "source_manifest_sha256": "9d2092e40b0cac07e547e648b156dbfad01d2474817111536fd2c33c8b5d4854"
+    },
+    {
+      "job": "factorial-4",
+      "rows": 241896,
+      "source_manifest_sha256": "ed1c4c2e4cab7301e85009daa0a9ad51387ad305daa0a0b327dc29d54943534b"
+    },
+    {
+      "job": "factorial-6",
+      "rows": 241638,
+      "source_manifest_sha256": "2d5e7b4a2a736c9d347fddbb4ab4bda02fc004ec6471fba75bc15ef0f201c78c"
+    },
+    {
+      "job": "factorial-8",
+      "rows": 215328,
+      "source_manifest_sha256": "18da004eb6567ad3acb64e0655060deb6f6422a6695d519955cccf894c0cde8f"
+    },
+    {
+      "job": "factorial-12",
+      "rows": 240798,
+      "source_manifest_sha256": "92663080a0df17956ec79534bf8833a5178a10ca313e48447f550ac85dbd1903"
+    },
+    {
+      "job": "factorial-24",
+      "rows": 213252,
+      "source_manifest_sha256": "d6a021030adb4ac048b2b6f7bc2c97de038e9df609fbc0c5df034281af9e96ca"
+    }
+  ],
+  "pipeline": "3194794898",
+  "reserve_comparisons": 1140,
+  "source_commit": "b41f559e7a6988d1770af6fa3fbf257dd02b8a7f",
+  "stage": "WP1_OVERNIGHT_INDEPENDENT_READBACK",
+  "summary_comparisons": 21660
+}
