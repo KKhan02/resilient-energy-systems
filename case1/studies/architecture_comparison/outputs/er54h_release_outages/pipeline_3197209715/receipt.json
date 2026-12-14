@@ -1,0 +1,32 @@
+{
+  "actual_island_claim": false,
+  "annual_files_verified": 48,
+  "annual_rows": 210240,
+  "hold_events_reused": true,
+  "logical_event_rows": 1653312,
+  "logical_soc_trajectories": 24,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_unique_events": 826656,
+  "original_new_AC": 27472,
+  "original_pilot_parity": 420,
+  "output_sha256": {
+    "NO_PV_168.npz": "2cd17406c517cc545e014f8838ad474a28b1f97a86edbae3b838c40cea8e90ee",
+    "NO_PV_24.npz": "cbe2609e4fb5ded75d99f15e74936db8506bcddb3afdd66716f43abe3ab315b2",
+    "NO_PV_336.npz": "ee00d9f0cedbf62a96460a4d626d0f7e6360b0cbe8b8eb70611caf03c8d64834",
+    "NO_PV_72.npz": "bfd8085ba3dc38c092f0cd93e863d33b0c804f75928e2644be24ce4f41ddd514",
+    "PV_168.npz": "96afb7b02bd637fc94736a67098c27031e4edaa9d47e07ec1a33db00f778fae7",
+    "PV_24.npz": "996d558145d7e2a7b28ddf01305be7ededfedbdf201b6f878e6ac374e870ae33",
+    "PV_336.npz": "890b837b475b281050821476172af31be579bb8ea167af443f2da61597ab5444",
+    "PV_72.npz": "a7126828e0dd548095d2d9433c33047afcc734d64ddd518b370579ee90443244",
+    "annual.csv": "b7c472f7fc2f528c65deae996700d74f1a252821ba07c3bcc8f987d3a711b2d0",
+    "outage_summary.csv": "85c8ede0b4386e51e4099c8fe41af4560903fa65a82688b24631b2c89f0b9b5c",
+    "soc_mapping.csv": "83fb070f2358da90bf4fb5a20f04f8ed3b114d346ee44c4ed5bb29c4de163b49",
+    "soc_vectors.npz": "77f5ca6cf3ac8f558c9d72c04942f6c385c94a8c60cab1a35ea2897dc52486b3",
+    "tradeoff.csv": "9c9a6a3cb0b346b9debd4852ad9ab588d6312e23cb62121a6a5c6f3532ff57df"
+  },
+  "pipeline": "3197209715",
+  "source_commit": "4ed3ac87c127cd3c478ddb8edfbfa72fbf870c52",
+  "stage": "ER54H_ANNUAL_AUDIT_AND_CONDITIONAL_OUTAGES",
+  "unique_soc_trajectories": 12
+}
