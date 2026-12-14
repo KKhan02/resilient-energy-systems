@@ -1,0 +1,17 @@
+{
+  "event_rows": 1889736,
+  "files_verified": 54,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_dispatch": 0,
+  "normal_hours": 473328,
+  "output_sha256": {
+    "annual.csv": "dd84aab2eecb9344982136af2c244e098560ae5564030f3fcfaa778fa73896e3",
+    "outage_summary.csv": "e7f551aba12b4f37059d86be2bfe3d93c9ac3c378a68413f487298f20d21229b",
+    "reserve_tradeoff.csv": "d285e1a06ce1f57bc07c36a8720f195eb6e46ad9ec80180a1eb3e4b78b046e08"
+  },
+  "pipeline": "3196639145",
+  "source_commit": "a25759ef1da9faa314d84e1ddb7a8e7bbd892938",
+  "stage": "WP1_HISTORICAL_INDEPENDENT_READBACK",
+  "statistic_checks": 2640
+}
