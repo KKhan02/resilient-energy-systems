@@ -51,6 +51,10 @@ def service(temp=75,neutral_ratio=1,x_factor=1):
     x=CFG['service_xloop_ohm_km']*x_factor/2
     return np.diag([r+1j*x,r*neutral_ratio+1j*x])
 def transformer(kva,beta=.8,source=None):
+    if kva==10:
+        require(source in (None,'GM02_reference'),'unapproved 10 kVA source')
+        from er54c_transformer_extension import params
+        return params(beta)
     if source is None:source={3:'CENS2015_secondary_proxy',5:'GM02_reference'}[kva]
     r=one(table('FA2_10_WINDING_MATRIX.csv'),rating_kva=kva,source=source,beta=beta)
     ex=one(table('FA2_10_EXCITATION.csv'),rating_kva=kva,source=source)

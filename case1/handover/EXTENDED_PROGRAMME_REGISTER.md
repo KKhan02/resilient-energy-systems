@@ -45,3 +45,5 @@ ER53i PASS bounded local feedback, early V-W costly and manual little extra bene
 ER53j PASS8 cyclic trajectories; [ER53k](ER5_3K_RESILIENCE_COST.md) WP1/2 independent archive-only cost/outage and [ER54a](ER5_4A_C1A_A1_WITNESSES.md) corrected A1/C1a witness qualification. Transition to A/B/C and then architectures; all WPs/RQs retained, no course work.
 
 13 Dec ER53k/ER54a PASS. Owner requested independent staged overnight campaigns. [WP1 overnight and ER54b](WP1_OVERNIGHT_2026-12-13.md) 12 energy-only jobs and2 corrected physical jobs, no dependence on previous batch values, all four RQs and five WPs remain active.
+
+14 Dec R2 PASS14/14; [next batch](ER_NEXT_2026-12-14.md) WP1 full numerical readback and seasonal/reserve economics, matched A1/C1a/C1b readback and B N12/N14 corrected grid-only witnesses. All RQs/WPs remain active, no course work.

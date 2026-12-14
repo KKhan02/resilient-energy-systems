@@ -26,3 +26,5 @@ Layout-only v2 generator prepared: 112/113 legends above axes, original data and
 13 Dec ER53j corrected C1b annual conditional control complete; [ER54a](ER5_4A_C1A_A1_WITNESSES.md) direct C1a and original A1 eight-household witness qualification, same frozen roster and corrected split-phase components, no C2. No legacy annual repeats or field claims.
 
 ER54a PASS60 corrected witnesses. ER54b nominal annual matched C1a/A1 in overnight pipeline, fixed R20, all3 conductors and fixed hypotheses, no C2. [Campaign](WP1_OVERNIGHT_2026-12-13.md).
+
+14 Dec ER54b PASS24 annual trajectories/210240 records. Severe C1a household-engineering adverse all9 (10/1/1 per phase hypothesis); C1b R20 reference-engineering passes nominal; AAC1/0 C1a lower losses, no installed cost rank. [Matched readback](ER_NEXT_2026-12-14.md) no-solve transitions and loss headroom, next B entry, no broad C1a tuning.

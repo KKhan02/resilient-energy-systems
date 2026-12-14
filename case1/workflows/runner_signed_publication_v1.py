@@ -25,6 +25,12 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode in ("wp1-audit-continuous","wp1-audit-matched","wp1-audit-recurring","er54b-readback","er54c-studyb"):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        if mode.startswith("wp1-audit-"):
+            return BASE + "wp1_overnight_readback/pipeline_" + pipeline + "/" + mode.removeprefix("wp1-audit-") + "/"
+        folder={"er54b-readback":"er54b_matched_readback","er54c-studyb":"er54c_studyb_witnesses"}[mode]
+        return BASE + folder + "/pipeline_" + pipeline + "/"
     if mode.startswith("wp1-night-") and mode.removeprefix("wp1-night-") in ("continuous-pv","continuous-no-pv","matched-24","matched-48","matched-72","factorial-1","factorial-2","factorial-4","factorial-6","factorial-8","factorial-12","factorial-24"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "wp1_overnight_outages/pipeline_" + pipeline + "/" + mode.removeprefix("wp1-night-") + "/"
@@ -216,6 +222,12 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode in ("wp1-audit-continuous","wp1-audit-matched","wp1-audit-recurring"):
+        return {prefix+n for n in ("summary.csv","calendar.csv","worst_month.csv","reserve_break_even.csv","receipt.json","publication_manifest.json")}
+    if mode == "er54b-readback":
+        return {prefix+n for n in ("annual_readback.csv","matched_transitions.csv","monthly_c1a_c1b.csv","receipt.json","publication_manifest.json")}
+    if mode == "er54c-studyb":
+        return {prefix+n for n in ("witnesses.csv","geometry.json","transformer_parameters.csv","b1_replay_hashes.json","receipt.json","publication_manifest.json")}
     if mode.startswith("wp1-night-") and mode.removeprefix("wp1-night-") in ("continuous-pv","continuous-no-pv","matched-24","matched-48","matched-72","factorial-1","factorial-2","factorial-4","factorial-6","factorial-8","factorial-12","factorial-24"):
         common=("summary.csv","receipt.json","publication_manifest.json")
         if mode.startswith("wp1-night-continuous-"):
