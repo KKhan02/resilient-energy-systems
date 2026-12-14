@@ -1,0 +1,206 @@
+{
+  "purpose": "Current review-only overlay; original frozen review and executable parameters unchanged",
+  "cutoff": "ec897e62",
+  "rows": [
+    {
+      "parameter": "Demand population",
+      "value": "34 matched; H08 excluded; 64,532 kWh/y",
+      "status": "FROZEN_SOURCE",
+      "source": "config/CR08A_PLAN.json",
+      "verification_required": "Verify actual attachments and survey population",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Annual household demand",
+      "value": "1898 kWh synthetic; survey 1891 separate",
+      "status": "FROZEN_SOURCE",
+      "source": "results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md",
+      "verification_required": "Request measured hourly demand",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Clock and weather",
+      "value": "2025 hourly LST; NASA POWER; 8760",
+      "status": "FROZEN_SOURCE",
+      "source": "models/corrected_v1/FA5_3A_RECEIPT.json",
+      "verification_required": "Not local metered irradiance",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Household terminals",
+      "value": "120 V LN, fixed ID alternating; distance alternating/block sensitivities",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/OWNER_APPROVAL.md",
+      "verification_required": "EPM actual terminal assignment",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Inverter",
+      "value": "240 V LL equal opposing currents; 3/5 kVA, 20.8 A, Q=0",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/config.json",
+      "verification_required": "Exact split-phase device and BMS, no island claim",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Transformer",
+      "value": "7621 V primary; 3/5 kVA; vk 3%; i0 2.5%; beta .8",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md",
+      "verification_required": "Authenticated losses, impedances, half winding data",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Transformer losses",
+      "value": "5 kVA Pc90/P0 30 W; 3 kVA Pc70/P0 21 W proxy",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md",
+      "verification_required": "3 kVA authenticated source unresolved",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Source voltage and tap",
+      "value": "1.0 pu, tap0; .97/1.03 source sensitivity; ±2.5% tap conditional",
+      "status": "SENSITIVITY",
+      "source": "report/FA52B1_SOURCE_AND_MARGINS.md",
+      "verification_required": "EPM measured source voltage/tap",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Line and service",
+      "value": "75 C; AAC/AAAC 75 A; ACSR 100 A; service 40 A; 0.25 m Cu stub",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/config.json",
+      "verification_required": "Actual gauge, material, spacing, neutral and capacity",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Route and PF",
+      "value": "Reference 1/.98; severe 1.6/.95; mapped length unchanged",
+      "status": "SENSITIVITY",
+      "source": "models/corrected_v1/geometry_severe.py",
+      "verification_required": "Verify service routes and PF",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "PV correction",
+      "value": "POA/GHI .999652; 0.8 post-envelope availability; 7 or 6+6 strings",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/FA5_3A_RECEIPT.json",
+      "verification_required": "Exact SKU, roof geometry, measured resource",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Physical SOC",
+      "value": "5.12 kWh/module; floor 1.024 kWh/module; cap 5.12; eta_bat sqrt(.95)",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/config.json",
+      "verification_required": "Supersedes historical shifted SOC coordinate",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Battery port",
+      "value": "min(2.24*n,5.376,3 for 3kVA) kW",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "models/corrected_v1/kernel.py",
+      "verification_required": "Actual battery voltage/current and BMS limits",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Reserve and operation",
+      "value": "Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic",
+      "status": "APPROVED_CONDITIONAL",
+      "source": "report/FA54C_RELEASE_AND_CANDIDATES.md",
+      "verification_required": "Reserve not adopted; compare outage performance",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Capacity candidates",
+      "value": "0–4 scalar screen; four changed module counts qualified",
+      "status": "SCREENING_RULE",
+      "source": "models/corrected_v1/FA5_4D_CANDIDATES.json",
+      "verification_required": "95% scalar benefit rule not optimum; no adoption",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Voltage and loading",
+      "value": "114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps",
+      "status": "RESEARCH_SCREEN",
+      "source": "models/corrected_v1/grid_only.py",
+      "verification_required": "Applicable EPM service rules unresolved",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Outage",
+      "value": "Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy",
+      "status": "PENDING_QUALIFICATION",
+      "source": "studies/FA55A_OUTAGE_EXECUTION_PLAN.md",
+      "verification_required": "No actual island AC, transfer or protection proof",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Economics",
+      "value": "Historical tariffs and partial battery proxy, supplementary",
+      "status": "SUPPORTING_ONLY",
+      "source": "report/FA54_FIXED_TARIFF_CREDIT.md",
+      "verification_required": "No actual tariff, complete installation price, optimum",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Execution",
+      "value": "Course released subject to technical gates; course-science",
+      "status": "VERIFIED_EXECUTION",
+      "source": "models/corrected_v1/COURSE_RELEASE.json",
+      "verification_required": "Legacy course.json execution block not live authority",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    },
+    {
+      "parameter": "Field evidence",
+      "value": "Actual wiring, source/tap, meter, service, exact hardware, isolation, governance",
+      "status": "OPEN",
+      "source": "config/CR06E_EVIDENCE_GATES.csv",
+      "verification_required": "13 implementation gates unresolved",
+      "reviewer_value": null,
+      "reviewer_source": null,
+      "reviewer_notes": null
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+# Current corrected figures, 14 December
+
+[Grid imports](FA54_corrected_imports.svg) and [electrical exceedance territory-hours](FA54_corrected_exceedances.svg) derived from qualified annual summary records. [Source table](../results/course_team_review_2026-12-14/connected_summary.json). Historical F01–F18 below retain their original evidence tiers; AC, storage and outage conclusions are legacy conditional.
+
 # Figures
 Publish only from qualified course results.
 
