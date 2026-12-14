@@ -53,7 +53,7 @@ def main(group):
                     ids=z['durations'].tolist();require(tuple(ids)==tuple(i for i in DURATIONS if i!=24),'durations')
                     ixs=None
                 else:
-                    n,pm=fname.removesuffix('.npz').split('_');name='NOMINAL_'+n;ids=z['scenario_ids'].tolist();ixs=z['start_indices']
+                    n,pm=fname.removesuffix('.npz').split('_',1);name='NOMINAL_'+n;ids=z['scenario_ids'].tolist();ixs=z['start_indices']
                     require(set(ids)==set(catalog),'scenario ids')
                 near(ini,starts[name]);require(len(ids)==len(lens)==data.shape[0],'array dimensions')
                 for i,sid in enumerate(ids):
