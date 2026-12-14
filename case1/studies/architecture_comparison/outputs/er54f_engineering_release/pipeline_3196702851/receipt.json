@@ -1,0 +1,25 @@
+{
+  "actual_controller_claim": false,
+  "annual_policy_claim": false,
+  "cache_queries": 20427,
+  "course_commit": "9883ac5fb7dc250a0f83a38166b56707dac1ee6f",
+  "course_source": "course_project/models/corrected_v1/fa54c.py",
+  "decisions": 1764,
+  "dss_witnesses": 6,
+  "fixtures": 5,
+  "new_AC": 165,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "oracle_rows": 19566,
+  "output_sha256": {
+    "decisions.csv": "89fc5616a3830409590b2cf7816609398d9703ee80e7db51b1ca047b5bef52aa",
+    "new_points.csv": "90d71ea29e4ea4107f1a3e328df796f1872034a09afcfd74f5790d8d653a56e7",
+    "summary.csv": "b02b86bdc34a84c7a2595331f18c646ccbb63563cfe70813a0283c2af5e874f4",
+    "witnesses.csv": "c86659274674e398a7f9cb26e0a5908e2ad9d36e182d799205eca481b79bc2ed"
+  },
+  "pipeline": "3196702851",
+  "prior_decisions": 1764,
+  "prior_release_points": 810,
+  "source_commit": "67cf233c486a85b926441e50a22d0f8f6b157c9a",
+  "stage": "ER54F_ENGINEERING_PRIORITY_RELEASE_PILOT"
+}
