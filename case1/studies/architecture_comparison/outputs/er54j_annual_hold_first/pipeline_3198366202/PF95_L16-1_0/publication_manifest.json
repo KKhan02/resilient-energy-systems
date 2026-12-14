@@ -1,0 +1,46 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "a004686afae62850143793594ff8b1bacf45261f",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/HOLD_FIRST_R20.npz": {
+      "bytes": 1104035,
+      "sha256": "ffbf698ff5e4272a1dada3b7fbdeebdcc204c0918b06e1177f3ab03d9b604f37"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/HOLD_FIRST_R40.npz": {
+      "bytes": 1069117,
+      "sha256": "a37ee9445acec1af37a0d4d3b99e09a9bd56822e54770c5cf93c38b6b8768d8e"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/HOLD_FIRST_R60.npz": {
+      "bytes": 1042171,
+      "sha256": "2304c44fb2f852bd2fd8ea797c4c28974de16f2fb90d0824e209f4dd1130b98a"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/probes_1.npz": {
+      "bytes": 114840,
+      "sha256": "5eccf7b469e4cda10ceead35ed544a1278c56f84c863b58a876262649c159e73"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/probes_2.npz": {
+      "bytes": 114301,
+      "sha256": "19b4990c238bf5c17db6a5ce8abee855954ee665ac166df1996658c4b981c25d"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/receipt.json": {
+      "bytes": 1178,
+      "sha256": "ba2ddafb4374df1555f1ee4002663ffffde178155c28c601299d71009148f087"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/summary.csv": {
+      "bytes": 4684,
+      "sha256": "b899f1bb10f362ec22809d61a3546df6a7a8c0a80d73fcc3423c138ec8a0982c"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF95_L16-1_0/witnesses.csv": {
+      "bytes": 548,
+      "sha256": "1960d1644834a1a207e34c9b3b8b6ae96be2ef2e9e2fb32c009f5d124df79953"
+    }
+  },
+  "mode": "er54j-annual-PF95_L16-1_0",
+  "new_AC": 0,
+  "new_LP": 0,
+  "original_job": "18960294264",
+  "original_pipeline": "3197329848",
+  "pipeline_id": "3198366202",
+  "recovery_pipeline": "3198343931",
+  "schema": "registered_signed_publication_v1"
+}
