@@ -1,0 +1,27 @@
+{
+  "adaptive_corner_claim": false,
+  "archive_hits": 22618,
+  "case": "DISTANCE_ALTERNATE_AAC1_0",
+  "dss_witnesses": 2,
+  "new_AC": 2782,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "original_soc_unchanged": true,
+  "output_sha256": {
+    "R20.npz": "27ef0fd5cf204ef6a2f54ba0b42bb6133d745779cefeeb09d88f2e377cb16d26",
+    "R40.npz": "7a3d0ec4b4b55569c605f8fefcecd2e494ec430b72a45ab70ef6e6e0a6b3508c",
+    "R60.npz": "9d0a0d009bb06f648d0596fbbff9caf86dec7a8c8511b03dcc44e68c1ee79359",
+    "probes.npz": "08aeb535c925488d01d2bc16cc8782b2e170480a9c374826e1ccf2dafec93689",
+    "summary.csv": "bde207e73184d4d585e298ecc28c9255b500ad91f1811142d668ed11aa1bfce2",
+    "witnesses.csv": "923cdd1c614a84f9cc486c645da78bdbf1ef5f975c40bdb3f65a314684eefb8a"
+  },
+  "partial_hits": 0,
+  "pipeline": "3198519850",
+  "retained_rows": 26280,
+  "same_new_hits": 880,
+  "source_commit": "1222493e971311619d832e10c05808a5f0b70ec6",
+  "source_pu": 1.03,
+  "stage": "FIXED_DISPATCH_SOURCE_TAP_CROSS_REPLAY",
+  "tap": 0,
+  "trajectories": 3
+}

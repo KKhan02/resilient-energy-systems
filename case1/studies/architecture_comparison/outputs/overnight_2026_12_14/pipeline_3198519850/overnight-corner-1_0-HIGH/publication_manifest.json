@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "60e6c9e2baea20988a5f9a3d0d80ae8222b80743",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/R20.npz": {
+      "bytes": 1000604,
+      "sha256": "27ef0fd5cf204ef6a2f54ba0b42bb6133d745779cefeeb09d88f2e377cb16d26"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/R40.npz": {
+      "bytes": 965832,
+      "sha256": "7a3d0ec4b4b55569c605f8fefcecd2e494ec430b72a45ab70ef6e6e0a6b3508c"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/R60.npz": {
+      "bytes": 939240,
+      "sha256": "9d0a0d009bb06f648d0596fbbff9caf86dec7a8c8511b03dcc44e68c1ee79359"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/probes.npz": {
+      "bytes": 241979,
+      "sha256": "08aeb535c925488d01d2bc16cc8782b2e170480a9c374826e1ccf2dafec93689"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/receipt.json": {
+      "bytes": 1016,
+      "sha256": "d1f8aba87f8d659ca6a5b3a24cef68657f04422706994f799e2d6f396157b25e"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/summary.csv": {
+      "bytes": 705,
+      "sha256": "bde207e73184d4d585e298ecc28c9255b500ad91f1811142d668ed11aa1bfce2"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-1_0-HIGH/witnesses.csv": {
+      "bytes": 506,
+      "sha256": "923cdd1c614a84f9cc486c645da78bdbf1ef5f975c40bdb3f65a314684eefb8a"
+    }
+  },
+  "mode": "overnight-corner-1_0-HIGH",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3198519850",
+  "schema": "registered_signed_publication_v1"
+}
