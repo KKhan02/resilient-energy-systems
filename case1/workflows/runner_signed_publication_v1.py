@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er54g-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "er54g_annual_release/pipeline_" + pipeline + "/" + mode.removeprefix("er54g-annual-") + "/"
     if mode in ("wp1-history-audit","er54e-release-pilot","er54f-engineering-release"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + mode.replace("-","_") + "/pipeline_" + pipeline + "/"
@@ -234,6 +237,9 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er54g-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
+        names=tuple(p+"_R"+r+".npz" for p in ("STRICT_RELEASE","ENGINEERING_RELEASE") for r in ("20","40","60"))
+        return {prefix+n for n in names+("probes_1.npz","probes_2.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "wp1-history-audit":
         return {prefix+n for n in ("annual.csv","outage_summary.csv","reserve_tradeoff.csv","receipt.json","publication_manifest.json")}
     if mode in ("er54e-release-pilot","er54f-engineering-release"):
