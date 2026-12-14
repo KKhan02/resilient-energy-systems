@@ -1,0 +1,37 @@
+{
+  "calendar_rows": 3024,
+  "event_rows": 723828,
+  "group": "matched",
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_event_runs": 0,
+  "output_sha256": {
+    "calendar.csv": "91e76b25463905619f28ba1e0959773be148f2a9a83465c5997a542f1a629798",
+    "reserve_break_even.csv": "c78bfa4aa6919e62272705398ad29113c025ad3954ee9c7ed295f6ebd5b7463a",
+    "summary.csv": "b1905438e69b955a6e8ffdfb247465b632c0be9e2bf13be2f46c3ccdb66e5f10",
+    "worst_month.csv": "1b750ae1b02a7a831f272c89def7fd15e181970a6f5d7b209088573391098b76"
+  },
+  "parent_files": 30,
+  "parents": [
+    {
+      "job": "matched-24",
+      "rows": 259230,
+      "source_manifest_sha256": "79ccab8c95104bbea911f8635cdb706a9a2f91e17a529aa2e800a40bca1540e5"
+    },
+    {
+      "job": "matched-48",
+      "rows": 206808,
+      "source_manifest_sha256": "4d23a93321ad2e73cb1af68459684d52f0487ceb2c06027c5e0216700903bd99"
+    },
+    {
+      "job": "matched-72",
+      "rows": 257790,
+      "source_manifest_sha256": "8f94691df4ffe8e535406fae7ee89ed7969df2be7a82d791403db182f5ac0812"
+    }
+  ],
+  "pipeline": "3194794898",
+  "reserve_comparisons": 84,
+  "source_commit": "b41f559e7a6988d1770af6fa3fbf257dd02b8a7f",
+  "stage": "WP1_OVERNIGHT_INDEPENDENT_READBACK",
+  "summary_comparisons": 1848
+}
