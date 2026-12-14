@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
+        return BASE + "wp1_historical_outages/pipeline_" + pipeline + "/" + mode.removeprefix("wp1-history-") + "/"
     if re.fullmatch(r"er54d-(N12|N14)-(PF98_L10|PF95_L16)-(STAR|MST)",mode):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er54d_studyb_annual/pipeline_" + pipeline + "/" + mode.removeprefix("er54d-") + "/"
@@ -228,6 +231,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
+        return {prefix+n for n in ("chronology.npz","events_24.npz","events_72.npz","events_168.npz","events_336.npz","annual.csv","outage_summary.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"er54d-(N12|N14)-(PF98_L10|PF95_L16)-(STAR|MST)",mode):
         names=tuple(h+"_T"+r+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for r in ("5","10"))
         return {prefix+n for n in names+("summary.csv","dss_witnesses.csv","receipt.json","publication_manifest.json")}
