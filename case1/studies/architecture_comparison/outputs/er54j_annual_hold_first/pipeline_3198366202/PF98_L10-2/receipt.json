@@ -1,0 +1,30 @@
+{
+  "annual_trajectories": 3,
+  "cache_queries": 268306,
+  "case": "DISTANCE_ALTERNATE_AAC2",
+  "dss_witnesses": 2,
+  "hold_archive_rows": 26280,
+  "label": "PF98_L10",
+  "local_firmware": false,
+  "new_AC": 1866,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "HOLD_FIRST_R20.npz": "7e989b6f886ad9561b4ff0aac371f39a6c9c6a47c95fd4324f9559f92682cf4e",
+    "HOLD_FIRST_R40.npz": "96559a3312ffab4364f0b3fa11480488665992f53e3740881109b36e6098e552",
+    "HOLD_FIRST_R60.npz": "0b57efcc96a35d46972bcd90c9ff90ecb0e54e2dc246fb9024fc8f2cb586821e",
+    "probes_1.npz": "243a7b7e59e9eb0d6785ecd74f2f0f3d3f5eea54d4de41771f4849f848f3cf51",
+    "probes_2.npz": "2ffb9ca86d714b69ab7c0b9ef9d829288f4e33d48d15f96abc336879ab3c45f1",
+    "summary.csv": "80d13fccda0e9f76b68b1780be507ed556a5366c84b4125658e67fe26e7be9aa",
+    "witnesses.csv": "067d9e768dc8fe01f7b52189fabddf6995abebfb9a5e4d265cbb2f0db395255b"
+  },
+  "pilot_parity": 63,
+  "pipeline": "3198366202",
+  "prior_probes": 4912,
+  "release_archive_rows": 52560,
+  "retained_rows": 26280,
+  "source_commit": "0072c7e8fe04ca2c15faa4f90e2fca61dc508679",
+  "source_pu": 1.0,
+  "stage": "ER54J_ANNUAL_HOLD_FIRST",
+  "tap": 0
+}

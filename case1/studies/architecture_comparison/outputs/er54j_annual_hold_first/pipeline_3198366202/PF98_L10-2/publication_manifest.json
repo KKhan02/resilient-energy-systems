@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "a004686afae62850143793594ff8b1bacf45261f",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/HOLD_FIRST_R20.npz": {
+      "bytes": 1105393,
+      "sha256": "7e989b6f886ad9561b4ff0aac371f39a6c9c6a47c95fd4324f9559f92682cf4e"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/HOLD_FIRST_R40.npz": {
+      "bytes": 1067802,
+      "sha256": "96559a3312ffab4364f0b3fa11480488665992f53e3740881109b36e6098e552"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/HOLD_FIRST_R60.npz": {
+      "bytes": 1035827,
+      "sha256": "0b57efcc96a35d46972bcd90c9ff90ecb0e54e2dc246fb9024fc8f2cb586821e"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/probes_1.npz": {
+      "bytes": 85407,
+      "sha256": "243a7b7e59e9eb0d6785ecd74f2f0f3d3f5eea54d4de41771f4849f848f3cf51"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/probes_2.npz": {
+      "bytes": 86270,
+      "sha256": "2ffb9ca86d714b69ab7c0b9ef9d829288f4e33d48d15f96abc336879ab3c45f1"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/receipt.json": {
+      "bytes": 1176,
+      "sha256": "10bd665a0e53f07ce5208f3de7f96cd5b1da5f87f492fd3213fcdaa8e5b54990"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/summary.csv": {
+      "bytes": 4585,
+      "sha256": "80d13fccda0e9f76b68b1780be507ed556a5366c84b4125658e67fe26e7be9aa"
+    },
+    "case1/studies/architecture_comparison/outputs/er54j_annual_hold_first/pipeline_3198366202/PF98_L10-2/witnesses.csv": {
+      "bytes": 546,
+      "sha256": "067d9e768dc8fe01f7b52189fabddf6995abebfb9a5e4d265cbb2f0db395255b"
+    }
+  },
+  "mode": "er54j-annual-PF98_L10-2",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3198366202",
+  "schema": "registered_signed_publication_v1"
+}
