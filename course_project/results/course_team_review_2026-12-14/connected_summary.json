@@ -1,0 +1,834 @@
+{
+  "cutoff": "ec897e62",
+  "sources": {
+    "paths": {
+      "grid": "fa51_pipeline_3190604982/manifest.json",
+      "pv": "fa53a_pipeline_3192101972/manifest.json",
+      "severe": "fa53b_pipeline_3192803067/manifest.json"
+    },
+    "batches": {
+      "hold": [
+        "fa54b_pipeline_3192981492",
+        "reference_1",
+        "reference_2",
+        "severe_1",
+        "severe_2"
+      ],
+      "release": [
+        "fa54c_pipeline_3194763244",
+        "reference_release",
+        "severe_release"
+      ],
+      "size": [
+        "fa54d_pipeline_3196093362",
+        "reference_size",
+        "severe_size"
+      ]
+    }
+  },
+  "portfolio": [
+    {
+      "condition": "REFERENCE",
+      "assignment": "A0",
+      "geometry": "star",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67376.073178805,
+        "exceedances": 5353,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "pv": {
+        "imports": 45733.18733615652,
+        "exceedances": 4591,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "hold": {
+        "imports": 37328.82474194057,
+        "exceedances": 4193,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "fixed": {
+        "imports": 37251.121987168226,
+        "exceedances": 3608,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "candidate": {
+        "imports": 37206.81062114313,
+        "exceedances": 3570,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A0",
+      "geometry": "star",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67376.073178805,
+        "exceedances": 5353,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "pv": {
+        "imports": 45733.18733615654,
+        "exceedances": 4625,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "hold": {
+        "imports": 37328.82474194057,
+        "exceedances": 4194,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "fixed": {
+        "imports": 37251.12198716823,
+        "exceedances": 3609,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "candidate": {
+        "imports": 37206.81062114314,
+        "exceedances": 3571,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A0",
+      "geometry": "mst",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67375.27388395264,
+        "exceedances": 6319,
+        "min_house_v": 103.89543787311358,
+        "winding": 258
+      },
+      "pv": {
+        "imports": 45732.86833254135,
+        "exceedances": 5334,
+        "min_house_v": 103.89543787311358,
+        "winding": 258
+      },
+      "hold": {
+        "imports": 37328.14609308767,
+        "exceedances": 4963,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "fixed": {
+        "imports": 37250.44333831534,
+        "exceedances": 4378,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "candidate": {
+        "imports": 37206.13197229024,
+        "exceedances": 4340,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A0",
+      "geometry": "mst",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67375.27388395264,
+        "exceedances": 6319,
+        "min_house_v": 103.89543787311358,
+        "winding": 258
+      },
+      "pv": {
+        "imports": 45732.86833254136,
+        "exceedances": 5436,
+        "min_house_v": 103.89543787311358,
+        "winding": 258
+      },
+      "hold": {
+        "imports": 37328.14609308767,
+        "exceedances": 4965,
+        "min_house_v": 104.01719029698428,
+        "winding": 258
+      },
+      "fixed": {
+        "imports": 37250.44333831534,
+        "exceedances": 4380,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "candidate": {
+        "imports": 37206.13197229024,
+        "exceedances": 4342,
+        "min_house_v": 104.01719029698428,
+        "winding": 240
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A1",
+      "geometry": "star",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67395.50300540533,
+        "exceedances": 5541,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "pv": {
+        "imports": 45272.65044166686,
+        "exceedances": 4912,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "hold": {
+        "imports": 37499.25212911023,
+        "exceedances": 4444,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "fixed": {
+        "imports": 37407.4006482868,
+        "exceedances": 3520,
+        "min_house_v": 105.69048023803978,
+        "winding": 195
+      },
+      "candidate": {
+        "imports": 37176.857147687275,
+        "exceedances": 3387,
+        "min_house_v": 105.69048023803978,
+        "winding": 194
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A1",
+      "geometry": "star",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67395.50300540533,
+        "exceedances": 5541,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "pv": {
+        "imports": 45272.650441666876,
+        "exceedances": 4945,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "hold": {
+        "imports": 37499.25212911024,
+        "exceedances": 4446,
+        "min_house_v": 105.69048023803978,
+        "winding": 196
+      },
+      "fixed": {
+        "imports": 37407.4006482868,
+        "exceedances": 3522,
+        "min_house_v": 105.69048023803978,
+        "winding": 195
+      },
+      "candidate": {
+        "imports": 37176.85714768728,
+        "exceedances": 3388,
+        "min_house_v": 105.69048023803978,
+        "winding": 194
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A1",
+      "geometry": "mst",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67394.70371055297,
+        "exceedances": 6507,
+        "min_house_v": 103.89543787311358,
+        "winding": 196
+      },
+      "pv": {
+        "imports": 45272.33143805169,
+        "exceedances": 5655,
+        "min_house_v": 103.89543787311358,
+        "winding": 196
+      },
+      "hold": {
+        "imports": 37498.57348025734,
+        "exceedances": 5214,
+        "min_house_v": 104.7444345568994,
+        "winding": 196
+      },
+      "fixed": {
+        "imports": 37406.7219994339,
+        "exceedances": 4290,
+        "min_house_v": 104.7444345568994,
+        "winding": 195
+      },
+      "candidate": {
+        "imports": 37176.178498834386,
+        "exceedances": 4157,
+        "min_house_v": 104.7444345568994,
+        "winding": 194
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "REFERENCE",
+      "assignment": "A1",
+      "geometry": "mst",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67394.70371055297,
+        "exceedances": 6507,
+        "min_house_v": 103.89543787311358,
+        "winding": 196
+      },
+      "pv": {
+        "imports": 45272.331438051704,
+        "exceedances": 5756,
+        "min_house_v": 103.89543787311358,
+        "winding": 196
+      },
+      "hold": {
+        "imports": 37498.57348025734,
+        "exceedances": 5217,
+        "min_house_v": 104.7444345568994,
+        "winding": 196
+      },
+      "fixed": {
+        "imports": 37406.7219994339,
+        "exceedances": 4293,
+        "min_house_v": 104.7444345568994,
+        "winding": 195
+      },
+      "candidate": {
+        "imports": 37176.178498834386,
+        "exceedances": 4159,
+        "min_house_v": 104.7444345568994,
+        "winding": 194
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A0",
+      "geometry": "star",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67923.73137095598,
+        "exceedances": 16056,
+        "min_house_v": 95.8496876843806,
+        "winding": 375
+      },
+      "pv": {
+        "imports": 46180.58396286746,
+        "exceedances": 13462,
+        "min_house_v": 95.8496876843806,
+        "winding": 375
+      },
+      "hold": {
+        "imports": 37833.6763282135,
+        "exceedances": 13526,
+        "min_house_v": 96.87952289396469,
+        "winding": 375
+      },
+      "fixed": {
+        "imports": 37775.10738218825,
+        "exceedances": 12969,
+        "min_house_v": 96.87952289396469,
+        "winding": 373
+      },
+      "candidate": {
+        "imports": 37724.90236009047,
+        "exceedances": 12945,
+        "min_house_v": 96.87952289396469,
+        "winding": 373
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A0",
+      "geometry": "star",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67923.73137095598,
+        "exceedances": 16056,
+        "min_house_v": 95.8496876843806,
+        "winding": 375
+      },
+      "pv": {
+        "imports": 46180.583962867466,
+        "exceedances": 14049,
+        "min_house_v": 95.8496876843806,
+        "winding": 375
+      },
+      "hold": {
+        "imports": 37833.6763282135,
+        "exceedances": 13549,
+        "min_house_v": 96.87952289396469,
+        "winding": 375
+      },
+      "fixed": {
+        "imports": 37775.10738218825,
+        "exceedances": 12991,
+        "min_house_v": 96.87952289396469,
+        "winding": 373
+      },
+      "candidate": {
+        "imports": 37724.90236009047,
+        "exceedances": 12963,
+        "min_house_v": 96.87952289396469,
+        "winding": 373
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A0",
+      "geometry": "mst",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67926.82241736015,
+        "exceedances": 17593,
+        "min_house_v": 91.09472838225675,
+        "winding": 375
+      },
+      "pv": {
+        "imports": 46183.60240082916,
+        "exceedances": 15080,
+        "min_house_v": 91.09472838225675,
+        "winding": 375
+      },
+      "hold": {
+        "imports": 37836.61180665678,
+        "exceedances": 15177,
+        "min_house_v": 92.23156633891996,
+        "winding": 375
+      },
+      "fixed": {
+        "imports": 37778.04286063153,
+        "exceedances": 14620,
+        "min_house_v": 92.23156633891996,
+        "winding": 373
+      },
+      "candidate": {
+        "imports": 37727.83783853375,
+        "exceedances": 14596,
+        "min_house_v": 92.23156633891996,
+        "winding": 373
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A0",
+      "geometry": "mst",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67926.82241736015,
+        "exceedances": 17593,
+        "min_house_v": 91.09472838225675,
+        "winding": 375
+      },
+      "pv": {
+        "imports": 46183.602400829164,
+        "exceedances": 15668,
+        "min_house_v": 91.09472838225675,
+        "winding": 375
+      },
+      "hold": {
+        "imports": 37836.61180665678,
+        "exceedances": 15208,
+        "min_house_v": 92.23156633891996,
+        "winding": 375
+      },
+      "fixed": {
+        "imports": 37778.04286063153,
+        "exceedances": 14650,
+        "min_house_v": 92.23156633891996,
+        "winding": 373
+      },
+      "candidate": {
+        "imports": 37727.83783853375,
+        "exceedances": 14622,
+        "min_house_v": 92.23156633891996,
+        "winding": 373
+      },
+      "fixed_modules": 13,
+      "candidate_modules": 14
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A1",
+      "geometry": "star",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67918.03001364661,
+        "exceedances": 16524,
+        "min_house_v": 95.8496876843806,
+        "winding": 308
+      },
+      "pv": {
+        "imports": 45688.26246953505,
+        "exceedances": 13663,
+        "min_house_v": 95.8496876843806,
+        "winding": 307
+      },
+      "hold": {
+        "imports": 37982.18350033319,
+        "exceedances": 13731,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "fixed": {
+        "imports": 37866.542113164825,
+        "exceedances": 12738,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "candidate": {
+        "imports": 37635.818894656964,
+        "exceedances": 12596,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A1",
+      "geometry": "star",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67918.03001364661,
+        "exceedances": 16524,
+        "min_house_v": 95.8496876843806,
+        "winding": 308
+      },
+      "pv": {
+        "imports": 45688.26246953506,
+        "exceedances": 14248,
+        "min_house_v": 95.8496876843806,
+        "winding": 307
+      },
+      "hold": {
+        "imports": 37982.18350033319,
+        "exceedances": 13753,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "fixed": {
+        "imports": 37866.542113164825,
+        "exceedances": 12761,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "candidate": {
+        "imports": 37635.818894656964,
+        "exceedances": 12614,
+        "min_house_v": 96.87952289396469,
+        "winding": 307
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A1",
+      "geometry": "mst",
+      "policy": "SURPLUS_EXPORT",
+      "grid": {
+        "imports": 67921.12106005078,
+        "exceedances": 18061,
+        "min_house_v": 91.09472838225675,
+        "winding": 308
+      },
+      "pv": {
+        "imports": 45691.28090749675,
+        "exceedances": 15281,
+        "min_house_v": 91.09472838225675,
+        "winding": 307
+      },
+      "hold": {
+        "imports": 37985.11897877647,
+        "exceedances": 15382,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "fixed": {
+        "imports": 37869.477591608105,
+        "exceedances": 14389,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "candidate": {
+        "imports": 37638.754373100244,
+        "exceedances": 14247,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    },
+    {
+      "condition": "SEVERE",
+      "assignment": "A1",
+      "geometry": "mst",
+      "policy": "MATCHED_ZERO_EXPORT",
+      "grid": {
+        "imports": 67921.12106005078,
+        "exceedances": 18061,
+        "min_house_v": 91.09472838225675,
+        "winding": 308
+      },
+      "pv": {
+        "imports": 45691.28090749676,
+        "exceedances": 15867,
+        "min_house_v": 91.09472838225675,
+        "winding": 307
+      },
+      "hold": {
+        "imports": 37985.11897877647,
+        "exceedances": 15412,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "fixed": {
+        "imports": 37869.477591608105,
+        "exceedances": 14420,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "candidate": {
+        "imports": 37638.754373100244,
+        "exceedances": 14273,
+        "min_house_v": 92.23156633891996,
+        "winding": 307
+      },
+      "fixed_modules": 11,
+      "candidate_modules": 15
+    }
+  ],
+  "capacity_delta": [
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 2,
+      "new_modules": 3,
+      "import_saved": 44.311366025092866,
+      "old_exceedances": 1736,
+      "new_exceedances": 1698,
+      "old_support": 360,
+      "new_support": 398,
+      "min_house_v": 104.01719029698428
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 2,
+      "new_modules": 3,
+      "import_saved": 44.311366025092866,
+      "old_exceedances": 1736,
+      "new_exceedances": 1698,
+      "old_support": 360,
+      "new_support": 398,
+      "min_house_v": 104.01719029698428
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 1,
+      "new_modules": 3,
+      "import_saved": 118.52814516735816,
+      "old_exceedances": 1318,
+      "new_exceedances": 1225,
+      "old_support": 252,
+      "new_support": 344,
+      "min_house_v": 107.740083852957
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 1,
+      "new_modules": 3,
+      "import_saved": 118.52814516735816,
+      "old_exceedances": 1318,
+      "new_exceedances": 1225,
+      "old_support": 252,
+      "new_support": 344,
+      "min_house_v": 107.740083852957
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 1,
+      "new_modules": 2,
+      "import_saved": 63.124563231691354,
+      "old_exceedances": 440,
+      "new_exceedances": 418,
+      "old_support": 288,
+      "new_support": 310,
+      "min_house_v": 108.62495380534733
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 1,
+      "new_modules": 2,
+      "import_saved": 63.124563231691354,
+      "old_exceedances": 440,
+      "new_exceedances": 418,
+      "old_support": 288,
+      "new_support": 310,
+      "min_house_v": 108.62495380534733
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 3,
+      "new_modules": 4,
+      "import_saved": 48.89079220046733,
+      "old_exceedances": 733,
+      "new_exceedances": 715,
+      "old_support": 447,
+      "new_support": 466,
+      "min_house_v": 105.69048023803978
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "REFERENCE",
+      "old_modules": 3,
+      "new_modules": 4,
+      "import_saved": 48.89079220046733,
+      "old_exceedances": 734,
+      "new_exceedances": 715,
+      "old_support": 447,
+      "new_support": 466,
+      "min_house_v": 105.69048023803978
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 2,
+      "new_modules": 3,
+      "import_saved": 50.20502209778533,
+      "old_exceedances": 4358,
+      "new_exceedances": 4334,
+      "old_support": 358,
+      "new_support": 384,
+      "min_house_v": 98.17865918500291
+    },
+    {
+      "case": "A0|94022|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 2,
+      "new_modules": 3,
+      "import_saved": 50.20502209778533,
+      "old_exceedances": 4363,
+      "new_exceedances": 4335,
+      "old_support": 358,
+      "new_support": 384,
+      "min_house_v": 98.17865918500291
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 1,
+      "new_modules": 3,
+      "import_saved": 126.12668590762405,
+      "old_exceedances": 2401,
+      "new_exceedances": 2312,
+      "old_support": 242,
+      "new_support": 336,
+      "min_house_v": 105.86566645445872
+    },
+    {
+      "case": "A1|106039|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 1,
+      "new_modules": 3,
+      "import_saved": 126.12668590762405,
+      "old_exceedances": 2402,
+      "new_exceedances": 2312,
+      "old_support": 242,
+      "new_support": 336,
+      "min_house_v": 105.86566645445872
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 1,
+      "new_modules": 2,
+      "import_saved": 42.11852765181811,
+      "old_exceedances": 956,
+      "new_exceedances": 909,
+      "old_support": 335,
+      "new_support": 382,
+      "min_house_v": 107.48180673908072
+    },
+    {
+      "case": "A1|113699|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 1,
+      "new_modules": 2,
+      "import_saved": 42.11852765181811,
+      "old_exceedances": 956,
+      "new_exceedances": 909,
+      "old_support": 335,
+      "new_support": 382,
+      "min_house_v": 107.48180673908072
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|SURPLUS_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 3,
+      "new_modules": 4,
+      "import_saved": 62.47800494841795,
+      "old_exceedances": 2778,
+      "new_exceedances": 2772,
+      "old_support": 470,
+      "new_support": 477,
+      "min_house_v": 99.93621614503333
+    },
+    {
+      "case": "A1|94022|mapped|ID_ALTERNATE|MATCHED_ZERO_EXPORT",
+      "condition": "SEVERE",
+      "old_modules": 3,
+      "new_modules": 4,
+      "import_saved": 62.47800494841795,
+      "old_exceedances": 2787,
+      "new_exceedances": 2777,
+      "old_support": 470,
+      "new_support": 477,
+      "min_house_v": 99.93621614503333
+    }
+  ],
+  "reference_total_demand_kwh": 64532
+}
