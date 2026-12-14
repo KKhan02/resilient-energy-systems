@@ -1,10 +1,10 @@
-# Engineering-priority RELEASE bounded matched pilot.
+# Matched annual strict and engineering RELEASE chronologies.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [independent]
+stages: [pilot, annual]
 .c1_common:
   tags: [research-laptop]
   resource_group: extended-research-science
@@ -26,7 +26,7 @@ stages: [independent]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = '67cf233c486a85b926441e50a22d0f8f6b157c9a'
+      $source = '5389b48710baf826d6275d1f94737a57ebb2b766'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,20 +38,75 @@ stages: [independent]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-er54f_engineering_release:
+er54g_pf95_l16_1_0:
   extends: .c1_common
-  stage: independent
+  stage: pilot
   when: on_success
   dependencies: []
   timeout: 90m
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54f_engineering_release.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54g_annual_release.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54f_engineering_release.py
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54g_annual_release.py 'PF95_L16' '1/0'
       if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er54f-engineering-release/
+      - remote-research/er54g-annual-PF95_L16-1_0/
+
+er54g_pf95_l16_2:
+  extends: .c1_common
+  stage: annual
+  when: on_success
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54g_annual_release.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54g_annual_release.py 'PF95_L16' '2'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54g-annual-PF95_L16-2/
+
+er54g_pf98_l10_1_0:
+  extends: .c1_common
+  stage: annual
+  when: on_success
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54g_annual_release.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54g_annual_release.py 'PF98_L10' '1/0'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54g-annual-PF98_L10-1_0/
+
+er54g_pf98_l10_2:
+  extends: .c1_common
+  stage: annual
+  when: on_success
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54g_annual_release.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54g_annual_release.py 'PF98_L10' '2'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54g-annual-PF98_L10-2/
+
