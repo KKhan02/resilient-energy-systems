@@ -1,0 +1,4 @@
+label,case,corner,source_pu,tap,reserve,hours,complete_metrics,partial_known_device_fail,nonconverged,strict_adverse,engineering_adverse,strict_introduced_vs_nominal,engineering_introduced_vs_nominal,matched_valid_import_delta_kwh,all_hours_import_delta_known,min_house_pu,max_house_pu
+PF95_L16,DISTANCE_ALTERNATE_AAC2,LOW,0.97,-1,0.2,8760,8760,0,0,1072,0,402,0,-8.232669651554591,True,0.9002744446826629,1.0598497456837839
+PF95_L16,DISTANCE_ALTERNATE_AAC2,LOW,0.97,-1,0.4,8760,8760,0,0,1108,0,470,0,-8.461963706876126,True,0.9002744446826629,1.0598497456837839
+PF95_L16,DISTANCE_ALTERNATE_AAC2,LOW,0.97,-1,0.6,8760,8760,0,0,1280,0,643,0,-8.798107796474971,True,0.9002744446826629,1.0598497456837839

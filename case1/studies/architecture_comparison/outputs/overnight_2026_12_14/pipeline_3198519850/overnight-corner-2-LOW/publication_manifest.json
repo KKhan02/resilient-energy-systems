@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "60e6c9e2baea20988a5f9a3d0d80ae8222b80743",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/R20.npz": {
+      "bytes": 1013915,
+      "sha256": "0a20db9b76efba80700ead23ac8c0be467b8bd928c8e5e5a3b880fc9a12015b3"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/R40.npz": {
+      "bytes": 977873,
+      "sha256": "b02ecccaddf3522d2b81c7aea370410ee780bc3f205a50c946b0402f1022d439"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/R60.npz": {
+      "bytes": 945937,
+      "sha256": "3ad1129d6fb0b21a3806cc978a13ed2f239f59913815bcd31197734f2b0822d3"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/probes.npz": {
+      "bytes": 322699,
+      "sha256": "8b27e1ff0b2412243dbb45a03917b8edb5f4d655b1da4052ae8cbc4d09cc64c3"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/receipt.json": {
+      "bytes": 1016,
+      "sha256": "7b8a2a2ac07bc54504ff100c2135e6fc4cc60c0d31f83eccddb07359645b907d"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/summary.csv": {
+      "bytes": 700,
+      "sha256": "cba236c8258c90f75a1aaa57b1e0236be64aaef80e7e71c9966462b87250444d"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-corner-2-LOW/witnesses.csv": {
+      "bytes": 509,
+      "sha256": "61bc211e46d53d897c551288aa0bba9732e2c66804775a592a84d5e33bf5d779"
+    }
+  },
+  "mode": "overnight-corner-2-LOW",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3198519850",
+  "schema": "registered_signed_publication_v1"
+}
