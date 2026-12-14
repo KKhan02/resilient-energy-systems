@@ -1,4 +1,4 @@
-# Independent historical audit and course RELEASE transfer pilot.
+# Engineering-priority RELEASE bounded matched pilot.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
@@ -26,7 +26,7 @@ stages: [independent]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'a25759ef1da9faa314d84e1ddb7a8e7bbd892938'
+      $source = '67cf233c486a85b926441e50a22d0f8f6b157c9a'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,39 +38,20 @@ stages: [independent]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-wp1_history_independent_audit:
+er54f_engineering_release:
   extends: .c1_common
   stage: independent
-  when: always
+  when: on_success
   dependencies: []
   timeout: 90m
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54e_transfer.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54f_engineering_release.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54e_transfer.py 'history'
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54f_engineering_release.py
       if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/wp1-history-audit/
-
-er54e_course_release_pilot:
-  extends: .c1_common
-  stage: independent
-  when: always
-  dependencies: []
-  timeout: 90m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/course_release_search.py case1/models/corrected_c1b_v1/er54e_transfer.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54e_transfer.py 'pilot'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths:
-      - remote-research/er54e-release-pilot/
-
+      - remote-research/er54f-engineering-release/
