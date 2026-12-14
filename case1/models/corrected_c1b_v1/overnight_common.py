@@ -29,7 +29,7 @@ class Output:
         pub.publish_exact(self.mode,prefix,data,self.pid)
 def snapshot():
     # Fetch only immutable output snapshot, never change the pinned executable checkout.
-    subprocess.run(['git','fetch','--no-tags','--depth=1','origin',pub.DESTINATION],cwd=pub.ROOT,check=True,timeout=300)
+    subprocess.run(['git','fetch','--no-tags','--depth=1','origin',pub.DESTINATION],cwd=pub.ROOT,check=True,timeout=900)
     return subprocess.check_output(['git','rev-parse','FETCH_HEAD'],cwd=pub.ROOT,timeout=30).decode().strip()
 def from_snapshot(commit,prefix,pipeline,execution,source,mode,known_hash=None):
     def blob(n):return subprocess.check_output(['git','show',commit+':'+prefix+n],cwd=pub.ROOT,timeout=60)

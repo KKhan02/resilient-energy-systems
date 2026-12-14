@@ -18,7 +18,7 @@ def run(trunk,corner):
     raw,rec=archive(PARENT+LABEL+'-'+k+'/',PINS[k],8);check(rec['annual_trajectories']==3 and rec['nonconverged']==0,'nominal parent')
     m,vp,ip,ix,kw,clock,leg=case_spec(load_sources(),LABEL,HYP,trunk);case=ident(HYP,trunk)
     hi,vi,ui,ni,uii,vb,lim=ix;dm=kw.sum(axis=1);at={x:t for t,x in enumerate(clock)}
-    clock=np.asarray(clock,dtype=str);cache={};partial=set();new=[];witness=[];counts=dict(new_AC=0,nonconverged=0,archive_hits=0,partial_hits=0,same_new_hits=0)
+    clock=np.asarray(clock,dtype=str);cache={};partial=set();failed=set();new=[];witness=[];counts=dict(new_AC=0,nonconverged=0,archive_hits=0,partial_hits=0,same_new_hits=0)
     def store(t,p,v,tag):
         key=(int(t),float(p))
         if key in cache:near([cache[key][0][x] for x in COMMON],[v[x] for x in COMMON],1e-7)
@@ -46,6 +46,7 @@ def run(trunk,corner):
         if key in cache:
             v,tag=cache[key];counts['archive_hits' if tag=='ARCHIVE' else 'same_new_hits']+=1;return v,tag
         if key in partial:counts['partial_hits']+=1;return None,'PARTIAL_DEVICE_FAIL'
+        if key in failed:return None,'NONCONVERGED'
         ls=loads(m,kw[t])+[('U1',0,1,complex(-1000*p,0))]
         counts['new_AC']+=1
         try:
@@ -53,7 +54,7 @@ def run(trunk,corner):
             else:o=solve(5,m['edges'],ls,spu,tap);tag='NEW_NATIVE'
         except RuntimeError as err:
             if str(err)!='NONCONVERGED' or len(witness)<2:raise
-            counts['nonconverged']+=1;return None,'NONCONVERGED'
+            counts['nonconverged']+=1;failed.add(key);return None,'NONCONVERGED'
         vv=np.array([abs(o['v'][n][x]-o['v'][n][y]) for n,x,y,_,_ in vp]);ii=np.array([abs(o['branch'][n][j]) for n,j,_,_ in ip])
         r0=metrics(vv,ii,o['primary_va'].real/1000,o['primary_a'],o['half_a'],o['coil_w']+o['line_w']+o['excitation_w'],o['p_balance_w'],spu,hi,ui,vb,lim,ni,uii)
         v={n:float(r0[n]) for n in COMMON};near(v['primary_kw'],dm[t]-p+v['loss_w']/1000)

@@ -65,7 +65,7 @@ def main():
         print('ER54H_AUDIT '+json.dumps(dict(label=label,rows=26280,new_AC_original=len(q))),flush=True)
     check(rows==105120 and len(mapping)==12,'total annual scope')
     annual=pd.concat(allsum,ignore_index=True);ids=list(unique);mp=pd.DataFrame(mapping)
-    print('ER54H_UNIQUE '+json.dumps(dict(logical=24,unique=len(ids))),flush=True)
+    print('ER54H_UNIQUE '+json.dumps(dict(logical=12,unique=len(ids))),flush=True)
     oldraw,_=archive(K,KH,8);old24=readcsv(gzip.decompress(oldraw['outage_events.csv.gz']))
     prev,prevrec=archive(PREVIOUS,'422fd6080e0ae6d9db3a1c2a482d5a958c96369181072ec19985776da6eb427c',14);check(prevrec['unique_soc_trajectories']==12,'RELEASE outage parent')
     with np.load(io.BytesIO(prev['soc_vectors.npz']),allow_pickle=False) as z:
@@ -113,7 +113,7 @@ def main():
                 delta=float(sr.grid_import_kwh-hr.grid_import_kwh);gain=float(benefit.mean())
                 summary.append(dict(label=z.label,policy=z.policy,reserve=z.reserve,soc_sha256=z.soc_sha256,pv_mode=mode,duration_h=k,**st))
                 trade.append(dict(label=z.label,policy=z.policy,reserve=z.reserve,pv_mode=mode,duration_h=k,events=n,hold_mean_ens_kwh=float(old.mean()),release_mean_ens_kwh=st['mean_ens_kwh'],hold_full=int((old<=1e-8).sum()),release_full=st['fully_served_events'],mean_ens_avoided_kwh=gain,improved_events=int((benefit>1e-8).sum()),worsened_events=int((benefit<-1e-8).sum()),unchanged_events=int((abs(benefit)<=1e-8).sum()),annual_import_increment_kwh=delta,historical_cost_increment_usd=.29*delta,break_even_event_rate_times_voll=.29*delta/gain if gain>0 else np.nan))
-            print('ER54H_OUTAGE '+json.dumps(dict(mode=mode,duration=k,unique_soc=len(ids),unique_events=len(ids)*n,logical_events=12*n)),flush=True)
+            print('ER54H_OUTAGE '+json.dumps(dict(mode=mode,duration=k,unique_soc=len(ids),unique_events=len(fresh_ids)*n,logical_events=12*n)),flush=True)
     logical=12*2*sum(8761-k for k in DURS);new=len(fresh_ids)*2*sum(8761-k for k in DURS)
     check(len(summary)==len(trade)==96,'comparison coverage')
     for n,t in [('annual.csv',annual),('soc_mapping.csv',mp),('outage_summary.csv',pd.DataFrame(summary)),('tradeoff.csv',pd.DataFrame(trade))]:files[n]=t.to_csv(index=False,lineterminator='\n').encode()
