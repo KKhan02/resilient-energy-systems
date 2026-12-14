@@ -1,10 +1,10 @@
-# Independent WP1 readback and corrected Study B entry.
+# Independent corrected B annual and historical DC source conversion.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [resilience, comparison, study_b]
+stages: [resource, annual_b]
 .c1_common:
   tags: [research-laptop]
   resource_group: extended-research-science
@@ -26,7 +26,7 @@ stages: [resilience, comparison, study_b]
       if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
-      $source = 'b41f559e7a6988d1770af6fa3fbf257dd02b8a7f'
+      $source = 'c50e890c05b50b7fd2f99fdc74324559e83e3531'
       git fetch --no-tags --depth=1 origin $source
       if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
       git -c core.longpaths=true checkout --detach $source
@@ -38,96 +38,279 @@ stages: [resilience, comparison, study_b]
       $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
       New-Item -ItemType Directory -Path remote-research -Force | Out-Null
 
-wp1_audit_continuous:
+wp3_nasa_2014:
   extends: .c1_common
-  stage: resilience
-  when: always
-  dependencies: []
-  timeout: 60m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_overnight_audit.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/er54c_transformer_extension.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_overnight_audit.py 'continuous'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths:
-      - remote-research/wp1-audit-continuous/
-
-
-wp1_audit_matched:
-  extends: .c1_common
-  stage: resilience
-  when: always
-  dependencies: []
-  timeout: 60m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_overnight_audit.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/er54c_transformer_extension.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_overnight_audit.py 'matched'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths:
-      - remote-research/wp1-audit-matched/
-
-
-wp1_audit_recurring:
-  extends: .c1_common
-  stage: resilience
-  when: always
-  dependencies: []
-  timeout: 60m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_overnight_audit.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/er54c_transformer_extension.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_overnight_audit.py 'recurring'
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths:
-      - remote-research/wp1-audit-recurring/
-
-
-er54b_readback:
-  extends: .c1_common
-  stage: comparison
-  when: always
-  dependencies: []
-  timeout: 45m
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54b_readback.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/er54c_transformer_extension.py case1/workflows/runner_signed_publication_v1.py
-      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54b_readback.py
-      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths:
-      - remote-research/er54b-readback/
-
-
-er54c_studyb:
-  extends: .c1_common
-  stage: study_b
+  stage: resource
   when: always
   dependencies: []
   timeout: 90m
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54c_studyb.py case1/models/corrected_c1b_v1/kernel.py case1/models/corrected_c1b_v1/er54c_transformer_extension.py case1/workflows/runner_signed_publication_v1.py
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
       if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
-      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54c_studyb.py
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NASA' 2014
       if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
   artifacts:
     when: always
     expire_in: 90 days
     paths:
-      - remote-research/er54c-studyb/
+      - remote-research/wp3-NASA-2014/
+
+
+wp3_nasa_2017:
+  extends: .c1_common
+  stage: resource
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NASA' 2017
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp3-NASA-2017/
+
+
+wp3_nasa_2020:
+  extends: .c1_common
+  stage: resource
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NASA' 2020
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp3-NASA-2020/
+
+
+wp3_nsrdb_2014:
+  extends: .c1_common
+  stage: resource
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NSRDB' 2014
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp3-NSRDB-2014/
+
+
+wp3_nsrdb_2017:
+  extends: .c1_common
+  stage: resource
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NSRDB' 2017
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp3-NSRDB-2017/
+
+
+wp3_nsrdb_2020:
+  extends: .c1_common
+  stage: resource
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp3_historical_dc.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      git fetch --no-tags --depth=1 origin 91765f5ce6952dde81c66017cdaccd511acac92d
+      if ($LASTEXITCODE -ne 0) { throw 'Pinned historical weather source fetch failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp3_historical_dc.py 'NSRDB' 2020
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp3-NSRDB-2020/
+
+
+er54d_n12_pf98_l10_star:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N12' 'PF98_L10' 'STAR'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N12-PF98_L10-STAR/
+
+
+er54d_n12_pf98_l10_mst:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N12' 'PF98_L10' 'MST'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N12-PF98_L10-MST/
+
+
+er54d_n12_pf95_l16_star:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N12' 'PF95_L16' 'STAR'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N12-PF95_L16-STAR/
+
+
+er54d_n12_pf95_l16_mst:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N12' 'PF95_L16' 'MST'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N12-PF95_L16-MST/
+
+
+er54d_n14_pf98_l10_star:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N14' 'PF98_L10' 'STAR'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N14-PF98_L10-STAR/
+
+
+er54d_n14_pf98_l10_mst:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N14' 'PF98_L10' 'MST'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N14-PF98_L10-MST/
+
+
+er54d_n14_pf95_l16_star:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N14' 'PF95_L16' 'STAR'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N14-PF95_L16-STAR/
+
+
+er54d_n14_pf95_l16_mst:
+  extends: .c1_common
+  stage: annual_b
+  when: always
+  dependencies: []
+  timeout: 120m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_studyb_annual.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/er54d_studyb_annual.py 'N14' 'PF95_L16' 'MST'
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/er54d-N14-PF95_L16-MST/
