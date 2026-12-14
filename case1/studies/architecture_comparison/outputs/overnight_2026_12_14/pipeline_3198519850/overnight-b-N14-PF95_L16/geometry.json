@@ -1,0 +1,1436 @@
+[
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 165.28620452690072,
+        "parent": "H04"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 201.11513725187967,
+        "parent": "H26"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "ID_ALTERNATE",
+    "label": "PF95_L16",
+    "reconnections": 1,
+    "route_m": 3030.3212157481107,
+    "selected": [
+      "H24"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        0,
+        8
+      ],
+      "H02": [
+        "H02",
+        1,
+        9
+      ],
+      "H03": [
+        "H03",
+        0,
+        1
+      ],
+      "H04": [
+        "H04",
+        0,
+        22
+      ],
+      "H05": [
+        "H05",
+        1,
+        23
+      ],
+      "H06": [
+        "H06",
+        1,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        1,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        1,
+        21
+      ],
+      "H26": [
+        "H26",
+        0,
+        3
+      ],
+      "H27": [
+        "H27",
+        1,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 239.96265600365078,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 334.891949069784,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "ID_ALTERNATE",
+    "label": "PF95_L16",
+    "reconnections": 3,
+    "route_m": 3238.774479042765,
+    "selected": [
+      "H05",
+      "H24",
+      "H28"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        0,
+        8
+      ],
+      "H02": [
+        "H02",
+        1,
+        9
+      ],
+      "H03": [
+        "H03",
+        0,
+        1
+      ],
+      "H04": [
+        "H04",
+        0,
+        22
+      ],
+      "H05": [
+        "H05",
+        1,
+        23
+      ],
+      "H06": [
+        "H06",
+        1,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        1,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        1,
+        21
+      ],
+      "H26": [
+        "H26",
+        0,
+        3
+      ],
+      "H27": [
+        "H27",
+        1,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 165.28620452690072,
+        "parent": "H04"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 201.11513725187967,
+        "parent": "H26"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "label": "PF95_L16",
+    "reconnections": 1,
+    "route_m": 3030.3212157481107,
+    "selected": [
+      "H24"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        1,
+        8
+      ],
+      "H02": [
+        "H02",
+        0,
+        9
+      ],
+      "H03": [
+        "H03",
+        1,
+        1
+      ],
+      "H04": [
+        "H04",
+        0,
+        22
+      ],
+      "H05": [
+        "H05",
+        1,
+        23
+      ],
+      "H06": [
+        "H06",
+        0,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        1,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        0,
+        21
+      ],
+      "H26": [
+        "H26",
+        1,
+        3
+      ],
+      "H27": [
+        "H27",
+        0,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 239.96265600365078,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 334.891949069784,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "DISTANCE_ALTERNATE",
+    "label": "PF95_L16",
+    "reconnections": 3,
+    "route_m": 3238.774479042765,
+    "selected": [
+      "H05",
+      "H24",
+      "H28"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        1,
+        8
+      ],
+      "H02": [
+        "H02",
+        0,
+        9
+      ],
+      "H03": [
+        "H03",
+        1,
+        1
+      ],
+      "H04": [
+        "H04",
+        0,
+        22
+      ],
+      "H05": [
+        "H05",
+        1,
+        23
+      ],
+      "H06": [
+        "H06",
+        0,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        1,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        0,
+        21
+      ],
+      "H26": [
+        "H26",
+        1,
+        3
+      ],
+      "H27": [
+        "H27",
+        0,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 165.28620452690072,
+        "parent": "H04"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 201.11513725187967,
+        "parent": "H26"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "DISTANCE_BLOCK",
+    "label": "PF95_L16",
+    "reconnections": 1,
+    "route_m": 3030.3212157481107,
+    "selected": [
+      "H24"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        1,
+        8
+      ],
+      "H02": [
+        "H02",
+        1,
+        9
+      ],
+      "H03": [
+        "H03",
+        1,
+        1
+      ],
+      "H04": [
+        "H04",
+        1,
+        22
+      ],
+      "H05": [
+        "H05",
+        0,
+        23
+      ],
+      "H06": [
+        "H06",
+        1,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        0,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        1,
+        21
+      ],
+      "H26": [
+        "H26",
+        0,
+        3
+      ],
+      "H27": [
+        "H27",
+        0,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "edges": [
+      {
+        "cap_a": 75,
+        "child": "H04",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 126.80682139991063,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H26",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 137.3815552031505,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H03",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 191.780902873439,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H05",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 239.96265600365078,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H24",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 478.89052711889246,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H28",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 334.891949069784,
+        "parent": "sec"
+      },
+      {
+        "cap_a": 75,
+        "child": "H02",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 78.72960418790565,
+        "parent": "H03"
+      },
+      {
+        "cap_a": 75,
+        "child": "H06",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 171.67886460924026,
+        "parent": "H05"
+      },
+      {
+        "cap_a": 75,
+        "child": "H25",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 136.86930536236548,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H19",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 155.69154647629875,
+        "parent": "H24"
+      },
+      {
+        "cap_a": 75,
+        "child": "H27",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 113.72797017438482,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H34",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 294.79455540835556,
+        "parent": "H28"
+      },
+      {
+        "cap_a": 75,
+        "child": "H07",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 291.42025112063936,
+        "parent": "H06"
+      },
+      {
+        "cap_a": 75,
+        "child": "H01",
+        "conductors": [
+          0,
+          1,
+          2
+        ],
+        "length_m": 486.14797003474763,
+        "parent": "H27"
+      }
+    ],
+    "hypothesis": "DISTANCE_BLOCK",
+    "label": "PF95_L16",
+    "reconnections": 3,
+    "route_m": 3238.774479042765,
+    "selected": [
+      "H05",
+      "H24",
+      "H28"
+    ],
+    "site": "N14",
+    "terminals": {
+      "H01": [
+        "H01",
+        1,
+        8
+      ],
+      "H02": [
+        "H02",
+        1,
+        9
+      ],
+      "H03": [
+        "H03",
+        1,
+        1
+      ],
+      "H04": [
+        "H04",
+        1,
+        22
+      ],
+      "H05": [
+        "H05",
+        0,
+        23
+      ],
+      "H06": [
+        "H06",
+        1,
+        2
+      ],
+      "H07": [
+        "H07",
+        0,
+        24
+      ],
+      "H19": [
+        "H19",
+        0,
+        15
+      ],
+      "H24": [
+        "H24",
+        0,
+        20
+      ],
+      "H25": [
+        "H25",
+        1,
+        21
+      ],
+      "H26": [
+        "H26",
+        0,
+        3
+      ],
+      "H27": [
+        "H27",
+        0,
+        4
+      ],
+      "H28": [
+        "H28",
+        0,
+        5
+      ],
+      "H34": [
+        "H34",
+        0,
+        6
+      ]
+    }
+  }
+]
