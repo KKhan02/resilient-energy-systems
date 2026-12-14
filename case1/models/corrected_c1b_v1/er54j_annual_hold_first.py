@@ -125,7 +125,14 @@ def main(label,trunk):
         check(reason==q.reason and before==fresh,'pilot decision parity and exact cache coverage');parity+=1
     check(parity>0,'pilot regression coverage')
     files={};summary=[]
-    def save(name,b):files[name]=b;(out/name).write_bytes(b)
+    durable=Path(r'C:\Users\ResearchRunner\SEEDExchange-Recovery')/('ER54J-'+pid)/mode
+    durable.mkdir(parents=True,exist_ok=False)
+    def mirror(name,b):
+        tmp=durable/(name+'.tmp');tmp.write_bytes(b);tmp.replace(durable/name)
+        check(pub.sha((durable/name).read_bytes())==pub.sha(b),'durable mirror hash')
+    def save(name,b):
+        files[name]=b;(out/name).write_bytes(b);mirror(name,b)
+
     def summary_row(policy,r,a,met,hflags,warm):
         s,e,p,d,ch,dis,curt,reason,sp,ep,same,h=a.T
         strict_bad=sp==0;eng_bad=ep==0;hs=~hflags[:,0];he=~hflags[:,1]
@@ -165,7 +172,14 @@ def main(label,trunk):
             np.testing.assert_array_equal(ep,[engineering(dict(zip(COMMON,v)),float(q)) for v,q in zip(met,p)])
             row=summary_row(policy,r,a,met,hflags,warm);row.update(unchanged_hold_hours=int((reason==0).sum()),strict_correction_hours=int((reason==1).sum()),engineering_correction_hours=int((reason==2).sum()),device_fallback_hours=int((reason==3).sum()),unresolved_zero_hours=int((reason==4).sum()),daylight_corrected_hours=int(((pv>1e-9)&(reason!=0)).sum()),night_corrected_hours=int(((pv<=1e-9)&(reason!=0)).sum()),same_soc_strict_introduced=int(((same_strict==1)&(sp==0)).sum()),same_soc_engineering_introduced=int(((same==1)&(ep==0)).sum()),device_adverse_hours=int((dev_pass==0).sum()));summary.append(row)
             save(policy+'_R'+str(round(r*100))+'.npz',npz(timestamp=clock,gross_kw=dm,pv_kw=pv,rows=a,columns=np.array(ENERGY),metrics=met,metric_keys=np.array(COMMON),evidence=used,hold_strict_pass=hflags[:,0],hold_engineering_pass=hflags[:,1],same_soc_hold_strict_pass=same_strict,device_pass=dev_pass))
+            # Preserve the completed reserve and all cumulative probe/witness evidence before moving on.
+            rn='R'+str(round(r*100))
+            mirror('checkpoint_'+rn+'_probes.npz',npz(rows=np.array(new,dtype=float).reshape(-1,3+len(COMMON)),columns=np.array(('hour','injection_kw','converged')+COMMON)))
+            mirror('checkpoint_'+rn+'_witnesses.csv',(pd.DataFrame(witness) if witness else pd.DataFrame(columns=['timestamp','injection_kw'])).to_csv(index=False,lineterminator='\n').encode())
+            mirror('checkpoint_'+rn+'.json',pub.canonical(dict(row=row,pipeline=pid,source_commit=os.environ['ER_NEXT_SOURCE_SHA'],probe_count=fresh,nonconverged=nc,trajectory_sha256=pub.sha(files[policy+'_'+rn+'.npz']))))
             print('ER54J_CASE '+json.dumps(row,allow_nan=False),flush=True)
+            print('ER54J_CHECKPOINT '+json.dumps(dict(reserve=r,trajectory_sha256=pub.sha(files[policy+'_'+rn+'.npz']),probe_count=fresh)),flush=True)
+
     check(len(summary)==6 and fresh==len(new) and nc==0,'coverage/nonconvergence')
     probes=np.array(new,dtype=float).reshape(-1,3+len(COMMON))
     # Split by fixed index range to keep individual files bounded, including empty second part.
