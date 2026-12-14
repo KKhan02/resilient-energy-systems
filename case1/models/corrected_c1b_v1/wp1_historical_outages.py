@@ -1,5 +1,8 @@
 """Conditional nine-year continuous SOC and all-start outage adequacy; no AC or LP."""
-import argparse,io,json,os
+import argparse,io,json,os,sys
+from pathlib import Path
+# Direct script entry must expose the repository namespace before importing readback.
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 import numpy as np
 import pandas as pd
 from er54d_readback import signed,audit_weather

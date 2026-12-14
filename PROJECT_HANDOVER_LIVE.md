@@ -12,7 +12,7 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 
 [ER5.4d/WP3 execution and recovery](case1/handover/ER5_4D_WP3_READBACK_2026-12-14.md): pipeline3195104995 12/14 jobs, all48 electrical computations complete (0 nonconvergence); 2 N12 severe publication failures, six historical resource jobs passed. No-solve recovery/readback prepared; no duplicate science.
 
-[Historical resilience and ER54d disposition](case1/handover/WP1_HISTORICAL_2026-12-14.md): R2 PASS3/3, 473136 signed records; N12 severe raw recovery missing, STAR artifact available, MST lost upload. Next six continuous 9-year causal SOC/outage jobs staged.
+[Historical resilience and ER54d disposition](case1/handover/WP1_HISTORICAL_2026-12-14.md): R2 PASS3/3, 473136 signed records; N12 severe raw recovery missing, STAR artifact available, MST lost upload. Initial historical pipeline3196277002 failed6/6 at import, zero science; R2 root namespace correction and first full pilot gate before remaining five.
 
 ## Existing evidence
 - WP4.6b/c completed, 3186355114 success, legacy replay-consistent, strict screen adverse. WP4.6d.1 retrospective response screen complete, not causal. [WP4](case1/handover/WP4_HARDWARE.md).
