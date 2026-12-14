@@ -5,7 +5,7 @@
 
 ## Abstract
 
-We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Island electrical feasibility and recovery remain under investigation. Economics is supporting context.
+We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Bounded island electrical feasibility and recovery witnesses are now qualified; DER source sensitivity remains open. Economics is supporting context.
 
 ## 1. Research question and boundaries
 
@@ -94,9 +94,28 @@ FA5.5a pipeline 3196497196 qualified 489,272 logical battery outage events (56 a
 | SEVERE | A0 STAR | 176.81 | 119.29 | 93.25 | 92.35 | 47.26% | 47.77% |
 | SEVERE | A1 STAR | 176.81 | 118.03 | 89.70 | 86.26 | 49.27% | 51.21% |
 
-ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. Actual island AC, bounded recovery and DER source sensitivity remain open. No backup capability, grid transfer, protection or procurement claim.
+ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. The bounded island AC and recovery investigation is qualified below; DER source sensitivity remains open. No backup capability, grid transfer, protection or procurement claim.
 
 [Outage publication](../results/fa55a_pipeline_3196497196/publication_manifest.json) · [Territory results](../results/fa55a_pipeline_3196497196/summary.json) · [Portfolio summary](../results/course_team_review_2026-12-14/outage_portfolios.json).
+
+### 6.1 Conditional island electrical feasibility and 72-hour recovery
+
+FA5.5b R1 pipeline 3197009209 passed all five jobs and published 84 selected outage witnesses (2,016 island hours and 6,048 recovery hours) at 845d24c6. The original nodal absolute-voltage iteration failed before any event completed; the corrected increment formulation converged and passed independent nodal/radial agreement, KCL and complex balance. Physical thresholds and event selection unchanged.
+
+| Metric | Reference | Severe |
+|---|---:|---:|
+| Selected events | 42 | 42 |
+| Full 24h continuous full-load service | 5 | 0 |
+| No full-load service at initial hour | 23 | 27 |
+| Mean full-load prefix (h) | 4.76 | 2.33 |
+| Mean ENS per selected event (kWh) | 33.97 | 37.09 |
+| Energy or port first-limit count | 35 | 34 |
+| Voltage first-limit count | 6 | 11 |
+| Source-leg first-limit count | 1 | 0 |
+| Normal SOC not reached by 72h | 6 | 3 |
+| Reserve not reached by 72h | 15 | 13 |
+
+Each witness uses a hypothetical ideal three-wire secondary source with upstream transformer isolated; full-load P/Q, line losses, voltage, source and conductor limits. On first failed state, latch off for remainder of outage, no recharge while off or restart. This is a conservative conditional operating rule, not actual inverter or protection behavior. Selected low/median/high energy-only ENS starts are not a representative random outage sample; fixed/candidate event clocks can differ. Reasons overlap. Recovery assumes grid safely restored and follows original causal controller; first SOC crossing is not persistent restoration or transfer qualification. 75/84 reached normal SOC and 56/84 reserve within 72h (including already above at restoration); remaining events censored. Exact annual state reuse for 3,569 recovery hours. No field islanding approval. [Qualified traces](../results/fa55b_pipeline_3197009209/publication_manifest.json) · [Summary](../results/fa55b_pipeline_3197009209/summary.json).
 
 ## 7. Vulnerability, adaptation and implementation
 
@@ -106,7 +125,7 @@ ENS is mean unserved energy per 24-hour start; portfolio values sum the five mut
 | Peak demand and constrained windings | 454 reference half-winding overload case-hours; primary alone misses many | Verify EPM transformer data and actual attachments; battery support limited |
 | Long feeders and source variation | 91.09 V severe MST; source sensitivity spans two orders of magnitude in counts | Measure source voltage/tap, routes, terminal wiring and loading |
 | Resource and demand mismatch | Evening demand when PV unavailable; variable solar availability | PV-first control, measured load profiles and demand coordination as proposals |
-| Reserve depletion | Night RELEASE reduces grid-connected exceedances but may consume backup energy | Actual-SOC outage comparison shows modest gains; assess bounded recovery before adoption |
+| Reserve depletion | Night RELEASE reduces grid-connected exceedances but may consume backup energy | Actual-SOC outage comparison shows modest gains; bounded recovery also reveals reserve shortfalls; no adoption |
 | Social/institutional constraints | Affordability, responsibilities, actual outage history and member preferences unmeasured | Engage households and EPM; agree fair allocation, maintenance, protection and cost responsibility |
 
 Social adaptive capacity is not quantified; no composite vulnerability score. Thirteen implementation gates remain open.
@@ -117,7 +136,7 @@ Social adaptive capacity is not quantified; no composite vulnerability score. Th
 
 ## 9. Conclusions and remaining work
 
-Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. Finish conditional island AC, recovery and bounded DER source checks, then synthesize trade-offs, uncertainty, vulnerability, figures and group review. Do not equate converged power flow with a feasible design. Shareable for review, not final submission.
+Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. Finish bounded DER source checks, then synthesize trade-offs, uncertainty, vulnerability, figures and group review. Do not equate converged power flow with a feasible design. Shareable for review, not final submission.
 
 ## Evidence and group review
 
@@ -148,7 +167,7 @@ This appendix reproduces all 20 current review entries. The editable CSV has ide
 | Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | APPROVED_CONDITIONAL | `report/FA54C_RELEASE_AND_CANDIDATES.md` | Reserve not adopted; compare outage performance |
 | Capacity candidates | 0–4 scalar screen; four changed module counts qualified | SCREENING_RULE | `models/corrected_v1/FA5_4D_CANDIDATES.json` | 95% scalar benefit rule not optimum; no adoption |
 | Voltage and loading | 114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps | RESEARCH_SCREEN | `models/corrected_v1/grid_only.py` | Applicable EPM service rules unresolved |
-| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_ENERGY_ONLY | `results/fa55a_pipeline_3196497196/publication_manifest.json` | Conditional energy qualified; island AC, recovery, actual transfer and protection open |
+| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_CONDITIONAL | `results/fa55b_pipeline_3197009209/publication_manifest.json` | Conditional energy and bounded static island/recovery qualified; actual transfer and protection open |
 | Economics | Historical tariffs and partial battery proxy, supplementary | SUPPORTING_ONLY | `report/FA54_FIXED_TARIFF_CREDIT.md` | No actual tariff, complete installation price, optimum |
 | Execution | Course released subject to technical gates; course-science | VERIFIED_EXECUTION | `models/corrected_v1/COURSE_RELEASE.json` | Legacy course.json execution block not live authority |
 | Field evidence | Actual wiring, source/tap, meter, service, exact hardware, isolation, governance | OPEN | `config/CR06E_EVIDENCE_GATES.csv` | 13 implementation gates unresolved |

@@ -1,6 +1,6 @@
 {
   "purpose": "Current review-only overlay; original frozen review and executable parameters unchanged",
-  "cutoff": "f6301b29",
+  "cutoff": "845d24c6",
   "rows": [
     {
       "parameter": "Demand population",
@@ -165,9 +165,9 @@
     {
       "parameter": "Outage",
       "value": "Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy",
-      "status": "QUALIFIED_ENERGY_ONLY",
-      "source": "results/fa55a_pipeline_3196497196/publication_manifest.json",
-      "verification_required": "Conditional energy qualified; island AC, recovery, actual transfer and protection open",
+      "status": "QUALIFIED_CONDITIONAL",
+      "source": "results/fa55b_pipeline_3197009209/publication_manifest.json",
+      "verification_required": "Conditional energy and bounded static island/recovery qualified; actual transfer and protection open",
       "reviewer_value": null,
       "reviewer_source": null,
       "reviewer_notes": null

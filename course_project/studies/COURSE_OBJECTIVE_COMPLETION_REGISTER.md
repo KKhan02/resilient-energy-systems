@@ -5,8 +5,8 @@
 | Frozen source, mapping, corrected model | Qualified numerical inputs and fixture gates | Field data still open |
 | Grid, PV, fixed HOLD/RELEASE | Qualified FA5.1–5.4c | Interpret adverse electrical states |
 | Discrete candidate sizing | FA5.4d qualified 16 annual cases | Compare resilience before selecting |
-| Source sensitivity | Grid-only qualified | Bounded source-consistent DER check |
-| Corrected outage and recovery | FA5.5a qualified, 489272 battery and 174740 PV-only events | FA5.5b bounded island AC and 72h recovery witnesses |
+| Source sensitivity | Grid-only qualified | Final five-geometry source-consistent DER campaign |
+| Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified; 84 bounded island/recovery witnesses | Final synthesis; actual transfer/protection unresolved |
 | Vulnerability | Updated current technical synthesis in report | Group/field social input |
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred pending course requirement |
 | Report and figures | Current working report includes qualified connected and outage results, inline Appendix A | Final island/recovery/source results and visual/group review |

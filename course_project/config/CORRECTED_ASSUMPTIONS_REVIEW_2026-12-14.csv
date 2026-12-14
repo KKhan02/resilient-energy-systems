@@ -15,7 +15,7 @@
 "Reserve and operation","Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic","APPROVED_CONDITIONAL","report/FA54C_RELEASE_AND_CANDIDATES.md","Reserve not adopted; compare outage performance","","",""
 "Capacity candidates","0–4 scalar screen; four changed module counts qualified","SCREENING_RULE","models/corrected_v1/FA5_4D_CANDIDATES.json","95% scalar benefit rule not optimum; no adoption","","",""
 "Voltage and loading","114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps","RESEARCH_SCREEN","models/corrected_v1/grid_only.py","Applicable EPM service rules unresolved","","",""
-"Outage","Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy","QUALIFIED_ENERGY_ONLY","results/fa55a_pipeline_3196497196/publication_manifest.json","Conditional energy qualified; island AC, recovery, actual transfer and protection open","","",""
+"Outage","Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy","QUALIFIED_CONDITIONAL","results/fa55b_pipeline_3197009209/publication_manifest.json","Conditional energy and bounded static island/recovery qualified; actual transfer and protection open","","",""
 "Economics","Historical tariffs and partial battery proxy, supplementary","SUPPORTING_ONLY","report/FA54_FIXED_TARIFF_CREDIT.md","No actual tariff, complete installation price, optimum","","",""
 "Execution","Course released subject to technical gates; course-science","VERIFIED_EXECUTION","models/corrected_v1/COURSE_RELEASE.json","Legacy course.json execution block not live authority","","",""
 "Field evidence","Actual wiring, source/tap, meter, service, exact hardware, isolation, governance","OPEN","config/CR06E_EVIDENCE_GATES.csv","13 implementation gates unresolved","","",""
