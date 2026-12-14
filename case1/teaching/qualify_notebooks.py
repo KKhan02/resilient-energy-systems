@@ -1,4 +1,4 @@
-"""Execute the current Study A teaching notebooks without writing to research sources.
+"""Execute the corrected course teaching notebooks without writing to research sources.
 
 Run from the repository root in the qualified research environment:
     python case1/teaching/qualify_notebooks.py --output /path/outside/repository
@@ -22,10 +22,8 @@ TEACHING = Path(__file__).resolve().parent
 ROOT = TEACHING.parents[1]
 NOTEBOOKS = sorted(TEACHING.glob("[01][0-9]_*.ipynb"))
 EXPECTED_PREFIXES = [f"{i:02d}" for i in range(13)]
-PACKAGES = ("numpy", "pandas", "pypsa", "pandapower", "highspy",
-            "matplotlib", "networkx", "xarray")
-REFERENCE = {"numpy":"2.3.4", "pandas":"2.3.3", "pypsa":"1.2.4",
-             "pandapower":"3.4.0", "highspy":"1.14.0"}
+PACKAGES = ("numpy", "pandas", "matplotlib")
+REFERENCE = {"numpy":"2.3.4", "pandas":"2.3.3"}
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -49,56 +47,21 @@ def notebook_cells(path):
             yield number, source
 
 def time_fixtures():
-    """Run the actual orientation integration cell against synthetic inputs.
-    These are arithmetic fixtures only, not additional research scenarios.
-    """
-    import numpy as np
+    import sys
+    sys.path.insert(0,str(TEACHING))
+    import corrected_evidence as e
     import pandas as pd
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    path = NOTEBOOKS[0]
-    matches = [source for _, source in notebook_cells(path)
-               if "energy_by_house = loads.sum(axis=0) * dt" in source]
-    check(len(matches) == 1, "Unique orientation integration cell")
-    source = matches[0]
-    results = []
-    # Constant demand with exactly the original territory annual energy.
-    # Both temporal resolutions must reproduce that same annual kWh.
-    for minutes in (60, 15):
-        count = 365*24*60//minutes
-        index = pd.date_range("2025-01-01", periods=count, freq=f"{minutes}min")
-        data = np.full((count, 10), 18980.0/(8760*10))
-        loads = pd.DataFrame(data, index=index,
-                             columns=[f"H{i:02d}" for i in range(1,11)])
-        scope = {"np":np, "pd":pd, "plt":plt, "loads":loads, "display":lambda x:None}
-        exec(compile(source, str(path), "exec"), scope)
-        check(np.isclose(scope["dt"], minutes/60), "Timestep")
-        check(np.isclose(scope["energy_by_house"].sum(), 18980), "Annual energy")
-        check(int(scope["day_mask"].sum()) == 1440//minutes, "Day interval count")
-        results.append({"minutes":minutes, "samples":count,
-                        "energy_kwh":float(scope["energy_by_house"].sum()), "status":"PASS"})
-        plt.close("all")
-    valid = pd.date_range("2025-01-01", periods=5, freq="h")
-    malformed = {
-        "irregular":valid.delete(2),
-        "duplicate":valid.insert(2,valid[1]),
-        "descending":valid[::-1],
-        "singleton":valid[:1],
-    }
-    for name, index in malformed.items():
-        scope = {"np":np,"pd":pd,"plt":plt,
-                 "loads":pd.DataFrame({"H01":np.ones(len(index))},index=index),
-                 "display":lambda x:None}
-        try:
-            exec(compile(source,str(path),"exec"),scope)
-        except AssertionError:
-            results.append({"fixture":name,"status":"EXPECTED_REJECTION"})
-        else:
-            raise RuntimeError("Invalid clock was accepted: "+name)
-        finally:
-            plt.close("all")
+    results=[]
+    for minutes in (60,15):
+        idx=pd.date_range("2025-01-01",periods=24*60//minutes,freq=f"{minutes}min")
+        dt=e.timebase(idx)
+        check(dt==minutes/60 and abs(len(idx)*dt-24)<1e-12,"uniform clock")
+        results.append({"minutes":minutes,"hours":len(idx)*dt,"status":"PASS"})
+    idx=pd.date_range("2025-01-01",periods=5,freq="h")
+    for name,x in {"irregular":idx.delete(2),"duplicate":idx.insert(2,idx[1]),"descending":idx[::-1],"singleton":idx[:1]}.items():
+        try:e.timebase(x)
+        except RuntimeError:results.append({"fixture":name,"status":"EXPECTED_REJECTION"})
+        else:raise RuntimeError("Invalid clock accepted: "+name)
     return results
 
 def run_one(path, folder):
@@ -151,7 +114,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--one",type=Path)
     parser.add_argument("--static-only",action="store_true",
-                        help="Parse cells and test timestep arithmetic, no PyPSA/pandapower")
+                        help="Parse cells and test timestep arithmetic, no notebook execution")
     args=parser.parse_args()
     output=args.output.resolve()
     check(ROOT.resolve() not in (output,*output.parents),
@@ -164,7 +127,7 @@ def main():
     check(not output.exists(),"Use a new output directory")
     output.mkdir(parents=True)
     counts={p.name:len(list(notebook_cells(p))) for p in NOTEBOOKS}
-    check(sum(counts.values())==45,"Default code-cell scope")
+    check(sum(counts.values())==39,"Default code-cell scope")
     versions={}
     for name in (*PACKAGES, "IPython"):
         try:versions[name]=importlib.metadata.version(name)
@@ -172,7 +135,7 @@ def main():
     report={"scope":"STATIC_AND_TIME_FIXTURES" if args.static_only else "DEFAULT_PYTHON_CELL_EXECUTION",
             "python":sys.version,"packages":versions,"reference_versions":REFERENCE,
             "notebooks":counts,"notebook_sha256":{p.name:sha(p) for p in NOTEBOOKS},
-            "source_helper_sha256":sha(TEACHING/"lesson_data.py"),"corrected_helper_sha256":sha(TEACHING/"corrected_evidence.py"),"runs":[]}
+            "corrected_helper_sha256":sha(TEACHING/"corrected_evidence.py"),"runs":[]}
     try:
         report["time_fixtures"]=time_fixtures()
         if not args.static_only:
@@ -205,8 +168,6 @@ def main():
                   for r in report["runs"]),"Default notebook execution failures")
         check(all(sha(p)==report["notebook_sha256"][p.name] for p in NOTEBOOKS),
               "Notebook source changed during validation")
-        check(sha(TEACHING/"lesson_data.py")==report["source_helper_sha256"],
-              "Teaching helper changed during validation")
         check(sha(TEACHING/"corrected_evidence.py")==report["corrected_helper_sha256"],"Corrected helper changed during validation")
         report["status"]="PASS_STATIC_ONLY" if args.static_only else "PASS_DEFAULT_CELLS"
     except Exception:
