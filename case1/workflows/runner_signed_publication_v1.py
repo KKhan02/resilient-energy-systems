@@ -31,7 +31,7 @@ def destination(mode, pipeline):
     if re.fullmatch(r"er54g-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er54g_annual_release/pipeline_" + pipeline + "/" + mode.removeprefix("er54g-annual-") + "/"
-    if mode in ("wp1-history-audit","er54e-release-pilot","er54f-engineering-release"):
+    if mode in ("wp1-history-audit","er54e-release-pilot","er54f-engineering-release","er54i-hold-first"):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + mode.replace("-","_") + "/pipeline_" + pipeline + "/"
     if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
@@ -247,7 +247,7 @@ def allowed_paths(mode, prefix):
         return {prefix+n for n in names+("probes_1.npz","probes_2.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if mode == "wp1-history-audit":
         return {prefix+n for n in ("annual.csv","outage_summary.csv","reserve_tradeoff.csv","receipt.json","publication_manifest.json")}
-    if mode in ("er54e-release-pilot","er54f-engineering-release"):
+    if mode in ("er54e-release-pilot","er54f-engineering-release","er54i-hold-first"):
         return {prefix+n for n in ("decisions.csv","summary.csv","new_points.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"wp1-history-(NASA|NSRDB)-R(20|40|60)",mode):
         return {prefix+n for n in ("chronology.npz","events_24.npz","events_72.npz","events_168.npz","events_336.npz","annual.csv","outage_summary.csv","receipt.json","publication_manifest.json")}
