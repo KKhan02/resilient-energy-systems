@@ -1,0 +1,8 @@
+{
+  "pipeline_id": 3196497196,
+  "publication_commit": "f6301b29",
+  "publication_sha256": "4e07925ef1975ed28da500cafe817d6acfd05631574a8bb03fc9ea9025aac2fe",
+  "logical_battery_events": 489272,
+  "pv_only_events": 174740,
+  "independent_scalar_events": 419376
+}

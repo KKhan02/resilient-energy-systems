@@ -6,12 +6,12 @@
 | Grid, PV, fixed HOLD/RELEASE | Qualified FA5.1–5.4c | Interpret adverse electrical states |
 | Discrete candidate sizing | FA5.4d qualified 16 annual cases | Compare resilience before selecting |
 | Source sensitivity | Grid-only qualified | Bounded source-consistent DER check |
-| Corrected outage and recovery | FA5.5a qualified, 489272 battery and 174740 PV-only events | Bounded island AC and recovery |
+| Corrected outage and recovery | FA5.5a qualified, 489272 battery and 174740 PV-only events | FA5.5b bounded island AC and 72h recovery witnesses |
 | Vulnerability | Updated current technical synthesis in report | Group/field social input |
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred pending course requirement |
 | Report and figures | Current working report includes qualified connected and outage results, inline Appendix A | Final island/recovery/source results and visual/group review |
 | Assumptions | Current review overlay published | Team comments and field confirmation |
-| Teaching | Current-only 13 lessons/39 cells; corrected outage lesson included | Fresh runtime qualification |
+| Teaching | Current-only 13 lessons/39 cells PASS3196720027 | Integrate final model findings and requalify changed cells |
 | Final presentation/poster | Open | Consolidate after corrected resilience |
 
 Historical objective register below retains all earlier decisions and evidence. This checkpoint does not silently close unfulfilled objectives; prioritizes reduced course deliverables after owner questioned economic scope. No field implementation approval.
