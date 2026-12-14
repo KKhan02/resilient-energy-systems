@@ -1,0 +1,28 @@
+{
+  "actual_route_or_equipment_claim": false,
+  "annual_trajectories": 6,
+  "baseline_signed": [],
+  "dss_witnesses": 18,
+  "label": "PF95_L16",
+  "new_AC": 52572,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE_H1.npz": "b44589241bf58fccd6264a25b386034fbed17cc90aaf5f472b23add18a220ce1",
+    "DISTANCE_ALTERNATE_H3.npz": "f65b22d7fd484b40d8e588de16feaaae4eb2189c6aa4d367e88a04763b204c58",
+    "DISTANCE_BLOCK_H1.npz": "9c01efdb9eabfde007d92a24e9162a6c1ac5ed9ef95c9b3ba6646de31edec9b0",
+    "DISTANCE_BLOCK_H3.npz": "7380252bb5cd7affd9c26dd4c75c3e6677517227df5b3d122688c242039f5dc7",
+    "ID_ALTERNATE_H1.npz": "8b4788b1e9351d1e220115ce8c8d966c526a5bbc200bd4086d1a45ae98dcd038",
+    "ID_ALTERNATE_H3.npz": "f1241a2869e0fea90f01f2a0fb217699e098de35aab14b785c275675f9cf5c9e",
+    "comparison.csv": "b8f6767d58bce3369bc92a2f129068cee0401f38489b5d870d755a382c75ff1e",
+    "geometry.json": "0ed8316eb6504150218d034c15b4ea8d4a96e64f8b42973f0c418323532296f7",
+    "ranking.csv": "a523c6659f9c5c0e4f6310dbd72ca38a5cfdf56777a9f1d96803a255d01af958",
+    "summary.csv": "720e32c33dd00c44abe938f6b00bdeaa01b8ec998fefba60ce354cbd269c8fd0",
+    "witnesses.csv": "d783294ca21039d78dccda7d6eac55614beb6fd5959887cefb1d1125a37bf554"
+  },
+  "pipeline": "3198519850",
+  "retained_rows": 52560,
+  "site": "N12",
+  "source_commit": "1222493e971311619d832e10c05808a5f0b70ec6",
+  "stage": "STUDY_B_SELECTIVE_RADIAL_RECONNECTION"
+}
