@@ -49,3 +49,5 @@ ER53j PASS8 cyclic trajectories; [ER53k](ER5_3K_RESILIENCE_COST.md) WP1/2 indepe
 14 Dec R2 PASS14/14; [next batch](ER_NEXT_2026-12-14.md) WP1 full numerical readback and seasonal/reserve economics, matched A1/C1a/C1b readback and B N12/N14 corrected grid-only witnesses. All RQs/WPs remain active, no course work.
 
 14 Dec WP1 audit/ER54b comparison/ER54c PASS5/5. [ER54d/WP3 history](ER5_4D_WP3_HISTORY_2026-12-14.md) eight annual Study B jobs plus six raw-weather source conversion jobs, all independent, no course work. All RQs/WPs remain active.
+
+14 Dec ER54d/WP3 pipeline3195104995 partial publication, all48 numerical trajectories complete in trace. [Recovery and readback](ER5_4D_WP3_READBACK_2026-12-14.md) no-solve, recover original archives and derive historical rolling resource; no course work, all RQs/WPs remain active.
