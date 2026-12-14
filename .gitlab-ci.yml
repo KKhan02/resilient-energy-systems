@@ -1,86 +1,148 @@
-# No-solve recovery and independent original archive audits.
+# Independent continuous historical WP1 causal chronology and conditional outage replay.
 workflow:
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "execution/research-94022-stress-2026-11-26"'
       when: always
     - when: never
-stages: [recover, audit]
-.audit_base:
+stages: [historical_wp1]
+.c1_common:
   tags: [research-laptop]
   resource_group: extended-research-science
   interruptible: false
   allow_failure: false
   timeout: 90m
   variables:
-    GIT_STRATEGY: none
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "1"
+    GET_SOURCES_ATTEMPTS: "2"
     PYTHONUNBUFFERED: "1"
-  script:
+  before_script:
     - |
       $ErrorActionPreference = 'Stop'
       $session = (Get-Process -Id $PID).SessionId
       if (((whoami) -split '\\')[-1] -ne 'researchrunner' -or $session -ne 0) { throw 'Expected restricted service account and Session 0' }
       if ($env:CI_RUNNER_ID -ne '60033802' -or $env:CI_PROJECT_ID -ne '88036556' -or $env:CI_COMMIT_REF_PROTECTED -ne 'true') { throw 'Runner/project/protection mismatch' }
+      $actual = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $env:CI_COMMIT_SHA) { throw 'Checkout SHA mismatch' }
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
-      if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Conda missing' }
-      $source = '87459fefd09e0dddea2e79a8465f4ddc0aeec617'
+      if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
+      $source = 'cd2881557f683564299dc6f64a265f06e2a91ef5'
+      git fetch --no-tags --depth=1 origin $source
+      if ($LASTEXITCODE -ne 0) { throw 'Candidate source fetch failed' }
+      git -c core.longpaths=true checkout --detach $source
+      if ($LASTEXITCODE -ne 0) { throw 'Candidate checkout failed' }
+      $actual = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Candidate SHA mismatch' }
       $env:ER_NEXT_SOURCE_SHA = $source
-      $work = Join-Path $env:TEMP ('seedexchange-audit-' + $env:CI_JOB_ID)
-      if (Test-Path -LiteralPath $work) { throw 'Fresh audit path already exists' }
-      New-Item -ItemType Directory -Path $work | Out-Null
-      $url = 'https://gitlab.com/KKhan02/resilient-energy-systems.git'
-      try {
-        git -C $work init --quiet
-        if ($LASTEXITCODE -ne 0) { throw 'Audit Git init failed' }
-        $auth = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('gitlab-ci-token:' + $env:CI_JOB_TOKEN))
-        $env:GIT_CONFIG_COUNT = '3'
-        $env:GIT_CONFIG_KEY_0 = 'http.https://gitlab.com/.extraHeader'
-        $env:GIT_CONFIG_VALUE_0 = 'Authorization: Basic ' + $auth
-        $env:GIT_CONFIG_KEY_1 = 'http.followRedirects'
-        $env:GIT_CONFIG_VALUE_1 = 'false'
-        $env:GIT_CONFIG_KEY_2 = 'core.longpaths'
-        $env:GIT_CONFIG_VALUE_2 = 'true'
-        $env:GIT_TERMINAL_PROMPT = '0'
-        try {
-          git -C $work -c credential.helper= fetch --no-tags --depth=1 $url $source
-          if ($LASTEXITCODE -ne 0) { throw 'Pinned source fetch failed' }
-        } finally {
-          Remove-Item Env:GIT_CONFIG_COUNT -ErrorAction SilentlyContinue
-          for ($i=0; $i -lt 3; $i++) {
-            Remove-Item ('Env:GIT_CONFIG_KEY_' + $i) -ErrorAction SilentlyContinue
-            Remove-Item ('Env:GIT_CONFIG_VALUE_' + $i) -ErrorAction SilentlyContinue
-          }
-          $auth = $null
-        }
-        $actual = git -C $work rev-parse FETCH_HEAD
-        if ($LASTEXITCODE -ne 0 -or $actual -ne $source) { throw 'Source identity mismatch' }
-        git -C $work checkout $source -- case1/workflows/runner_publication_probe_v1.py case1/workflows/runner_signed_publication_v1.py case1/models/corrected_c1b_v1/er54d_readback.py
-        if ($LASTEXITCODE -ne 0) { throw 'Selective source checkout failed' }
-        Push-Location $work
-        try {
-          & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/er54d_readback.py
-          if ($LASTEXITCODE -ne 0) { throw 'Readback syntax gate' }
-          & $conda run --no-capture-output -n research python -m case1.models.corrected_c1b_v1.er54d_readback $env:AUDIT_MODE
-          if ($LASTEXITCODE -ne 0) { throw 'Readback or recovery failed' }
-        } finally { Pop-Location }
-      } finally {
-        # Only the fresh job-private temporary directory; never the original runner checkout.
-        if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
-      }
-recover_er54d_originals:
-  extends: .audit_base
-  stage: recover
+      $env:MPLBACKEND = 'Agg'
+      $env:NUMBA_CACHE_DIR = Join-Path $env:CI_PROJECT_DIR 'remote-cache\numba'
+      New-Item -ItemType Directory -Path remote-research -Force | Out-Null
+
+wp1_history_nasa_r20:
+  extends: .c1_common
+  stage: historical_wp1
   when: always
-  variables:
-    AUDIT_MODE: recover
-audit_wp3_history:
-  extends: .audit_base
-  stage: audit
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NASA' 20
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NASA-R20/
+
+wp1_history_nasa_r40:
+  extends: .c1_common
+  stage: historical_wp1
   when: always
-  variables:
-    AUDIT_MODE: weather
-audit_er54d_published:
-  extends: .audit_base
-  stage: audit
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NASA' 40
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NASA-R40/
+
+wp1_history_nasa_r60:
+  extends: .c1_common
+  stage: historical_wp1
   when: always
-  variables:
-    AUDIT_MODE: electrical
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NASA' 60
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NASA-R60/
+
+wp1_history_nsrdb_r20:
+  extends: .c1_common
+  stage: historical_wp1
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NSRDB' 20
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NSRDB-R20/
+
+wp1_history_nsrdb_r40:
+  extends: .c1_common
+  stage: historical_wp1
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NSRDB' 40
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NSRDB-R40/
+
+wp1_history_nsrdb_r60:
+  extends: .c1_common
+  stage: historical_wp1
+  when: always
+  dependencies: []
+  timeout: 90m
+  script:
+    - |
+      & $conda run --no-capture-output -n research python -m py_compile case1/models/corrected_c1b_v1/wp1_historical_outages.py case1/workflows/runner_signed_publication_v1.py
+      if ($LASTEXITCODE -ne 0) { throw 'Syntax qualification failed' }
+      & $conda run --no-capture-output -n research python case1/models/corrected_c1b_v1/wp1_historical_outages.py 'NSRDB' 60
+      if ($LASTEXITCODE -ne 0) { throw 'Qualification or publication failed; retain trace and artifacts' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - remote-research/wp1-history-NSRDB-R60/
+
