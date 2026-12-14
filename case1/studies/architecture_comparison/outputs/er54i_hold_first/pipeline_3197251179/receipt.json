@@ -1,0 +1,24 @@
+{
+  "actual_controller_claim": false,
+  "annual_policy_claim": false,
+  "cache_queries": 35989,
+  "decisions": 2115,
+  "dss_witnesses": 12,
+  "engineering_introduced": 0,
+  "fixtures": 10,
+  "new_AC": 2311,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "oracle_rows": 19566,
+  "output_sha256": {
+    "decisions.csv": "65598e6b96da99abfc5c104a754052bac68f46e5d45390e148cfd21f88909766",
+    "new_points.csv": "bae84c890a5f2d7872697845323babe78fbf6e057b10db8c6a4c058828c01672",
+    "summary.csv": "cc28e4c7c06e6865db0448e972a6f59447eb40d051cf73416bacdff194520a66",
+    "witnesses.csv": "dfdec44be9e6a13f3e7c1a05d703ae62e02f47941fbafba980ff11d9d42af909"
+  },
+  "pipeline": "3197251179",
+  "prior_release_points": 975,
+  "source_commit": "3210a48a75ea2d9dac46dca2cd12b92fdd6d5d28",
+  "stage": "ER54I_HOLD_FIRST_PILOT",
+  "strict_introduced": 0
+}
