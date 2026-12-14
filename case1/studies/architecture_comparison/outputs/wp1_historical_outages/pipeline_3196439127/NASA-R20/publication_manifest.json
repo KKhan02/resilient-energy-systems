@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "a7d69cce79b9e6181d8c95b897c4aa71c4fdd021",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/annual.csv": {
+      "bytes": 1991,
+      "sha256": "96c418824d96e048d23b64e43810f6737127cef6312832d69255e7fab74bf5aa"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/chronology.npz": {
+      "bytes": 3289459,
+      "sha256": "82fc4cc82d19324b01984dfaa8e01bdfc6562d3345890b90e8c11d9b0cf23581"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/events_168.npz": {
+      "bytes": 2009934,
+      "sha256": "f40474d0bad9c6a0b7fc5e3bb6860c01c9c06350a94883a21a68f758210d483c"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/events_24.npz": {
+      "bytes": 2029126,
+      "sha256": "4dd4c3b1682e676e3d9a9955ad56cbb3a4146f35c7e9691649caec134d3ff32c"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/events_336.npz": {
+      "bytes": 1993617,
+      "sha256": "223de3b89f9e0cf55db1ac11203b386f05e75d036e27c841bedbf69f492cf7b0"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/events_72.npz": {
+      "bytes": 2023767,
+      "sha256": "9de92ea9eb510c241b55b47d117852141cfff0de6d8ab54c804eb38e57720678"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/outage_summary.csv": {
+      "bytes": 6690,
+      "sha256": "1af0f58a5e014a1a37f61178515ff9085c35302369aefd6908eb4da31bb1a9b1"
+    },
+    "case1/studies/architecture_comparison/outputs/wp1_historical_outages/pipeline_3196439127/NASA-R20/receipt.json": {
+      "bytes": 1236,
+      "sha256": "ce51e2f6a72350a56e340a33996696c1ea9e7344dad80908085f7c53d82085f0"
+    }
+  },
+  "mode": "wp1-history-NASA-R20",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3196439127",
+  "schema": "registered_signed_publication_v1"
+}
