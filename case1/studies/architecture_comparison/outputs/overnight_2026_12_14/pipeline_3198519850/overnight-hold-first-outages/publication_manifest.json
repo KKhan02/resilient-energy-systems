@@ -1,0 +1,71 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "60e6c9e2baea20988a5f9a3d0d80ae8222b80743",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/NO_PV_168.npz": {
+      "bytes": 1612476,
+      "sha256": "c80a8dc59af6ea3642a0f0f06bd0f4fa944990d144ccac27b030c0fa95763ae5"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/NO_PV_24.npz": {
+      "bytes": 1683020,
+      "sha256": "8d09c7bd9c94dd4e3d4500d7952b7efd208595d814a13a9c8c70562d3523cf2d"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/NO_PV_336.npz": {
+      "bytes": 1578176,
+      "sha256": "73aac498bd1168abdfd37d14f154de93d840de5664211cff405bf43ed9d70014"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/NO_PV_72.npz": {
+      "bytes": 1650494,
+      "sha256": "ddc9248a895e6360bd8751443f7f87da8b44680de469921327fba77ea88a8901"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/PV_168.npz": {
+      "bytes": 1898214,
+      "sha256": "ce721a1da029bd28df1c54eea55b757f23ac3e657a3b0cb2f202ec0849e6910c"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/PV_24.npz": {
+      "bytes": 1909793,
+      "sha256": "d5c0c72a35216775ec568730f1fbb0b3d272f1a534760586952cda9f1849ec55"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/PV_336.npz": {
+      "bytes": 1841930,
+      "sha256": "15a04dd73b300e9535ce296c289040498c1e8872c7bb14e1da09793839d830d2"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/PV_72.npz": {
+      "bytes": 1934657,
+      "sha256": "eae99b857f7295817a94ab61affb930da1d997b0859129dc0c96255a79001b9d"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/all_policy_tradeoff.csv": {
+      "bytes": 49255,
+      "sha256": "441d787f495a08f1774bb6a845efe0dd73e35c2c52269bf1db03e1d55955ef54"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/annual.csv": {
+      "bytes": 16637,
+      "sha256": "4b93e4c9538d358d129183d061a443cd86ca45a24494fb94b9e46c6b1b437c0f"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/outage_summary.csv": {
+      "bytes": 23739,
+      "sha256": "c670ba9da4bc6909244bc6eaaee49e08f01efedffd07d4a21a86118a250d6728"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/receipt.json": {
+      "bytes": 2281,
+      "sha256": "c091be822ea51ae27acbc01a35d08a7e1022092c2042a81149a75b1cfe1073a0"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/soc_mapping.csv": {
+      "bytes": 1136,
+      "sha256": "b53a921cac447e618fd1c19cd24b85e756efe48ae67ffc65fcbac2d1d04c14df"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/soc_vectors.npz": {
+      "bytes": 438111,
+      "sha256": "4e80626792f27a831fcd4fe3cc4db48efd38a33c5a5d426b33aa9f223c61e6f1"
+    },
+    "case1/studies/architecture_comparison/outputs/overnight_2026_12_14/pipeline_3198519850/overnight-hold-first-outages/tradeoff.csv": {
+      "bytes": 15904,
+      "sha256": "afc14cfca2db22f1721e08d63220e9e9ce9580b160b67304843130c4e734b7a0"
+    }
+  },
+  "mode": "overnight-hold-first-outages",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3198519850",
+  "schema": "registered_signed_publication_v1"
+}
