@@ -11,7 +11,7 @@
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred |
 | Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 12 figures and Appendices A/B | Team review, presentation and final submission |
 | Assumptions | Current review overlay updated | Team comments and field confirmation |
-| Teaching | Prior current-only 13/39 cells qualified | Integrate final source/island results and requalify |
+| Teaching | Final current-only 13/39 cells PASS3200549315 | Update relevant lessons only if FA5.7 qualifies |
 | Final presentation/poster | Open | Consolidate for team review |
 
 The bounded numerical campaign through FA5.6 is complete, including 24-hour energy, selected static island and 72-hour recovery. This is not unconditional closure of every course objective: controlled reserve-policy outage comparison, seasonal/compound attribution beyond the sampled cases, and corrected repeated-interruption evidence are not separately qualified. Determine whether these focused residual questions are necessary for the agreed course assessment; do not repeat or expand major simulations without a specific gap. Social/institutional adaptive capacity has qualitative evidence only. No claim of field implementation or final submission.
