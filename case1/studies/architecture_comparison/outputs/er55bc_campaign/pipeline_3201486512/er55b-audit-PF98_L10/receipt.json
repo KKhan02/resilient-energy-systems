@@ -1,0 +1,15 @@
+{
+  "label": "PF98_L10",
+  "logical_rows": 4248,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "77731a70680886a14984b9e2c346a8c549653e84897803f96659a6f198ed56f9"
+  },
+  "pipeline": "3201486512",
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55B_BINARY_AUDIT",
+  "unique_binary_states": 2691,
+  "unknown": 0,
+  "witnesses": 36
+}
