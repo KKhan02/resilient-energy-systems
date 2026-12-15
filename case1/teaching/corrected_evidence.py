@@ -95,3 +95,13 @@ def island_recovery_rows():
     data=raw(root+"summary.json");check(digest(data)==p["summary_sha256"] and p["events"]==84 and p["island_hours"]==2016 and p["recovery_hours"]==6048,"island receipt")
     f=pd.DataFrame(json.loads(data)["rows"]);check(len(f)==84,"island rows")
     return f
+
+def focused_resilience():
+    root=BASE+"fa57_pipeline_3200642377/"
+    p=json.loads(raw(root+"publication_manifest.json"))
+    data=raw(root+"summary.json")
+    check(digest(data)==p["summary_sha256"] and p["stage"]=="FA5.7" and p["hold_scalar_events"]==174740 and p["second_outage_qualified"]==168 and p["new_AC"]==p["new_LP"]==0,"focused resilience receipt")
+    d=json.loads(data)
+    for k,n in (("monthly",672),("portfolio",768),("reserve",20),("reserve_monthly",240),("repeated",168)):
+        check(len(d[k])==n,"focused resilience scope "+k)
+    return {k:pd.DataFrame(d[k]) for k in ("monthly","portfolio","reserve","reserve_monthly","repeated")}
