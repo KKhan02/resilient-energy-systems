@@ -1,0 +1,23 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5a700b4fd85869e03a33501ef3a48bfb19be7007",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55b-outage-P18_B4-R20/events.npz": {
+      "bytes": 3383343,
+      "sha256": "a68560fd5bdceab4418f123252633575b5c99888897f40058948480fec5c542a"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55b-outage-P18_B4-R20/receipt.json": {
+      "bytes": 496,
+      "sha256": "3e7c751fb5b7ba32ae455d1ee721081bb9c2cfc4c71185b63dcdfe2ab167ce39"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55b-outage-P18_B4-R20/summary.csv": {
+      "bytes": 1932,
+      "sha256": "e07a496a78eae73bdafb2bb327d063df177d601b0a1055961341fe3595922ef3"
+    }
+  },
+  "mode": "er55b-outage-P18_B4-R20",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201486512",
+  "schema": "registered_signed_publication_v1"
+}
