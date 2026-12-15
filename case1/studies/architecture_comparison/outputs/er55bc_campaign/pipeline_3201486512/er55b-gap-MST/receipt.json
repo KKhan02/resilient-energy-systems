@@ -1,0 +1,19 @@
+{
+  "compact_reuse": 3,
+  "logical_baseline_states": 177,
+  "new_AC": 174,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "original_artifact_recovered": false,
+  "output_sha256": {
+    "DISTANCE_ALTERNATE.npz": "0ba3ecd7f31d912dbbaee0049032e13aa48b97f03ba7a2c368e10e176768c02b",
+    "DISTANCE_BLOCK.npz": "20025bfa73b47342bb1a3d17ed52f6317d40f91324cf5a6dda67e6658de62cb1",
+    "ID_ALTERNATE.npz": "c6082c9e7065a5d5cb0cfb7ee438bc08f2738b19ce3988dec7727cfa63426762",
+    "summary.csv": "41e0c6e9c27478bca6731b8d4f05c41ca98d2d161040ccf39bbb1ad8fd27e133",
+    "witnesses.csv": "5694a366be1c19399c1c9597bf4fbd0fb19e7845a3fbe01c9e0c56385d257f47"
+  },
+  "pipeline": "3201486512",
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55B_MST_TARGETED_REPLACEMENT",
+  "star_replayed": false
+}
