@@ -1,76 +1,276 @@
-# Transformer-constrained community solar PV and battery storage in El Arenal, San Rafael
+# Community energy resilience in El Arenal, San Rafael
 
-**SEEDExchange | Resilient Energy Systems | Consolidated course report for team review**
-15 December 2026 | Qualified corrected numerical evidence through 3abba655 | TECHNICAL INVESTIGATION COMPLETE FOR BOUNDED SCOPE; TEAM REVIEW DRAFT, NOT FINAL SUBMISSION.
+**Transformer-constrained shared solar photovoltaics and battery storage: an integrated energy and distribution-network assessment**
+
+SEEDExchange | Resilient Energy Systems  
+15 December 2026 | Team-review edition
 
 ## Abstract
 
-We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Bounded island electrical feasibility, recovery and DER source sensitivity are now qualified. Across five selected fixed-battery configurations, electrical exceedance counts range from 295 at 1.03 pu to 37,515 at 0.97 pu. Economics is supporting context.
+El Arenal seeks greater independence from purchased electricity and improved continuity of electricity supply. At the same time, a community energy system must operate within the constraints of the existing distribution network. This study investigates these objectives jointly for 34 modeled households associated with five existing distribution transformers in San Rafael, Colombia. It combines hourly 2025 household demand and solar resource, transformer-specific PV sizing, discrete battery capacity screening, causal energy management and explicit split-phase network calculations. Two possible household associations and alternative network routes are evaluated under reference and adverse electrical assumptions. Reference portfolios reduce annual grid imports by 32–33% with PV and approximately 45% with fixed storage, but retain voltage and transformer winding violations. In a bounded sensitivity experiment, a ±3% variation in upstream voltage changes the number of electrical exceedances in five battery configurations from 37,515 to 295 case-hours, with overvoltage emerging at one high-source configuration. Conditional outage replay shows that even with an ideal grid-forming source, the fixed reference portfolios serve only 47–49% of mean 24-hour demand. Full-load island simulations and post-restoration recovery further demonstrate the importance of electrical capacity, actual state of charge and reserve replenishment. The results identify adaptation measures that improve local energy utilization and conditional resilience without establishing that any proposed design is ready for installation. Verified network data, equipment capability and collaborative governance remain decisive.
 
-## 1. Research question and boundaries
+## 1. Introduction
 
-How can El Arenal increase local solar utilization while respecting existing transformer and network constraints and improving resilience? The main course objectives are matched household comparison, electrical feasibility, storage sizing and control, uncertainty, resilience and vulnerability. The 9 December closeout included economics; original university requirement not independently established. Detailed investment optimization is deferred. No expansion into Studies B/C, transformer reinforcement, new LV network design, critical-load fractions or dynamic/protection certification.
+### 1.1 Community and distribution-system perspectives
 
-![A0 and A1 mapped LV territories](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png)
+Community energy systems allow households to participate in the generation, management and use of their electricity. In El Arenal, the practical opportunity is to use local solar resources to reduce purchased electricity and improve the ability of households to withstand supply disruptions. The existing network, however, determines which power flows can be accommodated. When demand exceeds local generation, the community still relies on the distribution system. When generation exceeds consumption, surplus injection changes the direction and magnitude of network flows. Storage can reduce this mismatch, but it introduces a finite energy reserve, converter limits and a choice between using stored energy immediately and preserving it for later needs.
 
-A0 is provisional mapped assignment; A1 is hypothetical nearest-transformer reassignment of H03/H06 to 113699 and H13 to 85398. H08 excluded. Only three attachments have definite evidence. Shared 92395 STAR/MST are mutually exclusive proposed routes. Each portfolio sums five separate territories, 34 homes, 55 PV panels (23.925 kWp), 64,532 kWh annual household demand. No approved construction or community-wide electrical interconnection implied.
+The study takes two complementary perspectives. For the community, the questions concern energy availability, purchased electricity, continuity of service and the operation of shared assets. For EPM, the distribution operator, the questions concern voltage quality, transformer winding loading, conductor loading, metering and coordinated connection. A reduction in imported energy is beneficial from the first perspective, but does not by itself answer the second. A technically meaningful design has to address both.
 
-## 2. Inputs and reproducible methodology
+Earlier Living Lab work presented domestic electricity demand, preliminary PV potential, collaborative governance and vulnerability as connected challenges. The community-energy pilot proposal developed for El Arenal also frames shared ownership, local operation and coordination with EPM as conditions for a successful pilot. These sources motivate the investigation rather than establish the performance of any particular installation.
 
-| Input | Corrected treatment |
-|---|---|
-| Demand | 35 original distinct synthetic profiles, 34 matched, 1,898 kWh/home/year; survey 1,891 kWh separate, not measured hourly consumption |
-| Solar | 2025 NASA POWER hourly; corrected POA/GHI 0.999652 versus legacy 0.893676; device resource with 7 or 6+6 strings; available DC 4,140.44 / 7,097.89 kWh per 3/5 kVA site |
-| Electrical | 60 Hz split-phase, 120 V LN, 240 V LL, explicit neutral, 7,621 V ideal primary; 3/5 kVA conditional winding/impedance models |
-| Terminals | Fixed ID-alternating reference, distance-alternating/block sensitivities; no hourly rebalance; actual wiring unknown |
-| Conductors | AAC/AAAC or ACSR proxies, temperature 75 C, explicit mutual impedance, service conductor and copper stub |
-| Network condition | PF .98 and route factor 1 reference; .95 and 1.6 severe, factor only on assumed service route; GIS mapped length unchanged |
-| Source/tap | 1 pu/tap 0 reference, .97/1.03 source sensitivity, actual EPM source and tap unknown |
-| DER | 3.045/5.220 kWp; 3/5 kVA and 20.8 A LL inverter bound, 5.12 kWh/module, physical floor 20%, normal R20/R60 frozen; DC port min(2.24n,5.376,3 for 3 kVA) kW |
-| Dispatch | PV-first causal HOLD; RELEASE only at adverse nighttime states when a tested passing dispatch exists; no grid charge/battery export; cyclic physical SOC; no inverter Q |
-| Screens | 114–126 V LN, 228–252 V LL, half-winding/primary/conductor limits; not certified regulatory bands |
+### 1.2 Research questions and objectives
 
-Battery energy: E_next = E_start + eta_bat × P_charge × dt − P_discharge × dt / eta_bat. eta_bat = sqrt(.95), eta_inv = .95. DC balance: PV + discharge = charge + AC/.95 + curtailment. PCC power equals household demand plus network losses minus inverter injection. Transformer LL injection does not directly inject neutral current; constant-power loads still change branch currents indirectly. The independent audit reconstructs complex currents, KCL/KVL, winding, losses and chronological energy from stored states.
+The principal research question is: **To what extent can shared, transformer-constrained solar PV and modular battery storage improve the energy resilience of El Arenal while remaining compatible with its existing distribution network?**
 
-The energy optimization method determines power and SOC subject to energy balance, while the corrected split-phase AC model checks individual household voltage, neutral and winding constraints. A scalar kVA constraint cannot establish electrical feasibility. The current report uses only corrected numerical findings. The earlier optimization campaign is research provenance, not a current sizing recommendation.
+This question is addressed through four linked investigations:
 
-![Frozen source demand and solar](../figures/F02_demand_resource.svg)
+1. Characterize the community's electricity demand, solar resource and existing transformer territories, and determine the operating constraints in the absence of local generation.
+2. Evaluate how PV, discrete battery capacities and alternative energy-management strategies affect annual grid dependence, solar utilization and electrical operating margins.
+3. Examine vulnerability to uncertain network conditions and upstream grid interruption, including conditional island service and recovery after restoration.
+4. Identify the technical, operational and institutional adaptive capacities that reduce adverse consequences, and determine which residual limitations must be resolved before implementation.
 
-Figure uses frozen demand and raw resource; not corrected device PV yield. The 5.220 kWp corrected device-specific AC annual yield of 6,742.996 kWh is 0.62% above the corrected scalar comparator of 6,701.303 kWh because the device resource replaces the scalar profile; these are distinct methods.
+The investigation starts with the existing infrastructure and considers adaptation through coordinated PV and storage rather than assuming a new distribution system. It distinguishes energy-system adequacy, electrical feasibility and actual implementation readiness. This distinction is essential throughout the report.
 
-## 3. Baseline electrical state and uncertainty
+## 2. Case study, system boundary and data
 
-Ten reference geometries: 87,600 converged annual states, 11,860 exceedance case-hours and 454 half-winding overload hours. In 331 winding overload hours the primary remains within its limit. Lowest modeled household voltage 103.90 V. Terminal hypotheses yield 11,860 / 9,623 / 14,716 exceedance case-hours. Under a diagnostic ±10% voltage band the corresponding household undervoltage counts are only 68 / 55 / 166; 454 reference half-winding overload hours, including 132 above 110% loading, remain distinct concerns. These alternative voltage screens are not confirmed EPM limits. A0/A1 STAR ranking flips across terminal hypotheses (5,353/5,541 ID alternating; 5,556/3,101 distance alternating; 6,692/6,330 distance block), so no membership preference is supported. Source .97/1/1.03 pu gives 79,867 / 11,860 / 751. These sums include alternative geometries and are not unique outage hours. Severe lowest household voltage 91.09 V occurs for proposed MST. Decomposition at that time assigns about 27.62 V to feeder drop and 1.27 V to transformer drop. Transformer-side storage cannot by itself remove a downstream feeder constraint.
+### 2.1 From the community to transformer territories
 
-[Grid baseline](FA52A_CORRECTED_GRID_BASELINE.md) · [Source and margins](FA52B1_SOURCE_AND_MARGINS.md) · [Severe cases](FA53B_SEVERE_GRID_PV.md) · [Voltage decomposition](FA54A_DECOMPOSITION_SIZING.md).
+A community is not necessarily a single electrical node. The spatial arrangement of homes and existing transformers determines where power can be shared and which network constraints apply. The model divides the 34 matched households among five transformer territories. Four transformers have a rating of 5 kVA and one a rating of 3 kVA. Each territory is treated as an independent electrical supply area; the aggregate community results are an accounting sum across these five areas, not a single interconnected microgrid.
 
-## 4. Connected annual performance
+Two geographical association hypotheses are examined. A0 represents the provisional mapped assignment. A1 transfers H03 and H06 to transformer 113699 and H13 to 85398 on a hypothetical nearest-transformer basis. Both represent the same household population and annual demand. Support house H08 is excluded using the established house-to-profile mapping. Only three of the 34 connections are supported by definite attachment evidence, so neither hypothesis represents an authenticated field connection plan.
 
-PV improves imported energy but does not remove nighttime winding overload. Fixed hardware remains the frozen historical comparison, not a corrected optimum. HOLD prioritizes self-consumption above normal reserve. RELEASE preserves energy at safe nighttime states and may use reserve down to the physical floor only for a tested passing point. The bounded search does not guarantee discovery of every feasible point.
+![Figure 1. Household association and mapped LV territories](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png)
 
-![Corrected import comparison](../figures/FA54_corrected_imports.svg)
+Figure 1 illustrates the spatial distinction between A0 and A1. At territory 92395, two proposed routes, STAR and minimum spanning tree (MST), connect the same four homes. STAR uses separate service paths from a central node; MST introduces shared feeder segments. These geometries allow the influence of routing to be tested without changing population or resource. Mapped EPM backbone segments and assumed service connections are distinguished in the model. The latter are a source of significant uncertainty.
 
-| Condition | Portfolio | Grid import kWh | PV only | HOLD | Mixed fixed | Mixed larger candidate |
-|---|---|---:|---:|---:|---:|---:|
-| REFERENCE | A0 STAR | 67376.07 | 45733.19 | 37328.82 | 37251.12 | 37206.81 |
-| REFERENCE | A1 STAR | 67395.50 | 45272.65 | 37499.25 | 37407.40 | 37176.86 |
-| SEVERE | A0 STAR | 67923.73 | 46180.58 | 37833.68 | 37775.11 | 37724.90 |
-| SEVERE | A1 STAR | 67918.03 | 45688.26 | 37982.18 | 37866.54 | 37635.82 |
+### 2.2 Demand and solar resource
 
-![Corrected screen exceedance comparison](../figures/FA54_corrected_exceedances.svg)
+The earlier survey of ten households reported an annual consumption of 1,891 kWh per household, approximately 5.2 kWh/day. The model uses a separate synthetic demand basis of 1,898 kWh per household per year. The 34 distinct hourly profiles therefore represent 64,532 kWh of annual demand. Differences in daily coincidence are represented through stochastic profile generation, but annual consumption is homogeneous. The data are suitable for controlled scenario comparison, not for estimating individual household needs, income or actual interruption impacts.
 
-| Condition | Portfolio | Grid | PV | HOLD | Mixed fixed | Mixed candidate |
-|---|---|---:|---:|---:|---:|---:|
-| REFERENCE | A0 STAR | 5353 | 4591 | 4193 | 3608 | 3570 |
-| REFERENCE | A1 STAR | 5541 | 4912 | 4444 | 3520 | 3387 |
-| SEVERE | A0 STAR | 16056 | 13462 | 13526 | 12969 | 12945 |
-| SEVERE | A1 STAR | 16524 | 13663 | 13731 | 12738 | 12596 |
+The solar input is the NASA POWER hourly resource for calendar year 2025, aligned to the demand clock in local standard time. Raw annual global horizontal irradiation is 1,773.009 kWh/m². Transposition to the modeled plane, cell temperature and a device-specific DC availability calculation provide the PV input. The corrected plane-of-array to horizontal irradiation ratio is 0.999652. The available DC resource includes the modeled string voltage and current envelope and a post-envelope availability factor of 0.8. The 3.045 and 5.220 kWp arrays produce 4,140.44 and 7,097.89 kWh of available DC energy, respectively. At 95% conversion efficiency, the reference export-enabled AC energy is 3,933.41 and 6,742.996 kWh per site. The latter differs by 0.62% from the corrected scalar 6,701.303 kWh estimate because the device-specific resource replaces the scalar profile.
 
-All counts are territory-hours, not unique outage hours. None of the evaluated fixed or larger annual battery configurations achieves full electrical feasibility. Severe HOLD can increase exceedances; RELEASE improves the counts but retains substantial failures. Source uncertainty precludes ranking A0/A1 as actual field configurations. Both policies and route geometries: [complete portfolio table](../results/course_team_review_2026-12-14/connected_summary.json).
+![Figure 2. Hourly demand and solar resource](../figures/F02_demand_resource.svg)
 
-### 4.1 Source-voltage sensitivity with PV and storage
+Figure 2 shows the timing problem that motivates storage: mean demand peaks at 19:00, outside the main period of solar production. November combines the highest mean daily synthetic demand with comparatively low irradiation. Consequently, both the annual energy result and outage performance must reflect the actual modeled timing of demand and sunlight.
 
-FA5.6 qualified 20 annual trajectories, 175,200 states and 20 independent annual audits for five fixed reference geometries at non-nominal source conditions. Four completed cases from the original timed-out job were recovered exactly, and sixteen completed in pipeline 3198482993. Grid-only and nominal results are reused from their qualified archives. Source 0.97/1.00/1.03 pu, tap 0, PF 0.98, surplus export; no severe-condition or alternate export-policy source replay.
+### 2.3 Transformer-constrained equipment
+
+The PV and inverter ratings are tied to the existing transformer nameplates. The 435 W PV modules are arranged as twelve modules per 5 kVA territory and seven per 3 kVA territory. The inherited DC/AC ratios are 1.044 and 1.015. The device model uses two strings of six modules or one string of seven, respectively. The assumed ratings and voltage/current envelope are representative equipment parameters, not an approved installed configuration.
+
+| Assignment / territory | Homes | Transformer kVA | PV kWp | Fixed battery modules | Nominal capacity kWh | Normal reserve / policy |
+| --- | --- | --- | --- | --- | --- | --- |
+| A0 106039 | 12 | 5 | 5.220 | 3 | 15.36 | 60% / RELEASE |
+| A0 113699 | 4 | 3 | 3.045 | 2 | 10.24 | 20% / HOLD |
+| A0 85398 | 4 | 5 | 5.220 | 3 | 15.36 | 20% / HOLD |
+| A0 94022 | 10 | 5 | 5.220 | 2 | 10.24 | 60% / RELEASE |
+| A1 106039 | 11 | 5 | 5.220 | 1 | 5.12 | 60% / RELEASE |
+| A1 113699 | 6 | 3 | 3.045 | 1 | 5.12 | 60% / RELEASE |
+| A1 85398 | 5 | 5 | 5.220 | 3 | 15.36 | 20% / HOLD |
+| A1 94022 | 8 | 5 | 5.220 | 3 | 15.36 | 60% / RELEASE |
+| 92395 (shared) | 4 | 5 | 5.220 | 3 | 15.36 | 20% / HOLD |
+
+Table 1. Frozen hardware and control comparison cases. The alternative route at 92395 has identical equipment.
+
+Each matched community portfolio contains 55 PV modules, equivalent to 23.925 kWp. The original fixed-storage configurations contain 13 modules (66.56 kWh) for A0 and 11 modules (56.32 kWh) for A1. Energy above the 20% physical floor is 53.248 and 45.056 kWh before conversion losses, port limits or operational reserve restrictions. This is nameplate opportunity, not the energy available when an interruption starts. The actual battery state of charge (SOC) is carried forward through the entire chronological operating year.
+
+## 3. Modelling framework
+
+### 3.1 Development of the analytical method
+
+The first step was to formulate the community energy balance and investigate investment and dispatch choices using PyPSA-based energy-system optimization. This approach makes the interaction between demand, PV, storage and grid exchange transparent. It can identify promising equipment combinations and show how storage moves energy from sunny hours to later periods. The energy optimization alone, however, cannot establish whether the resulting power flows can be delivered over the actual low-voltage network.
+
+The next step introduces electrical validation. An initial balanced-network representation was useful for screening but did not represent the full household power on individual 120 V line-to-neutral terminals. The detailed analysis therefore uses an explicit split-phase formulation. The corrected physical representation changes the conductor and half-winding current calculations and captures neutral displacement and voltage drops that would otherwise be missed. Energy screening remains a useful first step; electrical limits and chronological controller behavior determine the validity of any proposed operating solution.
+
+The analysis then moves from a grid-connected annual baseline to PV, fixed batteries, alternative dispatch, and incremental capacity. Once those cases establish the normal battery state and operating constraints, the same state is used to initiate outage events. Finally, the vulnerability assessment relates the measured modeled impacts to available adaptation mechanisms.
+
+![Figure 3. Sequence of the integrated investigation](../figures/COURSE_story_spine.svg)
+
+Figure 3 shows why each stage depends on the preceding one: resource and geography determine demand per transformer; the grid-only reference reveals pre-existing constraints; PV changes daytime flows; storage modifies chronological flows and SOC; those states establish the initial conditions for resilience analysis. In this way, the outage study uses the energy that would actually be available under normal operation, rather than an independently assumed full battery.
+
+### 3.2 Energy accounting and battery control
+
+All annual trajectories use 8,760 hourly intervals. The storage state is expressed in physical kWh. For a battery of n modules, the upper limit is 5.12n kWh and the physical minimum is 1.024n kWh. For an hourly interval of duration Δt,
+
+E(t+1) = E(t) + η_b P_ch(t) Δt − P_dis(t) Δt / η_b,
+
+where P_ch and P_dis are DC terminal powers, and η_b = √0.95 is the one-way battery efficiency. The inverter efficiency η_i is 0.95. At the DC bus, available PV plus battery discharge equals battery charging plus inverter AC output divided by η_i plus curtailed DC energy. The battery port is limited to the minimum of 2.24n kW, 5.376 kW and, for the 3 kVA equipment, the 3 kW proxy bound. No energy is created by a slack source, and no grid charging or battery export is permitted.
+
+The two connected operating policies are distinguished by how they use stored energy. HOLD serves demand from PV first and permits ordinary discharge only above its normal SOC reserve. Surplus can charge the battery or be exported, subject to the applicable export policy. RELEASE uses the same daylight principle but changes nighttime behavior: it holds energy when the zero-injection electrical state passes the screens, and can release reserve when a tested active-power dispatch removes the current-state electrical exceedance. It cannot discharge below the physical minimum. The controller is causal and does not use future hourly values. Annual storage trajectories satisfy cyclic SOC closure so that the comparison does not receive free initial stored energy.
+
+### 3.3 Electrical model and validation
+
+The distribution network represents 120 V line-to-neutral household connections and 240 V line-to-line converter injection. Each house draws its complete complex load from a fixed leg to neutral. The model retains the three conductors, their impedance matrices and the transformer winding representation. For a 1.2 kW unity-power-factor house at 120 V the current is 10 A; the same active power injected line-to-line at 240 V corresponds to 5 A in opposing legs. The latter supplies no direct neutral injection. Individual downstream constant-power loads nevertheless respond to their changed terminal voltage, so their branch and neutral currents may change indirectly.
+
+The transformer is represented using conditional 3 and 5 kVA impedance and loss parameters, a nominal ideal primary of 7,621 V, and fixed tap settings. The 5 kVA proxy includes 90 W load loss and 30 W no-load loss; the 3 kVA proxy uses 70 W and 21 W. The secondary model includes winding and neutral effects; the permissible half-winding current is assessed independently of total primary current. Proposed cables use conductor-specific impedance, temperature and spacing proxies. The service connections include modeled extensions and copper stubs. The exact field values require verification.
+
+Each household consumes active and reactive power at the specified power factor. The solver enforces Kirchhoff's current and voltage laws and computes network losses, PCC import/export, household voltages and conductor and winding currents. Net PCC power satisfies P_grid = P_demand + P_loss − P_inverter. The voltage screen is 114–126 V line-to-neutral and 228–252 V line-to-line. Current screens compare individual conductor, primary and half-winding current with their modeled ratings. A converged power flow is not necessarily a passing electrical state.
+
+Independent reconstruction of complex currents, branch voltage drops, loss accounting and SOC balances checks the stored hourly results. Representative operating points also receive an independent OpenDSS or nodal formulation check. This demonstrates numerical consistency under common model assumptions; it cannot substitute for measured field impedance, attachment or loading data.
+
+### 3.4 Scenario design and indicators
+
+| Scenario dimension | Values | Purpose |
+| --- | --- | --- |
+| Generation and storage | Grid only; PV only; PV plus fixed or larger batteries | Isolate energy and electrical effects |
+| Association and route | A0/A1; STAR/MST | Quantify geography and grouping dependence |
+| Network condition | Reference PF 0.98 / assumed route factor 1; severe PF 0.95 / factor 1.6 | Represent increased reactive demand and uncertain service routes |
+| Terminal wiring | ID alternating; distance alternating; distance block | Test dependence on unknown fixed L1/L2 assignment |
+| Export | Surplus export; matched zero export | Assess generation use and operating constraints |
+| Source voltage | 0.97, 1.00, 1.03 pu; tap zero in matched sensitivity | Test upstream operating uncertainty |
+| Outage | Upstream source unavailable for 24 hours; actual pre-hour SOC; selected 72-hour recovery | Evaluate continuity and replenishment |
+
+The reference route factor applies to the assumed paths; the severe factor does not stretch mapped EPM backbone lengths. The reference terminal assignment is a fixed ID-alternating hypothesis, not a measured distribution of phases. Only bounded subsets of the alternatives are replayed at different source voltages. These comparisons distinguish the causes of vulnerability rather than imply an exhaustive combination of all possible disturbances.
+
+The primary energy indicators are annual grid purchases, exports, curtailed PV and battery throughput. Electrical indicators are minimum/maximum household voltage, loading, and the number of hours in which at least one electrical screen is exceeded. A territory-hour is counted once even when several limits fail simultaneously; sums across five territories need not equal unique clock hours. Outage indicators are energy not supplied (ENS), demand served, continuous full-load service and time to reach normal SOC or reserve after restoration. All reported full-community outage results require simultaneous service in every territory.
+
+## 4. Existing network: the starting point for adaptation
+
+The grid-only annual case provides the baseline before PV or storage is introduced. This is necessary because otherwise an electrical problem already present under household demand could be incorrectly attributed to the introduction of distributed generation.
+
+| Territory | Annual demand kWh | Grid import kWh | Network losses kWh | Min household V | Max half-winding A | Winding overload h | Any exceedance h |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A0 106039 | 22,776 | 23,610 | 833.8 | 108.48 | 27.62 | 235 | 1359 |
+| A0 113699 | 7,592 | 7,918 | 326.4 | 112.74 | 10.41 | 0 | 26 |
+| A0 85398 | 7,592 | 8,032 | 439.9 | 107.90 | 11.08 | 0 | 639 |
+| A0 94022 | 18,980 | 19,791 | 811.2 | 104.02 | 23.56 | 23 | 2596 |
+| A1 106039 | 20,878 | 21,670 | 792.3 | 107.74 | 27.65 | 145 | 1832 |
+| A1 113699 | 11,388 | 11,897 | 508.7 | 108.62 | 15.11 | 51 | 785 |
+| A1 85398 | 9,490 | 9,999 | 508.5 | 108.18 | 14.96 | 0 | 796 |
+| A1 94022 | 15,184 | 15,805 | 621.3 | 105.69 | 19.13 | 0 | 1395 |
+| 92395 MST | 7,592 | 8,024 | 431.9 | 103.90 | 11.28 | 0 | 1699 |
+| 92395 STAR | 7,592 | 8,025 | 432.7 | 106.16 | 11.29 | 0 | 733 |
+
+Table 3. Nominal-source grid-only reference. A0/A1 and STAR/MST are alternative geometries and must not be added as one physical community.
+
+There are 11,860 exceedance case-hours across the ten alternatives, of which 454 include half-winding overload. In 331 of the winding-overload hours the primary current remains within its limit. An aggregate transformer kVA assessment would therefore miss many unbalanced-secondary constraints. The lowest modeled household voltage is 103.90 V in the proposed MST geometry. For A0 94022, the minimum is 104.02 V and 2,596 hours fail at least one screen. At A0 113699, in contrast, only 26 hours fail. These differences establish that the community has heterogeneous local constraints even though its household annual consumption assumption is common.
+
+![Figure 4. Decomposition of severe-condition household voltage drop](../figures/COURSE_voltage_drop.svg)
+
+Figure 4 separates the worst-hour drop between transformer secondary, feeder and individual service path. In the severe MST case, the lowest 91.09 V consists of approximately 1.27 V transformer drop and 27.62 V feeder drop, with negligible final service drop. For the severe STAR alternative, the predominant drop is instead the 22.84 V individual service path. For 85398, the service extensions dominate. Storage at the transformer can alleviate upstream loading and some transformer voltage drop, but cannot bypass the impedance between the secondary and the household. This mechanism explains the residual voltage vulnerability observed in subsequent PV and battery cases.
+
+These are modeled constraints rather than measured defects. The original association is uncertain, and the voltage limits are research screens rather than confirmed EPM compliance thresholds. Under a diagnostic ±10% band, household undervoltage counts fall to 68, 55 and 166 case-hours for the three terminal hypotheses, while the reference 454 winding-overload hours include 132 hours above 110% of modeled half-winding rating. The operator's actual voltage limits, source voltage, winding characteristics and metering data are needed to judge field significance.
+
+## 5. Reducing grid dependence: PV, battery sizing and control
+
+### 5.1 From grid-only to PV-only operation
+
+PV reduces grid purchases during the daytime, but the transformer and feeder must also serve the evening peak and respond to surplus generation. The PV-only case therefore establishes both the energy benefit of solar and the limits of an adaptation that depends directly on sunlight.
+
+![Figure 5. Annual grid imports at each territory](../figures/COURSE_site_imports.svg)
+
+| Territory | Grid import kWh | PV import kWh | Fixed BESS import kWh | PV export kWh | Fixed BESS export kWh | Fixed BESS charge / discharge DC kWh |
+| --- | --- | --- | --- | --- | --- | --- |
+| A0 106039 | 23,610 | 17,144 | 16,803 | 351.9 | 0.0 | 371.3 / 352.7 |
+| A0 113699 | 7,918 | 5,138 | 4,014 | 1,167.7 | 0.4 | 1,235.7 / 1,174.0 |
+| A0 85398 | 8,032 | 4,860 | 1,680 | 3,561.6 | 247.0 | 3,509.1 / 3,333.6 |
+| A0 94022 | 19,791 | 13,743 | 13,076 | 749.5 | 58.5 | 729.5 / 693.0 |
+| A1 106039 | 21,670 | 15,394 | 14,999 | 530.8 | 122.1 | 431.4 / 409.8 |
+| A1 113699 | 11,897 | 8,339 | 8,001 | 417.9 | 69.6 | 368.1 / 349.7 |
+| A1 85398 | 9,999 | 6,209 | 3,445 | 2,955.0 | 75.0 | 3,047.3 / 2,894.9 |
+| A1 94022 | 15,805 | 10,482 | 9,284 | 1,452.6 | 207.4 | 1,315.6 / 1,249.8 |
+| 92395 MST | 8,024 | 4,848 | 1,677 | 3,557.9 | 252.2 | 3,499.7 / 3,324.7 |
+| 92395 STAR | 8,025 | 4,849 | 1,678 | 3,557.4 | 252.1 | 3,499.3 / 3,324.4 |
+
+Table 4. Annual reference territory results, surplus export.
+
+The table reveals two different battery use cases. A0 106039 consumes nearly all available solar generation directly, with PV-only exports of roughly 352 kWh/year. Storage therefore offers little additional energy shifting, reducing grid imports by only about 341 kWh/year compared with PV alone. At A0 85398 and the 92395 STAR site, PV-only exports exceed 3,500 kWh/year and storage can absorb a much larger surplus. A0 85398 reduces purchased energy by approximately 3,180 kWh/year after storage is added. A battery of the same nominal capacity can therefore deliver very different benefits depending on the local ratio of PV output to coincident demand.
+
+For the reference STAR portfolios, PV alone reduces imports from 67.38 to 45.73 MWh for A0 and from 67.40 to 45.27 MWh for A1. These reductions are approximately 32.12% and 32.83%. The PV-only results do not remove the lowest nighttime household voltages. This establishes that an energy benefit does not necessarily translate into an improvement at the critical electrical operating hour.
+
+### 5.2 Storage capacity, solar utilization and adaptive dispatch
+
+The ability to store solar surplus is limited by the battery energy capacity, charge/discharge port and inverter output. Increasing battery size cannot create more surplus energy. A discrete capacity screen examines zero to four modules and reserve levels of 20% and 60% under both electrical conditions and export policies. This screen uses the existing PV-only opportunity and an archived voltage/loss proxy; it guides candidate choice but does not independently establish AC feasibility.
+
+![Figure 6. Marginal storage benefits for a heavily loaded and lightly loaded territory](../figures/COURSE_storage_opportunity.svg)
+
+Figure 6 compares A0 106039 and A0 85398 at a 20% normal reserve. In the heavily loaded territory, the incremental import reduction saturates by approximately two modules because little solar energy is available for charging. The lower-demand territory offers a larger shifting opportunity. The screen motivates comparing discrete batteries rather than increasing all installations indiscriminately.
+
+The fixed configurations are then evaluated with chronological AC-coupled operation. In heavily loaded territories, the storage objective is not only to shift energy but also to support stressed nighttime operation. HOLD and RELEASE are compared using the same fixed hardware. For the reference STAR portfolios, the mixed selection of RELEASE at stressed sites and HOLD elsewhere reduces exceedances from 4,193 to 3,608 for A0 and from 4,444 to 3,520 for A1, corresponding to reductions of 13.95% and 20.79%. The annual purchased-energy difference is modest: around 78 and 92 kWh, respectively. Thus the principal added benefit of the adaptive nighttime control is electrical support rather than annual energy savings.
+
+RELEASE supplies nighttime support during 611 and 987 territory-hours in the reference A0 and A1 STAR portfolios. These are counts of support operation, not a guarantee of outage readiness. In the more adverse network conditions, the same control reduces exceedances from 13,526 to 12,969 (A0) and 13,731 to 12,738 (A1), but cannot overcome every voltage and loading problem. The remaining minimum household voltage is governed by downstream constraints.
+
+### 5.3 Testing whether additional battery capacity helps
+
+400 scalar energy-screen rows examine 0–4 modules, R20/R60, both conditions and policies. A declared 95% incremental import-saving criterion generated four larger candidates; all four now have corrected annual results with unchanged RELEASE. Other six geometries retain fixed evidence.
+
+| Territory | Module change | Ref import savings kWh/y | Severe savings kWh/y | Ref exceedances before/after | Severe before/after |
+|---|---|---:|---:|---:|---:|
+| A0 94022 | 2 → 3 | 44.31 | 50.21 | 1736 / 1698 | 4358 / 4334 |
+| A1 106039 | 1 → 3 | 118.53 | 126.13 | 1318 / 1225 | 2401 / 2312 |
+| A1 113699 | 1 → 2 | 63.12 | 42.12 | 440 / 418 | 956 / 909 |
+| A1 94022 | 3 → 4 | 48.89 | 62.48 | 733 / 715 | 2778 / 2772 |
+
+Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; corrected resilience comparisons are in Section 6.
+
+The additional 5.12 kWh in A0 and 20.48 kWh in A1 reduce annual reference grid purchases by about 44 and 231 kWh at community level. Those increments are small relative to 64,532 kWh demand. The larger designs also reduce reference screen counts only modestly, so the subsequent outage study is required to evaluate whether the additional stored energy provides meaningful resilience.
+
+### 5.4 Community energy and electrical results
+
+![Figure 7. Annual grid imports under alternative operating configurations](../figures/FA54_corrected_imports.svg)
+
+| Condition | Portfolio | Grid only kWh | PV only kWh | Fixed HOLD kWh | Mixed fixed kWh | Mixed larger kWh |
+| --- | --- | --- | --- | --- | --- | --- |
+| REFERENCE | A0 STAR | 67,376 | 45,733 | 37,329 | 37,251 | 37,207 |
+| REFERENCE | A1 STAR | 67,396 | 45,273 | 37,499 | 37,407 | 37,177 |
+| SEVERE | A0 STAR | 67,924 | 46,181 | 37,834 | 37,775 | 37,725 |
+| SEVERE | A1 STAR | 67,918 | 45,688 | 37,982 | 37,867 | 37,636 |
+
+Table 5. Purchased electricity for the matched 34-household STAR portfolios.
+
+Relative to grid-only operation, the mixed fixed batteries achieve reference import reductions of approximately 44.71% and 44.50%. The severe portfolios retain reductions of about 44.39% and 44.25%. These energy improvements coexist with substantially different electrical operating conditions.
+
+![Figure 8. Annual electrical exceedance territory-hours](../figures/FA54_corrected_exceedances.svg)
+
+| Condition | Portfolio | Grid only | PV only | Fixed HOLD | Mixed fixed | Mixed larger |
+| --- | --- | --- | --- | --- | --- | --- |
+| REFERENCE | A0 STAR | 5,353 | 4,591 | 4,193 | 3,608 | 3,570 |
+| REFERENCE | A1 STAR | 5,541 | 4,912 | 4,444 | 3,520 | 3,387 |
+| SEVERE | A0 STAR | 16,056 | 13,462 | 13,526 | 12,969 | 12,945 |
+| SEVERE | A1 STAR | 16,524 | 13,663 | 13,731 | 12,738 | 12,596 |
+
+Table 6. Union of electrical exceedances, territory-hours.
+
+PV and storage both reduce imports, but every evaluated fixed reference and severe portfolio retains exceedances. In the reference A0 case the fixed BESS reduces the count by 32.6% relative to grid-only. In A1 it reduces it by 36.5%. Under severe conditions the residual count is more than three times the respective reference count. These results rule out a conclusion based only on energy performance or annual convergence.
+
+### 5.5 Export policy and utilization of available solar energy
+
+Under surplus export, PV-only exports are about 9.39 and 8.91 MWh/year in the reference A0 and A1 STAR portfolios. Adding storage and the mixed control reduces exports to 558 and 726 kWh/year, respectively. Under matched zero export the remaining surplus must be curtailed. The same stored energy opportunity is constrained by the converter and battery ports rather than compensated through artificial grid imports or battery export.
+
+| Assignment | Condition | Fixed surplus export kWh | Fixed zero-export curtailed DC kWh | Fixed charge DC kWh (export policy) | Fixed discharge DC kWh (export policy) |
+| --- | --- | --- | --- | --- | --- |
+| A0 | REFERENCE | 558.1 | 590.1 | 9,344.9 | 8,877.7 |
+| A0 | SEVERE | 542.5 | 573.6 | 9,260.7 | 8,797.7 |
+| A1 | REFERENCE | 726.2 | 767.6 | 8,661.7 | 8,228.6 |
+| A1 | SEVERE | 669.4 | 707.5 | 8,613.8 | 8,183.1 |
+
+Table 7. Energy utilization and battery throughput for fixed STAR portfolios. Charge and discharge are DC terminal quantities, not household AC energy.
+
+In the reference zero-export PV-only cases, curtailment is approximately 9,935 kWh DC for A0 and 9,429 kWh DC for A1. Storage reduces this loss of local solar opportunity substantially. Grid purchases remain essentially equal between the matched export policies for the fixed batteries, although voltage-screen exceedances can differ. The relevant adaptation is thus a coordinated export and storage policy that considers both local use and the operator's electrical limits; zero export is not itself proof of a safe voltage profile.
+
+## 6. Uncertainty and vulnerability during normal operation
+
+### 6.1 Household association and fixed terminal wiring
+
+Geographical proximity does not determine the true electrical attachment or the loading of each winding. The A0/A1 comparison therefore tests a possible grouping change without assuming that reconnection is feasible or beneficial. At the nominal source, grid-only STAR exceedance counts are:
+
+| Terminal hypothesis | A0 | A1 |
+|---|---:|---:|
+| ID alternating (reference) | 5,353 | 5,541 |
+| Distance alternating | 5,556 | 3,101 |
+| Distance block | 6,692 | 6,330 |
+
+The ranking changes with the terminal hypothesis. It is not possible to select A1 as the more resilient membership solely from a distance metric or the reference energy results. The adaptive capacity available through regrouping is consequently conditional on actual attachment, winding and service evidence. The first practical response is verification of these data rather than implementation of the hypothetical reassignment.
+
+### 6.2 Route length and reactive demand
+
+The severe case increases only assumed service-route lengths by a factor of 1.6 and reduces household power factor from 0.98 to 0.95. Higher impedance and current raise voltage drops and loading. This is a joint adverse-condition scenario, not an assertion that either parameter has its assumed severe value in the field.
+
+At 92395, the reference fixed-battery MST and STAR cases retain 1,263 and 493 exceedance hours, respectively. Under severe assumptions the corresponding counts are 5125 and 3474. The lowest voltages are 92.23 V and 96.88 V. The alternative routing has a substantial electrical influence despite nearly identical grid-energy use. This result identifies network geometry as an important source of vulnerability and a potential adaptation lever. A route comparison does not replace a conductor survey, civil design or approval from the network operator.
+
+### 6.3 Source voltage: a structural uncertainty
+
+The final sensitivity experiment holds equipment and dispatch constant and changes upstream voltage, for five representative reference geometries. Both PV-only and PV+BESS are recalculated at 0.97 and 1.03 pu using source-specific power flows and physical battery chronology. The nominal and grid-only cases provide the matched comparator. Source 0.97/1.00/1.03 pu, tap 0, PF 0.98, surplus export; no severe-condition or alternate export-policy source replay.
 
 ![Source sensitivity across five alternative geometries](../figures/FA56_source_exceedances.svg)
 
@@ -96,24 +296,19 @@ Across these five alternative configurations (not an additive community portfoli
 
 [Complete FA5.6 qualification](../results/fa56_overnight_pipeline_3198482993/publication_manifest.json) · [Three-level matched results](../results/course_team_review_2026-12-14/source_sensitivity.json).
 
-## 5. Battery sizing and control
+## 7. Resilience to an upstream grid interruption
 
-400 scalar energy-screen rows examine 0–4 modules, R20/R60, both conditions and policies. A declared 95% incremental import-saving criterion generated four larger candidates; all four now have corrected annual results with unchanged RELEASE. Other six geometries retain fixed evidence.
+### 7.1 Definition of the disturbance and service objective
 
-| Territory | Module change | Ref import savings kWh/y | Severe savings kWh/y | Ref exceedances before/after | Severe before/after |
-|---|---|---:|---:|---:|---:|
-| A0 94022 | 2 → 3 | 44.31 | 50.21 | 1736 / 1698 | 4358 / 4334 |
-| A1 106039 | 1 → 3 | 118.53 | 126.13 | 1318 / 1225 | 2401 / 2312 |
-| A1 113699 | 1 → 2 | 63.12 | 42.12 | 440 / 418 | 956 / 909 |
-| A1 94022 | 3 → 4 | 48.89 | 62.48 | 733 / 715 | 2778 / 2772 |
+An upstream interruption removes the energy and voltage reference normally provided by the distribution grid. The exposure comprises all modeled households in the affected transformer territory. The service objective is to supply their entire modeled electricity demand without inventing a critical-load fraction or preferential household allocation. A community-wide event requires every one of the five territories to maintain service at the same time.
 
-Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; corrected resilience comparisons are in Section 6. [HOLD](FA54B_FIXED_HOLD.md), [RELEASE and candidate rule](FA54C_RELEASE_AND_CANDIDATES.md), [FA5.4d publication](../results/fa54d_pipeline_3196093362/publication_manifest.json).
+A grid-following inverter depends on an energized local reference; it does not intentionally supply an isolated system on its own. Its modeled intentional island energy is zero. A hypothetical grid-forming source provides an ideal local voltage reference for conditional assessment. This second case measures the energy and electrical opportunity if a suitable backup-capable system and an approved isolation arrangement were available. It is not an assertion that the installed or representative grid-following inverter can operate in that mode.
 
-## 6. Resilience and outage adequacy
+### 7.2 Energy availability over all 24-hour outage start times
 
 Upstream grid loss is the defined stressor. Grid-following without a local voltage source provides no intentional island supply. A hypothetical ideal energized grid-forming source is an energy-only comparator, using actual pre-hour physical SOC, available device PV, DC port and nominal-voltage active-power limits. No precharge, selective household load shedding, network loss or reactive-power feasibility in this energy comparator. Each territory is a separate island; no common LV interconnection is assumed.
 
-FA5.5a pipeline 3196497196 qualified 489,272 logical battery outage events (56 annual trajectories × 8,737 non-wrapping 24-hour starts), 174,740 PV-only events and 419,376 independent scalar event audits. No additional annual AC/LP. All results are conditional on the frozen 2025 resource and demand, not measured outage probability.
+The year is replayed with each possible non-wrapping 24-hour start. The 56 logical battery trajectories and 20 PV-only cases produce 489,272 and 174,740 conditional events, respectively. All start times have equal weight for comparison, not because real interruptions are equally likely.
 
 | Condition | Portfolio | GFL ENS kWh | Ideal GFM PV-only ENS | Fixed BESS ENS | Larger candidate ENS | Fixed energy served | Larger candidate energy served |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -126,9 +321,13 @@ ENS is mean unserved energy per 24-hour start; portfolio values sum the five mut
 
 [Outage publication](../results/fa55a_pipeline_3196497196/publication_manifest.json) · [Territory results](../results/fa55a_pipeline_3196497196/summary.json) · [Portfolio summary](../results/course_team_review_2026-12-14/outage_portfolios.json).
 
-### 6.1 Conditional island electrical feasibility and 72-hour recovery
+![Figure 9. Conditional energy adequacy by territory](../figures/COURSE_territory_outage.svg)
 
-FA5.5b R1 pipeline 3197009209 passed all five jobs and published 84 selected outage witnesses (2,016 island hours and 6,048 recovery hours) at 845d24c6. The original nodal absolute-voltage iteration failed before any event completed; the corrected increment formulation converged and passed independent nodal/radial agreement, KCL and complex balance. Physical thresholds and event selection unchanged.
+Figure 9 explains why the aggregate result cannot be inferred from a single battery size or a typical household. The territories have different demand-to-PV ratios and different actual SOC distributions. For example, A0 106039 with three modules serves 31.65% of mean conditional demand, whereas the fixed 92395 STAR case serves 81.15%. The larger battery designs improve the aggregate result only modestly, and none of the matched portfolios covers a complete 24-hour start across every territory.
+
+### 7.3 From available energy to electrical continuity
+
+Energy availability is necessary but does not guarantee that the island can deliver power to every household. A second experiment selects low, median and high ENS start times for each of 28 fixed or larger design and network-condition alternatives, yielding 84 events. Each event contains 24 hours of island operation and 72 hours after restoration. The radial network and an independent nodal formulation agree within the verified numerical tolerances.
 
 | Metric | Reference | Severe |
 |---|---:|---:|
@@ -147,33 +346,93 @@ Each witness uses a hypothetical ideal three-wire secondary source with upstream
 
 ![Conditional island service and recovery witnesses](../figures/FA55B_island_recovery.svg)
 
-## 7. Vulnerability, adaptation and implementation
+### 7.4 Recovery is a separate dimension of resilience
 
-| Exposure | Modeled consequence | Adaptive action / constraint |
-|---|---|---|
-| Upstream interruption | Grid dependence; actual SOC and PV timing determine conditional adequacy | Verify GFM capability, isolation, reserve policy and community arrangements |
-| Peak demand and constrained windings | 454 reference half-winding overload case-hours; primary alone misses many | Verify EPM transformer data and actual attachments; battery support limited |
-| Long feeders and source variation | 91.09 V severe MST; source sensitivity spans two orders of magnitude in counts | Measure source voltage/tap, routes, terminal wiring and loading |
-| Resource and demand mismatch | Evening demand when PV unavailable; variable solar availability | PV-first control, measured load profiles and demand coordination as proposals |
-| Reserve depletion | Night RELEASE reduces grid-connected exceedances but may consume backup energy | Actual-SOC outage comparison shows modest gains; bounded recovery also reveals reserve shortfalls; no adoption |
-| Social/institutional constraints | Affordability, responsibilities, actual outage history and member preferences unmeasured | Engage households and EPM; agree fair allocation, maintenance, protection and cost responsibility |
+Resilience includes the ability to return to a state that can withstand another interruption. Restored grid voltage does not mean that stored energy or the normal reserve has recovered. The selected event traces make this difference explicit by continuing the original causal controller after restoration and comparing its SOC with the uninterrupted normal trajectory. The system cannot recharge its battery from the grid under the modeled policy.
 
-Social adaptive capacity is not quantified; no composite vulnerability score. Thirteen implementation gates remain open.
+![Figure 10. Actual battery recovery compared with normal operation](../figures/COURSE_recovery_trace.svg)
 
-## 8. Supporting economic context
+Figure 10 shows two selected interruptions in the same four-module A1 94022 design. The low-ENS June event starts with 18.42 kWh, maintains full load for 24 hours, and ends with 5.94 kWh. The normal reserve is first reached after 16 hours of restoration and the corresponding normal SOC after 41 hours. The median-ENS May event starts with 14.69 kWh; after three hours it encounters voltage and energy/port limits and remains disconnected under the conservative full-load policy. At the end of the 72-hour recovery window it remains 4.29 kWh below the normal trajectory, without reaching its normal reserve. The comparison shows how identical equipment can produce different continuity and recovery outcomes because of the timing of the disturbance and normal operation.
 
-[Fixed-design tariff and export-credit comparison](FA54_FIXED_TARIFF_CREDIT.md) uses dated tariff scenarios and a partial annualized battery proxy. At reference STAR and 1,062.8 COP/kWh, zero credit, partial net storage benefit +3.46/+3.66 million COP/year (A0/A1); credit 500 gives −0.95/−0.43 million. Missing installed costs, actual bills, inverter differences, maintenance and transfer costs remain unpriced, not assumed zero. No investment recommendation or further full lifecycle optimization required for the proposed reduced technical closeout; confirm with course team.
+In the high-ENS November witness for the same design, actual starting energy is only 4.84 kWh, close to the 4.096 kWh physical floor. Full-load supply is unavailable from the first hour. This is a concrete example of simultaneous resource, demand and reserve vulnerability, not an estimate of the probability of such an outage.
 
-## 9. Conclusions and remaining work
+The broader selected-event comparison establishes that 75 of 84 events reach or exceed their uninterrupted SOC at least once within 72 hours, while only 56 reach their normal reserve. A reserve crossing is not proof of persistent recovery or safe transfer, and a second interruption before replenishment could therefore face a different starting condition. The investigation does not assert an annual repeated-outage reliability probability.
 
-Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. The bounded connected, source sensitivity, 24-hour outage and selected recovery campaigns are complete. Maintain the fixed designs as comparison cases; do not adopt larger modules on small import savings alone. Request EPM source/tap and metering data first, then wiring and network geometry, exact equipment and transfer/protection documentation. Social adaptive capacity and governance require team and community evidence. The report is ready for technical team review; final course submission remains subject to team comments, presentation/poster and final teaching qualification. Do not equate converged power flow with a feasible design.
+## 8. Integrated vulnerability and adaptive capacity
 
-## Evidence and group review
+### 8.1 Assessment framework
 
-- [Current connected result table](../results/course_team_review_2026-12-14/connected_summary.json) and qualified stage reports linked above.
-- Appendix A contains the complete current assumptions register; [editable CSV](appendices/CORRECTED_ASSUMPTIONS_REVIEW_2026-12-14.csv) for team review.
-- [Teaching sequence](../../case1/teaching/README.md).
-- [Objective register](../studies/COURSE_OBJECTIVE_COMPLETION_REGISTER.md).
+The preceding results are brought together through a vulnerability assessment. A **stressor** is the event or condition that challenges the energy system. **Exposure** identifies the people, assets or services affected. **Sensitivity** describes the physical or organizational characteristics that make the exposure consequential. **Impact** is the observed modeled consequence. **Adaptive capacity** is the ability to respond to the disturbance, reduce the consequence or restore readiness. The residual vulnerability is what remains after the response.
+
+The distinction prevents a common interpretive error: a battery is an adaptation resource, but the existence of a battery is not evidence that the system can supply all demand or recover within a required time. Its available energy, power, network conditions and control determine its actual contribution.
+
+| Stressor / scenario | Exposure and sensitivity | Observed impact | Evaluated adaptation and remaining limitation |
+| --- | --- | --- | --- |
+| Evening peak and coincident demand | Homes sharing a small transformer, fixed unequal winding loads, low PV | 454 nominal reference winding overload case-hours; 331 with primary current passing | RELEASE reduces reference STAR exceedances 13.95%/20.79% versus HOLD; residual feeder/winding constraints remain |
+| Weak voltage and uncertain routes | Long feeders, service impedance, assumed geometry, terminal wiring | Severe MST minimum 91.09 V grid-only; fixed A0 STAR exceedances 12,969 | STAR/MST comparison and route uncertainty identify network adaptation needs; actual conductor/route changes require design and approval |
+| Source voltage variation | Every connected home exposed to upstream voltage; limited local voltage headroom | Five fixed BESS configurations: 37,515 / 3,880 / 295 exceedance case-hours across .97/1/1.03 pu; high-source MST 128.34 V | Source/tap verification and coordinated voltage management are high-priority structural adaptations; favorable voltage not assumed |
+| Low solar and demand mismatch | Seasonal/weather resource and evening load | Limited daytime surplus at heavily loaded sites; November high-ENS witness has near-floor SOC | Storage and PV-first control shift available solar, but finite surplus and reserve constrain effectiveness; no separate multi-year drought experiment |
+| Export constraint | Limited ability to inject surplus; PV opportunity and inverter limits | Reference zero-export PV-only curtailment about 9.94/9.43 MWh DC per A0/A1 portfolio | Storage reduces curtailment; export controls and electrical validation both required |
+| Upstream 24-hour loss | All modeled loads, actual pre-event SOC, GFL dependence and potential island source | GFL zero intentional supply; ideal GFM fixed reference mean served 47.37%/49.13%; zero full-community starts | Larger storage increases served fraction to 47.73%/51.20%; source-forming and transfer capability unverified |
+| Island power/voltage limit | Source legs, neutral, feeder, active/reactive demand and port limit | Only 5 of 42 selected reference and 0 of 42 severe events maintain continuous 24h full service | Conditional island evaluation demonstrates physical limits; approved prioritization, restart and actual GFM design require additional evidence |
+| Recovery and reserve depletion | Battery may be depleted after outage or nighttime grid support | 9 of 84 selected events do not reach normal SOC; 28 do not reach normal reserve within 72h | Chronological reserve and energy management; repeated events and reserve-policy trade-off remain conditional |
+| Economic, social and institutional constraints | Shared assets, member participation, access, affordability, operation and EPM interface | No measured household affordability, disruption impacts, governance effectiveness or willingness to share | Transparent accounting, participatory decisions, maintenance arrangements, agreed reserve and service priorities; consultation needed |
+
+Table 11. Vulnerability and adaptive-capacity assessment. The numerical impacts are conditional on the study inputs and the stated comparison domain. Proposed actions that were not simulated or field-tested are identified as such.
+
+### 8.2 Quantified adaptive capacity and trade-offs
+
+Three forms of technical adaptation have been compared directly. First, the addition of PV changes energy dependence, reducing reference annual purchases by approximately one third. This reduces exposure to purchased energy but does not provide intentional island supply from a grid-following converter. Second, storage shifts surplus energy and improves the ability to withstand a loss of upstream supply if an appropriate grid-forming source exists. Fixed batteries reduce purchased energy by roughly 45%, and the ideal-source conditional energy served rises by about 15–16 percentage points relative to PV alone in the reference STAR portfolios. Third, causal RELEASE modifies battery dispatch to respond to electrical stress. It reduces exceedance counts without changing hardware, but actual SOC at a subsequent interruption can be low.
+
+The larger battery comparison demonstrates diminishing returns. A1 adds four modules, increasing nameplate storage from 56.32 to 76.80 kWh; mean 24-hour conditional served energy rises from 49.13% to 51.20%. The remaining deficiency is not resolved by added energy capacity alone. The conditional island study shows that converter and network limits can interrupt full service before the battery reaches its physical minimum. A reserve rule is also not a guarantee that the reserve will be present at every interruption.
+
+The results therefore support adaptation through both structural and operational measures. Structural measures concern verified wiring, service geometry, source/tap conditions, transformer loading and suitable island equipment. Operational measures concern export management, PV-first charging, reserve-aware discharge and coordination with EPM. Proposed flexible demand and prioritized services could change the outage outcome, but their magnitude has not been evaluated because household needs and agreed load priorities are not available. The analysis does not infer a quantitative critical-load benefit from full-household service results.
+
+### 8.3 Social and institutional adaptive capacity
+
+Electricity supports lighting, refrigeration, communications and other household activities. The earlier household survey identifies appliances and consumption patterns, but does not measure the social consequences of a particular interruption or the capacity of households to cope. The modeled unserved energy therefore cannot be translated into quantified health, food-security, livelihood or income impacts. These consequences are plausible consultation topics, not measured outcomes.
+
+The Living Lab material treats energy as a common resource and emphasizes rules, collaborative processes and the context in which stakeholders act. The El Arenal pilot proposal similarly describes collective representation, asset ownership, contributions, decisions, benefit sharing and operation and maintenance. These considerations define a further adaptive capacity beyond the physical hardware: a community may respond more effectively to disruption when it has agreed procedures, clear responsibilities, access to information and resources for maintenance and replacement.
+
+For an actual pilot, the community and operator would need to agree on which households are electrically associated with each asset, how energy and savings are allocated, how a normal reserve is established, who determines any emergency service priorities, and who maintains equipment and coordinates grid isolation or reconnection. Affordability requires household-specific information and transparent financing rather than inference from the homogeneous modeled annual energy demand. These institutional and social capabilities have been identified qualitatively; their existence and effectiveness must be established through engagement with the community and EPM.
+
+## 9. Economic implications and implementation conditions
+
+The connected performance shows that storage reduces purchased energy and exports, but the two changes have different economic meanings. The value of avoiding imports depends on the applicable tariff; the opportunity cost of using solar energy locally rather than exporting it depends on export settlement. A battery's capital, replacement, converter, installation and maintenance costs also matter.
+
+A partial incremental sensitivity uses an annualized storage-module cost proxy of 426,951 COP per module per year and illustrative import tariffs and export credits. For the reference STAR portfolio at a tariff of 1,062.8 COP/kWh and zero export credit, the partial annual incremental benefit is +3.46 million COP for A0 and +3.66 million COP for A1. With export credit of 500 COP/kWh the corresponding values are −0.95 and −0.43 million COP. This reversal illustrates why lower grid imports alone do not establish economic attractiveness. Complete installed costs and actual settlement arrangements are not available. Resilience value and household affordability are not monetized, and no lifecycle-optimal design or procurement recommendation is asserted.
+
+The physical implementation has further prerequisites. A grid-connected inverter may not provide the required grid-forming, neutral-current, black-start or fault-current capability. Static island calculations cannot demonstrate dynamic stability, safe separation or reconnection. A qualified designer must verify actual equipment, DC safety, earthing, protection coordination and the applicable connection requirements with EPM. The open evidence gates in Appendix B identify the information needed to move from the present numerical assessment to a deployable design.
+
+## 10. Discussion and conclusions
+
+The investigation began with the objective of increasing local energy autonomy within the existing distribution system. The first result is that this is a realistic energy opportunity: transformer-constrained PV reduces reference grid purchases by about one third and storage increases the reduction to approximately 45%. However, the grid-only reference identifies substantial existing modeled constraints, and the coupled electrical model demonstrates that reducing energy purchases does not automatically remove them.
+
+The effect of storage is heterogeneous. Where daytime PV surplus is abundant, a battery provides substantial energy shifting. Where local demand absorbs almost all PV, marginal storage benefit is small and the more important use is conditional peak support. The RELEASE strategy reduces connected electrical exceedances but cannot remove the underlying downstream voltage drops, and additional modules make only small improvements in annual purchases. The uncertain terminal wiring changes the relative A0/A1 ranking. The source-voltage experiment shows that even small upstream changes can alter the electrical results by orders of magnitude, with higher voltage introducing overvoltage at the proposed MST case. A design selection therefore cannot rely on one favorable reference condition.
+
+Resilience also depends on the state of the energy system when the interruption occurs. The ideal-source energy comparison indicates that reference fixed-storage portfolios can serve approximately half the mean 24-hour demand, but no start provides complete community-wide service. The explicit island model further shows that energy availability does not guarantee full-load electrical supply. Selected 72-hour restoration traces demonstrate that the time to recover reserve and normal SOC varies widely. These findings support distinguishing ordinary energy self-sufficiency, conditional outage adequacy, full-load electrical continuity and recovery readiness.
+
+The main adaptive capacities identified are local generation, coordinated storage and reserve management, verified and appropriately designed network infrastructure, and collaborative operation with EPM. Their effectiveness is not uniform across the community. The most useful next implementation step is to obtain source voltage and tap records, measured demand and actual wiring, transformer and conductor information, followed by verification of suitable backup hardware and connection arrangements. Participatory decisions on operation, equitable access, emergency needs, maintenance and affordability are equally necessary to establish the social and institutional capacity to use shared assets effectively.
+
+The bounded numerical objectives of the study have been evaluated. The evidence supports a conditional assessment of the benefits and limitations of PV and storage, rather than a blanket recommendation to adopt a larger battery or change household membership. The single resource year, synthetic demand, provisional network topology and bounded disturbance set limit extrapolation. Independent numerical checks verify the calculations under the stated assumptions; they do not establish field feasibility, actual outage probabilities or a complete social vulnerability assessment. Further seasonal/multi-year disturbance isolation, repeated-interruption analysis with the corrected model, controlled comparisons of alternative outage reserve policies, and full installed-cost/benefit assessment would answer additional questions, but are not claimed as completed by the present results.
+
+## References and reproducibility
+
+**Case-study sources.** Herena Torio, *Building upon previous results*, Living Lab presentation, domestic electricity demand and first PV potential (pp. 3–4), collaborative governance (pp. 20–21 and subsequent governance slides). CoGrid Consulting, *El Arenal Community Energy Pilot*, community and EPM objectives (p. 2), shared ownership and coordination (pp. 4–6). NASA POWER hourly solar and meteorological resource, calendar year 2025. EPM mapped transformer and LV network evidence and the frozen synthetic household inputs form the modeled spatial and demand basis.
+
+The following records provide the current reproducible model and quantitative evidence. They are supporting analysis records, not competing consolidated reports.
+
+| Evidence | Record |
+|---|---|
+| Physical model, data and assumptions | [Corrected model](../models/corrected_v1/), [implementation contract](../results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md) |
+| Baseline and terminal/source sensitivity | [Grid baseline](FA52A_CORRECTED_GRID_BASELINE.md), [source and margins](FA52B1_SOURCE_AND_MARGINS.md) |
+| PV and severe conditions | [Reference PV](FA53A_PV_ONLY_REFERENCE.md), [severe grid and PV](FA53B_SEVERE_GRID_PV.md) |
+| Voltage decomposition and scalar capacity | [Decomposition and sizing](FA54A_DECOMPOSITION_SIZING.md), [scalar screen](../results/fa54a_pipeline_3192940671/energy_screen.json) |
+| Fixed and larger batteries | [Fixed HOLD](FA54B_FIXED_HOLD.md), [RELEASE and candidates](FA54C_RELEASE_AND_CANDIDATES.md), [candidate annual qualification](../results/fa54d_pipeline_3196093362/publication_manifest.json) |
+| Matched portfolios and source sensitivity | [Connected results](../results/course_team_review_2026-12-14/connected_summary.json), [three-level source comparison](../results/course_team_review_2026-12-14/source_sensitivity.json), [source annual qualification](../results/fa56_overnight_pipeline_3198482993/publication_manifest.json) |
+| Resilience and recovery | [Actual-SOC outage results](../results/fa55a_pipeline_3196497196/summary.json), [outage portfolios](../results/course_team_review_2026-12-14/outage_portfolios.json), [selected AC/recovery results](../results/fa55b_pipeline_3197009209/summary.json) |
+| Supporting economic comparison | [Tariff and export credit](FA54_FIXED_TARIFF_CREDIT.md), [component cost evidence](../config/CR07A_COMPONENT_COST_REVIEW.csv) |
+| Review and teaching | [Review disposition](../studies/COURSE_REVIEW_CLOSEOUT_2026-12-15.md), [current teaching sequence](../../case1/teaching/README.md) |
 
 ## Appendix A. Current assumptions register
 
@@ -201,3 +460,26 @@ This appendix reproduces all 20 current review entries. The editable CSV has ide
 | Economics | Historical tariffs and partial battery proxy, supplementary | SUPPORTING_ONLY | `report/FA54_FIXED_TARIFF_CREDIT.md` | No actual tariff, complete installation price, optimum |
 | Execution | Course released subject to technical gates; course-science | VERIFIED_EXECUTION | `models/corrected_v1/COURSE_RELEASE.json` | Legacy course.json execution block not live authority |
 | Field evidence | Actual wiring, source/tap, meter, service, exact hardware, isolation, governance | OPEN | `config/CR06E_EVIDENCE_GATES.csv` | 13 implementation gates unresolved |
+
+
+## Appendix B. Implementation evidence requirements
+
+All thirteen evidence requirements remain open. The table is separate from the model assumptions because these are verification and implementation requirements, not additional modeled parameters.
+
+| Requirement | Evidence needed | Responsible stakeholder |
+|---|---|---|
+| PCC and ownership | Actual single-line diagram, asset boundary and written island permission | EPM and community |
+| Connection rules | Applicable connection classification, requirements and approved settings | EPM |
+| Grid fault level | Maximum/minimum fault levels and upstream protection curves | EPM |
+| Transformer | Nameplate, impedance, winding and neutral configuration | EPM |
+| LV geometry | Actual conductor, impedance, route and household leg assignment | EPM and field survey |
+| GFM fault capability | Current-time envelope by fault type and leg | Manufacturer |
+| Protection coordination | Device curves, interrupting rating, selectivity and thermal withstand | Qualified designer |
+| Isolation and transfer | Approved interlocking, isolation feedback and transfer ratings | EPM and manufacturer |
+| Earthing | Actual neutral reference, earthing arrangement, fault-return path and touch-voltage assessment | Qualified designer and field survey |
+| Reconnection | Grid-return permissives and certified transfer method | EPM and manufacturer |
+| Black start | Exact equipment and battery compatibility, documented restart tests | Manufacturer and integrator |
+| DC safety | DC fault protection, isolation, surge, enclosure and BMS requirements | Qualified designer and manufacturer |
+| Commissioning | Approved witnessed tests and conformity documentation | EPM and qualified installer |
+
+[Editable assumptions register](appendices/CORRECTED_ASSUMPTIONS_REVIEW_2026-12-14.csv) and [implementation gates source register](../config/CR06E_EVIDENCE_GATES.csv). The report is for team review; the numerical study does not authorize implementation.
