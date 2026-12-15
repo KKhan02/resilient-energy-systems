@@ -1,0 +1,38 @@
+{
+  "stage": "ER55A_MATCHED_BANK_ENERGY_PRECHECK",
+  "input_sha256": {
+    "profile": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c",
+    "pv": "042f1827fa1c9287d02d376098f18b11cec3c60a432768d21285f0016de59c15",
+    "mapping": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9"
+  },
+  "logical_annual_trajectories": 12,
+  "community_hours": 105120,
+  "bank_hours": 210240,
+  "unique_selected_hours": 59,
+  "fixture_rows": 708,
+  "new_AC": 0,
+  "new_LP": 0,
+  "conditional_candidate_only": true,
+  "groups": [
+    [
+      "H02",
+      "H03",
+      "H04",
+      "H24",
+      "H25",
+      "H26"
+    ],
+    [
+      "H01",
+      "H27",
+      "H28",
+      "H29",
+      "H34",
+      "H35"
+    ]
+  ],
+  "model": "SUN-8K-SG05LP2-US-SM2",
+  "source_clock": "2025 fixed local",
+  "summary_sha256": "50dbe4093cbff2f0c868b6bb6e9ef6d57b1a28c01fc96d344e67bc94f8b01b19",
+  "fixtures_sha256": "0575c1470a663eb44f1270174e6a6eca78483fe23b9f24f4a55d992544280993"
+}
