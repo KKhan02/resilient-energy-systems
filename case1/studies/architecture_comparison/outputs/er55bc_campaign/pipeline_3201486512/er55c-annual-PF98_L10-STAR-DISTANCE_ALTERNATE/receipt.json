@@ -1,0 +1,24 @@
+{
+  "actual_parallel_claim": false,
+  "conditional_fixed_dispatch": true,
+  "grid_reuse": 5664,
+  "hypothesis": "DISTANCE_ALTERNATE",
+  "label": "PF98_L10",
+  "logical_rows": 35040,
+  "new_AC": 29200,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "CENTRAL_TWO_BANKS.npz": "134468648fafbd147e0de3270add58e6e0b3b89ca685e5509d452de673d10c8f",
+    "CLUSTER_H04_H28.npz": "a36c2cae4f7506590bd6d354fac3f47c63f0eb01da4d18e7c6098438df83e169",
+    "HYBRID_H04.npz": "df94ea94bff61878da07a66f746c555a34b252f57095a44a306ce3d9471395b5",
+    "HYBRID_H28.npz": "8c8463b93eccf0809ef41cfd8466f28288cb09a053da88110b6522689c3748c6",
+    "summary.csv": "a367ab443582f48e89a88009b1986ddb7c13bb0be4818564a811c54a8beed79d",
+    "witnesses.csv": "b7e671c16c290533cfb86a14bbc699695eeb1090f264824e4a4d48bece7c8624"
+  },
+  "pilot_reuse": 176,
+  "pipeline": "3201486512",
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55C_MATCHED_ANNUAL",
+  "topology": "STAR"
+}

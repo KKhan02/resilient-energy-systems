@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5a700b4fd85869e03a33501ef3a48bfb19be7007",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 4638661,
+      "sha256": "134468648fafbd147e0de3270add58e6e0b3b89ca685e5509d452de673d10c8f"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/CLUSTER_H04_H28.npz": {
+      "bytes": 4867340,
+      "sha256": "a36c2cae4f7506590bd6d354fac3f47c63f0eb01da4d18e7c6098438df83e169"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/HYBRID_H04.npz": {
+      "bytes": 4757946,
+      "sha256": "df94ea94bff61878da07a66f746c555a34b252f57095a44a306ce3d9471395b5"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/HYBRID_H28.npz": {
+      "bytes": 4751028,
+      "sha256": "8c8463b93eccf0809ef41cfd8466f28288cb09a053da88110b6522689c3748c6"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/receipt.json": {
+      "bytes": 981,
+      "sha256": "4b986e7901bf05b6158d6a7b23d7dfff748f391975b6b5bf68945a57a9e8ea94"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/summary.csv": {
+      "bytes": 792,
+      "sha256": "a367ab443582f48e89a88009b1986ddb7c13bb0be4818564a811c54a8beed79d"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE/witnesses.csv": {
+      "bytes": 842,
+      "sha256": "b7e671c16c290533cfb86a14bbc699695eeb1090f264824e4a4d48bece7c8624"
+    }
+  },
+  "mode": "er55c-annual-PF98_L10-STAR-DISTANCE_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201486512",
+  "schema": "registered_signed_publication_v1"
+}
