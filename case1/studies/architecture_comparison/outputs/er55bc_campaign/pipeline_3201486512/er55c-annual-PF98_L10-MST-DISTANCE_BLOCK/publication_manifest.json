@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5a700b4fd85869e03a33501ef3a48bfb19be7007",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 5329274,
+      "sha256": "048cbea42770437486f868dd14719a8590fe0b9af203433af407c3aa114e1ebc"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/CLUSTER_H04_H28.npz": {
+      "bytes": 5383020,
+      "sha256": "987b75df5301515d57aca6aeec03b6f14b0b01f2e36789126c9e4d904f40d362"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/HYBRID_H04.npz": {
+      "bytes": 5385755,
+      "sha256": "5f53edf44ece53c9edb6a4251feb39527dc1ff86c540dc6b567b1d5cc22d093d"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/HYBRID_H28.npz": {
+      "bytes": 5330749,
+      "sha256": "60e526b687cd07c533135b1809e0cffa15b0ed975aaa12df5a6f451c290ac159"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/receipt.json": {
+      "bytes": 976,
+      "sha256": "1bbf4b4ca8441816cce770de4dcaa9ec107f251ab47be1e08c76a148171aa61d"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/summary.csv": {
+      "bytes": 776,
+      "sha256": "b4dd5ffa91b62f2c5ce3cdc8a584da7629a46d783353e32267e1c1c4d5f63e8f"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-MST-DISTANCE_BLOCK/witnesses.csv": {
+      "bytes": 843,
+      "sha256": "c73bbd2a76a47f571918e5528eccc7c75a553556c2739e3c89e77f3b81db84ce"
+    }
+  },
+  "mode": "er55c-annual-PF98_L10-MST-DISTANCE_BLOCK",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201486512",
+  "schema": "registered_signed_publication_v1"
+}
