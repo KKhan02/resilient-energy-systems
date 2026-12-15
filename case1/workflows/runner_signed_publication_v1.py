@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er55b-(audit-(PF98_L10|PF95_L16)|gap-MST|outage-P(18_B4|27_B5)-R(20|40|60)|finance)|er55c-annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er55bc_campaign/pipeline_"+pipeline+"/"+mode+"/"
     if re.fullmatch(r"er55a-placement-(PF98_L10|PF95_L16)",mode):
         require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
         return BASE+"er55a_matched_placement/pipeline_"+pipeline+"/"+mode.removeprefix("er55a-placement-")+"/"
@@ -252,6 +255,12 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er55b-(audit-(PF98_L10|PF95_L16)|gap-MST|outage-P(18_B4|27_B5)-R(20|40|60)|finance)|er55c-annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
+        names=("summary.csv","receipt.json","publication_manifest.json")
+        if mode.startswith("er55b-outage-"):names+=("events.npz",)
+        elif mode=="er55b-gap-MST":names+=("ID_ALTERNATE.npz","DISTANCE_ALTERNATE.npz","DISTANCE_BLOCK.npz","witnesses.csv")
+        elif mode.startswith("er55c-annual-"):names+=("CENTRAL_TWO_BANKS.npz","CLUSTER_H04_H28.npz","HYBRID_H04.npz","HYBRID_H28.npz","witnesses.csv")
+        return {prefix+n for n in names}
     if re.fullmatch(r"er55a-placement-(PF98_L10|PF95_L16)",mode):
         names=tuple(t+"_"+h+".npz" for t in ("STAR","MST","H3") for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK"))
         return {prefix+n for n in names+("points.csv","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
