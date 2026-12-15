@@ -1,0 +1,5 @@
+placement,hours,strict_adverse,engineering_adverse,strict_rescued,strict_introduced,engineering_rescued,engineering_introduced,loss_kwh
+CENTRAL_TWO_BANKS,8760,291,0,0,0,0,0,746.1679892046135
+CLUSTER_H04_H28,8760,46,0,245,0,0,0,653.6498424589544
+HYBRID_H04,8760,49,0,242,0,0,0,687.1313833820851
+HYBRID_H28,8760,290,0,1,0,0,0,712.6832086032762
