@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5a700b4fd85869e03a33501ef3a48bfb19be7007",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 5032747,
+      "sha256": "e21bbf411c95ed711ad13e6950ea077ffc7d2e9828c1448a21e9db864239a55d"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/CLUSTER_H04_H28.npz": {
+      "bytes": 5252661,
+      "sha256": "dd3f6ed50eee3132337e2eadcfd6076a922b9978bab1ebd4b41f025d7b3c25fa"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/HYBRID_H04.npz": {
+      "bytes": 5202839,
+      "sha256": "20940b38cbc13c57b415b7d10e70e871595d151e600828751891657f0e6db8cc"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/HYBRID_H28.npz": {
+      "bytes": 5085249,
+      "sha256": "b76bd1e7ce6f177e426bb1c430c686070a7e327e97887366c2c43ae183cdae4b"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/receipt.json": {
+      "bytes": 973,
+      "sha256": "e87e6b03916efdc32d43dab096c499b91ecfb5614a34f68d1ae557d4cd005490"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/summary.csv": {
+      "bytes": 766,
+      "sha256": "279aa19e093ebc15330b10c2ca6e9377ff7ba0f1f95c9c6531e375100e651a13"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF95_L16-H3-ID_ALTERNATE/witnesses.csv": {
+      "bytes": 845,
+      "sha256": "e5b8f7749e209409b7d59e05f19dd9c7265be48130b475c3e71e98e9c68fcd98"
+    }
+  },
+  "mode": "er55c-annual-PF95_L16-H3-ID_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201486512",
+  "schema": "registered_signed_publication_v1"
+}
