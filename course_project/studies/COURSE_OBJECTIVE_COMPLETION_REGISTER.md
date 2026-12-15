@@ -7,11 +7,11 @@
 | Discrete candidate sizing | FA5.4d qualified; resilience compared | No field design adopted |
 | Source sensitivity | FA5.2b1 grid-only and FA5.6 bounded DER qualified, 20 trajectories | Actual source/tap; wider DER sweep deferred |
 | Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified | Actual transfer/protection unresolved |
-| Vulnerability and adaptive capacity | Dedicated integrated assessment of stressor, exposure, sensitivity, impact, response and residual vulnerability | Quantitative controlled reserve/outage comparison and seasonal attribution not separately completed on corrected data; community/social validation open |
+| Vulnerability and adaptive capacity | FA5.7 qualified monthly variation, matched reserve control and second-event energy; integrated technical assessment | Community/social validation; broader climate attribution and second-island AC outside demonstrated scope |
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred |
-| Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 12 figures and Appendices A/B | Team review, presentation and final submission |
+| Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 15 figures and Appendices A/B | Team review, presentation and final submission |
 | Assumptions | Current review overlay updated | Team comments and field confirmation |
-| Teaching | Final current-only 13/39 cells PASS3200549315 | Update relevant lessons only if FA5.7 qualifies |
+| Teaching | Final current-only 13/39 cells PASS3200549315 | Integrate FA5.7 and requalify |
 | Final presentation/poster | Open | Consolidate for team review |
 
 The bounded numerical campaign through FA5.6 is complete, including 24-hour energy, selected static island and 72-hour recovery. This is not unconditional closure of every course objective: controlled reserve-policy outage comparison, seasonal/compound attribution beyond the sampled cases, and corrected repeated-interruption evidence are not separately qualified. Determine whether these focused residual questions are necessary for the agreed course assessment; do not repeat or expand major simulations without a specific gap. Social/institutional adaptive capacity has qualitative evidence only. No claim of field implementation or final submission.

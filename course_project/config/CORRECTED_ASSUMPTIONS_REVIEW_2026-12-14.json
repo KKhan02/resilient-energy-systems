@@ -1,6 +1,6 @@
 {
   "purpose": "Current review-only overlay; original frozen review and executable parameters unchanged",
-  "cutoff": "3abba655",
+  "cutoff": "664a0f58",
   "rows": [
     {
       "parameter": "Demand population",
@@ -135,9 +135,9 @@
     {
       "parameter": "Reserve and operation",
       "value": "Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic",
-      "status": "APPROVED_CONDITIONAL",
-      "source": "report/FA54C_RELEASE_AND_CANDIDATES.md",
-      "verification_required": "Compare connected and qualified conditional outage/recovery results; no reserve adoption",
+      "status": "QUALIFIED_BOUNDED_SENSITIVITY",
+      "source": "results/fa57_pipeline_3200642377/publication_manifest.json",
+      "verification_required": "Matched HOLD/RELEASE at R60 qualified; agree reserve and service objective, no policy adoption",
       "reviewer_value": null,
       "reviewer_source": null,
       "reviewer_notes": null
@@ -164,10 +164,10 @@
     },
     {
       "parameter": "Outage",
-      "value": "Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy",
+      "value": "Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy; selected static island and 72h recovery; second energy event after 24/72h",
       "status": "QUALIFIED_CONDITIONAL",
-      "source": "results/fa55b_pipeline_3197009209/publication_manifest.json",
-      "verification_required": "Conditional energy and bounded static island/recovery qualified; actual transfer and protection open",
+      "source": "results/fa57_pipeline_3200642377/publication_manifest.json",
+      "verification_required": "Monthly, matched reserve and second-event energy qualified; actual transfer, protection and second-island AC open",
       "reviewer_value": null,
       "reviewer_source": null,
       "reviewer_notes": null

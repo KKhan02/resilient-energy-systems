@@ -15,4 +15,8 @@ The figures follow the research sequence in the [consolidated report](../report/
 - [Figure 11. Conditional island service and recovery witnesses](FA55B_island_recovery.svg)
 - [Figure 12. Actual battery recovery compared with normal operation](COURSE_recovery_trace.svg)
 
+- [Figure 13. Monthly resilience](COURSE_monthly_resilience.svg)
+- [Figure 14. Reserve trade-off](COURSE_reserve_tradeoff.svg)
+- [Figure 15. Repeated outages](COURSE_repeated_outages.svg)
+
 These are current model results and source-context illustrations. Historical numerical figures retained elsewhere in the research evidence are not part of the current team-facing report or exercises.

@@ -118,7 +118,7 @@ Independent reconstruction of complex currents, branch voltage drops, loss accou
 | Terminal wiring | ID alternating; distance alternating; distance block | Test dependence on unknown fixed L1/L2 assignment |
 | Export | Surplus export; matched zero export | Assess generation use and operating constraints |
 | Source voltage | 0.97, 1.00, 1.03 pu; tap zero in matched sensitivity | Test upstream operating uncertainty |
-| Outage | Upstream source unavailable for 24 hours; actual pre-hour SOC; selected 72-hour recovery | Evaluate continuity and replenishment |
+| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy; selected static island and 72h recovery; second energy event after 24/72h | QUALIFIED_CONDITIONAL | `results/fa57_pipeline_3200642377/publication_manifest.json` | Monthly, matched reserve and second-event energy qualified; actual transfer, protection and second-island AC open |
 
 Table 2. Scenario dimensions and analytical purpose.
 
@@ -370,6 +370,79 @@ In the high-ENS November witness for the same design, actual starting energy is 
 
 The broader selected-event comparison establishes that 75 of 84 events reach or exceed their uninterrupted SOC at least once within 72 hours, while only 56 reach their normal reserve. A reserve crossing is not proof of persistent recovery or safe transfer, and a second interruption before replenishment could therefore face a different starting condition. The investigation does not assert an annual repeated-outage reliability probability.
 
+### 7.5 Calendar-month vulnerability and the demand-resource mismatch
+
+The annual served-energy fraction conceals important differences over the year. To examine when resilience is weakest, the qualified outage events are grouped by their start month. Each month retains all valid start hours, including 721 starts in December because a 24-hour event cannot extend beyond the end of the modeled year. Energy shares use total demand and total ENS, rather than averaging monthly percentages with equal weights. The five territories are combined at the same clock, so a complete community-wide event requires simultaneous full service. The full analysis contains 672 territory-month and 768 portfolio-month records covering both electrical conditions, assignments, routes and export policies, and PV-only, HOLD, mixed fixed and candidate portfolio operation.
+
+![Figure 13. Calendar-month variation in conditional energy adequacy](../figures/COURSE_monthly_resilience.svg)
+
+| Month | Mean demand per 24h (kWh) | Available PV DC per 24h (kWh) | A0 fixed served (%) | A1 fixed served (%) |
+| --- | --- | --- | --- | --- |
+| Jan | 172.98 | 96.86 | 51.61 | 54.30 |
+| Feb | 174.31 | 72.58 | 39.36 | 41.07 |
+| Mar | 184.20 | 84.33 | 43.39 | 45.52 |
+| Apr | 183.71 | 86.42 | 44.63 | 46.09 |
+| May | 184.87 | 89.21 | 44.83 | 46.51 |
+| Jun | 148.44 | 93.08 | 58.81 | 60.65 |
+| Jul | 148.60 | 102.04 | 63.86 | 65.32 |
+| Aug | 150.14 | 96.82 | 60.03 | 62.39 |
+| Sep | 200.10 | 97.58 | 46.07 | 47.42 |
+| Oct | 201.27 | 85.68 | 40.52 | 41.65 |
+| Nov | 201.26 | 79.65 | 37.48 | 38.59 |
+| Dec | 172.31 | 83.68 | 46.10 | 48.51 |
+
+Table 13. Reference STAR portfolio outage energy by month of start, surplus-export operation before interruption.
+
+July has the highest conditional served share (63.86% and 65.32% for A0 and A1), whereas November has the lowest (37.48% and 38.59%). Mean demand per event rises from 148.60 to 201.26 kWh, while available DC PV falls from 102.04 to 79.65 kWh. February also exhibits low adequacy, despite lower demand than November, because available solar energy is lower. The combination of demand timing, resource and actual storage history explains why a single annual mean is an insufficient planning indicator. These are associations within the 2025 weather and synthetic-demand year, not isolated causal climate effects or a prediction of future seasonal outage probability.
+
+### 7.6 Adaptive reserve control: electrical support versus emergency energy
+
+The connected results in Section 5 demonstrate that RELEASE can improve electrical operation without increasing hardware. The corresponding resilience question is whether the use of reserve energy reduces the ability to withstand an unexpected interruption. To isolate the controller effect, the five RELEASE territories are compared against their qualified HOLD counterparts at identical module count, 60% normal reserve, demand, resource, network condition, export policy and outage-start clock. Existing RELEASE energy-event arrays are reused, and all 174,740 HOLD events are evaluated by both vector and independent scalar formulations. The maximum absolute numerical difference between those formulations is 2.13e-14 in the respective stored quantities.
+
+| Reference territory | Connected exceedance h HOLD / RELEASE | Mean starting SOC kWh HOLD / RELEASE | Mean 24h ENS kWh HOLD / RELEASE | Starts with worse ENS under RELEASE |
+| --- | --- | --- | --- | --- |
+| A0 106039 | 1199 / 951 | 9.40 / 4.72 | 38.33 / 42.65 | 8222 / 8737 |
+| A0 94022 | 2073 / 1736 | 6.51 / 4.07 | 30.10 / 32.29 | 7687 / 8737 |
+| A1 106039 | 1570 / 1318 | 3.25 / 2.14 | 37.30 / 38.28 | 7114 / 8737 |
+| A1 113699 | 726 / 440 | 3.26 / 2.22 | 18.77 / 19.71 | 6590 / 8737 |
+| A1 94022 | 1119 / 733 | 10.08 / 8.43 | 18.06 / 19.63 | 5745 / 8737 |
+
+Table 14. Matched reserve-control comparison at reference conditions, surplus export.
+
+RELEASE increases mean conditional ENS in all twenty matched comparisons. Across the logical paired starts, 141,004 (80.69%) have higher ENS, 6,744 (3.86%) have lower ENS, and 26,992 (15.45%) are unchanged within the numerical comparison tolerance. RELEASE begins below the normal reserve at 135,572 starts, whereas HOLD begins below it at none. These counts include both export policies and alternative electrical conditions; they are not independent observed outages.
+
+![Figure 14. Connected feasibility and emergency energy trade-off](../figures/COURSE_reserve_tradeoff.svg)
+
+| Condition | Portfolio | HOLD served (%) | Mixed fixed served (%) | Mixed larger served (%) | HOLD / mixed fixed mean ENS (kWh) |
+| --- | --- | --- | --- | --- | --- |
+| REFERENCE | A0 STAR | 51.06 | 47.37 | 47.73 | 86.53 / 93.05 |
+| REFERENCE | A1 STAR | 51.10 | 49.13 | 51.20 | 86.45 / 89.95 |
+| SEVERE | A0 STAR | 50.99 | 47.26 | 47.77 | 86.65 / 93.25 |
+| SEVERE | A1 STAR | 51.04 | 49.27 | 51.21 | 86.57 / 89.70 |
+
+Table 15. Portfolio-level reserve and capacity trade-off.
+
+For the reference A0 portfolio, the fixed mixed controller reduces connected exceedances from 4,193 to 3,608 territory-hours, but reduces conditional outage energy served from 51.06% under HOLD to 47.37%. For A1 the corresponding values are 4,444 to 3,520 territory-hours and 51.10% to 49.13%. The larger A1 mixed design recovers the mean energy share of the fixed HOLD design, but does not provide complete community-wide coverage. The results identify a genuine conflict between two adaptation objectives. Preserving stored energy improves emergency preparedness; using it conditionally supports the connected network. Neither control policy is unconditionally preferable. The choice requires an agreed service objective, outage exposure and coordination with EPM. Varying the normal reserve percentage or implementing a forecast-based controller has not been evaluated in this matched coupled comparison.
+
+### 7.7 Consecutive interruptions and incomplete recovery
+
+A further interruption may occur before the battery has returned to its normal operating state. The 84 qualified first-island and recovery traces are used to initiate a second 24-hour conditional energy event after 24 or 72 hours of restored operation. The comparator starts the second event from the uninterrupted normal SOC at the exact same time. Demand, PV and equipment are identical; only the initial SOC differs. All 168 proposed events fit within the year, and the second-event energy calculations agree with an independent physical DC update.
+
+![Figure 15. Consequences of incomplete recovery for a second interruption](../figures/COURSE_repeated_outages.svg)
+
+| Restored-grid interval (h) | Selected second events | Higher ENS | Lower ENS | Equal ENS | Mean ENS change (kWh) | Maximum increase (kWh) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24 | 84 | 19 | 17 | 48 | 0.225 | 4.376 |
+| 72 | 84 | 12 | 12 | 60 | 0.074 | 3.968 |
+
+Table 16. Second-event ENS difference relative to a same-clock uninterrupted SOC.
+
+The mean additional ENS is small across the selected events, but the distribution is not uniform. After 24 hours of restored operation, 19 events have higher ENS and 17 have lower ENS; after 72 hours these counts are 12 and 12. A first interruption can leave the battery with more energy than normal operation, particularly if full-load service is disconnected and the stored energy is conserved. This explains why not every second event is worse. The largest additional ENS after 24 hours is 4.376 kWh in the reference A1 94022 median-ENS witness, with actual starting SOC energy 8.00 kWh instead of 12.73 kWh. Even after 72 hours, a selected witness in the same design has 3.968 kWh additional ENS. Thus elapsed recovery time alone cannot guarantee readiness; actual SOC and the subsequent demand-resource conditions matter.
+
+The first event is a static electrical full-load island experiment with latch-off, whereas the second is an ideal-source energy calculation allowing partial aggregate demand supply. The two event ENS values are not added as if they were measured under the same service definition. No second-island AC feasibility, actual interruption probability or multi-year reliability claim is made. The matched second-event comparison quantifies the energy consequence of the preceding operation and recovery history.
+
+[Seasonal, matched control and consecutive-event numerical evidence](../results/fa57_pipeline_3200642377/summary.json) and [publication record](../results/fa57_pipeline_3200642377/publication_manifest.json).
+
 ## 8. Integrated vulnerability and adaptive capacity
 
 ### 8.1 Assessment framework
@@ -383,20 +456,20 @@ The distinction prevents a common interpretive error: a battery is an adaptation
 | Evening peak and coincident demand | Homes sharing a small transformer, fixed unequal winding loads, low PV | 454 nominal reference winding overload case-hours; 331 with primary current passing | RELEASE reduces reference STAR exceedances 13.95%/20.79% versus HOLD; residual feeder/winding constraints remain |
 | Weak voltage and uncertain routes | Long feeders, service impedance, assumed geometry, terminal wiring | Severe MST minimum 91.09 V grid-only; fixed A0 STAR exceedances 12,969 | STAR/MST comparison and route uncertainty identify network adaptation needs; actual conductor/route changes require design and approval |
 | Source voltage variation | Every connected home exposed to upstream voltage; limited local voltage headroom | Five fixed BESS configurations: 37,515 / 3,880 / 295 exceedance case-hours across .97/1/1.03 pu; high-source MST 128.34 V | Source/tap verification and coordinated voltage management are high-priority structural adaptations; favorable voltage not assumed |
-| Low solar and demand mismatch | Seasonal/weather resource and evening load | Limited daytime surplus at heavily loaded sites; November high-ENS witness has near-floor SOC | Storage and PV-first control shift available solar, but finite surplus and reserve constrain effectiveness; no separate multi-year drought experiment |
+| Low solar and demand mismatch | Seasonal/weather resource and evening load | Reference fixed STAR served share falls from 63.86% / 65.32% in July to 37.48% / 38.59% in November | Storage and PV-first control shift available solar, but finite surplus and reserve constrain effectiveness; no separate multi-year drought experiment |
 | Export constraint | Limited ability to inject surplus; PV opportunity and inverter limits | Reference zero-export PV-only curtailment about 9.94/9.43 MWh DC per A0/A1 portfolio | Storage reduces curtailment; export controls and electrical validation both required |
 | Upstream 24-hour loss | All modeled loads, actual pre-event SOC, GFL dependence and potential island source | GFL zero intentional supply; ideal GFM fixed reference mean served 47.37%/49.13%; zero full-community starts | Larger storage increases served fraction to 47.73%/51.20%; source-forming and transfer capability unverified |
 | Island power/voltage limit | Source legs, neutral, feeder, active/reactive demand and port limit | Only 5 of 42 selected reference and 0 of 42 severe events maintain continuous 24h full service | Conditional island evaluation demonstrates physical limits; approved prioritization, restart and actual GFM design require additional evidence |
-| Recovery and reserve depletion | Battery may be depleted after outage or nighttime grid support | 9 of 84 selected events do not reach normal SOC; 28 do not reach normal reserve within 72h | Chronological reserve and energy management; repeated events and reserve-policy trade-off remain conditional |
+| Recovery and reserve depletion | Battery may be depleted after outage or nighttime grid support | 9 of 84 selected events do not reach normal SOC; 28 do not reach normal reserve within 72h | Matched HOLD preserves reserve at all evaluated starts; RELEASE increases mean ENS in all matched cases; second-event energy penalty up to 4.376 kWh after 24h and 3.968 kWh after 72h. Actual second-island AC and probability unresolved |
 | Economic, social and institutional constraints | Shared assets, member participation, access, affordability, operation and EPM interface | No measured household affordability, disruption impacts, governance effectiveness or willingness to share | Transparent accounting, participatory decisions, maintenance arrangements, agreed reserve and service priorities; consultation needed |
 
-Table 13. Vulnerability and adaptive-capacity assessment. The numerical impacts are conditional on the study inputs and the stated comparison domain. Proposed actions that were not simulated or field-tested are identified as such.
+Table 17. Vulnerability and adaptive-capacity assessment. The numerical impacts are conditional on the study inputs and the stated comparison domain. Proposed actions that were not simulated or field-tested are identified as such.
 
 ### 8.2 Quantified adaptive capacity and trade-offs
 
 Three forms of technical adaptation have been compared directly. First, the addition of PV changes energy dependence, reducing reference annual purchases by approximately one third. This reduces exposure to purchased energy but does not provide intentional island supply from a grid-following converter. Second, storage shifts surplus energy and improves the ability to withstand a loss of upstream supply if an appropriate grid-forming source exists. Fixed batteries reduce purchased energy by roughly 45%, and the ideal-source conditional energy served rises by about 15–16 percentage points relative to PV alone in the reference STAR portfolios. Third, causal RELEASE modifies battery dispatch to respond to electrical stress. It reduces exceedance counts without changing hardware, but actual SOC at a subsequent interruption can be low.
 
-The larger battery comparison demonstrates diminishing returns. A1 adds four modules, increasing nameplate storage from 56.32 to 76.80 kWh; mean 24-hour conditional served energy rises from 49.13% to 51.20%. The remaining deficiency is not resolved by added energy capacity alone. The conditional island study shows that converter and network limits can interrupt full service before the battery reaches its physical minimum. A reserve rule is also not a guarantee that the reserve will be present at every interruption.
+The matched reserve-control experiment in Section 7.6 quantifies this conflict: HOLD retains a higher mean emergency energy share for both fixed reference portfolios, although RELEASE reduces connected exceedances. Seasonal and consecutive-event analyses establish that the strength of the adaptation also changes with time of year and preceding SOC history. The larger battery comparison demonstrates diminishing returns. A1 adds four modules, increasing nameplate storage from 56.32 to 76.80 kWh; mean 24-hour conditional served energy rises from 49.13% to 51.20%. The remaining deficiency is not resolved by added energy capacity alone. The conditional island study shows that converter and network limits can interrupt full service before the battery reaches its physical minimum. A reserve rule is also not a guarantee that the reserve will be present at every interruption.
 
 The results therefore support adaptation through both structural and operational measures. Structural measures concern verified wiring, service geometry, source/tap conditions, transformer loading and suitable island equipment. Operational measures concern export management, PV-first charging, reserve-aware discharge and coordination with EPM. Proposed flexible demand and prioritized services could change the outage outcome, but their magnitude has not been evaluated because household needs and agreed load priorities are not available. The analysis does not infer a quantitative critical-load benefit from full-household service results.
 
@@ -422,11 +495,11 @@ The investigation began with the objective of increasing local energy autonomy w
 
 The effect of storage is heterogeneous. Where daytime PV surplus is abundant, a battery provides substantial energy shifting. Where local demand absorbs almost all PV, marginal storage benefit is small and the more important use is conditional peak support. The RELEASE strategy reduces connected electrical exceedances but cannot remove the underlying downstream voltage drops, and additional modules make only small improvements in annual purchases. The uncertain terminal wiring changes the relative A0/A1 ranking. The source-voltage experiment shows that even small upstream changes can alter the electrical results by orders of magnitude, with higher voltage introducing overvoltage at the proposed MST case. A design selection therefore cannot rely on one favorable reference condition.
 
-Resilience also depends on the state of the energy system when the interruption occurs. The ideal-source energy comparison indicates that reference fixed-storage portfolios can serve approximately half the mean 24-hour demand, but no start provides complete community-wide service. The explicit island model further shows that energy availability does not guarantee full-load electrical supply. Selected 72-hour restoration traces demonstrate that the time to recover reserve and normal SOC varies widely. These findings support distinguishing ordinary energy self-sufficiency, conditional outage adequacy, full-load electrical continuity and recovery readiness.
+Resilience also depends on the state of the energy system when the interruption occurs. The ideal-source energy comparison indicates that reference fixed-storage portfolios can serve approximately half the mean 24-hour demand, but no start provides complete community-wide service. The explicit island model further shows that energy availability does not guarantee full-load electrical supply. Selected 72-hour restoration traces demonstrate that the time to recover reserve and normal SOC varies widely. The monthly assessment identifies November as the weakest modeled period and July as the strongest. The matched reserve comparison demonstrates that better connected electrical performance can come at the expense of outage energy. The second-event analysis reveals residual energy vulnerability even after 72 hours of restored operation for selected witnesses. These findings support distinguishing ordinary energy self-sufficiency, conditional outage adequacy, full-load electrical continuity and recovery readiness.
 
 The main adaptive capacities identified are local generation, coordinated storage and reserve management, verified and appropriately designed network infrastructure, and collaborative operation with EPM. Their effectiveness is not uniform across the community. The most useful next implementation step is to obtain source voltage and tap records, measured demand and actual wiring, transformer and conductor information, followed by verification of suitable backup hardware and connection arrangements. Participatory decisions on operation, equitable access, emergency needs, maintenance and affordability are equally necessary to establish the social and institutional capacity to use shared assets effectively.
 
-The bounded numerical objectives of the study have been evaluated. The evidence supports a conditional assessment of the benefits and limitations of PV and storage, rather than a blanket recommendation to adopt a larger battery or change household membership. The single resource year, synthetic demand, provisional network topology and bounded disturbance set limit extrapolation. Independent numerical checks verify the calculations under the stated assumptions; they do not establish field feasibility, actual outage probabilities or a complete social vulnerability assessment. Further seasonal/multi-year disturbance isolation, repeated-interruption analysis with the corrected model, controlled comparisons of alternative outage reserve policies, and full installed-cost/benefit assessment would answer additional questions, but are not claimed as completed by the present results.
+The bounded numerical objectives of the study have been evaluated. The evidence supports a conditional assessment of the benefits and limitations of PV and storage, rather than a blanket recommendation to adopt a larger battery or change household membership. The single resource year, synthetic demand, provisional network topology and bounded disturbance set limit extrapolation. Independent numerical checks verify the calculations under the stated assumptions; they do not establish field feasibility, actual outage probabilities or a complete social vulnerability assessment. The completed monthly, matched HOLD/RELEASE and selected consecutive-outage analyses address the remaining bounded technical resilience questions. Multi-year climate effects, independently varied weather and demand stressors, alternative reserve percentages, second-island electrical continuity, actual interruption probabilities and full installed-cost/benefit assessment remain outside the demonstrated evidence.
 
 ## References and reproducibility
 
@@ -443,6 +516,7 @@ The following records provide the current reproducible model and quantitative ev
 | Fixed and larger batteries | [Fixed HOLD](FA54B_FIXED_HOLD.md), [RELEASE and candidates](FA54C_RELEASE_AND_CANDIDATES.md), [candidate annual qualification](../results/fa54d_pipeline_3196093362/publication_manifest.json) |
 | Matched portfolios and source sensitivity | [Connected results](../results/course_team_review_2026-12-14/connected_summary.json), [three-level source comparison](../results/course_team_review_2026-12-14/source_sensitivity.json), [source annual qualification](../results/fa56_overnight_pipeline_3198482993/publication_manifest.json) |
 | Resilience and recovery | [Actual-SOC outage results](../results/fa55a_pipeline_3196497196/summary.json), [outage portfolios](../results/course_team_review_2026-12-14/outage_portfolios.json), [selected AC/recovery results](../results/fa55b_pipeline_3197009209/summary.json) |
+| Seasonal vulnerability, matched control and repeated interruptions | [Focused resilience evidence](../results/fa57_pipeline_3200642377/summary.json) |
 | Supporting economic comparison | [Tariff and export credit](FA54_FIXED_TARIFF_CREDIT.md), [component cost evidence](../config/CR07A_COMPONENT_COST_REVIEW.csv) |
 | Review and teaching | [Review disposition](../studies/COURSE_REVIEW_CLOSEOUT_2026-12-15.md), [current teaching sequence](../../case1/teaching/README.md) |
 
@@ -465,7 +539,7 @@ This appendix reproduces all 20 current review entries. The editable CSV has ide
 | PV correction | POA/GHI .999652; 0.8 post-envelope availability; 7 or 6+6 strings | APPROVED_CONDITIONAL | `models/corrected_v1/FA5_3A_RECEIPT.json` | Exact SKU, roof geometry, measured resource |
 | Physical SOC | 5.12 kWh/module; floor 1.024 kWh/module; cap 5.12; eta_bat sqrt(.95) | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Supersedes historical shifted SOC coordinate |
 | Battery port | min(2.24*n,5.376,3 for 3kVA) kW | APPROVED_CONDITIONAL | `models/corrected_v1/kernel.py` | Actual battery voltage/current and BMS limits |
-| Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | APPROVED_CONDITIONAL | `report/FA54C_RELEASE_AND_CANDIDATES.md` | Compare connected and qualified conditional outage/recovery results; no reserve adoption |
+| Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | QUALIFIED_BOUNDED_SENSITIVITY | `results/fa57_pipeline_3200642377/publication_manifest.json` | Matched HOLD/RELEASE at R60 qualified; agree reserve and service objective, no policy adoption |
 | Capacity candidates | 0–4 scalar screen; four changed module counts qualified | SCREENING_RULE | `models/corrected_v1/FA5_4D_CANDIDATES.json` | 95% scalar benefit rule not optimum; no adoption |
 | Voltage and loading | 114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps | RESEARCH_SCREEN | `models/corrected_v1/grid_only.py` | Applicable EPM service rules unresolved |
 | Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_CONDITIONAL | `results/fa55b_pipeline_3197009209/publication_manifest.json` | Conditional energy and bounded static island/recovery qualified; actual transfer and protection open |
