@@ -1,0 +1,29 @@
+{
+  "archive_hits": 217383,
+  "case": "DISTANCE_ALTERNATE_AAC1_0",
+  "dss_witnesses": 2,
+  "field_firmware_claim": false,
+  "new_AC": 8198,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "R20.npz": "77daf551b06d8bd98640ac9f64cb02253b7a66bea2e720697f41442fbd3e5c79",
+    "R40.npz": "ce4b34bf28dbf283708ad614d0399c50d592fe1c786135cbc25276252a22b95a",
+    "R60.npz": "a5003cf3003a18fbb8a50b938fda8ea8ad41f6d6f4499f5410288d47f9a92ccd",
+    "probes_1.npz": "15240d5d8a2856f621502bd5ca0099f4e59e1a25e44922b50daa6324d0cc2b59",
+    "probes_2.npz": "16d64921a77c08100379275f29c71de64778be53d99a8321a08f5ee724d93b87",
+    "summary.csv": "ebe3b593e2638db987634715591a9dcf5abbf64cef37d8c22c938e21680bfc66",
+    "witnesses.csv": "c9f6f9ec7af414e891c741c78247f17029f0ba82fb8b09126ad3101b1065519a"
+  },
+  "partial_hits": 0,
+  "pilot_parity": 60,
+  "pipeline": "3200548132",
+  "retained_rows": 26280,
+  "same_new_hits": 11443,
+  "source_commit": "0bf1178bf7f6b5a087182033d88421c05eda4b2b",
+  "source_pu": 0.97,
+  "stage": "SOURCE_CONDITIONED_HOLD_FIRST_ANNUAL",
+  "supervisory_model_oracle": true,
+  "tap": -1,
+  "trajectories": 3
+}
