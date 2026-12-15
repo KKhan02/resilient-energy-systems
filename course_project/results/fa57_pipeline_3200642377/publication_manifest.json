@@ -1,0 +1,15 @@
+{
+  "hold_exact_reuse_events": 0,
+  "hold_scalar_events": 174740,
+  "matched_reserve_cases": 20,
+  "monthly_portfolio_rows": 768,
+  "monthly_territory_rows": 672,
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3200642377",
+  "second_outage_qualified": 168,
+  "second_outage_rows": 168,
+  "source_commit": "42d5159c139a3ceef3be6784ad18ec5b9f43571d",
+  "stage": "FA5.7",
+  "summary_sha256": "c1b68996e5966994891075bbfbded905f9e9cb4005cad16b344301eb4bad5802"
+}
