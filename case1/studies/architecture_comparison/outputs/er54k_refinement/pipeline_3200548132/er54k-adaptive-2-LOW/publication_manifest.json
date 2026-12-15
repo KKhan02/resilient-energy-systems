@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "8686fee2cc2b554099c3040ea711545bd38e5ccd",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/R20.npz": {
+      "bytes": 1166474,
+      "sha256": "1316ac6ba3d48b46df2a1b3d7eab8d787589ed5d0a59c273b7a373f88e5fd319"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/R40.npz": {
+      "bytes": 1125753,
+      "sha256": "15d5de1197bf221b1ba63fd5209d6f452aa05a3437c21c50086315d70b8035e6"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/R60.npz": {
+      "bytes": 1091877,
+      "sha256": "b2763ec905fd2ef046b53e3c3e998f598eb15c05a6e3165e8f412f04d675cd8a"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/probes_1.npz": {
+      "bytes": 535754,
+      "sha256": "6541b5bac0fb2447a035c4271d977b209b8f55d9ecf7431ec454f8892e33428a"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/probes_2.npz": {
+      "bytes": 541373,
+      "sha256": "a77b18e356b9f12668617cf4c4a6162944b5ef6f06bc0cfc90bf68c12877db07"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/receipt.json": {
+      "bytes": 1130,
+      "sha256": "02da83ec3ba5e0548836015a2abe9520428f1c34eee3f446b9f79754a31da62c"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/summary.csv": {
+      "bytes": 1375,
+      "sha256": "d307f902a262bb066fda336798f0742006e237047f53c7e416066cb84ae553c9"
+    },
+    "case1/studies/architecture_comparison/outputs/er54k_refinement/pipeline_3200548132/er54k-adaptive-2-LOW/witnesses.csv": {
+      "bytes": 492,
+      "sha256": "6ce748414b2a199e0f3d0a3c2e691c2f6bc64eb3d60dbe8837a27dad4882e89a"
+    }
+  },
+  "mode": "er54k-adaptive-2-LOW",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3200548132",
+  "schema": "registered_signed_publication_v1"
+}
