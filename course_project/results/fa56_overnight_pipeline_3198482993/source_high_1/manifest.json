@@ -1,0 +1,294 @@
+{
+  "annual_states": 17520,
+  "audits": [
+    {
+      "any_violation_hours": 161,
+      "both_windings_over_hours": 14,
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH|PV|SURPLUS_EXPORT",
+      "converged": 8760,
+      "flags": {
+        "all_node_ll": 0,
+        "all_node_ln": 29,
+        "conductor_current": 0,
+        "half_winding": 151,
+        "household_ln": 29,
+        "primary_current": 47
+      },
+      "hours": 8760,
+      "loss_components_kwh": [
+        295.6736836322031,
+        170.013570784179,
+        278.8045199999623
+      ],
+      "margins": {
+        "primary_above_pct": {
+          "100": 47,
+          "110": 9,
+          "90": 244,
+          "95": 130
+        },
+        "primary_loading_pct": 121.53096039725584,
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        },
+        "voltage_below_pu": {
+          "0.9": 0,
+          "0.93": 0,
+          "0.95": 29
+        },
+        "winding_above_pct": {
+          "100": 151,
+          "110": 33,
+          "90": 437,
+          "95": 267
+        },
+        "winding_loading_pct": 128.16440777143907
+      },
+      "max_complex_balance_kva": 2.4579890368579753e-12,
+      "max_dc_balance_kw": 4.440892098500626e-16,
+      "max_inverter_leg1_kva": 1.8329390339200595,
+      "max_inverter_leg2_kva": 1.8329313531085325,
+      "max_inverter_leg_a": 14.78607740286383,
+      "max_kcl_a": 9.408037205598529e-12,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 3.5596458096434965e-15,
+      "minimum_house_v": 112.48271191675374,
+      "monthly_violation_hours": [
+        8,
+        2,
+        10,
+        18,
+        14,
+        0,
+        0,
+        0,
+        33,
+        32,
+        42,
+        2
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        5,
+        8,
+        10,
+        0
+      ],
+      "status": "PASS",
+      "voltage_high_hours": 0,
+      "voltage_low_hours": 29,
+      "winding_only_hours": 131,
+      "winding_over_hours_by_leg": [
+        85,
+        80
+      ],
+      "winding_while_primary_ok": 105,
+      "worst_house": "H16",
+      "worst_timestamp": "2025-11-01 19:00:00"
+    },
+    {
+      "any_violation_hours": 56,
+      "both_windings_over_hours": 9,
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH|BESS|SURPLUS_EXPORT",
+      "converged": 8760,
+      "cyclic_soc_error_kwh": 0.0,
+      "flags": {
+        "all_node_ll": 0,
+        "all_node_ln": 14,
+        "conductor_current": 0,
+        "half_winding": 53,
+        "household_ln": 14,
+        "primary_current": 22
+      },
+      "hours": 8760,
+      "loss_components_kwh": [
+        295.6397712076856,
+        166.14003100972673,
+        278.8045199999623
+      ],
+      "margins": {
+        "primary_above_pct": {
+          "100": 22,
+          "110": 7,
+          "90": 210,
+          "95": 91
+        },
+        "primary_loading_pct": 121.53096039725584,
+        "voltage_above_pu": {
+          "1.05": 0,
+          "1.07": 0,
+          "1.1": 0
+        },
+        "voltage_below_pu": {
+          "0.9": 0,
+          "0.93": 0,
+          "0.95": 14
+        },
+        "winding_above_pct": {
+          "100": 53,
+          "110": 16,
+          "90": 428,
+          "95": 257
+        },
+        "winding_loading_pct": 128.16440777143907
+      },
+      "max_complex_balance_kva": 2.4579890368579753e-12,
+      "max_dc_balance_kw": 4.440892098500626e-16,
+      "max_inverter_leg1_kva": 1.6991849306751532,
+      "max_inverter_leg2_kva": 1.697032379558657,
+      "max_inverter_leg_a": 13.779519083803443,
+      "max_kcl_a": 9.408037205598529e-12,
+      "max_kvl_v": 7.562566735475685e-15,
+      "max_metallic_a": 3.552713678800501e-15,
+      "max_soc_balance_kwh": 8.881784197001252e-16,
+      "minimum_house_v": 112.48271191675374,
+      "monthly_violation_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        17,
+        37,
+        0
+      ],
+      "monthly_voltage_low_hours": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        9,
+        0
+      ],
+      "status": "PASS",
+      "voltage_high_hours": 0,
+      "voltage_low_hours": 14,
+      "winding_only_hours": 42,
+      "winding_over_hours_by_leg": [
+        34,
+        28
+      ],
+      "winding_while_primary_ok": 31,
+      "worst_house": "H16",
+      "worst_timestamp": "2025-11-01 19:00:00"
+    }
+  ],
+  "batch": "SOURCE_HIGH",
+  "cases": [
+    {
+      "annual_ac_kwh": 6742.995997413941,
+      "annual_curtail_dc_kwh": 2.3918367286768216e-14,
+      "annual_export_kwh": 351.7005810364727,
+      "annual_feasible": false,
+      "annual_import_kwh": 17129.19635803648,
+      "annual_loss_kwh": 744.4917744163829,
+      "annual_net_grid_kwh": 16777.495777000004,
+      "annual_pv_dc_kwh": 7097.890523593623,
+      "any_violation_hours": 161,
+      "archive": "A0_106039_mapped_ID_ALTERNATE_SOURCE_HIGH_PV_SURPLUS_EXPORT.npz",
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH|PV|SURPLUS_EXPORT",
+      "complete": true,
+      "converged": 8760,
+      "converged_demand_kwh": 22775.999999999996,
+      "fixture": false,
+      "geometry_case": "A0|106039|mapped|ID_ALTERNATE",
+      "hours": 8760,
+      "kind": "PV",
+      "known_loss_kwh": 744.4917744163829,
+      "known_net_grid_kwh": 16777.495777000004,
+      "max_balance_kw": 2.203404125822317e-12,
+      "max_half_a": 26.700918285716472,
+      "max_house_v": 125.09254837337646,
+      "max_neutral_a": 12.324334556195428,
+      "min_house_v": 112.48271191675373,
+      "scheduled_demand_kwh": 22775.999999999996,
+      "sha256": "b81930a455266be8df0297f715f9089793f491a63774e982c591c8ac8166f463",
+      "source_pu": 1.03,
+      "tap": 0,
+      "unresolved": 0,
+      "unresolved_demand_kwh": 0.0,
+      "violation_hours": {
+        "all_node_ll": 0,
+        "all_node_ln": 29,
+        "conductor_current": 0,
+        "half_winding": 151,
+        "household_ln": 29,
+        "primary_current": 47
+      }
+    },
+    {
+      "annual_ac_kwh": 6725.472948362826,
+      "annual_charge_dc_kwh": 368.9062958129392,
+      "annual_curtail_dc_kwh": 1.4481471577454386e-14,
+      "annual_discharge_dc_kwh": 350.46098102229223,
+      "annual_export_kwh": 2.0807099896666634,
+      "annual_feasible": false,
+      "annual_import_kwh": 16793.192083841815,
+      "annual_loss_kwh": 740.5843222174135,
+      "annual_net_grid_kwh": 16791.11137385215,
+      "annual_pv_dc_kwh": 7097.890523593623,
+      "any_violation_hours": 56,
+      "archive": "A0_106039_mapped_ID_ALTERNATE_SOURCE_HIGH_BESS_SURPLUS_EXPORT.npz",
+      "below_reserve_support_hours": 105,
+      "case": "A0|106039|mapped|ID_ALTERNATE|SOURCE_HIGH|BESS|SURPLUS_EXPORT",
+      "complete": true,
+      "converged": 8760,
+      "converged_demand_kwh": 22775.999999999996,
+      "cycle_iterations": 1,
+      "fixture": false,
+      "geometry_case": "A0|106039|mapped|ID_ALTERNATE",
+      "hours": 8760,
+      "kind": "BESS",
+      "known_loss_kwh": 740.5843222174135,
+      "known_net_grid_kwh": 16791.11137385215,
+      "max_balance_kw": 2.203404125822317e-12,
+      "max_half_a": 26.700918285716472,
+      "max_house_v": 124.93679103783552,
+      "max_neutral_a": 12.324334556195428,
+      "min_house_v": 112.48271191675373,
+      "mode": "RELEASE",
+      "modules": 3,
+      "night_no_feasible_hours": 56,
+      "night_support_hours": 105,
+      "reserve": 0.6,
+      "scheduled_demand_kwh": 22775.999999999996,
+      "sha256": "329463b05b14b90dca262c484bc3887dcf78cf68a76a0cbebbe419c03140711d",
+      "soc_final_kwh": 9.216,
+      "soc_initial_kwh": 9.216,
+      "source_pu": 1.03,
+      "tap": 0,
+      "unresolved": 0,
+      "unresolved_demand_kwh": 0.0,
+      "violation_hours": {
+        "all_node_ll": 0,
+        "all_node_ln": 14,
+        "conductor_current": 0,
+        "half_winding": 53,
+        "household_ln": 14,
+        "primary_current": 22
+      }
+    }
+  ],
+  "pair": "source_high_1",
+  "qualified_witnesses": 8,
+  "source_pu": 1.03
+}
