@@ -1,0 +1,12 @@
+{
+  "logical_rows": 35040,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "f79d646233642ecff788c5d04e27324a3e33272655eea097110798920b09e681"
+  },
+  "pipeline": "3204089996",
+  "source_commit": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "source_manifest": "a7d981cc7c0fd3995fb610fe796f163555f6164b5fee78ad6081424c270adc78",
+  "stage": "ER55D_ANNUAL_ARCHIVE_AUDIT"
+}
