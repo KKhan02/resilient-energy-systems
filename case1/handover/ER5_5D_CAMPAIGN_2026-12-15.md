@@ -1,0 +1,34 @@
+# ER55d | independent archive qualification and larger-bank pilot
+15 December 2026. ER55bc 3201486512 PASS22/22, completed16:27 UTC. Published summary readback 420480 annual rows,350400 new AC,67968 grid reuse,2112 pilot reuse,0 nonconvergence. 12/48 strict pass, all reference STAR. Reference MST cluster strict counts28/616/46 vs central116/1971/291 in ID/DISTANCE alternate/block; H3 severe distance block cluster358 and H04 hybrid357 vs central558. No universal winner. Outage summary readback equal shared PV R20 24h mean ENS11.915 vs1.890 kWh P18/P27, R60 5.978 vs0.822. 826656 conditional event targets, raw independent audit now scheduled. MST repair receipt177 selected states,174 new AC,3 compact peak,0 nonconvergence; original archive not recovered, STAR artifact held. This campaign reconciles 324 missing MST logical records, preserves 324 unknown STAR records.
+31 jobs: 12 annual archive audits (420480 rows),6 outage audits (826656 events and sampled scalar event replay),1 MST gap reconciliation,12 P27 matched electrical pilot jobs (16992 logical records). No new AC in audits. Each P27 job depends only on matching annual audit. P27 tests all three previously evaluated reserves and both dispatch policies, 59 signed common timestamps and 4 placements; 1416 logical per topology/hypothesis. Exact physical nodal injection/hour reuse from signed P18 pilot/annual archives and zero-grid parent; deduplicate within new cases. New-state DSS witnesses as available; zero LP. Preserve full adverse results, conditional hardware only, not annual P27 feasibility or real parallel inverter capability. Same N12 roster, existing topology/hypotheses/10kVA/source/tap; severe STAR/MST full annual holds unchanged. Annual audit checks archived arrays, balances, flags, counts and exact reuse, no repeated power flow; outage audit recomputes summaries and checks selected scalar replays, not full independent replay of all events. Parent manifest SHA pins obtained from repository metadata; runner byte checks pending. No new engineering assumptions, field, procurement or course changes. Use protected execution and existing resource lock. Runtime syntax/qualification pending.
+- er55d_audit_pf98_l10_star_id_alternate | er55d-annual-audit-PF98_L10-STAR-ID_ALTERNATE | independent
+- er55d_audit_pf98_l10_star_distance_alternate | er55d-annual-audit-PF98_L10-STAR-DISTANCE_ALTERNATE | independent
+- er55d_audit_pf98_l10_star_distance_block | er55d-annual-audit-PF98_L10-STAR-DISTANCE_BLOCK | independent
+- er55d_audit_pf98_l10_mst_id_alternate | er55d-annual-audit-PF98_L10-MST-ID_ALTERNATE | independent
+- er55d_audit_pf98_l10_mst_distance_alternate | er55d-annual-audit-PF98_L10-MST-DISTANCE_ALTERNATE | independent
+- er55d_audit_pf98_l10_mst_distance_block | er55d-annual-audit-PF98_L10-MST-DISTANCE_BLOCK | independent
+- er55d_audit_pf98_l10_h3_id_alternate | er55d-annual-audit-PF98_L10-H3-ID_ALTERNATE | independent
+- er55d_audit_pf98_l10_h3_distance_alternate | er55d-annual-audit-PF98_L10-H3-DISTANCE_ALTERNATE | independent
+- er55d_audit_pf98_l10_h3_distance_block | er55d-annual-audit-PF98_L10-H3-DISTANCE_BLOCK | independent
+- er55d_audit_pf95_l16_h3_id_alternate | er55d-annual-audit-PF95_L16-H3-ID_ALTERNATE | independent
+- er55d_audit_pf95_l16_h3_distance_alternate | er55d-annual-audit-PF95_L16-H3-DISTANCE_ALTERNATE | independent
+- er55d_audit_pf95_l16_h3_distance_block | er55d-annual-audit-PF95_L16-H3-DISTANCE_BLOCK | independent
+- er55d_outage_p18_b4_r20 | er55d-outage-audit-P18_B4-R20 | independent
+- er55d_outage_p18_b4_r40 | er55d-outage-audit-P18_B4-R40 | independent
+- er55d_outage_p18_b4_r60 | er55d-outage-audit-P18_B4-R60 | independent
+- er55d_outage_p27_b5_r20 | er55d-outage-audit-P27_B5-R20 | independent
+- er55d_outage_p27_b5_r40 | er55d-outage-audit-P27_B5-R40 | independent
+- er55d_outage_p27_b5_r60 | er55d-outage-audit-P27_B5-R60 | independent
+- er55d_gap_audit | er55d-gap-audit | independent
+- er55d_p27_pf98_l10_star_id_alternate | er55d-p27-PF98_L10-STAR-ID_ALTERNATE | requires er55d_audit_pf98_l10_star_id_alternate
+- er55d_p27_pf98_l10_star_distance_alternate | er55d-p27-PF98_L10-STAR-DISTANCE_ALTERNATE | requires er55d_audit_pf98_l10_star_distance_alternate
+- er55d_p27_pf98_l10_star_distance_block | er55d-p27-PF98_L10-STAR-DISTANCE_BLOCK | requires er55d_audit_pf98_l10_star_distance_block
+- er55d_p27_pf98_l10_mst_id_alternate | er55d-p27-PF98_L10-MST-ID_ALTERNATE | requires er55d_audit_pf98_l10_mst_id_alternate
+- er55d_p27_pf98_l10_mst_distance_alternate | er55d-p27-PF98_L10-MST-DISTANCE_ALTERNATE | requires er55d_audit_pf98_l10_mst_distance_alternate
+- er55d_p27_pf98_l10_mst_distance_block | er55d-p27-PF98_L10-MST-DISTANCE_BLOCK | requires er55d_audit_pf98_l10_mst_distance_block
+- er55d_p27_pf98_l10_h3_id_alternate | er55d-p27-PF98_L10-H3-ID_ALTERNATE | requires er55d_audit_pf98_l10_h3_id_alternate
+- er55d_p27_pf98_l10_h3_distance_alternate | er55d-p27-PF98_L10-H3-DISTANCE_ALTERNATE | requires er55d_audit_pf98_l10_h3_distance_alternate
+- er55d_p27_pf98_l10_h3_distance_block | er55d-p27-PF98_L10-H3-DISTANCE_BLOCK | requires er55d_audit_pf98_l10_h3_distance_block
+- er55d_p27_pf95_l16_h3_id_alternate | er55d-p27-PF95_L16-H3-ID_ALTERNATE | requires er55d_audit_pf95_l16_h3_id_alternate
+- er55d_p27_pf95_l16_h3_distance_alternate | er55d-p27-PF95_L16-H3-DISTANCE_ALTERNATE | requires er55d_audit_pf95_l16_h3_distance_alternate
+- er55d_p27_pf95_l16_h3_distance_block | er55d-p27-PF95_L16-H3-DISTANCE_BLOCK | requires er55d_audit_pf95_l16_h3_distance_block

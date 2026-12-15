@@ -54,3 +54,6 @@ FA1 extraction3187200250 PASS,6/6 metadata, FA2 first workbook/GM-02 and6820-row
 
 ## 15 December | ER55b/c scheduled batch
 [Campaign plan](ER5_5BC_CAMPAIGN_2026-12-15.md): 22 jobs prepared, 10 independent and12 audit-gated annual. Targeted MST repair only, STAR original hold retained. Annual reference all 3×3 and severe H3×3. Six reserve/outage jobs and historical cost headroom. Submission and runtime status to be checked via protected execution pipeline; no claim of completed new results.
+
+## 15 December | ER55d continuation
+[Readback and campaign](ER5_5D_CAMPAIGN_2026-12-15.md): ER55bc 3201486512 PASS22/22,420480 annual records,350400 new AC,70080 reused,0 nonconvergence;12/48 strict passing. MST repair174 new/3 compact, original archive not recovered. ER55d 31 prepared jobs:12 annual audits,6 outage audits,1 gap reconciliation and12 dependent P27 pilots (16992 matched records), no annual P27 claim; severe STAR/MST annual held. Exact SHA/readback and runtime qualification pending. All RQs/WPs remain active, course unchanged.

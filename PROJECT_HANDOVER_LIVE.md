@@ -1,5 +1,5 @@
 # SEEDExchange | Live research handover
-Updated 15 December 2026 after ER5.5a readback.
+Updated 15 December 2026 after ER5.5b/c execution readback.
 ## Research objective
 Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/San Rafael, 5–15 homes. RQ1 existing EPM territories A; RQ2 proposed LV groups B; RQ3 Site A integration C; RQ4 centralized/shared-cluster/hybrid comparison. Extended continuation only; course separate. Science branch sync/seedexchange-local-2026-11-17; protected execution execution/research-94022-stress-2026-11-26. Main unchanged.
 [Full programme RQ1–4, WP1–5, P0–7](case1/handover/EXTENDED_PROGRAMME_REGISTER.md). ER5.x correction sequence is not a reduction in scope.
@@ -13,4 +13,7 @@ Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/
 [Study A](case1/handover/STUDY_A.md) | [Study B](case1/handover/STUDY_B.md) | [Study C](case1/handover/STUDY_C.md) | [Architecture](case1/handover/ARCHITECTURE.md) | [Team](case1/handover/TEAM_INTEGRATION.md) | [Finance](case1/handover/WP2_FINANCE.md) | [Hardware](case1/handover/WP4_HARDWARE.md). [Independent WP checkpoint](case1/studies/independent_work_packages/2026-12-06/README.md) | [Walkthrough](case1/professor_walkthrough/README.md) | [History](case1/handover/archive/2026-12-03/INDEX.md).
 
 ## 15 December | ER55b/c scheduled batch
-[Campaign plan](case1/handover/ER5_5BC_CAMPAIGN_2026-12-15.md): 22 jobs prepared, 10 independent and12 audit-gated annual. Targeted MST repair only, STAR original hold retained. Annual reference all 3×3 and severe H3×3. Six reserve/outage jobs and historical cost headroom. Submission and runtime status to be checked via protected execution pipeline; no claim of completed new results.
+[Campaign plan](case1/handover/ER5_5BC_CAMPAIGN_2026-12-15.md): 22 jobs prepared, 10 independent and12 audit-gated annual. Targeted MST repair only, STAR original hold retained. Annual reference all 3×3 and severe H3×3. Six reserve/outage jobs and historical cost headroom. Pipeline3201486512 PASS22/22; see ER55d continuation below.
+
+## 15 December | ER55d continuation
+[Readback and campaign](case1/handover/ER5_5D_CAMPAIGN_2026-12-15.md): ER55bc 3201486512 PASS22/22,420480 annual records,350400 new AC,70080 reused,0 nonconvergence;12/48 strict passing. MST repair174 new/3 compact, original archive not recovered. ER55d 31 prepared jobs:12 annual audits,6 outage audits,1 gap reconciliation and12 dependent P27 pilots (16992 matched records), no annual P27 claim; severe STAR/MST annual held. Exact SHA/readback and runtime qualification pending. All RQs/WPs remain active, course unchanged.
