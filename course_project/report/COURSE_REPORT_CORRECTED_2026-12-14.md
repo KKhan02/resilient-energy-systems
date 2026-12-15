@@ -1,11 +1,11 @@
 # Transformer-constrained community solar PV and battery storage in El Arenal, San Rafael
 
 **SEEDExchange | Resilient Energy Systems | Consolidated course report for team review**
-14 December 2026 | Qualified corrected numerical evidence through f6301b29 | WORKING REPORT — NOT FINALIZED.
+15 December 2026 | Qualified corrected numerical evidence through 3abba655 | TECHNICAL INVESTIGATION COMPLETE FOR BOUNDED SCOPE; TEAM REVIEW DRAFT, NOT FINAL SUBMISSION.
 
 ## Abstract
 
-We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Bounded island electrical feasibility and recovery witnesses are now qualified; DER source sensitivity remains open. Economics is supporting context.
+We investigate shared photovoltaic generation and modular batteries within five existing distribution-transformer territories for 34 modeled households. The corrected split-phase model represents 120 V line-to-neutral households, explicit neutral and winding currents, and balanced line-to-line inverter injection. Hourly 2025 demand and corrected device PV resource drive grid-only, PV-only and causal storage simulations. Under reference STAR geometry, PV reduces grid imports by 32.12% (A0) and 32.83% (A1); fixed storage with mixed HOLD/RELEASE reduces imports by 44.71% and 44.50%. Network-aware night support reduces exceedances relative to HOLD, but no evaluated annual battery design is fully electrically feasible. Four capacity increases give limited further benefits. Source voltage, household attachments and feeder voltage drops remain decisive uncertainties. The corrected 24-hour energy assessment finds limited improvement from larger batteries and no full-community 24-hour coverage. Bounded island electrical feasibility, recovery and DER source sensitivity are now qualified. Across five selected fixed-battery configurations, electrical exceedance counts range from 295 at 1.03 pu to 37,515 at 0.97 pu. Economics is supporting context.
 
 ## 1. Research question and boundaries
 
@@ -36,11 +36,11 @@ The energy optimization method determines power and SOC subject to energy balanc
 
 ![Frozen source demand and solar](../figures/F02_demand_resource.svg)
 
-Figure uses frozen demand and raw resource; not corrected device PV yield.
+Figure uses frozen demand and raw resource; not corrected device PV yield. The 5.220 kWp corrected device-specific AC annual yield of 6,742.996 kWh is 0.62% above the corrected scalar comparator of 6,701.303 kWh because the device resource replaces the scalar profile; these are distinct methods.
 
 ## 3. Baseline electrical state and uncertainty
 
-Ten reference geometries: 87,600 converged annual states, 11,860 exceedance case-hours and 454 half-winding overload hours. In 331 winding overload hours the primary remains within its limit. Lowest modeled household voltage 103.90 V. Terminal hypotheses yield 11,860 / 9,623 / 14,716 exceedance case-hours; source .97/1/1.03 pu gives 79,867 / 11,860 / 751. These sums include alternative geometries and are not unique outage hours. Severe lowest household voltage 91.09 V occurs for proposed MST. Decomposition at that time assigns about 27.62 V to feeder drop and 1.27 V to transformer drop. Transformer-side storage cannot by itself remove a downstream feeder constraint.
+Ten reference geometries: 87,600 converged annual states, 11,860 exceedance case-hours and 454 half-winding overload hours. In 331 winding overload hours the primary remains within its limit. Lowest modeled household voltage 103.90 V. Terminal hypotheses yield 11,860 / 9,623 / 14,716 exceedance case-hours. Under a diagnostic ±10% voltage band the corresponding household undervoltage counts are only 68 / 55 / 166; 454 reference half-winding overload hours, including 132 above 110% loading, remain distinct concerns. These alternative voltage screens are not confirmed EPM limits. A0/A1 STAR ranking flips across terminal hypotheses (5,353/5,541 ID alternating; 5,556/3,101 distance alternating; 6,692/6,330 distance block), so no membership preference is supported. Source .97/1/1.03 pu gives 79,867 / 11,860 / 751. These sums include alternative geometries and are not unique outage hours. Severe lowest household voltage 91.09 V occurs for proposed MST. Decomposition at that time assigns about 27.62 V to feeder drop and 1.27 V to transformer drop. Transformer-side storage cannot by itself remove a downstream feeder constraint.
 
 [Grid baseline](FA52A_CORRECTED_GRID_BASELINE.md) · [Source and margins](FA52B1_SOURCE_AND_MARGINS.md) · [Severe cases](FA53B_SEVERE_GRID_PV.md) · [Voltage decomposition](FA54A_DECOMPOSITION_SIZING.md).
 
@@ -68,6 +68,34 @@ PV improves imported energy but does not remove nighttime winding overload. Fixe
 
 All counts are territory-hours, not unique outage hours. None of the evaluated fixed or larger annual battery configurations achieves full electrical feasibility. Severe HOLD can increase exceedances; RELEASE improves the counts but retains substantial failures. Source uncertainty precludes ranking A0/A1 as actual field configurations. Both policies and route geometries: [complete portfolio table](../results/course_team_review_2026-12-14/connected_summary.json).
 
+### 4.1 Source-voltage sensitivity with PV and storage
+
+FA5.6 qualified 20 annual trajectories, 175,200 states and 20 independent annual audits for five fixed reference geometries at non-nominal source conditions. Four completed cases from the original timed-out job were recovered exactly, and sixteen completed in pipeline 3198482993. Grid-only and nominal results are reused from their qualified archives. Source 0.97/1.00/1.03 pu, tap 0, PF 0.98, surplus export; no severe-condition or alternate export-policy source replay.
+
+![Source sensitivity across five alternative geometries](../figures/FA56_source_exceedances.svg)
+
+| Geometry | Source pu | Grid-only exceedance h | PV-only h | Fixed BESS h | BESS min/max household V | BESS import kWh/y |
+|---|---:|---:|---:|---:|---:|---:|
+| A0 106039 | 0.97 | 8615 | 8385 | 8103 | 104.44 / 117.83 | 16,823.61 |
+| A0 106039 | 1.00 | 1359 | 1202 | 951 | 108.48 / 121.40 | 16,802.89 |
+| A0 106039 | 1.03 | 161 | 161 | 56 | 112.48 / 124.94 | 16,793.19 |
+| A1 113699 | 0.97 | 8362 | 7385 | 6937 | 104.59 / 117.36 | 7,961.59 |
+| A1 113699 | 1.00 | 785 | 729 | 440 | 108.62 / 120.99 | 8,001.45 |
+| A1 113699 | 1.03 | 38 | 38 | 1 | 112.63 / 125.03 | 8,021.03 |
+| A1 94022 | 0.97 | 8388 | 7861 | 7413 | 101.52 / 117.22 | 9,282.86 |
+| A1 94022 | 1.00 | 1395 | 1191 | 733 | 105.69 / 120.80 | 9,284.23 |
+| A1 94022 | 1.03 | 67 | 67 | 13 | 109.82 / 124.38 | 9,338.25 |
+| SHARED 92395 mst | 0.97 | 8081 | 7609 | 7782 | 100.51 / 121.53 | 1,673.39 |
+| SHARED 92395 mst | 1.00 | 1699 | 1414 | 1263 | 104.74 / 124.93 | 1,677.11 |
+| SHARED 92395 mst | 1.03 | 154 | 281 | 219 | 108.92 / 128.34 | 1,682.07 |
+| SHARED 92395 star | 0.97 | 7822 | 6949 | 7280 | 102.95 / 117.46 | 1,673.89 |
+| SHARED 92395 star | 1.00 | 733 | 671 | 493 | 107.06 / 121.03 | 1,677.78 |
+| SHARED 92395 star | 1.03 | 16 | 16 | 6 | 111.14 / 124.60 | 1,682.88 |
+
+Across these five alternative configurations (not an additive community portfolio), the fixed-BESS exceedance totals are 37,515 / 3,880 / 295 for source 0.97/1.00/1.03 pu respectively. None of the fifteen evaluated fixed-BESS geometry/source combinations is fully passing. The minimum low-source household voltage for storage is 100.51 V (MST); at high source the MST reaches 128.34 V, exceeding the upper 126 V research screen. Low-source HOLD storage at STAR/MST can increase exceedances relative to PV-only because charging changes the inverter injection schedule. Higher source voltage is therefore not a universal corrective action. Source and tap measurements, exact terminal assignments and the applicable voltage band remain essential before field design. No favorable source is adopted. This bounded sample addresses reviewer N9 in part; untested geometries and policies are not asserted to share the same response.
+
+[Complete FA5.6 qualification](../results/fa56_overnight_pipeline_3198482993/publication_manifest.json) · [Three-level matched results](../results/course_team_review_2026-12-14/source_sensitivity.json).
+
 ## 5. Battery sizing and control
 
 400 scalar energy-screen rows examine 0–4 modules, R20/R60, both conditions and policies. A declared 95% incremental import-saving criterion generated four larger candidates; all four now have corrected annual results with unchanged RELEASE. Other six geometries retain fixed evidence.
@@ -94,7 +122,7 @@ FA5.5a pipeline 3196497196 qualified 489,272 logical battery outage events (56 a
 | SEVERE | A0 STAR | 176.81 | 119.29 | 93.25 | 92.35 | 47.26% | 47.77% |
 | SEVERE | A1 STAR | 176.81 | 118.03 | 89.70 | 86.26 | 49.27% | 51.21% |
 
-ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. The bounded island AC and recovery investigation is qualified below; DER source sensitivity remains open. No backup capability, grid transfer, protection or procurement claim.
+ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. The bounded island AC and recovery investigation is qualified below; source sensitivity is qualified in Section 4.1. No backup capability, grid transfer, protection or procurement claim.
 
 [Outage publication](../results/fa55a_pipeline_3196497196/publication_manifest.json) · [Territory results](../results/fa55a_pipeline_3196497196/summary.json) · [Portfolio summary](../results/course_team_review_2026-12-14/outage_portfolios.json).
 
@@ -117,6 +145,8 @@ FA5.5b R1 pipeline 3197009209 passed all five jobs and published 84 selected out
 
 Each witness uses a hypothetical ideal three-wire secondary source with upstream transformer isolated; full-load P/Q, line losses, voltage, source and conductor limits. On first failed state, latch off for remainder of outage, no recharge while off or restart. This is a conservative conditional operating rule, not actual inverter or protection behavior. Selected low/median/high energy-only ENS starts are not a representative random outage sample; fixed/candidate event clocks can differ. Reasons overlap. Recovery assumes grid safely restored and follows original causal controller; first SOC crossing is not persistent restoration or transfer qualification. 75/84 reached normal SOC and 56/84 reserve within 72h (including already above at restoration); remaining events censored. Exact annual state reuse for 3,569 recovery hours. No field islanding approval. [Qualified traces](../results/fa55b_pipeline_3197009209/publication_manifest.json) · [Summary](../results/fa55b_pipeline_3197009209/summary.json).
 
+![Conditional island service and recovery witnesses](../figures/FA55B_island_recovery.svg)
+
 ## 7. Vulnerability, adaptation and implementation
 
 | Exposure | Modeled consequence | Adaptive action / constraint |
@@ -136,7 +166,7 @@ Social adaptive capacity is not quantified; no composite vulnerability score. Th
 
 ## 9. Conclusions and remaining work
 
-Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. Finish bounded DER source checks, then synthesize trade-offs, uncertainty, vulnerability, figures and group review. Do not equate converged power flow with a feasible design. Shareable for review, not final submission.
+Corrected PV and batteries reduce purchased energy significantly; network-aware control improves operating-limit counts, but physical network constraints remain. Four larger candidates have small marginal connected benefits. Neither membership nor storage size is approved for implementation. The bounded connected, source sensitivity, 24-hour outage and selected recovery campaigns are complete. Maintain the fixed designs as comparison cases; do not adopt larger modules on small import savings alone. Request EPM source/tap and metering data first, then wiring and network geometry, exact equipment and transfer/protection documentation. Social adaptive capacity and governance require team and community evidence. The report is ready for technical team review; final course submission remains subject to team comments, presentation/poster and final teaching qualification. Do not equate converged power flow with a feasible design.
 
 ## Evidence and group review
 
@@ -158,13 +188,13 @@ This appendix reproduces all 20 current review entries. The editable CSV has ide
 | Inverter | 240 V LL equal opposing currents; 3/5 kVA, 20.8 A, Q=0 | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Exact split-phase device and BMS, no island claim |
 | Transformer | 7621 V primary; 3/5 kVA; vk 3%; i0 2.5%; beta .8 | APPROVED_CONDITIONAL | `results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md` | Authenticated losses, impedances, half winding data |
 | Transformer losses | 5 kVA Pc90/P0 30 W; 3 kVA Pc70/P0 21 W proxy | APPROVED_CONDITIONAL | `results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md` | 3 kVA authenticated source unresolved |
-| Source voltage and tap | 1.0 pu, tap0; .97/1.03 source sensitivity; ±2.5% tap conditional | SENSITIVITY | `report/FA52B1_SOURCE_AND_MARGINS.md` | EPM measured source voltage/tap |
+| Source voltage and tap | 1.0 pu, tap0; .97/1.03 source sensitivity; ±2.5% tap conditional | QUALIFIED_BOUNDED_SENSITIVITY | `results/fa56_overnight_pipeline_3198482993/publication_manifest.json` | Measure EPM source/tap; five reference geometries with PV/BESS tested, not all configurations |
 | Line and service | 75 C; AAC/AAAC 75 A; ACSR 100 A; service 40 A; 0.25 m Cu stub | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Actual gauge, material, spacing, neutral and capacity |
 | Route and PF | Reference 1/.98; severe 1.6/.95; mapped length unchanged | SENSITIVITY | `models/corrected_v1/geometry_severe.py` | Verify service routes and PF |
 | PV correction | POA/GHI .999652; 0.8 post-envelope availability; 7 or 6+6 strings | APPROVED_CONDITIONAL | `models/corrected_v1/FA5_3A_RECEIPT.json` | Exact SKU, roof geometry, measured resource |
 | Physical SOC | 5.12 kWh/module; floor 1.024 kWh/module; cap 5.12; eta_bat sqrt(.95) | APPROVED_CONDITIONAL | `models/corrected_v1/config.json` | Supersedes historical shifted SOC coordinate |
 | Battery port | min(2.24*n,5.376,3 for 3kVA) kW | APPROVED_CONDITIONAL | `models/corrected_v1/kernel.py` | Actual battery voltage/current and BMS limits |
-| Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | APPROVED_CONDITIONAL | `report/FA54C_RELEASE_AND_CANDIDATES.md` | Reserve not adopted; compare outage performance |
+| Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | APPROVED_CONDITIONAL | `report/FA54C_RELEASE_AND_CANDIDATES.md` | Compare connected and qualified conditional outage/recovery results; no reserve adoption |
 | Capacity candidates | 0–4 scalar screen; four changed module counts qualified | SCREENING_RULE | `models/corrected_v1/FA5_4D_CANDIDATES.json` | 95% scalar benefit rule not optimum; no adoption |
 | Voltage and loading | 114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps | RESEARCH_SCREEN | `models/corrected_v1/grid_only.py` | Applicable EPM service rules unresolved |
 | Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_CONDITIONAL | `results/fa55b_pipeline_3197009209/publication_manifest.json` | Conditional energy and bounded static island/recovery qualified; actual transfer and protection open |

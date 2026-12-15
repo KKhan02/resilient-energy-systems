@@ -1,0 +1,184 @@
+{
+  "pipeline_id": 3198482993,
+  "publication_commit": "3abba655",
+  "summary_sha256": "cfb16c7f0982f70649e13504bc4c5330fc86d64d03c1f5a6c52b348778a3bba9",
+  "nominal_sources": [
+    "3190604982",
+    "3192101972",
+    "3192981492",
+    "3194763244"
+  ],
+  "grid_source_pipeline": 3191950763,
+  "rows": [
+    {
+      "geometry": "A0|106039|mapped|ID_ALTERNATE",
+      "source_pu": 0.97,
+      "grid_hours": 8615,
+      "pv_hours": 8385,
+      "bess_hours": 8103,
+      "bess_import_kwh": 16823.605214823358,
+      "bess_min_v": 104.44228293749697,
+      "bess_max_v": 117.83031711541867
+    },
+    {
+      "geometry": "A0|106039|mapped|ID_ALTERNATE",
+      "source_pu": 1,
+      "grid_hours": 1359,
+      "pv_hours": 1202,
+      "bess_hours": 951,
+      "bess_import_kwh": 16802.885647720417,
+      "bess_min_v": 108.47941792861242,
+      "bess_max_v": 121.40126922127384
+    },
+    {
+      "geometry": "A0|106039|mapped|ID_ALTERNATE",
+      "source_pu": 1.03,
+      "grid_hours": 161,
+      "pv_hours": 161,
+      "bess_hours": 56,
+      "bess_import_kwh": 16793.192083841815,
+      "bess_min_v": 112.48271191675373,
+      "bess_max_v": 124.93679103783552
+    },
+    {
+      "geometry": "A1|113699|mapped|ID_ALTERNATE",
+      "source_pu": 0.97,
+      "grid_hours": 8362,
+      "pv_hours": 7385,
+      "bess_hours": 6937,
+      "bess_import_kwh": 7961.589085674448,
+      "bess_min_v": 104.58540994545484,
+      "bess_max_v": 117.3635934071493
+    },
+    {
+      "geometry": "A1|113699|mapped|ID_ALTERNATE",
+      "source_pu": 1,
+      "grid_hours": 785,
+      "pv_hours": 729,
+      "bess_hours": 440,
+      "bess_import_kwh": 8001.447028415767,
+      "bess_min_v": 108.62495380534733,
+      "bess_max_v": 120.99305599292929
+    },
+    {
+      "geometry": "A1|113699|mapped|ID_ALTERNATE",
+      "source_pu": 1.03,
+      "grid_hours": 38,
+      "pv_hours": 38,
+      "bess_hours": 1,
+      "bess_import_kwh": 8021.027541024027,
+      "bess_min_v": 112.6295825828519,
+      "bess_max_v": 125.03395395148685
+    },
+    {
+      "geometry": "A1|94022|mapped|ID_ALTERNATE",
+      "source_pu": 0.97,
+      "grid_hours": 8388,
+      "pv_hours": 7861,
+      "bess_hours": 7413,
+      "bess_import_kwh": 9282.864259748205,
+      "bess_min_v": 101.51525736048465,
+      "bess_max_v": 117.21580011404242
+    },
+    {
+      "geometry": "A1|94022|mapped|ID_ALTERNATE",
+      "source_pu": 1,
+      "grid_hours": 1395,
+      "pv_hours": 1191,
+      "bess_hours": 733,
+      "bess_import_kwh": 9284.233802783694,
+      "bess_min_v": 105.69048023803978,
+      "bess_max_v": 120.8020740880312
+    },
+    {
+      "geometry": "A1|94022|mapped|ID_ALTERNATE",
+      "source_pu": 1.03,
+      "grid_hours": 67,
+      "pv_hours": 67,
+      "bess_hours": 13,
+      "bess_import_kwh": 9338.25175273078,
+      "bess_min_v": 109.81735984357097,
+      "bess_max_v": 124.377987258024
+    },
+    {
+      "geometry": "SHARED|92395|mst|ID_ALTERNATE",
+      "source_pu": 0.97,
+      "grid_hours": 8081,
+      "pv_hours": 7609,
+      "bess_hours": 7782,
+      "bess_import_kwh": 1673.3911312034165,
+      "bess_min_v": 100.50942304123868,
+      "bess_max_v": 121.533138126338
+    },
+    {
+      "geometry": "SHARED|92395|mst|ID_ALTERNATE",
+      "source_pu": 1,
+      "grid_hours": 1699,
+      "pv_hours": 1414,
+      "bess_hours": 1263,
+      "bess_import_kwh": 1677.1050012472429,
+      "bess_min_v": 104.7444345568994,
+      "bess_max_v": 124.9276280608205
+    },
+    {
+      "geometry": "SHARED|92395|mst|ID_ALTERNATE",
+      "source_pu": 1.03,
+      "grid_hours": 154,
+      "pv_hours": 281,
+      "bess_hours": 219,
+      "bess_import_kwh": 1682.0697380650718,
+      "bess_min_v": 108.92354213015781,
+      "bess_max_v": 128.3403684150382
+    },
+    {
+      "geometry": "SHARED|92395|star|ID_ALTERNATE",
+      "source_pu": 0.97,
+      "grid_hours": 7822,
+      "pv_hours": 6949,
+      "bess_hours": 7280,
+      "bess_import_kwh": 1673.8921902500388,
+      "bess_min_v": 102.9452528895319,
+      "bess_max_v": 117.4643092162137
+    },
+    {
+      "geometry": "SHARED|92395|star|ID_ALTERNATE",
+      "source_pu": 1,
+      "grid_hours": 733,
+      "pv_hours": 671,
+      "bess_hours": 493,
+      "bess_import_kwh": 1677.783650100133,
+      "bess_min_v": 107.06396333449176,
+      "bess_max_v": 121.03346558851553
+    },
+    {
+      "geometry": "SHARED|92395|star|ID_ALTERNATE",
+      "source_pu": 1.03,
+      "grid_hours": 16,
+      "pv_hours": 16,
+      "bess_hours": 6,
+      "bess_import_kwh": 1682.8796028831891,
+      "bess_min_v": 111.13939323780866,
+      "bess_max_v": 124.6043303403281
+    }
+  ],
+  "aggregate": [
+    {
+      "source_pu": 0.97,
+      "grid": 41268,
+      "pv": 38189,
+      "bess": 37515
+    },
+    {
+      "source_pu": 1,
+      "grid": 5971,
+      "pv": 5207,
+      "bess": 3880
+    },
+    {
+      "source_pu": 1.03,
+      "grid": 436,
+      "pv": 563,
+      "bess": 295
+    }
+  ]
+}
