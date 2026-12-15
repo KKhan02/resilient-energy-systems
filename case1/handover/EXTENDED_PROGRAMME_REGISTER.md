@@ -53,3 +53,5 @@ ER53j PASS8 cyclic trajectories; [ER53k](ER5_3K_RESILIENCE_COST.md) WP1/2 indepe
 14 Dec ER54d/WP3 pipeline3195104995 partial publication, all48 numerical trajectories complete in trace. [Recovery and readback](ER5_4D_WP3_READBACK_2026-12-14.md) no-solve, recover original archives and derive historical rolling resource; no course work, all RQs/WPs remain active.
 
 14 Dec R2 readback PASS3/3; 96 files,473136 rows, both N12 severe recovery missing. [WP1 historical](WP1_HISTORICAL_2026-12-14.md) six conditional continuous 9-year SOC/outage jobs, no AC/LP, all RQs/WPs remain active.
+
+15 Dec ER54j and overnight PASS13/13, 315360 new overnight annual electrical records and826656 conditional outage events; [overnight disposition/ER54k](OVERNIGHT_2026-12-14.md). RQ2 partial radial improvements and RQ3 control candidate remain conditional; next bounded refinement before ER5.5 matched architectures. WP2 actual capital/settlement, WP3 field geometry and WP4 local settings/earthing stay open; no course work or scope reduction.

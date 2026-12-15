@@ -25,6 +25,12 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if mode=="er54k-overnight-audit" or re.fullmatch(r"er54k-b-refine-(N12|N14)-(PF98_L10|PF95_L16)",mode) or re.fullmatch(r"er54k-adaptive-(1_0|2)-(LOW|HIGH)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er54k_refinement/pipeline_"+pipeline+"/"+mode+"/"
+    if re.fullmatch(r"overnight-b-(N12|N14)-(PF98_L10|PF95_L16)",mode) or re.fullmatch(r"overnight-corner-(1_0|2)-(LOW|HIGH)",mode) or mode=="overnight-hold-first-outages":
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"overnight_2026_12_14/pipeline_"+pipeline+"/"+mode+"/"
     if re.fullmatch(r"er54j-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
         require(re.fullmatch(r"[1-9][0-9]*", pipeline) is not None, "Pipeline ID")
         return BASE + "er54j_annual_hold_first/pipeline_" + pipeline + "/" + mode.removeprefix("er54j-annual-") + "/"
@@ -243,6 +249,20 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if mode=="er54k-overnight-audit":
+        return {prefix+n for n in ("annual_readback.csv","receipt.json","publication_manifest.json")}
+    if re.fullmatch(r"er54k-b-refine-(N12|N14)-(PF98_L10|PF95_L16)",mode):
+        names=tuple(h+"_H"+str(n)+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for n in (5,7))
+        return {prefix+n for n in names+("summary.csv","witnesses.csv","ranking.csv","comparison.csv","geometry.json","receipt.json","publication_manifest.json")}
+    if re.fullmatch(r"er54k-adaptive-(1_0|2)-(LOW|HIGH)",mode):
+        return {prefix+n for n in ("R20.npz","R40.npz","R60.npz","probes_1.npz","probes_2.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
+    if re.fullmatch(r"overnight-b-(N12|N14)-(PF98_L10|PF95_L16)",mode):
+        names=tuple(h+"_H"+str(n)+".npz" for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK") for n in (1,3))
+        return {prefix+n for n in names+("summary.csv","witnesses.csv","ranking.csv","comparison.csv","geometry.json","receipt.json","publication_manifest.json")}
+    if re.fullmatch(r"overnight-corner-(1_0|2)-(LOW|HIGH)",mode):
+        return {prefix+n for n in ("R20.npz","R40.npz","R60.npz","probes.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
+    if mode=="overnight-hold-first-outages":
+        return {prefix+n for n in tuple(m+"_"+str(k)+".npz" for m in ("PV","NO_PV") for k in (24,72,168,336))+("annual.csv","soc_mapping.csv","soc_vectors.npz","outage_summary.csv","tradeoff.csv","all_policy_tradeoff.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"er54j-annual-(PF98_L10|PF95_L16)-(2|1_0)",mode):
         names=tuple("HOLD_FIRST_R"+r+".npz" for r in ("20","40","60"))
         return {prefix+n for n in names+("probes_1.npz","probes_2.npz","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
