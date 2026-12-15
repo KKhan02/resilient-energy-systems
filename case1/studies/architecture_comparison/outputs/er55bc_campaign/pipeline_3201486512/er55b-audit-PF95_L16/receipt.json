@@ -1,0 +1,15 @@
+{
+  "label": "PF95_L16",
+  "logical_rows": 4248,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "af4801a42257566f726be8f82f0365eccf2ff3038e4e293189ad7e89470a3cd1"
+  },
+  "pipeline": "3201486512",
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55B_BINARY_AUDIT",
+  "unique_binary_states": 2691,
+  "unknown": 648,
+  "witnesses": 36
+}
