@@ -1,0 +1,39 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "5a700b4fd85869e03a33501ef3a48bfb19be7007",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 4636787,
+      "sha256": "122ad253e9ac7ae049523fe97b28eb4602283d7cbd1e0198e353c908b5c7cadc"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/CLUSTER_H04_H28.npz": {
+      "bytes": 4854956,
+      "sha256": "6b0e37b51297d01781d6c144d7d9176a2ba13c21d1859cab2403082843858767"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/HYBRID_H04.npz": {
+      "bytes": 4746986,
+      "sha256": "b747c6629552b438666b45db49e051b6dbb89c77d07c7dccf06a840ce3c8b309"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/HYBRID_H28.npz": {
+      "bytes": 4748829,
+      "sha256": "49f476c835994bfb65e5a479c73f387189f335bf6d7b5e62e797124f19508509"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/receipt.json": {
+      "bytes": 977,
+      "sha256": "012ff846c51ca346bbf90501217e5b217fa02d15f43552a5850dac6987897cad"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/summary.csv": {
+      "bytes": 774,
+      "sha256": "affbe95c6ba4c303f40a1344e472eba0cb90cca18b65057960cd60066adaf3d3"
+    },
+    "case1/studies/architecture_comparison/outputs/er55bc_campaign/pipeline_3201486512/er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK/witnesses.csv": {
+      "bytes": 851,
+      "sha256": "6359314f52512f13ca82efc005437cdf26fc8c6013ea491330443ac838d5f4a5"
+    }
+  },
+  "mode": "er55c-annual-PF98_L10-STAR-DISTANCE_BLOCK",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201486512",
+  "schema": "registered_signed_publication_v1"
+}
