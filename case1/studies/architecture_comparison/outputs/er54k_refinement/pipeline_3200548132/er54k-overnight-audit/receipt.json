@@ -1,0 +1,16 @@
+{
+  "annual_rows": 315360,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_dispatch": 0,
+  "original_new_AC": 223122,
+  "outage_rows": 826656,
+  "output_sha256": {
+    "annual_readback.csv": "17266c31b8b7d7143a7b7d54199aded328ca9409ba91d14d2382e0cc81101fb7"
+  },
+  "parent_pipeline": "3198519850",
+  "pipeline": "3200548132",
+  "signed_files": 100,
+  "source_commit": "0bf1178bf7f6b5a087182033d88421c05eda4b2b",
+  "stage": "OVERNIGHT_INDEPENDENT_READBACK"
+}
