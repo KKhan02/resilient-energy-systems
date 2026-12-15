@@ -1,0 +1,15 @@
+{
+  "actual_tariff_or_npv_claim": false,
+  "cases": 6,
+  "discount": 0.06,
+  "historical_price": 0.29,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "d6131b45f7e42653b036c70d0ce3355d77cbc41422486f1111d7811175875da1"
+  },
+  "pipeline": "3201486512",
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55B_ENERGY_COST_HEADROOM",
+  "years": 25
+}
