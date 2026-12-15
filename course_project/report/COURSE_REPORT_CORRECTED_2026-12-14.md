@@ -120,6 +120,8 @@ Independent reconstruction of complex currents, branch voltage drops, loss accou
 | Source voltage | 0.97, 1.00, 1.03 pu; tap zero in matched sensitivity | Test upstream operating uncertainty |
 | Outage | Upstream source unavailable for 24 hours; actual pre-hour SOC; selected 72-hour recovery | Evaluate continuity and replenishment |
 
+Table 2. Scenario dimensions and analytical purpose.
+
 The reference route factor applies to the assumed paths; the severe factor does not stretch mapped EPM backbone lengths. The reference terminal assignment is a fixed ID-alternating hypothesis, not a measured distribution of phases. Only bounded subsets of the alternatives are replayed at different source voltages. These comparisons distinguish the causes of vulnerability rather than imply an exhaustive combination of all possible disturbances.
 
 The primary energy indicators are annual grid purchases, exports, curtailed PV and battery throughput. Electrical indicators are minimum/maximum household voltage, loading, and the number of hours in which at least one electrical screen is exceeded. A territory-hour is counted once even when several limits fail simultaneously; sums across five territories need not equal unique clock hours. Outage indicators are energy not supplied (ENS), demand served, continuous full-load service and time to reach normal SOC or reserve after restoration. All reported full-community outage results require simultaneous service in every territory.
@@ -192,7 +194,7 @@ RELEASE supplies nighttime support during 611 and 987 territory-hours in the ref
 
 ### 5.3 Testing whether additional battery capacity helps
 
-400 scalar energy-screen rows examine 0–4 modules, R20/R60, both conditions and policies. A declared 95% incremental import-saving criterion generated four larger candidates; all four now have corrected annual results with unchanged RELEASE. Other six geometries retain fixed evidence.
+The scalar opportunity analysis contains 400 annual energy-screen cases across zero to four modules, two reserves, two network conditions and both export policies. At the frozen normal reserve, the screening rule selects the smallest module count that captures at least 95% of the four-module incremental import savings in both reference and severe conditions. This produced four changes to the fixed comparison designs. Each changed design was then evaluated with the same causal RELEASE controller, rather than relying on the scalar HOLD opportunity estimate. The remaining six geometries retain the fixed design. The criterion identifies candidates with diminishing marginal energy benefit; it does not minimize investment cost or guarantee electrical feasibility.
 
 | Territory | Module change | Ref import savings kWh/y | Severe savings kWh/y | Ref exceedances before/after | Severe before/after |
 |---|---|---:|---:|---:|---:|
@@ -201,7 +203,9 @@ RELEASE supplies nighttime support during 611 and 987 territory-hours in the ref
 | A1 113699 | 1 → 2 | 63.12 | 42.12 | 440 / 418 | 956 / 909 |
 | A1 94022 | 3 → 4 | 48.89 | 62.48 | 733 / 715 | 2778 / 2772 |
 
-Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; corrected resilience comparisons are in Section 6.
+Table 5. Incremental battery-capacity comparison at unchanged controller and reserve.
+
+Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; the resilience comparisons in Section 7 explain whether these increments improve outage service.
 
 The additional 5.12 kWh in A0 and 20.48 kWh in A1 reduce annual reference grid purchases by about 44 and 231 kWh at community level. Those increments are small relative to 64,532 kWh demand. The larger designs also reduce reference screen counts only modestly, so the subsequent outage study is required to evaluate whether the additional stored energy provides meaningful resilience.
 
@@ -216,7 +220,7 @@ The additional 5.12 kWh in A0 and 20.48 kWh in A1 reduce annual reference grid p
 | SEVERE | A0 STAR | 67,924 | 46,181 | 37,834 | 37,775 | 37,725 |
 | SEVERE | A1 STAR | 67,918 | 45,688 | 37,982 | 37,867 | 37,636 |
 
-Table 5. Purchased electricity for the matched 34-household STAR portfolios.
+Table 6. Purchased electricity for the matched 34-household STAR portfolios.
 
 Relative to grid-only operation, the mixed fixed batteries achieve reference import reductions of approximately 44.71% and 44.50%. The severe portfolios retain reductions of about 44.39% and 44.25%. These energy improvements coexist with substantially different electrical operating conditions.
 
@@ -229,7 +233,7 @@ Relative to grid-only operation, the mixed fixed batteries achieve reference imp
 | SEVERE | A0 STAR | 16,056 | 13,462 | 13,526 | 12,969 | 12,945 |
 | SEVERE | A1 STAR | 16,524 | 13,663 | 13,731 | 12,738 | 12,596 |
 
-Table 6. Union of electrical exceedances, territory-hours.
+Table 7. Union of electrical exceedances, territory-hours.
 
 PV and storage both reduce imports, but every evaluated fixed reference and severe portfolio retains exceedances. In the reference A0 case the fixed BESS reduces the count by 32.6% relative to grid-only. In A1 it reduces it by 36.5%. Under severe conditions the residual count is more than three times the respective reference count. These results rule out a conclusion based only on energy performance or annual convergence.
 
@@ -244,7 +248,7 @@ Under surplus export, PV-only exports are about 9.39 and 8.91 MWh/year in the re
 | A1 | REFERENCE | 726.2 | 767.6 | 8,661.7 | 8,228.6 |
 | A1 | SEVERE | 669.4 | 707.5 | 8,613.8 | 8,183.1 |
 
-Table 7. Energy utilization and battery throughput for fixed STAR portfolios. Charge and discharge are DC terminal quantities, not household AC energy.
+Table 8. Energy utilization and battery throughput for fixed STAR portfolios. Charge and discharge are DC terminal quantities, not household AC energy.
 
 In the reference zero-export PV-only cases, curtailment is approximately 9,935 kWh DC for A0 and 9,429 kWh DC for A1. Storage reduces this loss of local solar opportunity substantially. Grid purchases remain essentially equal between the matched export policies for the fixed batteries, although voltage-screen exceedances can differ. The relevant adaptation is thus a coordinated export and storage policy that considers both local use and the operator's electrical limits; zero export is not itself proof of a safe voltage profile.
 
@@ -260,6 +264,8 @@ Geographical proximity does not determine the true electrical attachment or the 
 | Distance alternating | 5,556 | 3,101 |
 | Distance block | 6,692 | 6,330 |
 
+Table 9. Sensitivity of grid-only STAR exceedance territory-hours to terminal hypothesis.
+
 The ranking changes with the terminal hypothesis. It is not possible to select A1 as the more resilient membership solely from a distance metric or the reference energy results. The adaptive capacity available through regrouping is consequently conditional on actual attachment, winding and service evidence. The first practical response is verification of these data rather than implementation of the hypothetical reassignment.
 
 ### 6.2 Route length and reactive demand
@@ -272,7 +278,7 @@ At 92395, the reference fixed-battery MST and STAR cases retain 1,263 and 493 ex
 
 The final sensitivity experiment holds equipment and dispatch constant and changes upstream voltage, for five representative reference geometries. Both PV-only and PV+BESS are recalculated at 0.97 and 1.03 pu using source-specific power flows and physical battery chronology. The nominal and grid-only cases provide the matched comparator. Source 0.97/1.00/1.03 pu, tap 0, PF 0.98, surplus export; no severe-condition or alternate export-policy source replay.
 
-![Source sensitivity across five alternative geometries](../figures/FA56_source_exceedances.svg)
+![Figure 9. Source sensitivity across five alternative geometries](../figures/FA56_source_exceedances.svg)
 
 | Geometry | Source pu | Grid-only exceedance h | PV-only h | Fixed BESS h | BESS min/max household V | BESS import kWh/y |
 |---|---:|---:|---:|---:|---:|---:|
@@ -292,7 +298,9 @@ The final sensitivity experiment holds equipment and dispatch constant and chang
 | SHARED 92395 star | 1.00 | 733 | 671 | 493 | 107.06 / 121.03 | 1,677.78 |
 | SHARED 92395 star | 1.03 | 16 | 16 | 6 | 111.14 / 124.60 | 1,682.88 |
 
-Across these five alternative configurations (not an additive community portfolio), the fixed-BESS exceedance totals are 37,515 / 3,880 / 295 for source 0.97/1.00/1.03 pu respectively. None of the fifteen evaluated fixed-BESS geometry/source combinations is fully passing. The minimum low-source household voltage for storage is 100.51 V (MST); at high source the MST reaches 128.34 V, exceeding the upper 126 V research screen. Low-source HOLD storage at STAR/MST can increase exceedances relative to PV-only because charging changes the inverter injection schedule. Higher source voltage is therefore not a universal corrective action. Source and tap measurements, exact terminal assignments and the applicable voltage band remain essential before field design. No favorable source is adopted. This bounded sample addresses reviewer N9 in part; untested geometries and policies are not asserted to share the same response.
+Table 10. Matched grid, PV and fixed storage response at three source voltages.
+
+Across these five alternative configurations (not an additive community portfolio), the fixed-BESS exceedance totals are 37,515 / 3,880 / 295 for source 0.97/1.00/1.03 pu respectively. None of the fifteen evaluated fixed-BESS geometry/source combinations is fully passing. The minimum low-source household voltage for storage is 100.51 V (MST); at high source the MST reaches 128.34 V, exceeding the upper 126 V research screen. Low-source HOLD storage at STAR/MST can increase exceedances relative to PV-only because charging changes the inverter injection schedule. Higher source voltage is therefore not a universal corrective action. Source and tap measurements, exact terminal assignments and the applicable voltage band remain essential before field design. No favorable source is adopted. The sample does not establish the response of untested geometries, controllers or export policies.
 
 [Complete FA5.6 qualification](../results/fa56_overnight_pipeline_3198482993/publication_manifest.json) · [Three-level matched results](../results/course_team_review_2026-12-14/source_sensitivity.json).
 
@@ -317,13 +325,15 @@ The year is replayed with each possible non-wrapping 24-hour start. The 56 logic
 | SEVERE | A0 STAR | 176.81 | 119.29 | 93.25 | 92.35 | 47.26% | 47.77% |
 | SEVERE | A1 STAR | 176.81 | 118.03 | 89.70 | 86.26 | 49.27% | 51.21% |
 
-ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. The bounded island AC and recovery investigation is qualified below; source sensitivity is qualified in Section 4.1. No backup capability, grid transfer, protection or procurement claim.
+Table 11. Mean conditional 24-hour outage energy adequacy, kWh per event, and served demand share.
+
+ENS is mean unserved energy per 24-hour start; portfolio values sum the five mutually exclusive territory records at the same clock coverage. All portfolios have zero full-community 24-hour starts, because at least one included territory has zero complete starts. A larger A1 portfolio increases conditional mean energy served from 49.13% to 51.20% in reference; A0 rises from 47.37% to 47.73%. At A1 94022, 3→4 modules increases complete 24-hour territory starts from 4 to 103 in reference, yet community full coverage remains zero. Mean end-SOC gap relative to normal operation is not restoration time. The bounded island AC and recovery investigation is qualified below; source sensitivity is discussed in Section 6.3. No backup capability, grid transfer, protection or procurement claim.
 
 [Outage publication](../results/fa55a_pipeline_3196497196/publication_manifest.json) · [Territory results](../results/fa55a_pipeline_3196497196/summary.json) · [Portfolio summary](../results/course_team_review_2026-12-14/outage_portfolios.json).
 
-![Figure 9. Conditional energy adequacy by territory](../figures/COURSE_territory_outage.svg)
+![Figure 10. Conditional energy adequacy by territory](../figures/COURSE_territory_outage.svg)
 
-Figure 9 explains why the aggregate result cannot be inferred from a single battery size or a typical household. The territories have different demand-to-PV ratios and different actual SOC distributions. For example, A0 106039 with three modules serves 31.65% of mean conditional demand, whereas the fixed 92395 STAR case serves 81.15%. The larger battery designs improve the aggregate result only modestly, and none of the matched portfolios covers a complete 24-hour start across every territory.
+Figure 10 explains why the aggregate result cannot be inferred from a single battery size or a typical household. The territories have different demand-to-PV ratios and different actual SOC distributions. For example, A0 106039 with three modules serves 31.65% of mean conditional demand, whereas the fixed 92395 STAR case serves 81.15%. The larger battery designs improve the aggregate result only modestly, and none of the matched portfolios covers a complete 24-hour start across every territory.
 
 ### 7.3 From available energy to electrical continuity
 
@@ -342,17 +352,19 @@ Energy availability is necessary but does not guarantee that the island can deli
 | Normal SOC not reached by 72h | 6 | 3 |
 | Reserve not reached by 72h | 15 | 13 |
 
-Each witness uses a hypothetical ideal three-wire secondary source with upstream transformer isolated; full-load P/Q, line losses, voltage, source and conductor limits. On first failed state, latch off for remainder of outage, no recharge while off or restart. This is a conservative conditional operating rule, not actual inverter or protection behavior. Selected low/median/high energy-only ENS starts are not a representative random outage sample; fixed/candidate event clocks can differ. Reasons overlap. Recovery assumes grid safely restored and follows original causal controller; first SOC crossing is not persistent restoration or transfer qualification. 75/84 reached normal SOC and 56/84 reserve within 72h (including already above at restoration); remaining events censored. Exact annual state reuse for 3,569 recovery hours. No field islanding approval. [Qualified traces](../results/fa55b_pipeline_3197009209/publication_manifest.json) · [Summary](../results/fa55b_pipeline_3197009209/summary.json).
+Table 12. Selected conditional island and recovery outcomes.
 
-![Conditional island service and recovery witnesses](../figures/FA55B_island_recovery.svg)
+Each witness uses a hypothetical ideal three-wire secondary source with upstream transformer isolated; full-load P/Q, line losses, voltage, source and conductor limits. On first failed state, latch off for remainder of outage, no recharge while off or restart. This is a conservative conditional operating rule, not actual inverter or protection behavior. Selected low/median/high energy-only ENS starts are not a representative random outage sample; fixed/candidate event clocks can differ. Reasons overlap. Recovery assumes grid safely restored and follows original causal controller; first SOC crossing is not persistent restoration or transfer qualification. 75/84 reached normal SOC and 56/84 reserve within 72h (including already above at restoration); remaining events censored. The comparison establishes conditional recovery under the modeled operating policy, not approval of a physical island. [Qualified traces](../results/fa55b_pipeline_3197009209/publication_manifest.json) · [Summary](../results/fa55b_pipeline_3197009209/summary.json).
+
+![Figure 11. Conditional island service and recovery witnesses](../figures/FA55B_island_recovery.svg)
 
 ### 7.4 Recovery is a separate dimension of resilience
 
 Resilience includes the ability to return to a state that can withstand another interruption. Restored grid voltage does not mean that stored energy or the normal reserve has recovered. The selected event traces make this difference explicit by continuing the original causal controller after restoration and comparing its SOC with the uninterrupted normal trajectory. The system cannot recharge its battery from the grid under the modeled policy.
 
-![Figure 10. Actual battery recovery compared with normal operation](../figures/COURSE_recovery_trace.svg)
+![Figure 12. Actual battery recovery compared with normal operation](../figures/COURSE_recovery_trace.svg)
 
-Figure 10 shows two selected interruptions in the same four-module A1 94022 design. The low-ENS June event starts with 18.42 kWh, maintains full load for 24 hours, and ends with 5.94 kWh. The normal reserve is first reached after 16 hours of restoration and the corresponding normal SOC after 41 hours. The median-ENS May event starts with 14.69 kWh; after three hours it encounters voltage and energy/port limits and remains disconnected under the conservative full-load policy. At the end of the 72-hour recovery window it remains 4.29 kWh below the normal trajectory, without reaching its normal reserve. The comparison shows how identical equipment can produce different continuity and recovery outcomes because of the timing of the disturbance and normal operation.
+Figure 12 shows two selected interruptions in the same four-module A1 94022 design. The low-ENS June event starts with 18.42 kWh, maintains full load for 24 hours, and ends with 5.94 kWh. The normal reserve is first reached after 16 hours of restoration and the corresponding normal SOC after 41 hours. The median-ENS May event starts with 14.69 kWh; after three hours it encounters voltage and energy/port limits and remains disconnected under the conservative full-load policy. At the end of the 72-hour recovery window it remains 4.29 kWh below the normal trajectory, without reaching its normal reserve. The comparison shows how identical equipment can produce different continuity and recovery outcomes because of the timing of the disturbance and normal operation.
 
 In the high-ENS November witness for the same design, actual starting energy is only 4.84 kWh, close to the 4.096 kWh physical floor. Full-load supply is unavailable from the first hour. This is a concrete example of simultaneous resource, demand and reserve vulnerability, not an estimate of the probability of such an outage.
 
@@ -378,7 +390,7 @@ The distinction prevents a common interpretive error: a battery is an adaptation
 | Recovery and reserve depletion | Battery may be depleted after outage or nighttime grid support | 9 of 84 selected events do not reach normal SOC; 28 do not reach normal reserve within 72h | Chronological reserve and energy management; repeated events and reserve-policy trade-off remain conditional |
 | Economic, social and institutional constraints | Shared assets, member participation, access, affordability, operation and EPM interface | No measured household affordability, disruption impacts, governance effectiveness or willingness to share | Transparent accounting, participatory decisions, maintenance arrangements, agreed reserve and service priorities; consultation needed |
 
-Table 11. Vulnerability and adaptive-capacity assessment. The numerical impacts are conditional on the study inputs and the stated comparison domain. Proposed actions that were not simulated or field-tested are identified as such.
+Table 13. Vulnerability and adaptive-capacity assessment. The numerical impacts are conditional on the study inputs and the stated comparison domain. Proposed actions that were not simulated or field-tested are identified as such.
 
 ### 8.2 Quantified adaptive capacity and trade-offs
 

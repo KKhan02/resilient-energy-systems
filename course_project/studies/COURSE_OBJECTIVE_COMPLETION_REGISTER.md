@@ -7,14 +7,14 @@
 | Discrete candidate sizing | FA5.4d qualified; resilience compared | No field design adopted |
 | Source sensitivity | FA5.2b1 grid-only and FA5.6 bounded DER qualified, 20 trajectories | Actual source/tap; wider DER sweep deferred |
 | Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified | Actual transfer/protection unresolved |
-| Vulnerability | Corrected technical synthesis | Group/field social input |
+| Vulnerability and adaptive capacity | Dedicated integrated assessment of stressor, exposure, sensitivity, impact, response and residual vulnerability | Quantitative controlled reserve/outage comparison and seasonal attribution not separately completed on corrected data; community/social validation open |
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred |
-| Report and figures | Current draft includes all bounded technical results and Appendix A | Final team review and presentation |
+| Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 12 figures and Appendices A/B | Team review, presentation and final submission |
 | Assumptions | Current review overlay updated | Team comments and field confirmation |
 | Teaching | Prior current-only 13/39 cells qualified | Integrate final source/island results and requalify |
 | Final presentation/poster | Open | Consolidate for team review |
 
-The bounded course numerical chain is complete. Unfulfilled broader historical objectives remain traceable below; no silent claim of field implementation or completed final submission.
+The bounded numerical campaign through FA5.6 is complete, including 24-hour energy, selected static island and 72-hour recovery. This is not unconditional closure of every course objective: controlled reserve-policy outage comparison, seasonal/compound attribution beyond the sampled cases, and corrected repeated-interruption evidence are not separately qualified. Determine whether these focused residual questions are necessary for the agreed course assessment; do not repeat or expand major simulations without a specific gap. Social/institutional adaptive capacity has qualitative evidence only. No claim of field implementation or final submission.
 
 > **PROGRAMME RELEASED, 12 December:** Earlier network-dependent results remain legacy-conditional. Corrected stage qualification required for dependent conclusions. Full course scope authorized; no repeated programme approval. [Release policy](../handover/PROGRAMME_RELEASE_2026-12-12.md).
 
