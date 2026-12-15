@@ -1,0 +1,12 @@
+{
+  "events": 137776,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "a31e56fe6de7dddf536c8a55a8e2e6140a40c62d0d5b7970f2fdd4ddef97049b"
+  },
+  "pipeline": "3204089996",
+  "source_commit": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "source_manifest": "bdbae233c5e66e8d2c9dec6de5cc094c8214faa493f1173d43d7c6521e78b083",
+  "stage": "ER55D_OUTAGE_ARCHIVE_AUDIT"
+}
