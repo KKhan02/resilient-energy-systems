@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er55a-placement-(PF98_L10|PF95_L16)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er55a_matched_placement/pipeline_"+pipeline+"/"+mode.removeprefix("er55a-placement-")+"/"
     if mode=="er54k-overnight-audit" or re.fullmatch(r"er54k-b-refine-(N12|N14)-(PF98_L10|PF95_L16)",mode) or re.fullmatch(r"er54k-adaptive-(1_0|2)-(LOW|HIGH)",mode):
         require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
         return BASE+"er54k_refinement/pipeline_"+pipeline+"/"+mode+"/"
@@ -249,6 +252,9 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er55a-placement-(PF98_L10|PF95_L16)",mode):
+        names=tuple(t+"_"+h+".npz" for t in ("STAR","MST","H3") for h in ("ID_ALTERNATE","DISTANCE_ALTERNATE","DISTANCE_BLOCK"))
+        return {prefix+n for n in names+("points.csv","summary.csv","witnesses.csv","receipt.json","publication_manifest.json")}
     if mode=="er54k-overnight-audit":
         return {prefix+n for n in ("annual_readback.csv","receipt.json","publication_manifest.json")}
     if re.fullmatch(r"er54k-b-refine-(N12|N14)-(PF98_L10|PF95_L16)",mode):
