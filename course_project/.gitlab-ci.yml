@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [source_low_3, source_low_4, source_low_5, source_high_1, source_high_2, source_high_3, source_high_4, source_high_5, publish]
+stages: [teaching]
 .course_cr00:
   tags: [research-laptop]
   resource_group: course-science
@@ -30,173 +30,23 @@ stages: [source_low_3, source_low_4, source_low_5, source_high_1, source_high_2,
       $conda = 'C:\Users\ResearchRunner\miniforge3\Scripts\conda.exe'
       if (!(Test-Path -LiteralPath $conda -PathType Leaf)) { throw 'Validated Conda executable missing' }
 
-course_fa56_source_low_3:
+course_teaching_final_readback:
   extends: .course_cr00
-  stage: source_low_3
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
+  stage: teaching
+  timeout: 60m
   dependencies: []
   script:
     - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_low_3 course_project/outputs/fa56_overnight/source_low_3
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
+      $q = Join-Path $env:TEMP ("seed_teaching_final_" + $env:CI_PIPELINE_ID + "_" + $env:CI_JOB_ID)
+      if (Test-Path -LiteralPath $q) { throw 'Teaching output already exists' }
+      & $conda run --no-capture-output -n research python case1/teaching/qualify_notebooks.py --output $q
+      $rc = $LASTEXITCODE
+      if (Test-Path -LiteralPath $q) {
+        New-Item -ItemType Directory -Force course_project/outputs/teaching_final | Out-Null
+        Copy-Item -LiteralPath $q -Destination course_project/outputs/teaching_final/readback -Recurse
+      }
+      if ($rc -ne 0) { throw 'Final teaching qualification failed; qualified science unchanged' }
   artifacts:
     when: always
     expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_low_3/]
-
-course_fa56_source_low_4:
-  extends: .course_cr00
-  stage: source_low_4
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_low_4 course_project/outputs/fa56_overnight/source_low_4
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_low_4/]
-
-course_fa56_source_low_5:
-  extends: .course_cr00
-  stage: source_low_5
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_low_5 course_project/outputs/fa56_overnight/source_low_5
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_low_5/]
-
-course_fa56_source_high_1:
-  extends: .course_cr00
-  stage: source_high_1
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_high_1 course_project/outputs/fa56_overnight/source_high_1
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_high_1/]
-
-course_fa56_source_high_2:
-  extends: .course_cr00
-  stage: source_high_2
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_high_2 course_project/outputs/fa56_overnight/source_high_2
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_high_2/]
-
-course_fa56_source_high_3:
-  extends: .course_cr00
-  stage: source_high_3
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_high_3 course_project/outputs/fa56_overnight/source_high_3
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_high_3/]
-
-course_fa56_source_high_4:
-  extends: .course_cr00
-  stage: source_high_4
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_high_4 course_project/outputs/fa56_overnight/source_high_4
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_high_4/]
-
-course_fa56_source_high_5:
-  extends: .course_cr00
-  stage: source_high_5
-  timeout: 70m
-  allow_failure: true
-  variables:
-    RUNNER_SCRIPT_TIMEOUT: 50m
-    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
-  dependencies: []
-  script:
-    - |
-      & $conda run --no-capture-output -n research python -m py_compile course_project/models/corrected_v1/fa56_overnight.py course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 syntax gate failed' }
-      & $conda run --no-capture-output -n research python course_project/models/corrected_v1/fa56_overnight.py source_high_5 course_project/outputs/fa56_overnight/source_high_5
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 pair incomplete; preserve artifacts and continue independent pairs' }
-  artifacts:
-    when: always
-    expire_in: 90 days
-    paths: [course_project/outputs/fa56_overnight/source_high_5/]
-
-course_fa56_publish_overnight:
-  extends: .course_cr00
-  stage: publish
-  timeout: 150m
-  when: always
-  dependencies: [course_fa56_source_low_3, course_fa56_source_low_4, course_fa56_source_low_5, course_fa56_source_high_1, course_fa56_source_high_2, course_fa56_source_high_3, course_fa56_source_high_4, course_fa56_source_high_5]
-  script:
-    - |
-      & $conda run --no-capture-output -n research python course_project/workflows/publish_fa56_overnight.py
-      if ($LASTEXITCODE -ne 0) { throw 'FA5.6 overnight campaign incomplete or publication failed; check preserved evidence' }
+    paths: [course_project/outputs/teaching_final/]

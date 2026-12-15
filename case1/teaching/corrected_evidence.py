@@ -79,3 +79,19 @@ def battery_case():
 def plot_day(clock,series,title,ylabel):
     idx=pd.to_datetime(clock[:24]);f=pd.DataFrame({k:np.asarray(v)[:24] for k,v in series.items()},index=idx)
     f.plot(figsize=(10,4));plt.title(title);plt.ylabel(ylabel);plt.tight_layout();plt.show()
+
+def source_sensitivity():
+    root=BASE+"fa56_overnight_pipeline_3198482993/";p=json.loads(raw(root+"publication_manifest.json"))
+    data=raw(root+"summary.json");check(digest(data)==p["summary_sha256"] and p["complete"] and p["independent_complete_pass"]==20 and p["annual_states"]==175200,"source campaign receipt")
+    source=json.loads(data);check(len(source["rows"])==20 and not source["missing"] and not source["errors"],"complete source cases")
+    f=pd.DataFrame(json.loads(raw(BASE+"course_team_review_2026-12-14/source_sensitivity.json"))["rows"])
+    check(len(f)==15 and not f.duplicated(["geometry","source_pu"]).any(),"three-level table scope")
+    for x in source["rows"]:
+        row=f[(f.geometry==x["geometry_case"])&(f.source_pu==x["source_pu"])]
+        check(len(row)==1 and int(row.iloc[0][x["kind"].lower()+"_hours"])==x["any_violation_hours"],"source table parity")
+    return f
+def island_recovery_rows():
+    root=BASE+"fa55b_pipeline_3197009209/";p=json.loads(raw(root+"publication_manifest.json"))
+    data=raw(root+"summary.json");check(digest(data)==p["summary_sha256"] and p["events"]==84 and p["island_hours"]==2016 and p["recovery_hours"]==6048,"island receipt")
+    f=pd.DataFrame(json.loads(data)["rows"]);check(len(f)==84,"island rows")
+    return f
