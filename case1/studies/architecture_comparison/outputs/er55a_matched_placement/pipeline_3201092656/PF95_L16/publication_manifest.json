@@ -1,0 +1,63 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "c7797e96132e04be75151b43f3beca0b90d56c8f",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/H3_DISTANCE_ALTERNATE.npz": {
+      "bytes": 162100,
+      "sha256": "cbb5313538761e6f482e40be3189b7743f75906b266d80ef0702a278bb9c765b"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/H3_DISTANCE_BLOCK.npz": {
+      "bytes": 164929,
+      "sha256": "b1d155447e1fbfa4a860e7950e7d289991c15035aaa8eba1e6c567f90ae9b8d7"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/H3_ID_ALTERNATE.npz": {
+      "bytes": 163964,
+      "sha256": "60815f6c3e2cd2dd2d11702b779909b848d74cef3f584abfc08c89e516dfb25d"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/MST_DISTANCE_ALTERNATE.npz": {
+      "bytes": 169346,
+      "sha256": "cb7d4fbb23f195be34a4bfe180ca16e7a6fe73173b953ad810566a49f7f8f1df"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/MST_DISTANCE_BLOCK.npz": {
+      "bytes": 174279,
+      "sha256": "08620b6f4298f14decb01b78013a54fc37c14658523b0cf4b8338ec0bcf4adff"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/MST_ID_ALTERNATE.npz": {
+      "bytes": 172027,
+      "sha256": "bb46bba7aee4c8ac9ee7f9b65916846039d604b8d830c01ddfa4904f4ededfc3"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/STAR_DISTANCE_ALTERNATE.npz": {
+      "bytes": 151237,
+      "sha256": "7e278a867211340e812c611cbea59d02ecee92d241082dbb831cc6116f343165"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/STAR_DISTANCE_BLOCK.npz": {
+      "bytes": 150938,
+      "sha256": "63c20d3a12821c6c52082f16dd4ca1df459a421880ab6c44916e97d245f4cd73"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/STAR_ID_ALTERNATE.npz": {
+      "bytes": 150964,
+      "sha256": "a9b0853ec2e586822bc7aa12cb448fc189cd7970489fd2f4286f327aab906e12"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/points.csv": {
+      "bytes": 2101994,
+      "sha256": "0cc996f68c9b77d595f455291685393a3208991b0858133395f851f2d80d4c7b"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/receipt.json": {
+      "bytes": 1755,
+      "sha256": "173693931165823330516c8b904832087ed032f15ee8c7d2521e4322710e900e"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/summary.csv": {
+      "bytes": 9367,
+      "sha256": "e5f291d0cc118ce999234d2b2048e1fa05ae69c1e49a63f509aea9264c786dc0"
+    },
+    "case1/studies/architecture_comparison/outputs/er55a_matched_placement/pipeline_3201092656/PF95_L16/witnesses.csv": {
+      "bytes": 8532,
+      "sha256": "7ccd546b39d18a8c5404883bfabde9553a6010efb38bd7c1b008918ffc235057"
+    }
+  },
+  "mode": "er55a-placement-PF95_L16",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3201092656",
+  "schema": "registered_signed_publication_v1"
+}
