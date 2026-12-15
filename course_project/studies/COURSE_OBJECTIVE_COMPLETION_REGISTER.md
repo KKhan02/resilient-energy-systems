@@ -1,20 +1,20 @@
-# Current corrected checkpoint | 14 December 2026
+# Current corrected checkpoint | 15 December 2026
 
 | Core work | Current status | Remaining |
 |---|---|---|
 | Frozen source, mapping, corrected model | Qualified numerical inputs and fixture gates | Field data still open |
 | Grid, PV, fixed HOLD/RELEASE | Qualified FA5.1–5.4c | Interpret adverse electrical states |
-| Discrete candidate sizing | FA5.4d qualified 16 annual cases | Compare resilience before selecting |
-| Source sensitivity | Grid-only qualified | Final five-geometry source-consistent DER campaign |
-| Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified; 84 bounded island/recovery witnesses | Final synthesis; actual transfer/protection unresolved |
-| Vulnerability | Updated current technical synthesis in report | Group/field social input |
-| Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred pending course requirement |
-| Report and figures | Current working report includes qualified connected and outage results, inline Appendix A | Final island/recovery/source results and visual/group review |
-| Assumptions | Current review overlay published | Team comments and field confirmation |
-| Teaching | Current-only 13 lessons/39 cells PASS3196720027 | Integrate final model findings and requalify changed cells |
-| Final presentation/poster | Open | Consolidate after corrected resilience |
+| Discrete candidate sizing | FA5.4d qualified; resilience compared | No field design adopted |
+| Source sensitivity | FA5.2b1 grid-only and FA5.6 bounded DER qualified, 20 trajectories | Actual source/tap; wider DER sweep deferred |
+| Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified | Actual transfer/protection unresolved |
+| Vulnerability | Corrected technical synthesis | Group/field social input |
+| Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred |
+| Report and figures | Current draft includes all bounded technical results and Appendix A | Final team review and presentation |
+| Assumptions | Current review overlay updated | Team comments and field confirmation |
+| Teaching | Prior current-only 13/39 cells qualified | Integrate final source/island results and requalify |
+| Final presentation/poster | Open | Consolidate for team review |
 
-Historical objective register below retains all earlier decisions and evidence. This checkpoint does not silently close unfulfilled objectives; prioritizes reduced course deliverables after owner questioned economic scope. No field implementation approval.
+The bounded course numerical chain is complete. Unfulfilled broader historical objectives remain traceable below; no silent claim of field implementation or completed final submission.
 
 > **PROGRAMME RELEASED, 12 December:** Earlier network-dependent results remain legacy-conditional. Corrected stage qualification required for dependent conclusions. Full course scope authorized; no repeated programme approval. [Release policy](../handover/PROGRAMME_RELEASE_2026-12-12.md).
 

@@ -1,6 +1,6 @@
 {
   "purpose": "Current review-only overlay; original frozen review and executable parameters unchanged",
-  "cutoff": "845d24c6",
+  "cutoff": "3abba655",
   "rows": [
     {
       "parameter": "Demand population",
@@ -75,9 +75,9 @@
     {
       "parameter": "Source voltage and tap",
       "value": "1.0 pu, tap0; .97/1.03 source sensitivity; ±2.5% tap conditional",
-      "status": "SENSITIVITY",
-      "source": "report/FA52B1_SOURCE_AND_MARGINS.md",
-      "verification_required": "EPM measured source voltage/tap",
+      "status": "QUALIFIED_BOUNDED_SENSITIVITY",
+      "source": "results/fa56_overnight_pipeline_3198482993/publication_manifest.json",
+      "verification_required": "Measure EPM source/tap; five reference geometries with PV/BESS tested, not all configurations",
       "reviewer_value": null,
       "reviewer_source": null,
       "reviewer_notes": null
@@ -137,7 +137,7 @@
       "value": "Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic",
       "status": "APPROVED_CONDITIONAL",
       "source": "report/FA54C_RELEASE_AND_CANDIDATES.md",
-      "verification_required": "Reserve not adopted; compare outage performance",
+      "verification_required": "Compare connected and qualified conditional outage/recovery results; no reserve adoption",
       "reviewer_value": null,
       "reviewer_source": null,
       "reviewer_notes": null

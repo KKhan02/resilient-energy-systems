@@ -2,6 +2,8 @@
 
 - [Annual grid imports](FA54_corrected_imports.svg)
 - [Electrical exceedance territory-hours](FA54_corrected_exceedances.svg)
+- [Source-voltage sensitivity](FA56_source_exceedances.svg)
+- [Conditional island and recovery](FA55B_island_recovery.svg)
 - [Frozen demand and raw resource](F02_demand_resource.svg)
 - [Mapped household associations](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png)
 
