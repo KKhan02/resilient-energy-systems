@@ -1,0 +1,16 @@
+{
+  "actual_island_claim": false,
+  "conditional_energy_only": true,
+  "events": 137776,
+  "hardware": "P18_B4",
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "events.npz": "230dd57e43f80f549a6a84ef52dc86c5f0e5f36633a75b3c74f22fc794ea3596",
+    "summary.csv": "4aa8fe4cac52d0f1517d0fb79012289f46ac3d948133135fdabe4169985934d1"
+  },
+  "pipeline": "3201486512",
+  "reserve": 0.6,
+  "source_commit": "a82377c10ac9492603c11e5f96354a43579019bd",
+  "stage": "ER55B_CONDITIONAL_BANK_OUTAGES"
+}
