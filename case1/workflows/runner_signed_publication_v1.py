@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er55d-((annual-audit|p27)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P(18_B4|27_B5)-R(20|40|60)|gap-audit)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er55d_campaign/pipeline_"+pipeline+"/"+mode+"/"
     if re.fullmatch(r"er55b-(audit-(PF98_L10|PF95_L16)|gap-MST|outage-P(18_B4|27_B5)-R(20|40|60)|finance)|er55c-annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
         require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
         return BASE+"er55bc_campaign/pipeline_"+pipeline+"/"+mode+"/"
@@ -255,6 +258,11 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er55d-((annual-audit|p27)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P(18_B4|27_B5)-R(20|40|60)|gap-audit)",mode):
+        names=("summary.csv","receipt.json","publication_manifest.json")
+        if mode=="er55d-gap-audit":names+=("points.csv",)
+        elif mode.startswith("er55d-p27-"):names+=("points.csv","new_states.npz","witnesses.csv")
+        return {prefix+n for n in names}
     if re.fullmatch(r"er55b-(audit-(PF98_L10|PF95_L16)|gap-MST|outage-P(18_B4|27_B5)-R(20|40|60)|finance)|er55c-annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
         names=("summary.csv","receipt.json","publication_manifest.json")
         if mode.startswith("er55b-outage-"):names+=("events.npz",)
