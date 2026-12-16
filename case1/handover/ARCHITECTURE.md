@@ -57,3 +57,6 @@ FA1 extraction3187200250 PASS,6/6 metadata, FA2 first workbook/GM-02 and6820-row
 
 ## 15 December | ER55d continuation
 [Readback and campaign](ER5_5D_CAMPAIGN_2026-12-15.md): ER55bc 3201486512 PASS22/22,420480 annual records,350400 new AC,70080 reused,0 nonconvergence;12/48 strict passing. MST repair174 new/3 compact, original archive not recovered. ER55d 31 prepared jobs:12 annual audits,6 outage audits,1 gap reconciliation and12 dependent P27 pilots (16992 matched records), no annual P27 claim; severe STAR/MST annual held. Exact SHA/readback and runtime qualification pending. All RQs/WPs remain active, course unchanged.
+
+## 16 December | ER55e continuation
+[Readback and campaign](ER5_5E_CAMPAIGN_2026-12-16.md): ER55d 26/31, all12 annual audits PASS,5/6 outage audits published,8/12 P27 published. Four completed checkpoint publication failures, one pre-science checkout failure. MST reconciliation324 restored, STAR324 unknown. 17 jobs prepared:4 exact recoveries,1 first pilot,12 pilot-audited P27 R20 equal-shared annual jobs (420480 logical), no duplicated success. Severe STAR/MST full annual held. Three-attempt read-only fetch retry; no push retry. Runtime pending.
