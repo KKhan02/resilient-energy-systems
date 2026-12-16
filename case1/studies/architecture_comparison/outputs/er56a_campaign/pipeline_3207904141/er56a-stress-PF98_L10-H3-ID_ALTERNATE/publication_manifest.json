@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b9219e023d03781c9391a9a38b44eb452d62b9c3",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/comparison.csv": {
+      "bytes": 257,
+      "sha256": "b09e6db320c30155e239fa9c4857c2def18a50e901edc0c79ad2afdad3aa08bc"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/new_states.npz": {
+      "bytes": 1542356,
+      "sha256": "0c5ef7996185345c125015fbc90fca62340cdd2fbf4921195b16ead15ee52faa"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/points.csv": {
+      "bytes": 1320869,
+      "sha256": "642a6e35c5e3407f949394723afe89af8641f683754455c2e8e8ce6a6f267413"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/receipt.json": {
+      "bytes": 1302,
+      "sha256": "dbd97d52c6b0f24b65c8b5a65790f7861d8ea79b6778b22de254baec6e138c96"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/robustness.csv": {
+      "bytes": 1089,
+      "sha256": "1e8327d24b3e2fa2d795163a2d24ced25523cc3a7b67c9765841a6d97b42234a"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/selected_hours.csv": {
+      "bytes": 5551,
+      "sha256": "5773f97ff52b80272643b98309ef5a35e81fb9daae560746e487c442c911e1d9"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/summary.csv": {
+      "bytes": 5713,
+      "sha256": "662f17430ca8b9e25a7c4ede0564ca2133d29a4066b760761c4e69633a499ac2"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-H3-ID_ALTERNATE/witnesses.csv": {
+      "bytes": 1710,
+      "sha256": "c5eb63be3c90f7283bbb4a1fce3c8d58eb181babc7edd8379dd612e638ff2348"
+    }
+  },
+  "mode": "er56a-stress-PF98_L10-H3-ID_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3207904141",
+  "schema": "registered_signed_publication_v1"
+}
