@@ -1,0 +1,5 @@
+placement,matched_states,strict_rescued,strict_introduced,engineering_rescued,engineering_introduced,nonconverged_p18,nonconverged_p27
+CENTRAL_TWO_BANKS,612,5,6,6,0,0,0
+CLUSTER_H04_H28,612,30,12,25,0,0,0
+HYBRID_H04,612,28,12,23,0,0,0
+HYBRID_H28,612,5,6,6,0,0,0
