@@ -1,0 +1,40 @@
+{
+  "actual_tap_control_claim": false,
+  "annual_robustness_claim": false,
+  "common_fixture_hours": 59,
+  "dss_witnesses": 8,
+  "fixed_dispatch": true,
+  "hypothesis": "ID_ALTERNATE",
+  "label": "PF98_L10",
+  "logical_nonconverged": 0,
+  "logical_rows": 4824,
+  "new_AC": 2696,
+  "new_LP": 0,
+  "new_nonconverged": 0,
+  "nominal_reuse": 536,
+  "output_sha256": {
+    "comparison.csv": "fd540f6cbd1bce14a4f54af1da5f43d8185c73157f8a230afb6d8998a2dba570",
+    "new_states.npz": "94dfa3ec8a8543d0d723745a122bd46f3995a2fed3eb0f08f3f96eb54d66a793",
+    "points.csv": "1c0025e47a4c9e83e74dcc8430ac64efe0b5783705bf1f07a52faff8825c417d",
+    "robustness.csv": "c298c81f58dfc3ca0275f18334ed7efc97ac56d5aa20defd25d0f08381e73d4d",
+    "selected_hours.csv": "71722a9bd0648722ebc47518780846ffef93c730ac78fed1ba020d7a3b6ffe35",
+    "summary.csv": "0a42f3c681d4288b4868e5057676a990f3d02ec377be49b889a3589af131d574",
+    "witnesses.csv": "32a848ff529fab5284c1eaa14ba7b3ba22d59b5c99d814f746d5a2dc01f72e22"
+  },
+  "pipeline": "3207904141",
+  "sample_hours": 67,
+  "source_commit": "2337232e4d8f116fd5824c3bcc6a2ece7f25d88e",
+  "source_pu": [
+    0.97,
+    1.0,
+    1.03
+  ],
+  "stage": "ER56A_FIXED_DISPATCH_SOURCE_TAP_STRESS",
+  "stress_reuse": 1592,
+  "tap_positions": [
+    -1,
+    0,
+    1
+  ],
+  "topology": "STAR"
+}
