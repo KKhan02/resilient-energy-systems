@@ -1,0 +1,20 @@
+{
+  "annual_AC_claim": false,
+  "hardware": "P18_B4",
+  "hypothesis": "DISTANCE_BLOCK",
+  "label": "PF98_L10",
+  "logical_nonconverged": 0,
+  "logical_rows": 13176,
+  "new_AC": 4222,
+  "new_LP": 0,
+  "output_sha256": {
+    "points.csv": "eb7d55f379ba22c4c39cfb2128da20c7711dbdffe8b4b986e42fbe0ae64dac12",
+    "summary.csv": "d613ffaa158e6eb2cc0738b89e77e6456ac9eacc101d3c211f859d7cf47beb2f",
+    "witnesses.csv": "0f5e6582cb9f350ada7248b501eb2fd90bd8fa8098bba2062982bdbaa76db6ce"
+  },
+  "pipeline": "3209892393",
+  "reuse": 8954,
+  "source_commit": "688b71cfadfd69195c788727f7351bb58ab26308",
+  "stage": "ER56B_RESERVE_LOCAL_STRESS",
+  "topology": "H3"
+}
