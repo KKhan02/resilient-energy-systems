@@ -1,0 +1,15 @@
+{
+  "baseline_states": 177,
+  "new_AC": 0,
+  "new_LP": 0,
+  "original_artifact_recovered": false,
+  "output_sha256": {
+    "points.csv": "0783059c3f09867ff848ee16e45f414655c6b473a58067fa44cd13d6dc4e31ff",
+    "summary.csv": "9b1c626e102af2d5fe4f231c3de3a10908d99402b0c64a2f6d0063d91a7cabca"
+  },
+  "pipeline": "3204089996",
+  "restored_logical_rows": 324,
+  "source_commit": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "stage": "ER55D_MST_GAP_RECONCILIATION",
+  "star_unknown_held": 324
+}

@@ -1,0 +1,23 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "92ce18312dca4b6cf5acc7a28fadf6dd27043df7",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55d_campaign/pipeline_3204089996/er55d-gap-audit/points.csv": {
+      "bytes": 758618,
+      "sha256": "0783059c3f09867ff848ee16e45f414655c6b473a58067fa44cd13d6dc4e31ff"
+    },
+    "case1/studies/architecture_comparison/outputs/er55d_campaign/pipeline_3204089996/er55d-gap-audit/receipt.json": {
+      "bytes": 491,
+      "sha256": "1ec4f4c737efe8b9b5ddcaa0cbe782b3a26396913528e4071258158c8555d642"
+    },
+    "case1/studies/architecture_comparison/outputs/er55d_campaign/pipeline_3204089996/er55d-gap-audit/summary.csv": {
+      "bytes": 1883,
+      "sha256": "9b1c626e102af2d5fe4f231c3de3a10908d99402b0c64a2f6d0063d91a7cabca"
+    }
+  },
+  "mode": "er55d-gap-audit",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3204089996",
+  "schema": "registered_signed_publication_v1"
+}
