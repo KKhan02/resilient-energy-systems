@@ -1,0 +1,17 @@
+hardware,placement,screen,sample_hours,all_sources_tap_minus1_pass,all_sources_tap_0_pass,all_sources_tap_plus1_pass,any_common_tap_per_hour_pass,any_source_conditioned_tap_per_hour_pass,all_nine_corners_pass
+P18_B4,CENTRAL_TWO_BANKS,strict_fail,72,1,5,0,6,31,0
+P18_B4,CENTRAL_TWO_BANKS,engineering_fail,72,72,64,31,72,72,31
+P18_B4,CLUSTER_H04_H28,strict_fail,72,1,17,0,18,52,0
+P18_B4,CLUSTER_H04_H28,engineering_fail,72,72,71,51,72,72,51
+P18_B4,HYBRID_H04,strict_fail,72,1,17,0,18,51,0
+P18_B4,HYBRID_H04,engineering_fail,72,72,71,51,72,72,51
+P18_B4,HYBRID_H28,strict_fail,72,1,5,0,6,31,0
+P18_B4,HYBRID_H28,engineering_fail,72,72,64,31,72,72,31
+P27_B5,CENTRAL_TWO_BANKS,strict_fail,72,0,6,0,6,35,0
+P27_B5,CENTRAL_TWO_BANKS,engineering_fail,72,72,65,33,72,72,33
+P27_B5,CLUSTER_H04_H28,strict_fail,72,0,22,0,22,66,0
+P27_B5,CLUSTER_H04_H28,engineering_fail,72,72,72,65,72,72,65
+P27_B5,HYBRID_H04,strict_fail,72,0,21,0,21,63,0
+P27_B5,HYBRID_H04,engineering_fail,72,72,72,63,72,72,63
+P27_B5,HYBRID_H28,strict_fail,72,0,6,0,6,35,0
+P27_B5,HYBRID_H28,engineering_fail,72,72,65,33,72,72,33

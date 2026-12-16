@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b9219e023d03781c9391a9a38b44eb452d62b9c3",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/comparison.csv": {
+      "bytes": 263,
+      "sha256": "9f9a478eede6a5ef452a9b74eb881ea6702eca66eaae14344fa146262fd3ee87"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/new_states.npz": {
+      "bytes": 1693871,
+      "sha256": "c3646d84c7a223f87c336099c67bf8f262311f8b26e48ee0a0c083e53f714b3b"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/points.csv": {
+      "bytes": 1419005,
+      "sha256": "eef2753f757888c2ba3027dcd75bc42c639811222b876bcdaa1c0693e6570174"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/receipt.json": {
+      "bytes": 1305,
+      "sha256": "43c52c9e920516900a98140f5582b0235d11e03aa02e7eb3686a43b9c5a09088"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/robustness.csv": {
+      "bytes": 1081,
+      "sha256": "00ad243c0c630456a6f203c4e4fbf569d9baf68137bc90acca05e3229f626b2d"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/selected_hours.csv": {
+      "bytes": 5674,
+      "sha256": "d362b9c2728f61b21f52245a8de80dafd17edfd6e6ed23fea1e1f33c57aa9ab5"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/summary.csv": {
+      "bytes": 5719,
+      "sha256": "044b0d4474dd5394334f319babded8898c4c4b06a7125f6b6ba2368bff78ed72"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-MST-DISTANCE_BLOCK/witnesses.csv": {
+      "bytes": 1719,
+      "sha256": "93cd5e43c44edddfddf8e4d8408c540a206eaf9367b85d429600ef5924e82ce4"
+    }
+  },
+  "mode": "er56a-stress-PF98_L10-MST-DISTANCE_BLOCK",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3207904141",
+  "schema": "registered_signed_publication_v1"
+}
