@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b9219e023d03781c9391a9a38b44eb452d62b9c3",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/comparison.csv": {
+      "bytes": 259,
+      "sha256": "5f2cf99b8829fa5522db14cea5fa5918771742e370de7dc146d6cac44ffb0007"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/new_states.npz": {
+      "bytes": 1417972,
+      "sha256": "6759f4c123fb3bc9ab32ad6f9bd37c591edd88f67a443732da379f8646f24843"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/points.csv": {
+      "bytes": 1319920,
+      "sha256": "c18c3ab39f25a7c9b5a5a467097031cc7c3e22dab5334d095d95363a5b621ad3"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/receipt.json": {
+      "bytes": 1310,
+      "sha256": "a15d6cdbb87c419ee9fc9f2e2023e36a3f16fb606ca7172c531e6c61bea49ed2"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/robustness.csv": {
+      "bytes": 1089,
+      "sha256": "ca521eac7db0616820184b1d1465a82e7e58f726cbd8d39ce9341d2d24205113"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/selected_hours.csv": {
+      "bytes": 5015,
+      "sha256": "1a004279b26e1a651956110c8fe0de101e364d0c108939a093b53d0d76dc418b"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/summary.csv": {
+      "bytes": 5690,
+      "sha256": "0d76a5776a3a50adfd1482967cb40b1fd8b21fafd514f80faa190100a1011be5"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE/witnesses.csv": {
+      "bytes": 1714,
+      "sha256": "e7a8d48961db18af18f9a2a620c0e641c6ddd72ee547b6339fa13d31b5af0724"
+    }
+  },
+  "mode": "er56a-stress-PF98_L10-STAR-DISTANCE_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3207904141",
+  "schema": "registered_signed_publication_v1"
+}
