@@ -1,0 +1,23 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fe29671e321cc5eb094753db51ab6d7930990be",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-recover-outage-audit-P27_B5-R60/producer_receipt.json": {
+      "bytes": 386,
+      "sha256": "3c1dc14f4562cff37de301d96d0696ed1f7899faeb52b8a43f4df992542c858b"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-recover-outage-audit-P27_B5-R60/receipt.json": {
+      "bytes": 803,
+      "sha256": "b11b0b6477a1c0778cc655ade1c95e8d45e0effb735b326bfc886bd3cbef5cec"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-recover-outage-audit-P27_B5-R60/summary.csv": {
+      "bytes": 822,
+      "sha256": "4755abf9fdbb0b6e8b0ceeec898b426376e712ad13205ffda9acbdabcba8d3e0"
+    }
+  },
+  "mode": "er55e-recover-outage-audit-P27_B5-R60",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3206507896",
+  "schema": "registered_signed_publication_v1"
+}

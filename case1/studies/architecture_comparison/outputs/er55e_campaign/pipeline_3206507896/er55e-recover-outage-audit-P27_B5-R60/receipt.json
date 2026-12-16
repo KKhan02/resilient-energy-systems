@@ -1,0 +1,20 @@
+{
+  "new_AC": 0,
+  "new_LP": 0,
+  "original_job": 19010687658,
+  "original_member_sha256": {
+    "receipt.json": "3c1dc14f4562cff37de301d96d0696ed1f7899faeb52b8a43f4df992542c858b",
+    "summary.csv": "4755abf9fdbb0b6e8b0ceeec898b426376e712ad13205ffda9acbdabcba8d3e0"
+  },
+  "original_mode": "er55d-outage-audit-P27_B5-R60",
+  "original_pipeline": "3204089996",
+  "original_source": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "output_sha256": {
+    "producer_receipt.json": "3c1dc14f4562cff37de301d96d0696ed1f7899faeb52b8a43f4df992542c858b",
+    "summary.csv": "4755abf9fdbb0b6e8b0ceeec898b426376e712ad13205ffda9acbdabcba8d3e0"
+  },
+  "pipeline": "3206507896",
+  "scientific_replay": false,
+  "source_commit": "69abf9115c83107c2a4a126010f91b19670bfa94",
+  "stage": "ER55E_EXACT_CHECKPOINT_RECOVERY"
+}
