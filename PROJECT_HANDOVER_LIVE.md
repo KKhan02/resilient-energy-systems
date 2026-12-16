@@ -1,5 +1,5 @@
 # SEEDExchange | Live research handover
-Updated 16 December 2026 after ER5.5e execution readback.
+Updated 16 December 2026 after ER5.6a execution status readback.
 ## Research objective
 Economical, electrically defensible shared grid-connected PV/BESS for El Arenal/San Rafael, 5–15 homes. RQ1 existing EPM territories A; RQ2 proposed LV groups B; RQ3 Site A integration C; RQ4 centralized/shared-cluster/hybrid comparison. Extended continuation only; course separate. Science branch sync/seedexchange-local-2026-11-17; protected execution execution/research-94022-stress-2026-11-26. Main unchanged.
 [Full programme RQ1–4, WP1–5, P0–7](case1/handover/EXTENDED_PROGRAMME_REGISTER.md). ER5.x correction sequence is not a reduction in scope.
@@ -15,4 +15,6 @@ ER55bc 3201486512 PASS22/22,420480 P18 annual rows, all12 annual audits passed. 
 
 
 ## 16 December | ER56a continuation
-[Readback and campaign](case1/handover/ER5_6A_CAMPAIGN_2026-12-16.md): ER55e 3206507896 PASS17/17,17 original checkpoint files recovered,420480 P27 annual rows,104640 new AC,315840 reused,0 nonconvergence. 16/48 strict pass,42/48 engineering pass; four new H3 reference block passes. MST cluster12/429/8 strict. Severe H3 cluster and H04 block introduce13 adverse hours each despite net improvement. ER56a 24 prepared jobs:12 P27 archive/economics audits and12 matched two-size source/tap pilots, gated individually. No universal sizing optimum, severe STAR/MST annual held, no course work. Runtime pending.
+[Readback and campaign](case1/handover/ER5_6A_CAMPAIGN_2026-12-16.md): ER55e 3206507896 PASS17/17,17 original checkpoint files recovered,420480 P27 annual rows,104640 new AC,315840 reused,0 nonconvergence. 16/48 strict pass,42/48 engineering pass; four new H3 reference block passes. MST cluster12/429/8 strict. Severe H3 cluster and H04 block introduce13 adverse hours each despite net improvement. ER56a 24 prepared jobs:12 P27 archive/economics audits and12 matched two-size source/tap pilots, gated individually. No universal sizing optimum, severe STAR/MST annual held, no course work. Runtime completed: pipeline 3207904141 PASS24/24 (12 audits,12 stress), finished 20:54 UTC. Numerical consolidation pending. ER56b not submitted.
+
+16 Dec owner binding ruling: update the canonical rolling handover after EVERY scientific or analytical response, not only substantive milestones. All work requiring simulation must execute through the qualified research models/runner; no inferred or assumed simulation outcomes. Reuse authenticated existing numerical evidence where equivalent; distinguish analysis of archived outputs from new simulations. Record blockers and incomplete qualification explicitly.
