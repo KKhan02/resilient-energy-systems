@@ -1,0 +1,26 @@
+{
+  "actual_parallel_claim": false,
+  "conditional_fixed_dispatch": true,
+  "hypothesis": "DISTANCE_ALTERNATE",
+  "label": "PF95_L16",
+  "logical_rows": 35040,
+  "new_AC": 8720,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "CENTRAL_TWO_BANKS.npz": "ece0568a38a7f21537fb75831a3a1c40d06cc6b4b5c6e6a2feb13eed022935e1",
+    "CLUSTER_H04_H28.npz": "811272cbe92df1f23b9e92b2789cadbd6fe93b461ca30d62872e43e0eec214b6",
+    "HYBRID_H04.npz": "e7e0f822efdb37ff8ed6374066f202e6bba74dbd5cdc997e77107973afe5f41c",
+    "HYBRID_H28.npz": "5bbde7fd4d52c2cd60ea23c899f192afe70c41b1be0217e0e196b85b76ab5b21",
+    "pilot_audit.csv": "5146df4f8ec12e8b1e3c2e6e9cac83aaf42d4b859e554d8f5a0160a704291a31",
+    "summary.csv": "6c0697b6ad1951e531feea5a18eb1b678d0e17981960ddfae624fd942031e2c6",
+    "witnesses.csv": "9aaeb1622d4da823c218f35213e40b148154b4dae106f72299f4b4afebed224a"
+  },
+  "pilot_audited_rows": 1416,
+  "pilot_origin": "TRACE_PINNED_RECOVERED",
+  "pilot_receipt_sha256": "2403cb31c47381d7e3eebef5999010f614da45a7a62d75f29266404d28af2c5c",
+  "pipeline": "3206507896",
+  "source_commit": "69abf9115c83107c2a4a126010f91b19670bfa94",
+  "stage": "ER55E_P27_MATCHED_ANNUAL",
+  "topology": "H3"
+}
