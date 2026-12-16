@@ -16,3 +16,5 @@ Research before coding. Discuss new substantive physical/economic choices before
 12 Dec owner clarification supersedes blanket hold: full course and extended workstreams released within their previously approved scopes. Stage-specific technical and claim gates remain. New substantive assumptions require discussion; do not extend course proxies automatically. [Programme release](PROGRAMME_RELEASE_2026-12-12.md).
 
 13 Dec owner clarification: ER continuation only, no course work. ER5.x is not scope reduction; maintain RQ1–4, independent WP1–4 and WP5 synthesis, and P0–P7 review priorities. [Full programme register](EXTENDED_PROGRAMME_REGISTER.md).
+
+16 Dec owner binding ruling: update the canonical rolling handover after EVERY scientific or analytical response, not only substantive milestones. All work requiring simulation must execute through the qualified research models/runner; no inferred or assumed simulation outcomes. Reuse authenticated existing numerical evidence where equivalent; distinguish analysis of archived outputs from new simulations. Record blockers and incomplete qualification explicitly.
