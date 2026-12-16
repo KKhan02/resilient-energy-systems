@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b9219e023d03781c9391a9a38b44eb452d62b9c3",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/comparison.csv": {
+      "bytes": 263,
+      "sha256": "70c9892117195b6379c6572d15be81bf46f0c66a60b2b2ba07333d16be8dbf7b"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/new_states.npz": {
+      "bytes": 1535828,
+      "sha256": "ec9042019f952a9052df1eb3b8ea4b97c4f280db94165f95e7eb6c7ff85c94d7"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/points.csv": {
+      "bytes": 1319951,
+      "sha256": "8835c982e7d171f4a9a8a9aebacaec3b112c89f1075f8d39d06ca79e1c1b18f9"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/receipt.json": {
+      "bytes": 1304,
+      "sha256": "c1f3ed7216b62b36e1acd99e8d8bdb8492e3cee82d8f16db733a8d6900b02721"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/robustness.csv": {
+      "bytes": 1073,
+      "sha256": "e90d4cef4ec18c94a0b43cd95f2de148cce5a3e9a5fb11bec459b055ef6e6a47"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/selected_hours.csv": {
+      "bytes": 5547,
+      "sha256": "260d4b60b99723c58ce4d23359d57efa37ac5a3d5a1d0371018f2d608bdeb8e1"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/summary.csv": {
+      "bytes": 5739,
+      "sha256": "7e9fcc1e37552ae4edb3dc11e2b07f8d3863f779b1ca53941e1cf9af7b70d539"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-stress-PF95_L16-H3-DISTANCE_BLOCK/witnesses.csv": {
+      "bytes": 1706,
+      "sha256": "b5747a23f760a5454752f4488040d8d790d30caa5be2ea7eec4df8ef864358fa"
+    }
+  },
+  "mode": "er56a-stress-PF95_L16-H3-DISTANCE_BLOCK",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3207904141",
+  "schema": "registered_signed_publication_v1"
+}
