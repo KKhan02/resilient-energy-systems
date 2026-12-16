@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fe29671e321cc5eb094753db51ab6d7930990be",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 5063851,
+      "sha256": "a34f925f7555ef5c9c1a2f733ca18ca44b6984b3d05ca38b857ffb871d755873"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/CLUSTER_H04_H28.npz": {
+      "bytes": 5317464,
+      "sha256": "b3d35f110307698d9c3f0cef02d51eadf3a3f71a544926ccaf8e55f440f0fd3a"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/HYBRID_H04.npz": {
+      "bytes": 5260500,
+      "sha256": "b528d13edb45c5b8433cf289b625a7bfbf09f9e88f4c4e60d36d42126158769a"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/HYBRID_H28.npz": {
+      "bytes": 5124076,
+      "sha256": "d5d506642acd83f726d2bf20337d91497720ce41f74236af3feb1c8b07c72b6e"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/pilot_audit.csv": {
+      "bytes": 1444,
+      "sha256": "9a76060bbadf354e279d79833d372f79bd7151a417f0ca3867a6b98c59e8dc35"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/receipt.json": {
+      "bytes": 1184,
+      "sha256": "0f9ccf0d72aac0f65e48045de34735af9b9caa49d26f1c32c2c264a8a6b234d6"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/summary.csv": {
+      "bytes": 1095,
+      "sha256": "e67cf7164e4cc815cb8c43551ab21eab0bd88dfc2852ba807647caf752d3a750"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF95_L16-H3-ID_ALTERNATE/witnesses.csv": {
+      "bytes": 844,
+      "sha256": "35173c043fed2421528116b81fe4c47f4a73f0c2e6d3f7e4af63c9888920a6c2"
+    }
+  },
+  "mode": "er55e-annual-PF95_L16-H3-ID_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3206507896",
+  "schema": "registered_signed_publication_v1"
+}

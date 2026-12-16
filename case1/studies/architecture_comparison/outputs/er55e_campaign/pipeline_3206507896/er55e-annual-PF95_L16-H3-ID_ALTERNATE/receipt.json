@@ -1,0 +1,26 @@
+{
+  "actual_parallel_claim": false,
+  "conditional_fixed_dispatch": true,
+  "hypothesis": "ID_ALTERNATE",
+  "label": "PF95_L16",
+  "logical_rows": 35040,
+  "new_AC": 8720,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "CENTRAL_TWO_BANKS.npz": "a34f925f7555ef5c9c1a2f733ca18ca44b6984b3d05ca38b857ffb871d755873",
+    "CLUSTER_H04_H28.npz": "b3d35f110307698d9c3f0cef02d51eadf3a3f71a544926ccaf8e55f440f0fd3a",
+    "HYBRID_H04.npz": "b528d13edb45c5b8433cf289b625a7bfbf09f9e88f4c4e60d36d42126158769a",
+    "HYBRID_H28.npz": "d5d506642acd83f726d2bf20337d91497720ce41f74236af3feb1c8b07c72b6e",
+    "pilot_audit.csv": "9a76060bbadf354e279d79833d372f79bd7151a417f0ca3867a6b98c59e8dc35",
+    "summary.csv": "e67cf7164e4cc815cb8c43551ab21eab0bd88dfc2852ba807647caf752d3a750",
+    "witnesses.csv": "35173c043fed2421528116b81fe4c47f4a73f0c2e6d3f7e4af63c9888920a6c2"
+  },
+  "pilot_audited_rows": 1416,
+  "pilot_origin": "SIGNED_ORIGINAL",
+  "pilot_receipt_sha256": "48c3bc8d0b00e21de63b52098214d4d208cf2d8b1b37f7bbf9325f53e6c5d672",
+  "pipeline": "3206507896",
+  "source_commit": "69abf9115c83107c2a4a126010f91b19670bfa94",
+  "stage": "ER55E_P27_MATCHED_ANNUAL",
+  "topology": "H3"
+}
