@@ -1,0 +1,19 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "b9219e023d03781c9391a9a38b44eb452d62b9c3",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-audit-PF98_L10-H3-DISTANCE_ALTERNATE/receipt.json": {
+      "bytes": 496,
+      "sha256": "a90dd19b7c464484e11f771bf4a49f4c8714848f354fe5ca8deefa7d91ff4b31"
+    },
+    "case1/studies/architecture_comparison/outputs/er56a_campaign/pipeline_3207904141/er56a-audit-PF98_L10-H3-DISTANCE_ALTERNATE/summary.csv": {
+      "bytes": 1028,
+      "sha256": "c18522a850e6b1fa283ab139ead234a3d80ace854f8eb2bf48aedfa7ece56e06"
+    }
+  },
+  "mode": "er56a-audit-PF98_L10-H3-DISTANCE_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3207904141",
+  "schema": "registered_signed_publication_v1"
+}
