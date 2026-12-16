@@ -1,0 +1,26 @@
+{
+  "new_AC": 0,
+  "new_LP": 0,
+  "original_job": 19010687668,
+  "original_member_sha256": {
+    "new_states.npz": "5621b7e9cb5c42d3d9040d43a266904390d418456341b0df37d2ca69891ffa68",
+    "points.csv": "246cf27fb01d23a273a7056fd954c18a8cca4b8389a098d82a535df69c0af350",
+    "receipt.json": "b5543a790f9fe3de093aff8d456b6461a86d0ed40b6a1a81b443a6920f905b0a",
+    "summary.csv": "ee062d58e82117b54d3cb1cd4a47548bf0405c14a77630e1a4884b4e4c5053cb",
+    "witnesses.csv": "02c5293ab64e46bd20994cfcc58919abc873b754a6e073691599a23311b71b13"
+  },
+  "original_mode": "er55d-p27-PF98_L10-H3-DISTANCE_BLOCK",
+  "original_pipeline": "3204089996",
+  "original_source": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "output_sha256": {
+    "new_states.npz": "5621b7e9cb5c42d3d9040d43a266904390d418456341b0df37d2ca69891ffa68",
+    "points.csv": "246cf27fb01d23a273a7056fd954c18a8cca4b8389a098d82a535df69c0af350",
+    "producer_receipt.json": "b5543a790f9fe3de093aff8d456b6461a86d0ed40b6a1a81b443a6920f905b0a",
+    "summary.csv": "ee062d58e82117b54d3cb1cd4a47548bf0405c14a77630e1a4884b4e4c5053cb",
+    "witnesses.csv": "02c5293ab64e46bd20994cfcc58919abc873b754a6e073691599a23311b71b13"
+  },
+  "pipeline": "3206507896",
+  "scientific_replay": false,
+  "source_commit": "69abf9115c83107c2a4a126010f91b19670bfa94",
+  "stage": "ER55E_EXACT_CHECKPOINT_RECOVERY"
+}

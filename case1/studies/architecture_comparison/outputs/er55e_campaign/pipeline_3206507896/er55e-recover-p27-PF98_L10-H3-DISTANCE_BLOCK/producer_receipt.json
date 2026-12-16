@@ -1,0 +1,29 @@
+{
+  "actual_parallel_claim": false,
+  "annual_claim": false,
+  "counts": {
+    "GRID_PARENT": 112,
+    "NEW": 319,
+    "NEW_REUSE": 362,
+    "NONCONVERGED": 0,
+    "P18_ANNUAL": 0,
+    "P18_PILOT": 623
+  },
+  "dss_witnesses": 4,
+  "hypothesis": "DISTANCE_BLOCK",
+  "label": "PF98_L10",
+  "logical_rows": 1416,
+  "new_AC": 319,
+  "new_LP": 0,
+  "nonconverged": 0,
+  "output_sha256": {
+    "new_states.npz": "5621b7e9cb5c42d3d9040d43a266904390d418456341b0df37d2ca69891ffa68",
+    "points.csv": "246cf27fb01d23a273a7056fd954c18a8cca4b8389a098d82a535df69c0af350",
+    "summary.csv": "ee062d58e82117b54d3cb1cd4a47548bf0405c14a77630e1a4884b4e4c5053cb",
+    "witnesses.csv": "02c5293ab64e46bd20994cfcc58919abc873b754a6e073691599a23311b71b13"
+  },
+  "pipeline": "3204089996",
+  "source_commit": "c19d1cdce4a9f7e7de2f3592e9d02fc756f5e09e",
+  "stage": "ER55D_LARGER_BANK_MATCHED_PILOT",
+  "topology": "H3"
+}
