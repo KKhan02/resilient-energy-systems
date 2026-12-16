@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fe29671e321cc5eb094753db51ab6d7930990be",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 5192920,
+      "sha256": "6ef18d30ec03accf91ee163d5af69e600a9e6f452f729b022e3641437e2477a6"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/CLUSTER_H04_H28.npz": {
+      "bytes": 5307275,
+      "sha256": "e1761fc96af5c91d34014a167d82d29b750e9f0fdd9c4d8fc5c892ceee34bbe3"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/HYBRID_H04.npz": {
+      "bytes": 5310839,
+      "sha256": "d17242a6f101ac5633aae28ac1816321c6073aa0efd4e908e397eb7df4a2064f"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/HYBRID_H28.npz": {
+      "bytes": 5192421,
+      "sha256": "562df11d19e27c4043f45349c67e6abfd8da22a82e2d9292e5a1662b742aab76"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/pilot_audit.csv": {
+      "bytes": 1444,
+      "sha256": "c214205fc187cdafc35f0020bd1a594f3bded4886aec8a049b24c51ee05f792b"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/receipt.json": {
+      "bytes": 1191,
+      "sha256": "280e1d02d6a586471049c7b43eedae7c69352f2a8e8e2caae89a2dab92482e0c"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/summary.csv": {
+      "bytes": 1132,
+      "sha256": "6d4eff8ebf354706f62a8a0e9d62a20b1cb6bb16a6f14d45448cb28aef19f6a1"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE/witnesses.csv": {
+      "bytes": 845,
+      "sha256": "435dd9cd12a8371515004c4088c37ca6f3fa2f2d2e63fa8c8d994ed0d3e880af"
+    }
+  },
+  "mode": "er55e-annual-PF98_L10-MST-DISTANCE_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3206507896",
+  "schema": "registered_signed_publication_v1"
+}
