@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er55e-(recover-(p27-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P27_B5-R60)|annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK))",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er55e_campaign/pipeline_"+pipeline+"/"+mode+"/"
     if re.fullmatch(r"er55d-((annual-audit|p27)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P(18_B4|27_B5)-R(20|40|60)|gap-audit)",mode):
         require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
         return BASE+"er55d_campaign/pipeline_"+pipeline+"/"+mode+"/"
@@ -258,6 +261,13 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er55e-(recover-(p27-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P27_B5-R60)|annual-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK))",mode):
+        names=("summary.csv","receipt.json","publication_manifest.json")
+        if mode.startswith("er55e-recover-"):
+            names+=("producer_receipt.json",)
+            if mode.startswith("er55e-recover-p27-"):names+=("points.csv","new_states.npz","witnesses.csv")
+        else:names+=("pilot_audit.csv","CENTRAL_TWO_BANKS.npz","CLUSTER_H04_H28.npz","HYBRID_H04.npz","HYBRID_H28.npz","witnesses.csv")
+        return {prefix+n for n in names}
     if re.fullmatch(r"er55d-((annual-audit|p27)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)|outage-audit-P(18_B4|27_B5)-R(20|40|60)|gap-audit)",mode):
         names=("summary.csv","receipt.json","publication_manifest.json")
         if mode=="er55d-gap-audit":names+=("points.csv",)
@@ -680,7 +690,16 @@ def publish_exact(mode, prefix, files, pipeline):
             raise RuntimeError("Git operation failed: " + args[0])
         return p.stdout, p.returncode
 
-    git(["fetch", "--no-tags", "--depth=1", URL, DESTINATION])
+    # Only the read-only fetch is retried; never retry a push blindly.
+    import time
+    for attempt in range(3):
+        try:
+            git(["fetch", "--no-tags", "--depth=1", URL, DESTINATION])
+            break
+        except RuntimeError:
+            if attempt==2:raise
+            print("PUBLICATION_FETCH_RETRY "+str(attempt+1),flush=True)
+            time.sleep(5*(attempt+1))
     parent = git(["rev-parse", "FETCH_HEAD"])[0].decode().strip()
     require(re.fullmatch(r"[0-9a-f]{40,64}", parent) is not None, "Invalid destination commit")
     # The target branch must already exist and must be unchanged at push time.
