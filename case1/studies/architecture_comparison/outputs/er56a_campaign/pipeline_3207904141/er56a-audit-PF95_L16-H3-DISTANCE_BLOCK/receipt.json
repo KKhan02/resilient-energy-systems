@@ -1,0 +1,15 @@
+{
+  "historical_cost_only": true,
+  "logical_rows": 35040,
+  "matched_p18_rows": 35040,
+  "new_AC": 0,
+  "new_LP": 0,
+  "output_sha256": {
+    "summary.csv": "0ca44521fb3bc4d7d0f30192a2946df761a71a2ea2d19614de5118fff153b28e"
+  },
+  "pipeline": "3207904141",
+  "source_commit": "2337232e4d8f116fd5824c3bcc6a2ece7f25d88e",
+  "source_manifest": "6dcef68711e91afad5f78bf9efdf3e06d823744950e9d9f83ba5358d75f0a2bb",
+  "stage": "ER56A_P27_ANNUAL_ARCHIVE_AUDIT",
+  "verified_original_new_states": 8720
+}
