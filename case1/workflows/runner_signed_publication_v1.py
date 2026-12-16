@@ -25,6 +25,9 @@ C1_FIGURE_NAMES = ("112_matched_voltage_envelopes.png","112_matched_voltage_enve
 CLOCK = [(dt.datetime(2025,1,1) + dt.timedelta(hours=i)).isoformat(sep=" ") for i in range(8760)]
 
 def destination(mode, pipeline):
+    if re.fullmatch(r"er56b-(P18_B4|P27_B5)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
+        require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
+        return BASE+"er56b_campaign/pipeline_"+pipeline+"/"+mode+"/"
     if re.fullmatch(r"er56a-(audit|stress)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
         require(re.fullmatch(r"[1-9][0-9]*",pipeline) is not None,"Pipeline ID")
         return BASE+"er56a_campaign/pipeline_"+pipeline+"/"+mode+"/"
@@ -264,6 +267,8 @@ def folder_for(mode, label):
     return ROOT / "remote-research" / ("c1a-redispatch-" + label)
 
 def allowed_paths(mode, prefix):
+    if re.fullmatch(r"er56b-(P18_B4|P27_B5)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
+        return {prefix+n for n in ('summary.csv','points.csv','witnesses.csv','receipt.json','publication_manifest.json')}
     if re.fullmatch(r"er56a-(audit|stress)-(PF98_L10|PF95_L16)-(STAR|MST|H3)-(ID_ALTERNATE|DISTANCE_ALTERNATE|DISTANCE_BLOCK)",mode):
         names=("summary.csv","receipt.json","publication_manifest.json")
         if mode.startswith("er56a-stress-"):names+=("selected_hours.csv","new_states.npz","points.csv","robustness.csv","comparison.csv","witnesses.csv")
