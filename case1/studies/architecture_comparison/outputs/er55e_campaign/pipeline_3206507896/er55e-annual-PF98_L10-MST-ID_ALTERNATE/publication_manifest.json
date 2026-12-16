@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fe29671e321cc5eb094753db51ab6d7930990be",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 5289283,
+      "sha256": "973fae3491d23309b6ab8cbf29909a983b699d8821679c5fccbd5c043447a35e"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/CLUSTER_H04_H28.npz": {
+      "bytes": 5349464,
+      "sha256": "254d9679f070235ba5eeb58f873f19595d3ebd66fd9785d8ff85ea7329817935"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/HYBRID_H04.npz": {
+      "bytes": 5356342,
+      "sha256": "fac66e8f2266bbbd9f8a6281dad0b7d8450ff5c3b966d45f8706aa4cb4207ef9"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/HYBRID_H28.npz": {
+      "bytes": 5290681,
+      "sha256": "036ac851d7f1019b46025bcb5f53db7598c40ac62fb6db78e57244fa6e11d473"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/pilot_audit.csv": {
+      "bytes": 1420,
+      "sha256": "303d5f95152321ca457925874328baaafe65e7ef3d16bc4c7c284ad7ed00ba97"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/receipt.json": {
+      "bytes": 1185,
+      "sha256": "e2e9a4d15d1df17756261466af0d21575a2b298b30d4cc11ab468db31b433439"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/summary.csv": {
+      "bytes": 1100,
+      "sha256": "3e588618cb2933749d51fba8acb1d85e36d748afda8a4b8acabb2beb4c6c2d57"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-MST-ID_ALTERNATE/witnesses.csv": {
+      "bytes": 846,
+      "sha256": "27c618ffbc1b2e4a85506b1f9c977c840e423050deb3ae82ecd93b8d0375d2d3"
+    }
+  },
+  "mode": "er55e-annual-PF98_L10-MST-ID_ALTERNATE",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3206507896",
+  "schema": "registered_signed_publication_v1"
+}
