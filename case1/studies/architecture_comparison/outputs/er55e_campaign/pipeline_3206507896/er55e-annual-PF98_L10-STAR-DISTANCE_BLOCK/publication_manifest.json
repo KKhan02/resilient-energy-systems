@@ -1,0 +1,43 @@
+{
+  "destination": "refs/heads/sync/seedexchange-local-2026-11-17",
+  "execution_commit": "9fe29671e321cc5eb094753db51ab6d7930990be",
+  "files": {
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/CENTRAL_TWO_BANKS.npz": {
+      "bytes": 4662644,
+      "sha256": "cb9e2a6097a1e874234426387b2401b5e1a3406668bd7dbae79e39511c9fc112"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/CLUSTER_H04_H28.npz": {
+      "bytes": 4916940,
+      "sha256": "627232293c651752706e76e4904a9398cc7f095e2487b243493426d7bc5418ef"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/HYBRID_H04.npz": {
+      "bytes": 4790983,
+      "sha256": "7aba3f2a9db131aa252a5f45155998f406a72794e02dc227212e7828cd04b363"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/HYBRID_H28.npz": {
+      "bytes": 4793087,
+      "sha256": "75a0dd8223da015da8e80e1124438665a27a2cad5ade4882930440da0bf68542"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/pilot_audit.csv": {
+      "bytes": 1420,
+      "sha256": "93b31c20b2fdd94b2564cd65b3f4f19d7d9d7bdc0b770dc96350d8c8a71cce98"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/receipt.json": {
+      "bytes": 1188,
+      "sha256": "ad513d3fc1fced2e12ce7966ff31fd7274e1cad54453c527373179387dbcf9c3"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/summary.csv": {
+      "bytes": 1095,
+      "sha256": "dc1d7a5e2b6eee9fd0d8e7d7d4b32ebb8d6ce199499bd9e153b187f485edcd66"
+    },
+    "case1/studies/architecture_comparison/outputs/er55e_campaign/pipeline_3206507896/er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK/witnesses.csv": {
+      "bytes": 844,
+      "sha256": "88ffe9572f7b8ca295419fe95f55ec55c8a57ca818a8ccb3544fc47f8dc967b6"
+    }
+  },
+  "mode": "er55e-annual-PF98_L10-STAR-DISTANCE_BLOCK",
+  "new_AC": 0,
+  "new_LP": 0,
+  "pipeline_id": "3206507896",
+  "schema": "registered_signed_publication_v1"
+}
