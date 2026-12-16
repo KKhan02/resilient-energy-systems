@@ -58,3 +58,5 @@ ER53j PASS8 cyclic trajectories; [ER53k](ER5_3K_RESILIENCE_COST.md) WP1/2 indepe
 
 ## 15 December | ER55a corrected matched placement readback
 [Readback and next gate](ER5_5A_READBACK_2026-12-15.md). 3200548132 PASS7/7; 3201092656 PASS2/2,8496 logical,5382 AC,72 DSS,0 nonconvergence. Point-summary recomputation 144/144,2124 matched sets,8/8 compact files SHA/size; 648 severe unknown rows =90 distinct zero-injection states. MST cluster rescues43/48 strict known states vs central, no introduced strict; STAR central lower sampled losses. No annual or architecture winner claim. Canonical energy/pilot source integrated. Full binary qualification and authorized evidence-gap closure precede annual extension; no reruns of available evidence. P27 larger bank energy only, cost headroom conditional. WP1–5 and RQ1–4 retained.
+
+16 Dec ER55e PASS17/17; full matched 48 P27 annual cases, all recovery jobs pass, 16 strict annual passes vs12 P18. [ER56a](ER5_6A_CAMPAIGN_2026-12-16.md) independently audits P27 arrays and investigates approved source/tap uncertainty for both sizes, no new physical assumptions. All RQs/WPs remain active; course unchanged.

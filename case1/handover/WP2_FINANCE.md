@@ -22,3 +22,5 @@
 ER53j protected AAC2->AAC1/0 saves158.302/148.800kWh/a in two fixed severe source/tap cases, no installed price or actual tariff. ER53k no-solve cost and conditional outage/reserve tradeoffs; use signed nominal AC import, no new LP. Existing ownership/affordability/installed scope gates remain.
 
 ER53k PASS: annual historical import cost increments R20->R40 $402.50 and R20->R60 $874.01, ideal 24h mean ENS avoided1.492/2.432; no outage rate/VoLL adoption. Matched conductor energy-only ceiling586.85/551.63 USD. Overnight WP1 duration/recovery evidence before reserve selection.
+
+16 Dec ER55e matched actual modeled PCC import summaries P18/P27 R20 equal-shared: STAR central reference ID4941.446→1272.057kWh/a; MST cluster reference ID4979.605→1296.874; H3 H28 hybrid reference ID4982.447→1313.271. [ER56a](ER5_6A_CAMPAIGN_2026-12-16.md) independently audits 48 matched loss/import values and historical marginal discounted energy-only headroom; no tariff adoption, incremental NPV, installed cost, outage value or universal optimum.
