@@ -1,4 +1,4 @@
-# Current corrected checkpoint | 15 December 2026
+# Current corrected checkpoint | 27 December 2026
 
 | Core work | Current status | Remaining |
 |---|---|---|
@@ -9,12 +9,12 @@
 | Corrected outage and recovery | FA5.5a and FA5.5b R1 qualified | Actual transfer/protection unresolved |
 | Vulnerability and adaptive capacity | FA5.7 qualified monthly variation, matched reserve control and second-event energy; integrated technical assessment | Community/social validation; broader climate attribution and second-island AC outside demonstrated scope |
 | Economics | Partial tariff-credit evidence complete | Supporting section only, detailed investment work deferred |
-| Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 15 figures and Appendices A/B | Team review, presentation and final submission |
+| Report and figures | Rewritten single scientific report with chronological narrative, territory-level results, 15 numbered course figures, three historical figures, engineering progression diagram, and Appendices A/B | Team review, presentation and final submission |
 | Assumptions | Current review overlay updated | Team comments and field confirmation |
-| Teaching | Final current-only 13/39 cells PASS3200549315 | Integrate FA5.7 and requalify |
+| Teaching | Final current-only 13/39 cells PASS3200549315 | FA5.7 integrated, requalification passed 3200765245 |
 | Final presentation/poster | Open | Consolidate for team review |
 
-The bounded numerical campaign through FA5.6 is complete, including 24-hour energy, selected static island and 72-hour recovery. This is not unconditional closure of every course objective: controlled reserve-policy outage comparison, seasonal/compound attribution beyond the sampled cases, and corrected repeated-interruption evidence are not separately qualified. Determine whether these focused residual questions are necessary for the agreed course assessment; do not repeat or expand major simulations without a specific gap. Social/institutional adaptive capacity has qualitative evidence only. No claim of field implementation or final submission.
+The bounded numerical campaign through FA5.7 is complete, including 24-hour energy, selected static island, 72-hour recovery, monthly variation, matched reserve control and selected second-event energy. This is not unconditional closure of every research or implementation objective. The corrected report now includes the historical 6,840-task PyPSA design sweep, task-to-hardware screening and pandapower development as context for the narrowed course scope. Historical model outputs are explicitly not current qualified performance or design recommendations. No new scientific run arose from the documentation revision. Social/institutional adaptive capacity has qualitative evidence only. Poster and team review remain open; field implementation and final submission are not claimed. Historical entries below retain their original dated status.
 
 > **PROGRAMME RELEASED, 12 December:** Earlier network-dependent results remain legacy-conditional. Corrected stage qualification required for dependent conclusions. Full course scope authorized; no repeated programme approval. [Release policy](../handover/PROGRAMME_RELEASE_2026-12-12.md).
 

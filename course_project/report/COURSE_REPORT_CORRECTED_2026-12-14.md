@@ -3,11 +3,11 @@
 **Transformer-constrained shared solar photovoltaics and battery storage: an integrated energy and distribution-network assessment**
 
 SEEDExchange | Resilient Energy Systems  
-15 December 2026 | Team-review edition
+27 December 2026 | Team-review edition
 
 ## Abstract
 
-El Arenal seeks greater independence from purchased electricity and improved continuity of electricity supply. At the same time, a community energy system must operate within the constraints of the existing distribution network. This study investigates these objectives jointly for 34 modeled households associated with five existing distribution transformers in San Rafael, Colombia. It combines hourly 2025 household demand and solar resource, transformer-specific PV sizing, discrete battery capacity screening, causal energy management and explicit split-phase network calculations. Two possible household associations and alternative network routes are evaluated under reference and adverse electrical assumptions. Reference portfolios reduce annual grid imports by 32–33% with PV and approximately 45% with fixed storage, but retain voltage and transformer winding violations. In a bounded sensitivity experiment, a ±3% variation in upstream voltage changes the number of electrical exceedances in five battery configurations from 37,515 to 295 case-hours, with overvoltage emerging at one high-source configuration. Conditional outage replay shows that even with an ideal grid-forming source, the fixed reference portfolios serve only 47–49% of mean 24-hour demand. Full-load island simulations and post-restoration recovery further demonstrate the importance of electrical capacity, actual state of charge and reserve replenishment. The results identify adaptation measures that improve local energy utilization and conditional resilience without establishing that any proposed design is ready for installation. Verified network data, equipment capability and collaborative governance remain decisive.
+El Arenal seeks greater independence from purchased electricity and improved continuity of electricity supply. At the same time, a community energy system must operate within the constraints of the existing distribution network. This study investigates these objectives jointly for 34 modeled households associated with five existing distribution transformers in San Rafael, Colombia. The investigation first used PyPSA/Linopy to explore 6,840 annual investment and dispatch tasks, then reduced duplicated hardware and introduced pandapower AC screening of provisional networks. Findings from that wider exploration led to a focused study of the five existing 3/5 kVA transformer territories. The final analysis combines corrected hourly 2025 household demand and solar resource, transformer-specific PV sizing, discrete battery capacity screening, causal energy management and explicit split-phase network calculations. Two possible household associations and alternative network routes are evaluated under reference and adverse electrical assumptions. Reference portfolios reduce annual grid imports by 32–33% with PV and approximately 45% with fixed storage, but retain voltage and transformer winding research-screen exceedances. In a bounded sensitivity experiment, a ±3% variation in upstream voltage changes the number of electrical exceedances in five battery configurations from 37,515 to 295 case-hours, with overvoltage emerging at one high-source configuration. Conditional outage replay shows that even with an ideal grid-forming source, the fixed reference portfolios serve only 47–49% of mean 24-hour demand. Full-load island simulations and post-restoration recovery further demonstrate the importance of electrical capacity, actual state of charge and reserve replenishment. The results identify adaptation measures that improve local energy utilization and conditional resilience without establishing that any proposed design is ready for installation. Verified network data, equipment capability and collaborative governance remain decisive.
 
 ## 1. Introduction
 
@@ -30,17 +30,21 @@ This question is addressed through four linked investigations:
 3. Examine vulnerability to uncertain network conditions and upstream grid interruption, including conditional island service and recovery after restoration.
 4. Identify the technical, operational and institutional adaptive capacities that reduce adverse consequences, and determine which residual limitations must be resolved before implementation.
 
-The investigation starts with the existing infrastructure and considers adaptation through coordinated PV and storage rather than assuming a new distribution system. It distinguishes energy-system adequacy, electrical feasibility and actual implementation readiness. This distinction is essential throughout the report.
+The broader investigation initially explored equipment sizing under assumed transformer ratings and provisional household groups. Its energy and AC analyses revealed the need to distinguish economically attractive scenarios from physically defensible configurations. The course investigation therefore focuses on adaptation through coordinated PV and storage within the existing infrastructure rather than assuming a new distribution system. It distinguishes energy-system adequacy, electrical feasibility and actual implementation readiness. This distinction is essential throughout the report.
 
 ## 2. Case study, system boundary and data
 
 ### 2.1 From the community to transformer territories
 
-A community is not necessarily a single electrical node. The spatial arrangement of homes and existing transformers determines where power can be shared and which network constraints apply. The model divides the 34 matched households among five transformer territories. Four transformers have a rating of 5 kVA and one a rating of 3 kVA. Each territory is treated as an independent electrical supply area; the aggregate community results are an accounting sum across these five areas, not a single interconnected microgrid.
+A community is not necessarily a single electrical node. The spatial arrangement of homes and existing transformers determines where power can be shared and which network constraints apply. The investigation began with a provisional sketch of 35 mapped properties and possible connections to the local transformers (Figure H1). That sketch provided candidate household groups before the exact utility network information was available. It did not establish the as-built topology.
+
+![Figure H1. Initial provisional property and transformer grouping](../figures/H01_provisional_household_territories.png)
+
+The subsequent EPM GIS evidence supplied transformer identifiers and mapped LV conductor sections. The established house-to-profile matching excluded support house H08, leaving 34 modeled households. Hence later A0 and A1 comparisons use an identical demand population rather than comparing communities with different energy needs. The model divides the 34 matched households among five transformer territories. Four transformers have a rating of 5 kVA and one a rating of 3 kVA. Each territory is treated as an independent electrical supply area; the aggregate community results are an accounting sum across these five areas, not a single interconnected microgrid.
 
 Two geographical association hypotheses are examined. A0 represents the provisional mapped assignment. A1 transfers H03 and H06 to transformer 113699 and H13 to 85398 on a hypothetical nearest-transformer basis. Both represent the same household population and annual demand. Support house H08 is excluded using the established house-to-profile mapping. Only three of the 34 connections are supported by definite attachment evidence, so neither hypothesis represents an authenticated field connection plan.
 
-![Figure 1. Household association and mapped LV territories](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/01_A0_A1_mapped_LV_territories.png)
+![Figure 1. Household association and mapped LV territories](../figures/F01_A0_A1_mapped_LV_territories.png)
 
 Figure 1 illustrates the spatial distinction between A0 and A1. At territory 92395, two proposed routes, STAR and minimum spanning tree (MST), connect the same four homes. STAR uses separate service paths from a central node; MST introduces shared feeder segments. These geometries allow the influence of routing to be tested without changing population or resource. Mapped EPM backbone segments and assumed service connections are distinguished in the model. The latter are a source of significant uncertainty.
 
@@ -56,7 +60,7 @@ Figure 2 shows the timing problem that motivates storage: mean demand peaks at 1
 
 ### 2.3 Transformer-constrained equipment
 
-The PV and inverter ratings are tied to the existing transformer nameplates. The 435 W PV modules are arranged as twelve modules per 5 kVA territory and seven per 3 kVA territory. The inherited DC/AC ratios are 1.044 and 1.015. The device model uses two strings of six modules or one string of seven, respectively. The assumed ratings and voltage/current envelope are representative equipment parameters, not an approved installed configuration.
+The course PV and inverter ratings are tied to the existing transformer nameplates, rather than the much wider equipment search in Section 3.1. The module count follows the agreed illustrative sizing rule N_PV = ceil(S_transformer / 0.435 kW), using the numerical 3 or 5 kVA nameplate as the DC sizing target. The 435 W PV modules are therefore arranged as twelve modules per 5 kVA territory and seven per 3 kVA territory. This rounding rule is an assumed design boundary, not a demonstration of hosting capacity or a general kW-to-kVA conversion. The inherited DC/AC ratios are 1.044 and 1.015. The device model uses two strings of six modules or one string of seven, respectively. The assumed ratings and voltage/current envelope are representative equipment parameters, not an approved installed configuration.
 
 | Assignment / territory | Homes | Transformer kVA | PV kWp | Fixed battery modules | Nominal capacity kWh | Normal reserve / policy |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,15 +82,77 @@ Each matched community portfolio contains 55 PV modules, equivalent to 23.925 kW
 
 ### 3.1 Development of the analytical method
 
-The first step was to formulate the community energy balance and investigate investment and dispatch choices using PyPSA-based energy-system optimization. This approach makes the interaction between demand, PV, storage and grid exchange transparent. It can identify promising equipment combinations and show how storage moves energy from sunny hours to later periods. The energy optimization alone, however, cannot establish whether the resulting power flows can be delivered over the actual low-voltage network.
+The present course work grew out of a broader exploration of community energy architecture. Each step responded to a question the preceding model could not answer. The historical numerical results in this subsection explain those engineering choices. They are **not** qualified predictions from the corrected course model.
 
-The next step introduces electrical validation. An initial balanced-network representation was useful for screening but did not represent the full household power on individual 120 V line-to-neutral terminals. The detailed analysis therefore uses an explicit split-phase formulation. The corrected physical representation changes the conductor and half-winding current calculations and captures neutral displacement and voltage drops that would otherwise be missed. Energy screening remains a useful first step; electrical limits and chronological controller behavior determine the validity of any proposed operating solution.
+#### 3.1.1 Exploring the investment design space with PyPSA
 
-The analysis then moves from a grid-connected annual baseline to PV, fixed batteries, alternative dispatch, and incremental capacity. Once those cases establish the normal battery state and operating constraints, the same state is used to initiate outage events. Finally, the vulnerability assessment relates the measured modeled impacts to available adaptation mechanisms.
+The first quantitative question was how much demand could be served by shared PV and BESS, at what cost and with which equipment. The initial property groups and resource inputs were translated into 12 synthetic household configurations, covering five to fifteen homes with two alternative eight-home groups. Rather than assuming a single transformer or technology size, the original study considered five hypothetical transformer ratings (5, 10, 15, 20 and 25 kVA). The annual PyPSA/Linopy mixed-integer optimization varied discrete PV panels, battery modules, battery power, inverter options and operating schedules for 8,760 hours. Fixed-PV, fixed-BESS and sampled multiobjective constraints captured trade-offs among technology size, operational self-sufficiency and annualized equipment plus grid-energy cost. Each solve used perfect foresight, so these results provide a planning benchmark rather than a causal dispatch strategy.
 
-![Figure 3. Sequence of the integrated investigation](../figures/COURSE_story_spine.svg)
+![Figure H2. Historical sampled cost and self-sufficiency frontiers](../figures/F12_historical_joint_optimization_frontiers.svg)
 
-Figure 3 shows why each stage depends on the preceding one: resource and geography determine demand per transformer; the grid-only reference reveals pre-existing constraints; PV changes daytime flows; storage modifies chronological flows and SOC; those states establish the initial conditions for resilience analysis. In this way, the outage study uses the energy that would actually be available under normal operation, rather than an independently assumed full battery.
+Figure H2 shows the original energy-screen objective pairs and sampled nondominated points by household configuration and assumed transformer rating. Lower cost and greater self-sufficiency compete; distinct combinations can yield similar energy performance. The curve connects sampled nondominated results, not every possible Pareto-optimal configuration. The 6,840 tasks are therefore **not 6,840 Pareto-optimal designs**. They also do not demonstrate acceptable household voltage, loading, protection or real-world economics. The original annual optimization archive records 6,820 energy-screen optima and 20 infeasible tasks. These outcomes motivated a systematic reduction of repetitive designs and an electrical feasibility investigation.
+
+#### 3.1.2 Reducing the combinations and obtaining hourly injections
+
+Different objectives can produce identical hardware, so the task-level optimum count overstates the number of unique equipment choices. The reuse campaign retained each original task for traceability, consolidated exact hardware duplicates for computational efficiency, and identified which cases had mapped network and equipment evidence suitable for follow-up.
+
+| Historical screening stage | Count | Interpretation |
+| --- | ---: | --- |
+| Annual investment/dispatch tasks | 6,840 | 12 household configurations, five hypothetical transformer ratings, sampled objectives |
+| Energy-screen optima | 6,820 | 20 infeasible tasks preserved; no nodal AC qualification |
+| Distinct hardware configurations | 6,339 | Exact hardware duplicates consolidated, task provenance retained |
+| GIS-mapped energy-only configurations | 1,584 | Provisional geometry available |
+| Mapped/hardware-screen-ready queue | 1,214 | Eligible for new SOC and AC work, not a pass count |
+| Remaining distinct configurations outside ready queue | 5,125 | Unmapped or awaiting hardware review; not automatically infeasible |
+
+Table H1. Historical task-to-hardware screening and AC follow-up register. Source: original study and campaign reuse manifests (see References).
+
+Only three original reference designs had archived full hourly dispatch files. Other queued equipment required a separate full-year fixed-hardware redispatch to establish manufacturer-SOC-compatible power injections. This did not repeat the original investment optimization or constitute another equipment sizing optimum. The reduction from 6,339 to 1,214 was an evidence/readiness filter, not a declaration that all excluded configurations were electrically infeasible. Nor is the 1,214 count a completed annual AC validation count.
+
+#### 3.1.3 Electrical screening: from a generic feeder to the mapped network
+
+An energy balance can respect an aggregate transformer-import proxy while an individual home experiences unacceptable voltage. The first pandapower tests used a representative 5 kVA radial feeder and 5–15 household cases. They found undervoltage despite passing an aggregate import proxy. This established why an energy-only optimum could not serve directly as a network design. A generic feeder could demonstrate the mechanism, but its assumed routes were insufficient to identify the relevant El Arenal constraints.
+
+![Figure H3. EPM-mapped LV topology and assumed service connections](../figures/H03_EPM_mapped_LV_topology.png)
+
+The next pandapower model used EPM mapped transformer IDs, nodes and LV sections, with explicit provisional household services (Figure H3). The original grouping was refined into the matched A0 and nearest-transformer A1 hypotheses shown in Figure 1. Alternative STAR and MST routes at 92395 retained the same four households. The geographic analysis distinguished recorded backbone lines from modeled service paths, and examined the effects of active power, inverter location and local Volt-Var control. Sampled-hour tests showed that improving low voltage through reactive power could increase transformer apparent-power loading, losses or overvoltage elsewhere. This led to coordinated AC screening, full-year validation and SOC-consistent active-power feedback rather than a conclusion based on favorable snapshots.
+
+A historical seven-house example at 94022 illustrates the progression. Its 26-panel, five-module BESS and 7.6 kVA inverter design achieved 8,756/8,760 annual hours within the original 0.97–1.03 pu research voltage screen after manufacturer SOC limits were applied. Full-year SOC-consistent redispatch based on AC feedback raised this to 8,760/8,760 without changing hardware. The separate twelve-house 106039 example used 41 panels, eight battery modules and a 12 kVA inverter with a hypothetical 5 kVA transformer. These numerical examples are **historical balanced-model results**, under different resource and network assumptions, not qualified final course configurations. Their significance is methodological: the energy schedule, electrical feasibility, nameplate assumptions and available equipment must be assessed jointly. A solution that was attractive under hypothetical equipment assumptions need not be suitable for the existing infrastructure.
+
+#### 3.1.4 Defining the transformer-constrained course investigation
+
+The course scope narrowed the design question to five existing transformer territories and the 34 matched households, without transformer expansion or assuming new larger community feeders. The existing ratings are four 5 kVA units and one 3 kVA unit. The PV and inverter sizing rule in Section 2.3 fixes 7/12 panels and 3/5 kVA converters; each A0/A1 portfolio has 55 panels (23.925 kWp). The earlier search included larger PV and inverter sizes and hypothetical transformer ratings, so this scope decision required a separate set of matched fixed-hardware and chronological simulations. It is not a direct numerical final shortlist obtained simply by removing rows from the 1,214-candidate queue.
+
+CR08A froze comparative hardware and control cases from earlier course screening using a lexicographic criterion: minimize reference electrical failures, then severe failures across both export-policy trajectories, followed by reference zero-export imports and lower reserve. Both complete A0 and A1 assignments were retained as hypotheses, with STAR counted once in each community portfolio and MST kept as a separate routing diagnostic. This produced the fixed reference cases listed in Table 1, comprising 13 battery modules for A0 and 11 for A1. The purpose was a feasibility-first research comparison, not a proof of an economic optimum or a recommendation to construct the selected configurations.
+
+#### 3.1.5 Correcting the physical model before drawing final conclusions
+
+The source-to-model audit on 11 December identified a limitation in the earlier balanced electrical representation: it did not explicitly place the complete household load on an individual 120 V line-to-neutral terminal or retain the actual neutral-conductor calibre in the network model. It also prompted correction of the PV resource and device envelope. The previous network-dependent results were therefore preserved as historical evidence, rather than carried forward as verified voltage, thermal, loss or feasibility predictions. All final quantitative comparisons in Chapters 4–9 use corrected evidence unless a result is expressly identified as historical or supporting.
+
+The corrected framework represents fixed provisional household terminal wiring, explicit split-phase conductors and neutral, half-winding current, 240 V line-to-line converter injection, corrected solar resource, and physical battery SOC. The corrected calculations received independent checks, including representative OpenDSS/nodal witnesses. With the model foundation qualified, the course work tested grid-only operation first, then PV, frozen BESS configurations, alternative causal controller operation and incremental battery sizing. The resulting operating states then became inputs to the interruption and recovery study.
+
+**Engineering progression:** the historical optimization and pandapower development supplied the evidence for screening and scope definition. The 1,214-design queue remained a readiness register; the course scope decision was not a pass/fail reduction of that queue. Only the corrected stages after the scope transition underpin current numerical performance claims.
+
+```mermaid
+flowchart TD
+    G["Provisional 35-property grouping and 2025 inputs"] --> P["PyPSA investment sweep: 6,840 tasks"]
+    P --> O["6,820 energy-screen optima; 20 infeasible"]
+    O --> D["6,339 distinct hardware configurations"]
+    P --> A["pandapower: representative feeder, GIS, AC feedback and uncertainty"]
+    D --> Q["1,214 mapped/hardware-screen-ready designs; not AC passes"]
+    A --> Q
+    Q --> S["Course scope decision: 34 homes, A0/A1, existing 3/5 kVA"]
+    A --> S
+    S --> F["Fixed PV and BESS comparison cases; physical-model correction"]
+    F --> B["Corrected grid-only, PV, fixed BESS and causal controller"]
+    B --> C["400 scalar capacity cases; four capacity changes revalidated"]
+    C --> U["Electrical and source uncertainty; actual-SOC outage and recovery"]
+    U --> R["Conditional adaptive capacity; no field design approved"]
+```
+
+![Figure 3. Sequence of the corrected integrated investigation](../figures/COURSE_story_spine.svg)
+
+Figure 3 expands the corrected part of this sequence: resource and geography determine demand per transformer; the grid-only reference reveals pre-existing constraints; PV changes daytime flows; storage modifies chronological flows and SOC; those states establish the initial conditions for resilience analysis. In this way, the outage study uses the energy that would actually be available under normal operation, rather than an independently assumed full battery. Chapters 4–6 examine what annual grid-connected performance is possible under the existing infrastructure; Chapters 7–8 then evaluate the remaining vulnerability and adaptive capacity.
 
 ### 3.2 Energy accounting and battery control
 
@@ -118,7 +184,7 @@ Independent reconstruction of complex currents, branch voltage drops, loss accou
 | Terminal wiring | ID alternating; distance alternating; distance block | Test dependence on unknown fixed L1/L2 assignment |
 | Export | Surplus export; matched zero export | Assess generation use and operating constraints |
 | Source voltage | 0.97, 1.00, 1.03 pu; tap zero in matched sensitivity | Test upstream operating uncertainty |
-| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy; selected static island and 72h recovery; second energy event after 24/72h | QUALIFIED_CONDITIONAL | `results/fa57_pipeline_3200642377/publication_manifest.json` | Monthly, matched reserve and second-event energy qualified; actual transfer, protection and second-island AC open |
+| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy; selected static island and 72h recovery; second energy event after 24/72h | Evaluate energy adequacy, electrical continuity, seasonality, reserve trade-offs and recovery |
 
 Table 2. Scenario dimensions and analytical purpose.
 
@@ -182,7 +248,7 @@ For the reference STAR portfolios, PV alone reduces imports from 67.38 to 45.73 
 
 ### 5.2 Storage capacity, solar utilization and adaptive dispatch
 
-The ability to store solar surplus is limited by the battery energy capacity, charge/discharge port and inverter output. Increasing battery size cannot create more surplus energy. A discrete capacity screen examines zero to four modules and reserve levels of 20% and 60% under both electrical conditions and export policies. This screen uses the existing PV-only opportunity and an archived voltage/loss proxy; it guides candidate choice but does not independently establish AC feasibility.
+The frozen CR08A configurations in Table 1 are the starting comparison, not the result of a fresh optimization in the corrected model. The correction made revalidation necessary. The ability to store solar surplus is limited by the battery energy capacity, charge/discharge port and inverter output. Increasing battery size cannot create more surplus energy. A discrete capacity screen examines zero to four modules and reserve levels of 20% and 60% under both electrical conditions and export policies. This screen uses the existing PV-only opportunity and an archived voltage/loss proxy; it guides candidate choice but does not independently establish AC feasibility.
 
 ![Figure 6. Marginal storage benefits for a heavily loaded and lightly loaded territory](../figures/COURSE_storage_opportunity.svg)
 
@@ -205,7 +271,7 @@ The scalar opportunity analysis contains 400 annual energy-screen cases across z
 
 Table 5. Incremental battery-capacity comparison at unchanged controller and reserve.
 
-Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. No larger design adopted; the resilience comparisons in Section 7 explain whether these increments improve outage service.
+Additional modules reduce imports and exceedances marginally. A0 candidate portfolio has 14 modules (71.68 kWh), A1 15 (76.80 kWh), versus 13/11 originally. Neither larger portfolio is adopted as a final field configuration; the resilience comparisons in Section 7 explain whether these increments improve outage service. Both fixed and larger designs remain comparison cases because residual electrical constraints and uncertainty prevent a defensible single optimum.
 
 The additional 5.12 kWh in A0 and 20.48 kWh in A1 reduce annual reference grid purchases by about 44 and 231 kWh at community level. Those increments are small relative to 64,532 kWh demand. The larger designs also reduce reference screen counts only modestly, so the subsequent outage study is required to evaluate whether the additional stored energy provides meaningful resilience.
 
@@ -491,7 +557,7 @@ The physical implementation has further prerequisites. A grid-connected inverter
 
 ## 10. Discussion and conclusions
 
-The investigation began with the objective of increasing local energy autonomy within the existing distribution system. The first result is that this is a realistic energy opportunity: transformer-constrained PV reduces reference grid purchases by about one third and storage increases the reduction to approximately 45%. However, the grid-only reference identifies substantial existing modeled constraints, and the coupled electrical model demonstrates that reducing energy purchases does not automatically remove them.
+The investigation began with the objective of increasing local energy autonomy within the existing distribution system. The wider PyPSA cost/self-sufficiency exploration identified candidate equipment combinations, and pandapower screening established why energy-optimal hardware is insufficient without electrical validation. Restricting the course study to the existing 3/5 kVA transformers and correcting the model turned this methodology into a matched comparison of practical design bounds. The corrected energy results show that transformer-constrained PV reduces reference grid purchases by about one third and storage increases the reduction to approximately 45%, about 12 percentage points beyond PV alone. However, the grid-only reference identifies substantial existing modeled constraints, and the coupled electrical model demonstrates that reducing energy purchases does not automatically remove them.
 
 The effect of storage is heterogeneous. Where daytime PV surplus is abundant, a battery provides substantial energy shifting. Where local demand absorbs almost all PV, marginal storage benefit is small and the more important use is conditional peak support. The RELEASE strategy reduces connected electrical exceedances but cannot remove the underlying downstream voltage drops, and additional modules make only small improvements in annual purchases. The uncertain terminal wiring changes the relative A0/A1 ranking. The source-voltage experiment shows that even small upstream changes can alter the electrical results by orders of magnitude, with higher voltage introducing overvoltage at the proposed MST case. A design selection therefore cannot rely on one favorable reference condition.
 
@@ -509,6 +575,9 @@ The following records provide the current reproducible model and quantitative ev
 
 | Evidence | Record |
 |---|---|
+| Historical engineering development | [Original household grouping](../../case1/professor_walkthrough/01_Community_and_Inputs/), [joint sizing](../../case1/professor_walkthrough/02_Joint_PV_BESS_Sizing/), [original study manifest](../../case1/studies/pypsa_joint_optimization_v1/outputs/full_study/study_manifest.json), [reuse index](../../case1/studies/ac_aware_redispatch_v1/outputs/campaign_reuse_index_v18_01/campaign_reuse_manifest.json) |
+| Historical pandapower analysis | [Representative feeder](../../case1/professor_walkthrough/04_Representative_Feeder_AC_Screen/), [EPM GIS](../../case1/professor_walkthrough/05_Geographic_EPM_Feeder_Evidence/), [inverter siting and Volt-Var](../../case1/professor_walkthrough/06_Inverter_Siting_and_VoltVar/), [annual AC and uncertainty](../../case1/professor_walkthrough/08_Annual_AC_and_Uncertainty/), [AC feedback](../../case1/professor_walkthrough/09_AC_Aware_Redispatch/), [mapped assignments](../../case1/professor_walkthrough/12_Geographic_Assignment_and_Routing/) |
+| Course scope and corrected basis | [CR08A selection](../studies/CR08A_SELECTION_2026-12-10.md), [foundation correction](../handover/FOUNDATION_CORRECTION_2026-12-11.md) |
 | Physical model, data and assumptions | [Corrected model](../models/corrected_v1/), [implementation contract](../results/course_fa3_dependency_2026-12-12/IMPLEMENTATION_CONTRACT.md) |
 | Baseline and terminal/source sensitivity | [Grid baseline](FA52A_CORRECTED_GRID_BASELINE.md), [source and margins](FA52B1_SOURCE_AND_MARGINS.md) |
 | PV and severe conditions | [Reference PV](FA53A_PV_ONLY_REFERENCE.md), [severe grid and PV](FA53B_SEVERE_GRID_PV.md) |
@@ -542,7 +611,7 @@ This appendix reproduces all 20 current review entries. The editable CSV has ide
 | Reserve and operation | Fixed R20 HOLD or R60 RELEASE; no charge from grid or battery export; cyclic | QUALIFIED_BOUNDED_SENSITIVITY | `results/fa57_pipeline_3200642377/publication_manifest.json` | Matched HOLD/RELEASE at R60 qualified; agree reserve and service objective, no policy adoption |
 | Capacity candidates | 0–4 scalar screen; four changed module counts qualified | SCREENING_RULE | `models/corrected_v1/FA5_4D_CANDIDATES.json` | 95% scalar benefit rule not optimum; no adoption |
 | Voltage and loading | 114–126 V LN; 228–252 V LL; half-winding/primary/conductor caps | RESEARCH_SCREEN | `models/corrected_v1/grid_only.py` | Applicable EPM service rules unresolved |
-| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy | QUALIFIED_CONDITIONAL | `results/fa55b_pipeline_3197009209/publication_manifest.json` | Conditional energy and bounded static island/recovery qualified; actual transfer and protection open |
+| Outage | Upstream loss; 24h actual SOC; GFL no intentional supply; ideal GFM energy proxy; selected static island and 72h recovery; second energy event after 24/72h | QUALIFIED_CONDITIONAL | `results/fa57_pipeline_3200642377/publication_manifest.json` | Monthly, matched reserve and second-event energy qualified; actual transfer, protection and second-island AC open |
 | Economics | Historical tariffs and partial battery proxy, supplementary | SUPPORTING_ONLY | `report/FA54_FIXED_TARIFF_CREDIT.md` | No actual tariff, complete installation price, optimum |
 | Execution | Course released subject to technical gates; course-science | VERIFIED_EXECUTION | `models/corrected_v1/COURSE_RELEASE.json` | Legacy course.json execution block not live authority |
 | Field evidence | Actual wiring, source/tap, meter, service, exact hardware, isolation, governance | OPEN | `config/CR06E_EVIDENCE_GATES.csv` | 13 implementation gates unresolved |
