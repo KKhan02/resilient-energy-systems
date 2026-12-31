@@ -1,0 +1,104 @@
+{
+  "schema": "course_islanding_literature_cost_v1",
+  "reviewed_date": "2026-12-31",
+  "currency": "COP",
+  "territories": 5,
+  "model_scope": "Same already-counted hybrid PV/BESS hardware reused, one switching-cost proxy per modeled transformer territory; conditional comparative estimate, not protection design or procurement. One ATS per territory is a screening quantity, not verified installation bill.",
+  "sources": {
+    "upme": {
+      "url": "https://docs.upme.gov.co/SIMEC/Energia%20Electrica/PIEC/2019-23/PIEC_2019-2023_VF.pdf#page=42",
+      "table": "2-7, printed p.42, footnotes 22–23",
+      "other_equipment_tools_transport_fraction": 0.22,
+      "administration_contingencies_profit_fraction": 0.33,
+      "scope": "Colombian rural isolated microgrid equipment direct cost allowances from projects 2018–2020; adapted to incremental switching equipment as a comparative approximation, both applied to direct equipment base, not installation quotation."
+    },
+    "leader": {
+      "url": "https://www.ecozaque.com/producto/ats-sistema-de-transferencia-automatica-3p-100a-l-l-n-leader/",
+      "price": 419000,
+      "item": "LEADER LA-ATS AC027 3P L-L-N, 100A, integrated transfer controller",
+      "tax": "IVA included",
+      "scope": "L-L-N catalogue price, exact 120/240 V voltage sensing and certification not verified"
+    },
+    "suneo": {
+      "url": "https://pow-energy.com/tienda/transferencia-automatica-25a/",
+      "price": 481973,
+      "item": "SUNEO 1F/2F 3P starting price (25–60A variants), 25A nominal 5.5 kW@2F",
+      "tax": "not resolved",
+      "scope": "Listed starting variant, no exact installation quote; power rating is a catalogue comparator only"
+    },
+    "encl_low": {
+      "url": "https://acdcelectric.com.co/producto/gabinete-metalico-40x30x20-ext/",
+      "price": 119810,
+      "item": "Exterior metal enclosure 40×30×20 cm",
+      "tax": "not resolved",
+      "scope": "Equipment price illustration, fit and rating not qualified"
+    },
+    "encl_ref": {
+      "url": "https://nalelectricos.com.co/producto/gabinete-ip65-40x30x20-cm-proelectricos-1215e00315/",
+      "price": 281590,
+      "item": "Proelectricos IP65 enclosure 40×30×20 cm, 1215E00315",
+      "tax": "IVA included",
+      "scope": "Equipment price illustration"
+    },
+    "breaker": {
+      "url": "https://nalelectricos.com.co/producto/breaker-riel-easy9-2x63a-icu-6-ka-230-v-schneider-ez9f56263/",
+      "price": 38190,
+      "item": "Schneider Easy9 2P 63A representative breaker",
+      "tax": "IVA included",
+      "scope": "Cost allowance, not a protection rating selection; baseline overlap unresolved"
+    },
+    "installed": {
+      "url": "https://novagrid.co/blog/transferencias-automaticas-ats-colombia/",
+      "low_price": 1800000,
+      "high_price": 3500000,
+      "item": "Published 2026 63–125A 3P installed ATS commercial range",
+      "scope": "Device, metal enclosure, connection wiring, certified installation; higher rating and industrial scope than project, no generation; illustrative independent inclusive benchmark, no UPME surcharge"
+    },
+    "nrel": {
+      "url": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/slides/DERs%20for%20Cost%20Savings%20%26%20Resilience%20-%20Slide%20Deck.pdf#page=24",
+      "scope": "NREL distinction between existing PV+BESS and additional islanding equipment/controls, scale-dependent"
+    },
+    "cec": {
+      "url": "https://www.energy.ca.gov/sites/default/files/2024-04/CEC-500-2024-031.pdf#page=11",
+      "scope": "US small/medium commercial custom switchgear $50k–250k plus professional work $10k+ and soft costs about $100k; contextual only, not transferred to Colombian 23kVA"
+    },
+    "pnnl": {
+      "url": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-ACT-10150.pdf#page=43",
+      "scope": "Large PV/BESS microgrid controller cost benchmarks $162k/MW and 7% median from NREL 2018; MW-scale context only, not transferred to community"
+    }
+  },
+  "cost_cases": [
+    {
+      "id": "optimistic_local",
+      "parts": [
+        "leader",
+        "encl_low",
+        "breaker"
+      ],
+      "apply_upme_allowances": true,
+      "description": "Optimistic reuse of existing hybrid; low local component-price basket plus both UPME equipment-base allowances"
+    },
+    {
+      "id": "reference_local",
+      "parts": [
+        "suneo",
+        "encl_ref",
+        "breaker"
+      ],
+      "apply_upme_allowances": true,
+      "description": "Alternative local component-price basket plus UPME allowances"
+    },
+    {
+      "id": "installed_commercial_low",
+      "installed_price_key": "low_price",
+      "apply_upme_allowances": false,
+      "description": "Independent inclusive installed ATS benchmark low; not equivalent rating or whole microgrid cost"
+    },
+    {
+      "id": "installed_commercial_high",
+      "installed_price_key": "high_price",
+      "apply_upme_allowances": false,
+      "description": "Independent inclusive installed ATS benchmark high; not equivalent rating or whole microgrid cost"
+    }
+  ]
+}

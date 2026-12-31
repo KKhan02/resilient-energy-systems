@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [teaching, economics, short_outage, publish]
+stages: [teaching, economics, short_outage, duration, duration_cost, publish]
 .course_cr00:
   tags: [research-laptop]
   resource_group: course-science
@@ -33,6 +33,8 @@ stages: [teaching, economics, short_outage, publish]
 course_teaching_resilience_readback:
   extends: .course_cr00
   rules:
+    - if: '$CI_COMMIT_TITLE == "Qualify independent long-outage and literature cost study"'
+      when: never
     - if: '$CI_COMMIT_TITLE == "Qualify reliability-based islanding economics R3"'
       when: never
     - when: on_success
@@ -104,3 +106,53 @@ course_islanding_economics_publish:
     - |
       & $conda run --no-capture-output -n research python course_project/workflows/publish_islanding_economics.py
       if ($LASTEXITCODE -ne 0) { throw 'Exact economics publication failed' }
+
+# One-shot duration science independent of outage records, value or investment gate.
+.course_duration_only:
+  extends: .course_cr00
+  rules:
+    - if: '$CI_COMMIT_TITLE == "Qualify independent long-outage and literature cost study"'
+      when: on_success
+    - when: never
+
+course_long_outage_energy:
+  extends: .course_duration_only
+  stage: duration
+  timeout: 90m
+  dependencies: []
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/report/appendices/islanding_long_duration.py --output course_project/outputs/islanding_long_duration
+      if ($LASTEXITCODE -ne 0) { throw 'Long-duration energy qualification failed' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [course_project/outputs/islanding_long_duration/]
+
+course_literature_cost:
+  extends: .course_duration_only
+  stage: duration_cost
+  needs:
+    - job: course_long_outage_energy
+      artifacts: true
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/report/appendices/islanding_literature_cost.py --output course_project/outputs/islanding_literature_cost --duration-output course_project/outputs/islanding_long_duration
+      if ($LASTEXITCODE -ne 0) { throw 'Literature cost synthesis failed' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [course_project/outputs/islanding_literature_cost/]
+
+course_duration_publish:
+  extends: .course_duration_only
+  stage: publish
+  needs:
+    - job: course_long_outage_energy
+      artifacts: true
+    - job: course_literature_cost
+      artifacts: true
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_islanding_duration.py
+      if ($LASTEXITCODE -ne 0) { throw 'Exact duration publication failed' }
