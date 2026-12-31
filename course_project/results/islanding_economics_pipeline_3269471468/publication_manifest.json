@@ -1,0 +1,68 @@
+{
+  "files": {
+    "economics/break_even_24h_events.csv": {
+      "bytes": 10049,
+      "sha256": "d93b7e0edbd31812d5ffe15689ddc4806bf78a1ec84fc025ac4fafabf0dd68ec"
+    },
+    "economics/islanding_24h_sensitivity.svg": {
+      "bytes": 33665,
+      "sha256": "41a56d3970b3a27e5369e1502d004c400685b5b6e2431cda62153919eaa1bc98"
+    },
+    "economics/islanding_economic_sensitivity.csv": {
+      "bytes": 11321,
+      "sha256": "01c6f75892497752763e22cec600d44e64c754d27e609b5ac16dfea1af327876"
+    },
+    "economics/islanding_economic_sensitivity.png": {
+      "bytes": 234333,
+      "sha256": "af03817481f40fd2515b6afb3132d175741782bb3e6ae933dcf6a3797e71dd93"
+    },
+    "economics/islanding_economic_sensitivity.svg": {
+      "bytes": 18256,
+      "sha256": "961b3c2cda26f3916ddf5b2c60fc307f4a89aece0d3c9251d547101ccd9e3f0c"
+    },
+    "economics/outage_24h_readback.csv": {
+      "bytes": 1006,
+      "sha256": "ee2e7084b6f22c3be061393106aefaf75f30bcbfb6933397d58a7e9fe640ae34"
+    },
+    "economics/receipt.json": {
+      "bytes": 6590,
+      "sha256": "fb74b9697993f2d9ae6059a366c1ad09dcbea88989ae63aa0477f992b3861de8"
+    },
+    "economics/reliability_bounds.csv": {
+      "bytes": 10925,
+      "sha256": "b1c486c0b1ca00a9a86266449e2cd9e4bb9820bc816dbf96e337e879b38a517e"
+    },
+    "economics/reliability_cost_thresholds.csv": {
+      "bytes": 16263,
+      "sha256": "2841ababd510fab566e13c504971c2976bd86f56f93560fc1a34b7f1d8bf196a"
+    },
+    "short_outage/receipt.json": {
+      "bytes": 3500,
+      "sha256": "3dde7ae5753cf6961cd6088fb54da8409b8833a9c8d1ef40dd5844f9ad5afb08"
+    },
+    "short_outage/short_outage_economics.csv": {
+      "bytes": 21740,
+      "sha256": "6116c1e9a8786c7cca824b3abc9ef64414fe2c1ce827be3bc1e1fca454447f52"
+    },
+    "short_outage/short_outage_portfolios.csv": {
+      "bytes": 5119,
+      "sha256": "9a5fe62449e3d58f81ed878a92cb2af25d9174e5b41de2867a733d57a03beb7f"
+    },
+    "short_outage/short_outage_service.svg": {
+      "bytes": 20844,
+      "sha256": "627002d3b5add58a0933e6c46c798cbc4a073829296e2f8d063a6575408e4ee3"
+    },
+    "short_outage/short_outage_territories.csv": {
+      "bytes": 10630,
+      "sha256": "a899ae934bc211a25ce5a776187502183fc1e6b9852f3b9d995da3e7c242b930"
+    }
+  },
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_energy_events": 945783,
+  "pipeline_id": "3269471468",
+  "short_outage_status": "PASS",
+  "source_commit": "83faab54ba7f878bcf43da973b064c24f66be4ea",
+  "stage": "ISLANDING_ECONOMICS_R3",
+  "status": "PASS"
+}

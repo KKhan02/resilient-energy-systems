@@ -1,0 +1,63 @@
+{
+  "annual_source_sha256": {
+    "A0|106039|mapped|ID_ALTERNATE|hold": "4c2ac40cc9fb8f1b95f8f9557f79a80ae31614a3023e0d3008c7521630205c75",
+    "A0|106039|mapped|ID_ALTERNATE|mixed": "6ea83c5089bd9ef410360a8b6c20b887eb175771a0ff2f0b9458bfc92eabc270",
+    "A0|113699|mapped|ID_ALTERNATE|hold": "6bdd92a0e5f95b93647356cbfbbbf2aa5cf99510ca33945a3c7a18c5d2d9a972",
+    "A0|113699|mapped|ID_ALTERNATE|mixed": "6bdd92a0e5f95b93647356cbfbbbf2aa5cf99510ca33945a3c7a18c5d2d9a972",
+    "A0|85398|mapped|ID_ALTERNATE|hold": "ec078fe015f38fd8c88f6aa609a2f5b0369cca4e0f5225623bafc027dc3250b6",
+    "A0|85398|mapped|ID_ALTERNATE|mixed": "ec078fe015f38fd8c88f6aa609a2f5b0369cca4e0f5225623bafc027dc3250b6",
+    "A0|94022|mapped|ID_ALTERNATE|hold": "2e72bb16a6f3b1e4370343fb3ae6e20bcd8056fbb9955cf2bbf17335ac3cc825",
+    "A0|94022|mapped|ID_ALTERNATE|mixed": "7e4bdbc9cf2726cfc568c2095eb8a3fa9bc13f3b6cd539202b883170125c24e3",
+    "A1|106039|mapped|ID_ALTERNATE|hold": "9babfd5c59a819bb2775e9cf25311eb43a0363de98acdf23bf2d43a0e5022132",
+    "A1|106039|mapped|ID_ALTERNATE|mixed": "7c3437f9aabd4ed59db0d4db519e110cd92ba0d72dcca0a524682a5e2eb5ea33",
+    "A1|113699|mapped|ID_ALTERNATE|hold": "a3baeefcdb6b69ab40c4c27cb05c05b4405183d45563d8106006085622d25138",
+    "A1|113699|mapped|ID_ALTERNATE|mixed": "2532dac17bf3a25ab19e4332d1fc518d3f152365953d932c1cb8767ce952fd57",
+    "A1|85398|mapped|ID_ALTERNATE|hold": "c8bb5e7e30bf8dad141f2dcad8bff87345c18e204fd5bada566212c685dbc15a",
+    "A1|85398|mapped|ID_ALTERNATE|mixed": "c8bb5e7e30bf8dad141f2dcad8bff87345c18e204fd5bada566212c685dbc15a",
+    "A1|94022|mapped|ID_ALTERNATE|hold": "b0aac56e7abf9045d542baf604e2f0e1771f60ce1b0627c1e4de220620142820",
+    "A1|94022|mapped|ID_ALTERNATE|mixed": "324a8db0d70b83f163cd741c008c952f403cab9097f6c8aac4aa3d00f8a5c5dd",
+    "SHARED|92395|star|ID_ALTERNATE|hold": "4481cd490f339019cc7bb1dc109305395bc786ba91ae1ed0329940bea5358cf6",
+    "SHARED|92395|star|ID_ALTERNATE|mixed": "4481cd490f339019cc7bb1dc109305395bc786ba91ae1ed0329940bea5358cf6"
+  },
+  "durations_h": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "economics_sha256": "fb74b9697993f2d9ae6059a366c1ad09dcbea88989ae63aa0477f992b3861de8",
+  "exact_HOLD_reuse_events": 140116,
+  "files": {
+    "short_outage_economics.csv": {
+      "bytes": 21740,
+      "sha256": "6116c1e9a8786c7cca824b3abc9ef64414fe2c1ce827be3bc1e1fca454447f52"
+    },
+    "short_outage_portfolios.csv": {
+      "bytes": 5119,
+      "sha256": "9a5fe62449e3d58f81ed878a92cb2af25d9174e5b41de2867a733d57a03beb7f"
+    },
+    "short_outage_service.svg": {
+      "bytes": 20844,
+      "sha256": "627002d3b5add58a0933e6c46c798cbc4a073829296e2f8d063a6575408e4ee3"
+    },
+    "short_outage_territories.csv": {
+      "bytes": 10630,
+      "sha256": "a899ae934bc211a25ce5a776187502183fc1e6b9852f3b9d995da3e7c242b930"
+    }
+  },
+  "independent_scalar_events": 805667,
+  "max_scalar_abs_error": 7.105427357601002e-15,
+  "mixture_fraction_2h": 0.609154929577465,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_energy_events": 945783,
+  "pipeline_id": "3269471468",
+  "rows": 32,
+  "scenario_rows": 200,
+  "scope": "reference STAR, surplus export, fixed hardware, actual qualified start SOC, ideal nominal 240 V unity PF source; not electrical island feasibility or actual outage probabilities",
+  "script_sha256": "a11e4dc5d61a296d9ab9ead77e9876c9e197cef95b15e62c980d27b06191a444",
+  "source_commit": "83faab54ba7f878bcf43da973b064c24f66be4ea",
+  "stage": "ISLANDING_SHORT_OUTAGE_ENERGY",
+  "status": "PASS",
+  "unique_territories": 9
+}
