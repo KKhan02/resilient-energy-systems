@@ -1,0 +1,5 @@
+cost_case,territories,equipment_or_installed_base_COP_per_territory,other_equipment_tools_transport_COP_per_territory,administration_contingency_profit_COP_per_territory,total_CAPEX_COP,annualized_capital_COP,description
+optimistic_local,5,577000,126940.0,190410.0,4471750.0,522432.5175676474,Optimistic reuse of existing hybrid; low local component-price basket plus both UPME equipment-base allowances
+reference_local,5,801753,176385.66,264578.49,6213585.75,725930.3955934385,Alternative local component-price basket plus UPME allowances
+installed_commercial_low,5,1800000,0,0,9000000,1051465.9044241798,Independent inclusive installed ATS benchmark low; not equivalent rating or whole microgrid cost
+installed_commercial_high,5,3500000,0,0,17500000,2044517.03638035,Independent inclusive installed ATS benchmark high; not equivalent rating or whole microgrid cost

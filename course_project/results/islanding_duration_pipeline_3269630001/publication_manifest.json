@@ -1,0 +1,52 @@
+{
+  "files": {
+    "duration/duration_comparison.csv": {
+      "bytes": 8758,
+      "sha256": "cdb7e5b100059dd54768ea766293eb85b752565e48f27d5032d2156b0a71266f"
+    },
+    "duration/duration_comparison.svg": {
+      "bytes": 58551,
+      "sha256": "ba7ef53d251931fdee17b5e66808c3fbdb8a4537a554ce3fae5b853840b28463"
+    },
+    "duration/long_outage_months.csv": {
+      "bytes": 45210,
+      "sha256": "c92d254404235739f3f63694dc35b4f3ef3dfb242f303328049160e0339747f9"
+    },
+    "duration/long_outage_portfolios.csv": {
+      "bytes": 10222,
+      "sha256": "371c2acac44dd03af5fdafbb5522d14264e3b8d6dee85024c1fd10ecdda4f31f"
+    },
+    "duration/long_outage_territories.csv": {
+      "bytes": 25077,
+      "sha256": "2df35383441bce47f6da85f1b26b01b6f06601c3c2b3827b960651c327a4bcd2"
+    },
+    "duration/receipt.json": {
+      "bytes": 3684,
+      "sha256": "edc9ad28ae9101b535228e03fd835d8f3d4fe571938d0c978ac63698b920f3a2"
+    },
+    "economics/literature_break_even_duration.csv": {
+      "bytes": 219176,
+      "sha256": "37b60d4cdbba31cfb2a07aa11c1c938aaee063377517fbbf72cf5344d1e35394"
+    },
+    "economics/literature_cost_EPM_average_sensitivity.csv": {
+      "bytes": 22030,
+      "sha256": "14851f6ae8b75d215bbc18c4cb54ed74fc44445689709e0ae7e888d0aa17f6e7"
+    },
+    "economics/literature_cost_cases.csv": {
+      "bytes": 867,
+      "sha256": "dc7bfacff653cace5878ffd3090c9a507022968b9395d5a4cc73d995fb1cb038"
+    },
+    "economics/receipt.json": {
+      "bytes": 3704,
+      "sha256": "a302d44aab48f69ac0e37c91cbd28fe05ce1a3b44d072034f452635950c79733"
+    }
+  },
+  "independent_scalar_witnesses": 15337,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_energy_events": 1383966,
+  "pipeline_id": "3269630001",
+  "source_commit": "cafb1f162629b136e2ca82e2d24b4e9102f57220",
+  "stage": "ISLANDING_DURATION_AND_LITERATURE_COST",
+  "status": "PASS"
+}

@@ -1,0 +1,67 @@
+{
+  "annual_source_sha256": {
+    "A0|106039|mapped|ID_ALTERNATE|hold": "4c2ac40cc9fb8f1b95f8f9557f79a80ae31614a3023e0d3008c7521630205c75",
+    "A0|106039|mapped|ID_ALTERNATE|mixed": "6ea83c5089bd9ef410360a8b6c20b887eb175771a0ff2f0b9458bfc92eabc270",
+    "A0|113699|mapped|ID_ALTERNATE|hold": "6bdd92a0e5f95b93647356cbfbbbf2aa5cf99510ca33945a3c7a18c5d2d9a972",
+    "A0|113699|mapped|ID_ALTERNATE|mixed": "6bdd92a0e5f95b93647356cbfbbbf2aa5cf99510ca33945a3c7a18c5d2d9a972",
+    "A0|85398|mapped|ID_ALTERNATE|hold": "ec078fe015f38fd8c88f6aa609a2f5b0369cca4e0f5225623bafc027dc3250b6",
+    "A0|85398|mapped|ID_ALTERNATE|mixed": "ec078fe015f38fd8c88f6aa609a2f5b0369cca4e0f5225623bafc027dc3250b6",
+    "A0|94022|mapped|ID_ALTERNATE|hold": "2e72bb16a6f3b1e4370343fb3ae6e20bcd8056fbb9955cf2bbf17335ac3cc825",
+    "A0|94022|mapped|ID_ALTERNATE|mixed": "7e4bdbc9cf2726cfc568c2095eb8a3fa9bc13f3b6cd539202b883170125c24e3",
+    "A1|106039|mapped|ID_ALTERNATE|hold": "9babfd5c59a819bb2775e9cf25311eb43a0363de98acdf23bf2d43a0e5022132",
+    "A1|106039|mapped|ID_ALTERNATE|mixed": "7c3437f9aabd4ed59db0d4db519e110cd92ba0d72dcca0a524682a5e2eb5ea33",
+    "A1|113699|mapped|ID_ALTERNATE|hold": "a3baeefcdb6b69ab40c4c27cb05c05b4405183d45563d8106006085622d25138",
+    "A1|113699|mapped|ID_ALTERNATE|mixed": "2532dac17bf3a25ab19e4332d1fc518d3f152365953d932c1cb8767ce952fd57",
+    "A1|85398|mapped|ID_ALTERNATE|hold": "c8bb5e7e30bf8dad141f2dcad8bff87345c18e204fd5bada566212c685dbc15a",
+    "A1|85398|mapped|ID_ALTERNATE|mixed": "c8bb5e7e30bf8dad141f2dcad8bff87345c18e204fd5bada566212c685dbc15a",
+    "A1|94022|mapped|ID_ALTERNATE|hold": "b0aac56e7abf9045d542baf604e2f0e1771f60ce1b0627c1e4de220620142820",
+    "A1|94022|mapped|ID_ALTERNATE|mixed": "324a8db0d70b83f163cd741c008c952f403cab9097f6c8aac4aa3d00f8a5c5dd",
+    "SHARED|92395|star|ID_ALTERNATE|hold": "4481cd490f339019cc7bb1dc109305395bc786ba91ae1ed0329940bea5358cf6",
+    "SHARED|92395|star|ID_ALTERNATE|mixed": "4481cd490f339019cc7bb1dc109305395bc786ba91ae1ed0329940bea5358cf6"
+  },
+  "exact_HOLD_reuse_events": 205032,
+  "files": {
+    "duration_comparison.csv": {
+      "bytes": 8758,
+      "sha256": "cdb7e5b100059dd54768ea766293eb85b752565e48f27d5032d2156b0a71266f"
+    },
+    "duration_comparison.svg": {
+      "bytes": 58551,
+      "sha256": "ba7ef53d251931fdee17b5e66808c3fbdb8a4537a554ce3fae5b853840b28463"
+    },
+    "long_outage_months.csv": {
+      "bytes": 45210,
+      "sha256": "c92d254404235739f3f63694dc35b4f3ef3dfb242f303328049160e0339747f9"
+    },
+    "long_outage_portfolios.csv": {
+      "bytes": 10222,
+      "sha256": "371c2acac44dd03af5fdafbb5522d14264e3b8d6dee85024c1fd10ecdda4f31f"
+    },
+    "long_outage_territories.csv": {
+      "bytes": 25077,
+      "sha256": "2df35383441bce47f6da85f1b26b01b6f06601c3c2b3827b960651c327a4bcd2"
+    }
+  },
+  "independent_scalar_witnesses": 15337,
+  "independent_vector_events": 1178934,
+  "logical_energy_events": 1383966,
+  "max_scalar_abs_error": 2.2737367544323206e-13,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_duration_h": [
+    12,
+    48,
+    72,
+    168,
+    336,
+    672
+  ],
+  "no_outage_records_required": true,
+  "pipeline_id": "3269630001",
+  "prior_manifest_sha256": "685124dd44ca9188b8f0fba20aa8ed832baa8052660a9e642e66266ab884f16d",
+  "scope": "single imposed outage; hourly energy envelope, fixed reference STAR/SURPLUS_EXPORT, actual historical start SOC, all windows wholly within frozen 2025; no assumed actual outage frequency or device protection feasibility",
+  "script_sha256": "f35bb80c885b89ca81cdf21e8b40b3e5e01ebfa17457685a8aa0e30377d4fb47",
+  "source_commit": "cafb1f162629b136e2ca82e2d24b4e9102f57220",
+  "stage": "ISLANDING_DURATION_ENERGY",
+  "status": "PASS"
+}
