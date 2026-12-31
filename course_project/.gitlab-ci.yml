@@ -33,7 +33,7 @@ stages: [teaching, economics, short_outage, publish]
 course_teaching_resilience_readback:
   extends: .course_cr00
   rules:
-    - if: '$COURSE_RUN_ISLANDING_ECONOMICS == "1"'
+    - if: '$CI_COMMIT_TITLE == "Qualify reliability-based islanding economics R3"'
       when: never
     - when: on_success
   stage: teaching
@@ -59,7 +59,7 @@ course_teaching_resilience_readback:
 .course_economics_only:
   extends: .course_cr00
   rules:
-    - if: '$COURSE_RUN_ISLANDING_ECONOMICS == "1"'
+    - if: '$CI_COMMIT_TITLE == "Qualify reliability-based islanding economics R3"'
       when: on_success
     - when: never
 
