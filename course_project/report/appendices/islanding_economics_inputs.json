@@ -1,0 +1,44 @@
+{
+  "schema": "course_islanding_economics_inputs_v3",
+  "reviewed_date": "2026-12-31",
+  "valuation": {
+    "source": "https://www.datos.gov.co/es/Minas-y-Energ-a/Costos-de-Racionamiento-de-Energ-a-El-ctrica/ptj2-kj7i",
+    "record": "https://www.datos.gov.co/w/ptj2-kj7i/dneh-mcp2?cur=kHy_tpBb45k",
+    "publication": "2026-12-07",
+    "currency_basis": "2026-11-30",
+    "effective_month": "2026-12",
+    "unit": "COP/kWh",
+    "values": {"ESTRATO4": 2073.83, "CR01": 2687.44, "CR02": 4871.74, "CR03": 8543.89, "CR04": 16919.49},
+    "interpretation": "National rationing-cost values; estrato 4 residential reference and progressively deeper national shortage sensitivity. Neither local household willingness to pay nor blackout duration-specific VOLL; CR04 is a national 90% rationing tier."
+  },
+  "reliability": {
+    "operator": "EPM",
+    "year": 2025,
+    "saidi_hours_per_user": 9.14,
+    "saifi_interruptions_per_user": 5.68,
+    "report": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/plan-de-inversiones-y-expansi%C3%B3n-servicio-de-energ%C3%ADa/2025/informe-seguimiento-plan-inversiones-2025.pdf#page=13",
+    "location": "Table 2.3, PDF page 13, actual 2025 column",
+    "operator_webpage": "https://www.epm.com.co/clientesyusuarios/energia/plan-de-inversiones-y-expansion-servicio-de-energia/",
+    "individual_indicators": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0015_2018.htm",
+    "local_data_status": "NOT_OBTAINED; operator-wide SAIDI/SAIFI are not local data or a local upper bound"
+  },
+  "financial": {
+    "real_discount": 0.08,
+    "life_years": 15,
+    "illustrative_capex_COP": [5000000, 10000000, 20000000],
+    "om_sensitivity_fraction_of_capex_per_year": [0, 0.02],
+    "note": "Scenarios, not supplier quotes. No tax, subsidy, lifecycle replacement or additional grid-connected cash-flow assumption."
+  },
+  "sources": {
+    "fa55a_pipeline": 3196497196,
+    "fa55a_publication_sha256": "4e07925ef1975ed28da500cafe817d6acfd05631574a8bb03fc9ea9025aac2fe",
+    "fa57_pipeline": 3200642377,
+    "fa57_publication_sha256": "c3a97358e114907c74c47f67a43c97786ed666c5bdb3d17779b0c8292a27b636",
+    "team_outage_sha256": "ad96fc7c98d0ec11b747b6067315aed098c88b66a3c3c65f8bf2cb03afb4577d",
+    "hourly_mean_sha256": "d5a8a8a932571f38bed5647276df2db0210bb19798560df89109defaa0580324"
+  },
+  "short_outage_gate": {
+    "screen_capex_COP": 5000000,
+    "scope": "A conditional research sensitivity only if perfect-coverage ceiling at assumed EPM mean load is above this illustrative cost for at least one national valuation. This cost is not an installed quotation; no real procurement gate is cleared."
+  }
+}

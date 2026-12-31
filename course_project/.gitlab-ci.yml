@@ -4,7 +4,7 @@ workflow:
     - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "course/transformer-constrained-2026-12-07"'
       when: always
     - when: never
-stages: [teaching]
+stages: [teaching, economics, short_outage, publish]
 .course_cr00:
   tags: [research-laptop]
   resource_group: course-science
@@ -32,6 +32,10 @@ stages: [teaching]
 
 course_teaching_resilience_readback:
   extends: .course_cr00
+  rules:
+    - if: '$COURSE_RUN_ISLANDING_ECONOMICS == "1"'
+      when: never
+    - when: on_success
   stage: teaching
   timeout: 80m
   dependencies: []
@@ -50,3 +54,53 @@ course_teaching_resilience_readback:
     when: always
     expire_in: 90 days
     paths: [course_project/outputs/teaching_resilience/]
+
+# One-off economic readback and conditionally gated energy-only replay.
+.course_economics_only:
+  extends: .course_cr00
+  rules:
+    - if: '$COURSE_RUN_ISLANDING_ECONOMICS == "1"'
+      when: on_success
+    - when: never
+
+course_islanding_economics:
+  extends: .course_economics_only
+  stage: economics
+  dependencies: []
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/report/appendices/islanding_economics.py --output course_project/outputs/islanding_economics
+      if ($LASTEXITCODE -ne 0) { throw 'Islanding economics qualification failed' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [course_project/outputs/islanding_economics/]
+
+course_short_outage_energy:
+  extends: .course_economics_only
+  stage: short_outage
+  timeout: 45m
+  needs:
+    - job: course_islanding_economics
+      artifacts: true
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/report/appendices/islanding_short_outage.py --output course_project/outputs/islanding_short_outage --economics-receipt course_project/outputs/islanding_economics/receipt.json
+      if ($LASTEXITCODE -ne 0) { throw 'Short outage energy qualification failed' }
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths: [course_project/outputs/islanding_short_outage/]
+
+course_islanding_economics_publish:
+  extends: .course_economics_only
+  stage: publish
+  needs:
+    - job: course_islanding_economics
+      artifacts: true
+    - job: course_short_outage_energy
+      artifacts: true
+  script:
+    - |
+      & $conda run --no-capture-output -n research python course_project/workflows/publish_islanding_economics.py
+      if ($LASTEXITCODE -ne 0) { throw 'Exact economics publication failed' }
