@@ -1,0 +1,141 @@
+{
+  "annual_community_kWh": 64532.0,
+  "annual_peak_kW": 14.792311614453089,
+  "annual_peak_timestamp": "2025-11-01T19",
+  "config_sha256": "e68f9b2caa3d7d177d8bf15855174b33379182f0e3fa5f04bf6f05b843fb0195",
+  "crf": 0.11682954493601999,
+  "equivalent_mean_event_h": 1.609154929577465,
+  "execution_mode": "LOCAL_EXACT_READBACK",
+  "external_sources": {
+    "currency_basis": "2026-11-30",
+    "effective_month": "2026-12",
+    "interpretation": "National rationing-cost values; estrato 4 residential reference and progressively deeper national shortage sensitivity. Neither local household willingness to pay nor blackout duration-specific VOLL; CR04 is a national 90% rationing tier.",
+    "publication": "2026-12-07",
+    "record": "https://www.datos.gov.co/w/ptj2-kj7i/dneh-mcp2?cur=kHy_tpBb45k",
+    "source": "https://www.datos.gov.co/es/Minas-y-Energ-a/Costos-de-Racionamiento-de-Energ-a-El-ctrica/ptj2-kj7i",
+    "unit": "COP/kWh",
+    "values": {
+      "CR01": 2687.44,
+      "CR02": 4871.74,
+      "CR03": 8543.89,
+      "CR04": 16919.49,
+      "ESTRATO4": 2073.83
+    }
+  },
+  "files": {
+    "break_even_24h_events.csv": {
+      "bytes": 10049,
+      "sha256": "d93b7e0edbd31812d5ffe15689ddc4806bf78a1ec84fc025ac4fafabf0dd68ec"
+    },
+    "islanding_24h_sensitivity.svg": {
+      "bytes": 32719,
+      "sha256": "fd91f7cffa84dafb7e8985b8ca0ae8e5cc7e5a2abc385ebe293538918ab07471"
+    },
+    "islanding_economic_sensitivity.csv": {
+      "bytes": 11321,
+      "sha256": "01c6f75892497752763e22cec600d44e64c754d27e609b5ac16dfea1af327876"
+    },
+    "islanding_economic_sensitivity.png": {
+      "bytes": 253648,
+      "sha256": "0b1fea7d4b87536248d65d310489f1b1ae88b92308769cc5b28d063acf68c44e"
+    },
+    "islanding_economic_sensitivity.svg": {
+      "bytes": 17912,
+      "sha256": "a8061463a7d7deaa2e03fa46fb601e0ce86a0b77c09d8ff5e907eadaa46b01a2"
+    },
+    "outage_24h_readback.csv": {
+      "bytes": 1006,
+      "sha256": "ee2e7084b6f22c3be061393106aefaf75f30bcbfb6933397d58a7e9fe640ae34"
+    },
+    "reliability_bounds.csv": {
+      "bytes": 10925,
+      "sha256": "b1c486c0b1ca00a9a86266449e2cd9e4bb9820bc816dbf96e337e879b38a517e"
+    },
+    "reliability_cost_thresholds.csv": {
+      "bytes": 16263,
+      "sha256": "2841ababd510fab566e13c504971c2976bd86f56f93560fc1a34b7f1d8bf196a"
+    }
+  },
+  "financial_assumptions": {
+    "illustrative_capex_COP": [
+      5000000,
+      10000000,
+      20000000
+    ],
+    "life_years": 15,
+    "note": "Scenarios, not supplier quotes. No tax, subsidy, lifecycle replacement or additional grid-connected cash-flow assumption.",
+    "om_sensitivity_fraction_of_capex_per_year": [
+      0,
+      0.02
+    ],
+    "real_discount": 0.08
+  },
+  "hours": 8760,
+  "input_sha256": {
+    "course_project/models/corrected_v1/FA5_7_RECEIPT.json": "655afadc78845db7a0448c37c4657f90b82f620cbe51ffaaaffbeea12b4d602b",
+    "course_project/results/course_synthesis_2026-12-11/hourly_mean_demand_resource.csv": "d5a8a8a932571f38bed5647276df2db0210bb19798560df89109defaa0580324",
+    "course_project/results/course_team_review_2026-12-14/outage_portfolios.json": "ad96fc7c98d0ec11b747b6067315aed098c88b66a3c3c65f8bf2cb03afb4577d",
+    "course_project/results/cr00_pipeline_3164664688/receipt.json": "720fbc4ae11934b30f8c08d96f49c2181b84bc2690e3c26118998f05dc95cee0",
+    "course_project/results/fa55a_pipeline_3196497196/publication_manifest.json": "4e07925ef1975ed28da500cafe817d6acfd05631574a8bb03fc9ea9025aac2fe",
+    "course_project/results/fa55a_pipeline_3196497196/reference_candidate/manifest.json": "35f06fc2a17e3da7042b3d92c5fc9e58e0f8e76949231467358e423adf006f66",
+    "course_project/results/fa55a_pipeline_3196497196/reference_fixed/manifest.json": "8c035e0574ca9506ee3ffa704bf3ee1158b29794fe2367096e941d45b75998aa",
+    "course_project/results/fa55a_pipeline_3196497196/summary.json": "dcc9e19de8b96a0f72ed50463ba47fc4baac3335503f16fc807a9e62a2e9197b",
+    "course_project/results/fa57_pipeline_3200642377/publication_manifest.json": "c3a97358e114907c74c47f67a43c97786ed666c5bdb3d17779b0c8292a27b636",
+    "course_project/results/fa57_pipeline_3200642377/summary.json": "c1b68996e5966994891075bbfbded905f9e9cb4005cad16b344301eb4bad5802",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/fixed_house_to_profile_map.csv": "81b736a29a1b2b3921663b58a267d8217d45e630881d215a182df7454e3471f9",
+    "course_project/source_snapshot/v1/case1/studies/SEEDExchange_StudyA_LocalPreflight_v4/outputs/run_02/household_profiles_2025_excel_35.csv": "74a66b2795769e564a41e859fab665fc3db65ae81dfdfc53e1addf6aa459dd8c"
+  },
+  "max_individual_kW": 0.7755783689499292,
+  "mean_24h_energies": {
+    "A0": {
+      "GFL": 0.0,
+      "HOLD": 90.28433743164732,
+      "Larger mixed": 84.3837552531982,
+      "Mixed RELEASE": 83.76002180391454,
+      "PV-only": 57.52561717507474
+    },
+    "A1": {
+      "GFL": 0.0,
+      "HOLD": 90.35698295702441,
+      "Larger mixed": 90.53164682012076,
+      "Mixed RELEASE": 86.86269716230278,
+      "PV-only": 58.779884003465384
+    }
+  },
+  "mean_kW": 7.366666666666666,
+  "new_AC": 0,
+  "new_LP": 0,
+  "new_energy_events": 0,
+  "paired_release_delta_kWh": {
+    "A0": 6.524315627732777,
+    "A1": 3.4942857947216313
+  },
+  "peak_mean_hour": 19,
+  "peak_mean_hour_kW": 11.214487185066812,
+  "pipeline_id": null,
+  "reliability_sources": {
+    "individual_indicators": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0015_2018.htm",
+    "local_data_status": "NOT_OBTAINED; operator-wide SAIDI/SAIFI are not local data or a local upper bound",
+    "location": "Table 2.3, PDF page 13, actual 2025 column",
+    "operator": "EPM",
+    "operator_webpage": "https://www.epm.com.co/clientesyusuarios/energia/plan-de-inversiones-y-expansion-servicio-de-energia/",
+    "report": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/plan-de-inversiones-y-expansi%C3%B3n-servicio-de-energ%C3%ADa/2025/informe-seguimiento-plan-inversiones-2025.pdf#page=13",
+    "saidi_hours_per_user": 9.14,
+    "saifi_interruptions_per_user": 5.68,
+    "year": 2025
+  },
+  "script_sha256": "8ae1360cdb95de6a5adbb7753bbe3efe0f349a27beda5fca3ead1469a9020ab9",
+  "short_outage_gate": {
+    "not_real_quote": true,
+    "run_conditional_energy_sensitivity": true,
+    "screen_capex_COP": 5000000,
+    "valuations_clearing_illustrative_cost": [
+      "CR04"
+    ]
+  },
+  "source_commit": null,
+  "source_profiles": 34,
+  "stage": "ISLANDING_ECONOMICS_R3",
+  "status": "PASS",
+  "sum_individual_peak_kW": 23.60184640846172
+}
