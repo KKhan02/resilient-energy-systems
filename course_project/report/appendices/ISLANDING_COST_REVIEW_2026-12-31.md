@@ -1,6 +1,6 @@
 # Incremental economics of island-capable PV and battery operation
 
-SEEDExchange San Rafael course project | Revision 4 | 31 December 2026
+SEEDExchange San Rafael course project | Revision 5 | 1 January 2027
 
 ## 1. Decision and comparison boundary
 
@@ -216,7 +216,53 @@ The qualified numerical investigation establishes the service and gross-value se
 
 ### 6.2 Independent extended outage duration sweep
 
-The student clarified that outage records, protection design, utility approval and measured local value are not completion prerequisites. Run imposed 12/48/72/168/336/672-hour interruptions independently of any economic gate, retaining qualified 1/2/4/8/24-hour results without rerunning them. The modeled reference STAR/SURPLUS_EXPORT fixed portfolios retain actual qualified annual start SOC, ideal source energy envelope, and every eligible hourly start whose event lies within frozen 2025. Verify vector energy invariants over all starts and deterministic independent scalar witnesses (fixed spacing and extremes). Report duration-wise served share, mean ENS/day, complete-service starts, time to first loss, event-level tail and monthly start cohorts. For weeks-long events, late-year starts are necessarily excluded rather than wrapping weather. The new duration jobs and literature-cost break-even synthesis are configured; results must be qualified and published before any new numerical service claim is made. Read the one-shot [course pipeline list](https://gitlab.com/KKhan02/resilient-energy-systems/-/pipelines?ref=course%2Ftransformer-constrained-2026-12-07) for execution status.
+The course scope treats the imposed outage as an independent model input. The absence of actual interruption histories, local willingness-to-pay data, protection design and utility approval does not prevent this energy-response or cost-sensitivity analysis.
+
+The one-shot course pipeline 3269630001 published PASS at commit 658bdc0b. The six new durations comprise 1,383,966 logical territory-event evaluations: 1,178,934 independently computed vector events and 205,032 exact HOLD reuses. Independent scalar witnesses number 15,337, with maximum absolute discrepancy 2.274e-13 in compared model quantities. All ten published artifact sizes and SHA-256 hashes match the manifest. The earlier five durations are carried forward from qualified evidence. No new AC or LP simulations were performed.
+
+Each window lies entirely within frozen 2025; it does not wrap across the year boundary. The reference STAR/SURPLUS_EXPORT portfolios and each controller's archived grid-connected start SOC are unchanged. The ideal-source hourly energy envelope gives the following energy served shares (ratio of mean served energy to mean demand). Counts refer to community-wide complete energy service, not qualified dynamic electrical continuity.
+
+| Duration | Eligible starts per portfolio | PV-only A0 / A1 | Mixed RELEASE A0 / A1 | HOLD A0 / A1 | Full-service starts HOLD A0 / A1 |
+|---|---:|---:|---:|---:|---:|
+| 1 h | 8,760 | 32.53 / 33.24% | 64.97 / 71.86% | 89.16 / 87.27% | 3,686 / 3,484 |
+| 2 h | 8,759 | 32.54 / 33.25% | 58.25 / 64.44% | 83.70 / 77.02% | 2,890 / 2,540 |
+| 4 h | 8,757 | 32.54 / 33.25% | 52.82 / 57.97% | 70.14 / 66.79% | 2,030 / 1,669 |
+| 8 h | 8,753 | 32.56 / 33.27% | 49.76 / 53.42% | 60.12 / 58.67% | 587 / 412 |
+| 12 h | 8,749 | 32.56 / 33.27% | 48.68 / 51.59% | 56.03 / 55.50% | 11 / 0 |
+| 24 h | 8,737 | 32.54 / 33.24% | 47.37 / 49.13% | 51.06 / 51.10% | 0 / 0 |
+| 48 h | 8,713 | 32.54 / 33.25% | 46.75 / 47.76% | 48.60 / 48.75% | 0 / 0 |
+| 72 h | 8,689 | 32.54 / 33.25% | 46.54 / 47.30% | 47.77 / 47.97% | 0 / 0 |
+| 168 h | 8,593 | 32.54 / 33.25% | 46.31 / 46.78% | 46.83 / 47.07% | 0 / 0 |
+| 336 h | 8,425 | 32.54 / 33.25% | 46.21 / 46.58% | 46.48 / 46.73% | 0 / 0 |
+| 672 h | 8,089 | 32.50 / 33.22% | 46.06 / 46.38% | 46.19 / 46.45% | 0 / 0 |
+
+![Duration response under identical fixed hardware and matched start SOC](../../results/islanding_duration_pipeline_3269630001/duration/duration_comparison.svg)
+
+At 672 h, the mean community demand is 4,957.87 kWh. HOLD serves 2,290.03/2,302.88 kWh and leaves 95.28/94.82 kWh/day unserved (A0/A1). Median event service is 43.94/44.09%; the 5th to 95th percentiles are 38.73–60.16% and 38.76–60.99%. The gap between HOLD and mixed RELEASE shrinks from 24.19/15.41 percentage points at 1 h to 0.13/0.07 points at 672 h. Start SOC has a finite contribution; recurrent PV and battery cycles dominate longer events. A0 ranks higher under HOLD for short durations through 12 h, while A1 ranks higher at 24 h and beyond; A1 ranks higher under mixed RELEASE throughout. No 24 h or longer start supplies all demand under these configurations. In 28-day events, HOLD service varies with start month from 38.98/39.03% in November to 58.96/59.65% in July; December has only 73 eligible starts because events cannot wrap. This is a seasonal cohort comparison, not observed outage likelihood.
+
+[Manifest](../../results/islanding_duration_pipeline_3269630001/publication_manifest.json) | [Duration table](../../results/islanding_duration_pipeline_3269630001/duration/duration_comparison.csv) | [Portfolio tail and first-loss metrics](../../results/islanding_duration_pipeline_3269630001/duration/long_outage_portfolios.csv) | [Monthly starts](../../results/islanding_duration_pipeline_3269630001/duration/long_outage_months.csv) | [Territory results](../../results/islanding_duration_pipeline_3269630001/duration/long_outage_territories.csv).
+
+### 6.3 Literature-backed cost and duration-dependent break-even
+
+The complete duration-dependent economic screen combines modeled gross served energy with the five UPME valuation sensitivities and the four sourced cost cases. The incremental infrastructure proxy uses one switching basket per modeled territory while reusing the existing hybrid converter; an additional converter purchase is not assumed. This is a cost-screening quantity, not a component selection or an installed quotation. At 15 years and 8% real discount (capital-only annuity), the optimistic local basket is 4.472 M COP upfront and 0.522 M COP/year. The alternative local basket costs 6.214 M COP (0.726 M/year); the independently priced higher-rating commercial installed ATS benchmark is 9–17.5 M COP (1.051–2.045 M/year). The last two values are scope sensitivities, not equivalent site quotes.
+
+For each duration, required representative events per year equal annualized capital divided by simulated mean energy served per event and the valuation per kWh. The following thresholds are for the optimistic basket, fixed HOLD portfolio and E4 (2,073.83 COP/kWh) versus UPME CR04 (16,919.49 COP/kWh).
+
+| Duration | E4 required events/year A0 / A1 | CR04 required events/year A0 / A1 | E4 equivalent outage hours/year A0 / A1 |
+|---|---:|---:|---:|
+| 1 h | 38.36 / 39.19 | 4.701 / 4.803 | 38.36 / 39.19 |
+| 8 h | 7.110 / 7.286 | 0.872 / 0.893 | 56.88 / 58.29 |
+| 24 h | 2.790 / 2.788 | 0.342 / 0.342 | 66.97 / 66.91 |
+| 72 h | 0.994 / 0.990 | 0.122 / 0.121 | 71.57 / 71.29 |
+| 168 h | 0.435 / 0.432 | 0.0533 / 0.0530 | 73.00 / 72.64 |
+| 336 h | 0.219 / 0.218 | 0.0268 / 0.0267 | 73.54 / 73.15 |
+| 672 h | 0.110 / 0.109 | 0.0135 / 0.0134 | 73.92 / 73.51 |
+
+At E4, a single 72-hour outage per year nearly covers the annualized optimistic basket; by contrast the 24-hour case requires about 2.79 representative events a year. Although longer interruptions serve more absolute kWh, their lower served fraction raises the equivalent break-even outage hours. Fractional events represent conditional annualized exposure; no actual frequency is asserted. The calculation treats representative starts independently, so it does not model interacting outages, event mixtures with SOC carryover, or exposure that violates the year's duration budget. O&M and other incremental benefits are excluded here.
+
+As a contextual comparison only, the illustrative EPM system-average mixture (9.14 h / 5.68 events per year, not local outage history) values HOLD at 0.119/0.111 M COP/year under E4. It falls short of every sourced case. At CR04 the value rises to 0.969/0.906 M COP/year, clearing the two local baskets but not the commercial 9 M COP benchmark. The optimistic basket requires approximately 9,126/9,759 COP/kWh to break even at that exposure. These results identify the range in which enabling island operation could be economically beneficial without assuming site-specific outage frequency or assigning a single local interruption price.
+
+[Cost cases](../../results/islanding_duration_pipeline_3269630001/economics/literature_cost_cases.csv) | [Complete duration-dependent economic table](../../results/islanding_duration_pipeline_3269630001/economics/literature_break_even_duration.csv) | [EPM-average sensitivity](../../results/islanding_duration_pipeline_3269630001/economics/literature_cost_EPM_average_sensitivity.csv).
 
 ## 7. Decision and poster treatment
 
@@ -226,6 +272,6 @@ Future deployment evidence (explicitly outside course scope): manufacturer confi
 
 **Poster:** retain the outage step-up chart (GFL, ideal GFM PV-only, fixed mixed BESS, larger mixed BESS) and the separate HOLD/RELEASE trade-off. Label reference STAR portfolios, mean per 24-hour start and ideal grid-forming source. No inverter price table.
 
-Suggested poster line: "Illustrative 1/2-hour outages matching EPM-average duration and frequency: fixed HOLD serves 80–85% of interrupted energy. At the E4 benchmark this supports ~0.95–1.02 M COP incremental capital (15 years, 8%, before O&M). Local outage records, costs and valuation remain unknown." Keep the step-up chart as the service comparison; omit retail equipment prices.
+Suggested poster treatment: show the duration response (1 h to 28 days) alongside the 24-hour islanding/battery step-up if space allows. A short economic finding can state: "With existing hybrid hardware reused, a literature-backed switching-cost proxy of 4.47 M COP requires approximately 67 outage hours/year in representative 24-hour events at the lower E4 valuation. Higher interruption value lowers the break-even threshold. No local outage frequency is assumed." Label the estimate as a screening proxy, not a verified installation price. If space is constrained, retain the qualitative economic comparison and link the appendix. Omit retail inverter prices.
 
 The figures explain the added service that must be valued, while the cost review quantifies the conditional ceiling rather than claiming that a retail price spread equals GFM cost.
